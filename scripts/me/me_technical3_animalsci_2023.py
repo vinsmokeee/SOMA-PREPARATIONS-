@@ -347,7 +347,7 @@ b) What components of the feed are measured using this method? (4 marks)""",
         [("a) Standard (Weende) chemical analysis that divides a feed into broad nutrient fractions to estimate its nutritive value", 2),
          ("b) Moisture/ dry matter, crude protein, ether extract (crude fat), crude fibre, total ash, nitrogen-free extract (by difference)", 4)],
         """a) Proximate (Weende) analysis is the standard laboratory method that divides a feed into broad chemical fractions to estimate its nutritive value.
-b) Moisture (and dry matter) by oven drying; crude protein (Kjeldahl nitrogen × 6.25); ether extract or crude fat (Soxhlet extraction); crude fibre (acid and alkali digestion); total ash or minerals (burning at 550-600 °C); and nitrogen-free extract (soluble carbohydrates), calculated by difference."""),
+b) Moisture (and dry matter) by oven drying; crude protein (Kjeldahl nitrogen × 6.25); ether extract or crude fat (Soxhlet extraction); crude fibre (acid and alkali digestion); total ash or minerals (burning at 550-600 °C); and nitrogen-free extract (soluble carbohydrates), calculated by difference.""", marks=6),
     saq(2, T, """a) What is the purpose of "crossbreeding" in livestock production? (2 marks)
 b) Describe two advantages of crossbreeding. (2 marks)
 c) Provide an example of a successful crossbred animal. (2 marks)""",
@@ -356,13 +356,13 @@ c) Provide an example of a successful crossbred animal. (2 marks)""",
          ("c) e.g. Jersey × Siri/ Thrabum cross cows in Bhutan; Holstein-Friesian crosses; mithun × Siri (Jatsha/ Jatsham); broiler/ layer hybrids", 2)],
         """a) Crossbreeding is mating animals of two or more different breeds to combine their desirable traits and obtain hybrid vigour (heterosis), and to upgrade low-producing local animals quickly.
 b) (1) Hybrid vigour: crossbred offspring often grow faster, produce more milk or eggs, are more fertile and survive better than the average of the parents. (2) It combines the hardiness and disease resistance of local breeds with the high productivity of exotic breeds, giving faster improvement than selection within a breed.
-c) In Bhutan, Jersey crossbred cows (Jersey × local Siri/Thrabum) produce several times more milk than local cows and are widely kept by farmers; the traditional mithun × Siri cross (Jatsha/Jatsham) is another example."""),
+c) In Bhutan, Jersey crossbred cows (Jersey × local Siri/Thrabum) produce several times more milk than local cows and are widely kept by farmers; the traditional mithun × Siri cross (Jatsha/Jatsham) is another example.""", marks=6),
     dict(saq(3, T, """a) What is mastitis in dairy cattle? (2 marks)
 b) Describe four measures to prevent and control mastitis in a dairy herd. (4 marks)""",
         [("a) Inflammation of the mammary gland/ udder, usually bacterial (Staph. aureus, Streptococcus, E. coli); clinical (swollen, hot udder, clots) or subclinical (high somatic cell count, detected by CMT)", 2),
          ("b) Any four: clean dry housing and bedding; milking hygiene (wash/ dry teats, clean hands, full milking); post-milking teat dip; dry cow therapy; treat clinical cases early and record; cull chronic cases; CMT screening; milk infected cows last; maintain milking machines; good nutrition", 4)],
         """a) Mastitis is inflammation of the udder, usually caused by bacteria such as Staphylococcus aureus, Streptococcus agalactiae and E. coli. Clinical mastitis shows a swollen, hot, painful quarter and abnormal milk with clots; subclinical mastitis has no visible signs but raises the somatic cell count, detected by the California Mastitis Test, and cuts milk yield.
-b) (1) Keep sheds and bedding clean and dry. (2) Hygienic milking: wash and dry teats, clean hands, milk completely, and milk infected cows last. (3) Dip teats in disinfectant after milking and give dry-cow therapy at drying off. (4) Screen with the CMT, treat clinical cases early with the vet's advice, record cases and cull chronically infected cows; also feed a balanced ration with vitamin E and selenium."""), real=False, new=True),
+b) (1) Keep sheds and bedding clean and dry. (2) Hygienic milking: wash and dry teats, clean hands, milk completely, and milk infected cows last. (3) Dip teats in disinfectant after milking and give dry-cow therapy at drying off. (4) Screen with the CMT, treat clinical cases early with the vet's advice, record cases and cull chronically infected cows; also feed a balanced ration with vitamin E and selenium.""", marks=6), real=False, new=True),
     saq(4, T, """Define or explain the following terms used in livestock research:
 a) p-value of less than 0.5% (2 marks)
 b) 95% Confidence level (2 marks)
@@ -372,7 +372,7 @@ c) Hypothesis testing (2 marks)""",
          ("c) Statistical procedure to decide between null (no effect) and alternative hypotheses using sample data, a test statistic and significance level; type I/ II errors", 2)],
         """a) A p-value is the probability of getting results at least as extreme as those observed if the null hypothesis (no effect) were true. A p-value below 0.5% (p < 0.005) means such a result would happen by chance less than 5 times in 1 000, so there is strong evidence against the null hypothesis and the effect is highly significant.
 b) A 95% confidence level means that if the experiment were repeated many times, 95% of the confidence intervals calculated would contain the true population value; it matches a 5% (0.05) significance level.
-c) Hypothesis testing is a statistical procedure for deciding, from sample data, whether to reject a null hypothesis (e.g. 'the new ration has no effect on weight gain') in favour of an alternative hypothesis, using a test statistic (t, F, chi-square) compared with a chosen significance level; it carries the risk of type I and type II errors."""),
+c) Hypothesis testing is a statistical procedure for deciding, from sample data, whether to reject a null hypothesis (e.g. 'the new ration has no effect on weight gain') in favour of an alternative hypothesis, using a test statistic (t, F, chi-square) compared with a chosen significance level; it carries the risk of type I and type II errors.""", marks=6),
     saq(5, T, """Write the extended form of the following:
 a) Disease - LSD and IB (1.2 marks)
 b) Nutrient - CP and EE (1.2 marks)
@@ -385,13 +385,13 @@ e) Diagnostics - PCR and ELISA (1.2 marks)""",
 b) CP - Crude Protein; EE - Ether Extract.
 c) ARV - Anti-Rabies Vaccine; BCG - Bacillus Calmette-Guérin.
 d) PG - Prostaglandin; FSH - Follicle Stimulating Hormone.
-e) PCR - Polymerase Chain Reaction; ELISA - Enzyme-Linked Immunosorbent Assay."""),
+e) PCR - Polymerase Chain Reaction; ELISA - Enzyme-Linked Immunosorbent Assay.""", marks=6),
     dict(saq(6, T, """a) What is colostrum? (2 marks)
 b) Why must a newborn calf receive colostrum within the first few hours of life? (4 marks)""",
         [("a) First milk secreted after calving (first 2-3 days), thick, yellow, rich in antibodies, protein, vitamins A and minerals", 2),
          ("b) Passive immunity - immunoglobulins absorbed intact only in first ~24 h (gut closure), best within 1-2 h; energy and nutrients; laxative (meconium); feed about 10% body weight; prevents scours and deaths", 4)],
         """a) Colostrum is the first milk produced by the cow for 2-3 days after calving. It is thick and yellow and very rich in antibodies (immunoglobulins), protein, vitamin A, minerals and energy.
-b) A calf is born without antibodies. Its gut can absorb the large antibody molecules intact only for about the first 24 hours, and absorption falls quickly after the first few hours (gut closure). Feeding colostrum early - within 1-2 hours, about 10% of body weight in the first day - gives passive immunity against calf scours, pneumonia and other infections, supplies energy and vitamins, and acts as a laxative to pass the meconium. Calves that miss it are far more likely to fall sick and die."""), real=False, new=True),
+b) A calf is born without antibodies. Its gut can absorb the large antibody molecules intact only for about the first 24 hours, and absorption falls quickly after the first few hours (gut closure). Feeding colostrum early - within 1-2 hours, about 10% of body weight in the first day - gives passive immunity against calf scours, pneumonia and other infections, supplies energy and vitamins, and acts as a laxative to pass the meconium. Calves that miss it are far more likely to fall sick and die.""", marks=6), real=False, new=True),
 ]
 LA = [
     ("Poultry rearing is considered a lucrative livestock venture by numerous individuals in Bhutan. A young and aspiring entrepreneur has sought your expertise to provide guidance in setting up a layer farm that can accommodate 5000 birds.\n"

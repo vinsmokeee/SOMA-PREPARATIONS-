@@ -7,7 +7,8 @@ from (values ('electronics-communication-engineering', 'What is the primary purp
             ('agriculture', 'Aflatoxin contamination in stored maize is a major issue.%', 'Agriculture MCQ 30'),
             ('animal-science', 'Discuss the concept of biosecurity in livestock farming. Provide three key biosecurity measures%', 'Animal Science short answer 3'),
             ('architecture', 'One feet = %', 'Architecture MCQ 15'),
-            ('architecture', 'In painting a surface, the first coat applied is:%', 'Architecture MCQ 30')
+            ('architecture', 'In painting a surface, the first coat applied is:%', 'Architecture MCQ 30'),
+            ('electrical-engineering-2025', 'The field winding of an alternator is:%', 'Electrical MCQ 15')
      ) as x(spec, pat, note)
 join public.specialisations sp on sp.code = x.spec
 join public.questions q on q.specialisation_id = sp.id and q.stem like x.pat and q.status <> 'archived'
