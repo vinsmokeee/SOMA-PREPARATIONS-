@@ -180,5 +180,5 @@ export async function reportEvaluationAction(_prev: ReportState, formData: FormD
   const { error } = await db.from("evaluation_reports").insert({ evaluation_id: parsed.data.evaluationId, user_id: user.id, reason: parsed.data.reason, message: parsed.data.message });
   if (error) return { status: "error", message: error.code === "23505" ? "You have already reported this evaluation." : "The report could not be sent." };
   revalidatePath(`/dashboard/written/${parsed.data.answerId}`);
-  return { status: "success", message: "Thank you. The Soma team will review this evaluation." };
+  return { status: "success", message: "Thank you. The Merit Guide team will review this evaluation." };
 }

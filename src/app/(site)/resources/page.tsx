@@ -5,7 +5,7 @@ import { officialLinks } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Study resources",
-  description: "Official BCSE links and Soma study resources.",
+  description: "Official BCSE links and Merit Guide study resources.",
 };
 
 export default function ResourcesPage() {
@@ -14,7 +14,7 @@ export default function ResourcesPage() {
       <PageHeader
         eyebrow="Study resources"
         title="Official links and study guides"
-        description="Start with the official sources. Soma's own study notes and guides will be added here as they are reviewed and published."
+        description="Start with the official sources. Merit Guide's own study notes and guides will be added here as they are reviewed and published."
       />
       <Container className="max-w-3xl space-y-10 py-12 sm:py-16">
         <section>
@@ -34,7 +34,7 @@ export default function ResourcesPage() {
           </ul>
         </section>
         <section>
-          <h2 className="font-serif text-2xl font-semibold">Soma study guides</h2>
+          <h2 className="font-serif text-2xl font-semibold">Merit Guide study guides</h2>
           <p className="mt-2 text-muted-foreground">
             No study guides have been published yet. Guides are reviewed before publication and will appear here.
           </p>

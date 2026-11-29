@@ -19,7 +19,7 @@ export function normalizeUrl(input: string): string {
 }
 
 /**
- * Validates a URL an administrator wants Soma to fetch. Only HTTPS, only hosts
+ * Validates a URL an administrator wants Merit Guide to fetch. Only HTTPS, only hosts
  * on the allow-list, no credentials, no custom ports, no IP literals.
  * (DNS results are checked separately at fetch time.)
  */

@@ -32,7 +32,7 @@ export const SECTION_TIPS: { match: RegExp; tip: string }[] = [
   { match: /dzongkha/i, tip: "Read each word carefully. Revise spelling, grammar particles and common phrases; eliminate options that change the meaning." },
   { match: /aptitude|logic|reasoning/i, tip: "Write down what is given before solving. Look for the pattern step by step and test each option against it; do not guess the rule from one example." },
   { match: /data|interpretation/i, tip: "Read the table or chart title and units first. Do quick rough calculations, and check whether the question asks for a number, a percentage or a change." },
-  { match: /current|general awareness|affairs/i, tip: "Read Soma's daily news summaries and take the Question of the Day; focus on Bhutan's institutions, plans and recent events." },
+  { match: /current|general awareness|affairs/i, tip: "Read Merit Guide's daily news summaries and take the Question of the Day; focus on Bhutan's institutions, plans and recent events." },
 ];
 export const tipFor = (section: string) => SECTION_TIPS.find((t) => t.match.test(section))?.tip ?? "Review the explanations below for each question you missed, then practise this section again.";
 

@@ -11,7 +11,7 @@ import { cn, formatDate, formatNu } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Packages and pricing",
-  description: "SOMA Academy packages for the BCSE Preliminary and Main Examinations, priced in Ngultrum.",
+  description: "Merit Guide packages for the BCSE Preliminary and Main Examinations, priced in Ngultrum.",
 };
 
 export default async function PackagesPage() {
@@ -42,7 +42,7 @@ export default async function PackagesPage() {
           {[
             ["How payment works", "When sales open, you will be able to pay through supported Bhutanese payment methods. Access is granted only after your payment is verified."],
             ["How long access lasts", "Each package is tied to an examination cycle and lists its access period before you buy. We do not promise unlimited future updates unless the package says so."],
-            ["No guarantees of selection", "Soma helps you prepare. No preparation provider can guarantee success in the BCSE, and we never claim to."],
+            ["No guarantees of selection", "Merit Guide helps you prepare. No preparation provider can guarantee success in the BCSE, and we never claim to."],
             ["PE and ME are separate", `Buying a PE package does not include the ME, and the reverse. ${ME_RESULT_NOTE}`],
           ].map(([title, body]) => (
             <div key={title}>

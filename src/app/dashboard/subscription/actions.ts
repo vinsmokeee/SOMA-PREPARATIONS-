@@ -68,7 +68,7 @@ export async function submitManualPaymentAction(_prev: { status: string; message
   if (error) return { status: "error", message: msg(error, "The payment details could not be submitted.") };
   revalidatePath(`/dashboard/subscription/order/${parsed.data.orderId}`);
   revalidatePath("/dashboard/subscription");
-  return { status: "success", message: "Submitted. Soma will verify your payment, usually within one working day." };
+  return { status: "success", message: "Submitted. Merit Guide will verify your payment, usually within one working day." };
 }
 
 /** Starts a gateway payment (bank adapter or the admin-only sandbox) and redirects to the provider. */
@@ -85,7 +85,7 @@ export async function startGatewayPaymentAction(_prev: { error?: string }, formD
   const t = data as { transaction_id: string; amount: number; currency: string; reference: string };
   const r = await provider.createPayment({
     transactionId: t.transaction_id, orderReference: t.reference, amount: Number(t.amount), currency: t.currency,
-    description: `SOMA Academy ${t.reference}`,
+    description: `Merit Guide ${t.reference}`,
     returnUrl: `${siteConfig.url}/pay/return?tx=${t.transaction_id}`, webhookUrl: `${siteConfig.url}/api/payments/webhook/${provider.id}`,
     customer: { name: user.fullName, email: user.email },
   });

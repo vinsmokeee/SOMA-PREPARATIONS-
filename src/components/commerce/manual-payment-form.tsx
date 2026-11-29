@@ -4,7 +4,7 @@ import { useActionState, useRef, useState } from "react";
 import { submitManualPaymentAction } from "@/app/dashboard/subscription/actions";
 import { getBrowserClient } from "@/lib/supabase/client";
 
-/** Student submits the transaction number and a screenshot; access starts only after Soma verifies it. */
+/** Student submits the transaction number and a screenshot; access starts only after Merit Guide verifies it. */
 export function ManualPaymentForm({ orderId, amount, userId }: { orderId: string; amount: number; userId: string }) {
   const [state, action, pending] = useActionState(submitManualPaymentAction, { status: "idle" } as { status: string; message?: string });
   const [proofPath, setProofPath] = useState("");
@@ -48,7 +48,7 @@ export function ManualPaymentForm({ orderId, amount, userId }: { orderId: string
       </div>
       {state.status === "error" ? <p role="alert" className="text-sm text-danger">{state.message}</p> : null}
       <button type="submit" disabled={pending || upload === "uploading"} className="h-12 w-full rounded-md bg-primary text-base font-semibold text-primary-foreground hover:bg-primary-hover disabled:opacity-50">{pending ? "Submitting…" : "Submit payment details"}</button>
-      <p className="text-xs text-muted-foreground">Your access starts after Soma confirms the payment in its account. A screenshot alone does not activate access.</p>
+      <p className="text-xs text-muted-foreground">Your access starts after Merit Guide confirms the payment in its account. A screenshot alone does not activate access.</p>
     </form>
   );
 }

@@ -29,7 +29,7 @@ export default async function CurrentAffairsPage() {
           <div className="rounded-xl border border-dashed border-border-strong p-8 text-center">
             <p className="font-semibold text-ink">No current-affairs notes this week yet</p>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-              Soma collects news from official and established sources several times a day and publishes only items that pass its verification checks.
+              Merit Guide collects news from official and established sources several times a day and publishes only items that pass its verification checks.
             </p>
           </div>
         ) : (
@@ -58,7 +58,7 @@ export default async function CurrentAffairsPage() {
           </ul>
         )}
         <p className="mt-10 text-xs leading-relaxed text-muted-foreground">
-          Notes are written by Soma with AI assistance from the linked sources and checked automatically for official confirmation or agreement between sources. Practice questions are Soma questions, not RCSC questions.
+          Notes are written by Merit Guide with AI assistance from the linked sources and checked automatically for official confirmation or agreement between sources. Practice questions are Merit Guide questions, not RCSC questions.
         </p>
       </Container>
     </>

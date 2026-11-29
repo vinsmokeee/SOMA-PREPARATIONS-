@@ -25,7 +25,7 @@ export default async function SyllabusPage() {
     <>
       <PageTitle
         title="Subjects & topics"
-        description="Organise questions and analytics by subject, topic and subtopic. Subjects marked “Official” are named in an RCSC document; topics are Soma's own organisation."
+        description="Organise questions and analytics by subject, topic and subtopic. Subjects marked “Official” are named in an RCSC document; topics are Merit Guide's own organisation."
       />
       {(["PE", "ME"] as const).map((stage) => (
         <section key={stage} className="mb-10">
@@ -37,7 +37,7 @@ export default async function SyllabusPage() {
                 <details key={s.id} className="group rounded-lg border border-border">
                   <summary className="flex cursor-pointer flex-wrap items-center gap-2 px-4 py-3">
                     <span className="font-semibold text-ink">{s.name}</span>
-                    {s.is_official ? <Badge tone="green">Official</Badge> : <Badge>Soma</Badge>}
+                    {s.is_official ? <Badge tone="green">Official</Badge> : <Badge>Merit Guide</Badge>}
                     {!s.is_active ? <Badge tone="warning">Hidden</Badge> : null}
                     <span className="text-sm text-muted-foreground">{allTopics.filter((t) => t.subject_id === s.id).length} topics</span>
                   </summary>
@@ -74,7 +74,7 @@ export default async function SyllabusPage() {
         </section>
       ))}
       <section className="rounded-lg border border-border p-4">
-        <h2 className="mb-3 text-lg font-semibold">Add a Soma subject</h2>
+        <h2 className="mb-3 text-lg font-semibold">Add a Merit Guide subject</h2>
         <ActionForm action={createSubject} submitLabel="Add subject">
           <div className="grid gap-3 sm:grid-cols-3">
             <SelectField name="stage" label="Stage" defaultValue="PE" options={[{ value: "PE", label: "PE" }, { value: "ME", label: "ME" }]} />

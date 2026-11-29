@@ -116,7 +116,7 @@ export default async function QuestionsPage({ searchParams }: PageProps<"/admin/
         </Select></label>
         <label className="grid gap-1 text-xs font-semibold text-muted-foreground">Where it came from
           <Select name="origin" defaultValue={origin} aria-label="Origin" className="h-10">
-          <option value="">Any origin</option><option value="original">Original (Soma)</option><option value="historical_official">Past paper</option><option value="ai_generated">AI-assisted</option><option value="current_affairs">Current affairs</option>
+          <option value="">Any origin</option><option value="original">Original (Merit Guide)</option><option value="historical_official">Past paper</option><option value="ai_generated">AI-assisted</option><option value="current_affairs">Current affairs</option>
         </Select></label>
         <Button type="submit" variant="secondary" className="h-10 lg:col-span-4 lg:w-40">Filter</Button>
       </form>

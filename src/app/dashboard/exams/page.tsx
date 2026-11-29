@@ -28,7 +28,7 @@ export default async function ExamsPage({ searchParams }: PageProps<"/dashboard/
     <>
       <PageTitle
         title={stage === "PE" ? "PE practice" : stage === "ME" ? "ME practice" : "Examinations"}
-        description="Timed practice examinations in Soma's examination environment. These are Soma simulations, not official RCSC papers."
+        description="Timed practice examinations in Merit Guide's examination environment. These are Merit Guide simulations, not official RCSC papers."
       />
       {stage !== "PE" ? <EntrySummary userId={user.id} compact /> : null}
       {stage !== "ME" ? <div className="mb-6"><MockCta premium={Boolean(peAccess)} /></div> : null}

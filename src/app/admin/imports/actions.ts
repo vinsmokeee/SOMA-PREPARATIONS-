@@ -238,7 +238,7 @@ export async function acceptCandidates(input: z.input<typeof acceptSchema>): Pro
       failed.push({ id: c.id, reason: `Question ${c.number ?? "?"}: the answer is not one of the options.` });
       continue;
     }
-    const note = c.answer_source === "official_key" ? "Answer from the official answer key." : isMcq ? "Answer provided by Soma — no official answer key was available. Please verify." : "";
+    const note = c.answer_source === "official_key" ? "Answer from the official answer key." : isMcq ? "Answer provided by Merit Guide — no official answer key was available. Please verify." : "";
     const { data: qid, error } = await db.rpc("save_question", {
       _id: null,
       _q: {

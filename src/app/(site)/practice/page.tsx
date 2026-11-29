@@ -7,7 +7,7 @@ import { Container, PageHeader } from "@/components/ui/container";
 
 export const metadata: Metadata = {
   title: "Free practice",
-  description: "Free BCSE practice questions with explanations from SOMA Academy.",
+  description: "Free BCSE practice questions with explanations from Merit Guide.",
 };
 
 export default function PracticePage() {
@@ -15,7 +15,7 @@ export default function PracticePage() {
     <>
       <PageHeader
         eyebrow="Free practice"
-        title="Try Soma before you decide"
+        title="Try Merit Guide before you decide"
         description="Free sample questions with full explanations, covering each area tested in the Preliminary Examination."
       />
       <Container className="max-w-3xl space-y-8 py-12 sm:py-16">

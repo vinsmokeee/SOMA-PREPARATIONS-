@@ -60,7 +60,7 @@ export default async function PracticePage({ searchParams }: PageProps<"/dashboa
             </div>
             <div className="rounded-xl border border-border p-5 text-sm text-muted-foreground">
               <p className="font-semibold text-ink">How sets are chosen</p>
-              <p className="mt-1">Soma picks questions you have not seen first, then ones you got wrong, then the rest — in random order.</p>
+              <p className="mt-1">Merit Guide picks questions you have not seen first, then ones you got wrong, then the rest — in random order.</p>
             </div>
           </aside>
         </div>

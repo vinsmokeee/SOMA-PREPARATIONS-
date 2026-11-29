@@ -67,7 +67,7 @@ export default async function CurrentAffairsTodayPage() {
         ) : null}
 
         <p className="text-sm"><Link href="/dashboard/current-affairs/archive" className="font-medium text-primary hover:underline">Browse the archive by month, area and topic</Link></p>
-        <p className="text-xs text-muted-foreground">Notes are written by Soma with AI assistance from the linked sources and published after automatic verification checks. Practice questions are Soma questions (AI-generated), not RCSC questions.</p>
+        <p className="text-xs text-muted-foreground">Notes are written by Merit Guide with AI assistance from the linked sources and published after automatic verification checks. Practice questions are Merit Guide questions (AI-generated), not RCSC questions.</p>
       </div>
     </>
   );

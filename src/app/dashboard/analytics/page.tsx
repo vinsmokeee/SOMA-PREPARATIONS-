@@ -180,7 +180,7 @@ function WrittenSection({ w, fallbackCount }: { w: WrittenPerformance | null; fa
           <AccuracyBars data={w.by_paper.map((s, i) => ({ id: s.paper_id ?? `none-${i}`, label: s.paper ?? "Other", accuracy: s.avg_pct, detail: `${s.answers} answer${s.answers === 1 ? "" : "s"}` }))} />
         </div>
       </div>
-      <p className="mt-4 text-xs text-muted-foreground">Percentages are indicative AI scores on Soma practice questions, not RCSC marks. <Link href="/dashboard/me" className="font-medium text-primary hover:underline">Practise from your papers</Link></p>
+      <p className="mt-4 text-xs text-muted-foreground">Percentages are indicative AI scores on Merit Guide practice questions, not RCSC marks. <Link href="/dashboard/me" className="font-medium text-primary hover:underline">Practise from your papers</Link></p>
     </section>
   );
 }

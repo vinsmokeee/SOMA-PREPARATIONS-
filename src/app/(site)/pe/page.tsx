@@ -14,7 +14,7 @@ import type { ExamStructure } from "@/lib/data/types";
 export const metadata: Metadata = {
   title: "Preliminary Examination (PE) preparation",
   description:
-    "What the BCSE Preliminary Examination tests, according to official RCSC information, and how Soma helps you prepare.",
+    "What the BCSE Preliminary Examination tests, according to official RCSC information, and how Merit Guide helps you prepare.",
 };
 
 export default async function PePage() {
@@ -42,18 +42,18 @@ export default async function PePage() {
           {result.ok ? <OfficialPe structure={result.data} source={result.source} /> : <DataUnavailable message={result.message} />}
 
           <section aria-labelledby="soma-pe">
-            <Eyebrow>Soma&apos;s preparation</Eyebrow>
+            <Eyebrow>Merit Guide&apos;s preparation</Eyebrow>
             <h2 id="soma-pe" className="mt-2 font-serif text-2xl font-semibold sm:text-3xl">
-              How Soma prepares you for the PE
+              How Merit Guide prepares you for the PE
             </h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
               {[
                 ["Full-length timed simulations", "Sit complete practice examinations in a realistic, distraction-free environment with a visible countdown and automatic submission."],
-                ["OMR shading practice", "The PE is answered on an OMR sheet. Soma's mock tests use shading circles, OMR sketch practice shows you how to shade so a scanner reads it, and your coach explains any answer that would not be counted."],
+                ["OMR shading practice", "The PE is answered on an OMR sheet. Merit Guide's mock tests use shading circles, OMR sketch practice shows you how to shade so a scanner reads it, and your coach explains any answer that would not be counted."],
                 ["A coach after every test", "See where you lost marks, which sections to work on, and whether your pace was right."],
                 ["Exam countdown and last-minute summary", "Enter your exam date for a daily countdown, and read a summary of your weak sections and past-paper mistakes the day before."],
                 ["Section-wise and topic-wise practice", "Work on English, Dzongkha, Aptitude or Data Interpretation individually, plus current-affairs practice."],
-                ["Explanations for every question", "Every Soma question is checked by a reviewer and comes with a clear explanation."],
+                ["Explanations for every question", "Every Merit Guide question is checked by a reviewer and comes with a clear explanation."],
                 ["Bhutan current affairs", "Concise, source-linked notes and practice questions on national and international developments."],
                 ["Performance analytics", "Track accuracy, timing and weak topics across attempts, with suggested revision."],
               ].map(([title, body]) => (
@@ -107,7 +107,7 @@ function OfficialPe({ structure, source }: { structure: ExamStructure; source: "
       </p>
       {sections.length ? (
         <>
-          <p className="leading-relaxed text-muted-foreground">Soma&apos;s PE practice is organised in {sections.length} sections:</p>
+          <p className="leading-relaxed text-muted-foreground">Merit Guide&apos;s PE practice is organised in {sections.length} sections:</p>
           <ul className="grid gap-3 sm:grid-cols-2">
             {sections.map((s) => (
               <li key={s.id} className="flex items-start gap-3 rounded-lg border border-border px-4 py-3">
@@ -162,12 +162,12 @@ function OfficialPe({ structure, source }: { structure: ExamStructure; source: "
   );
 }
 
-/** A number Soma uses for practice that an RCSC document has not confirmed is labelled as such. */
+/** A number Merit Guide uses for practice that an RCSC document has not confirmed is labelled as such. */
 function ParamValue({ official, children }: { official: boolean; children: React.ReactNode }) {
   return (
     <>
       {children}
-      {official ? null : <span className="mt-1 block text-sm text-muted-foreground">Soma&apos;s practice format; not stated in the recorded RCSC announcement.</span>}
+      {official ? null : <span className="mt-1 block text-sm text-muted-foreground">Merit Guide&apos;s practice format; not stated in the recorded RCSC announcement.</span>}
     </>
   );
 }

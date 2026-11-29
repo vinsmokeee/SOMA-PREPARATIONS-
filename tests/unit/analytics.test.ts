@@ -12,7 +12,7 @@ const base: Performance = {
 
 const subj = (id: string, answered: number, correct: number) => ({ id, name: id, stage: "PE" as const, answered, correct, avg_seconds: 40, last_at: null });
 
-describe("readiness (Soma estimate)", () => {
+describe("readiness (Merit Guide estimate)", () => {
   it("needs enough answers before estimating", () => {
     expect(readiness("PE", { ...base, by_subject: [subj("a", 10, 9)] }).band).toBe("not_enough");
   });

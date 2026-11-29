@@ -58,8 +58,8 @@ export function examDayNote(stage: CountdownStage, days: number): { title: strin
     return {
       title: `Today is your ${stage} · Give it your best! 🙏`,
       body: stage === "PE"
-        ? "Stay calm and trust your preparation. Read every question and all the options, keep an eye on the time, and shade each circle completely inside the line. All the best from everyone at Soma!"
-        : "Stay calm and trust your preparation. Read each question twice, plan your answer before you write, and keep an eye on the time. All the best from everyone at Soma!",
+        ? "Stay calm and trust your preparation. Read every question and all the options, keep an eye on the time, and shade each circle completely inside the line. All the best from everyone at Merit Guide!"
+        : "Stay calm and trust your preparation. Read each question twice, plan your answer before you write, and keep an eye on the time. All the best from everyone at Merit Guide!",
     };
   }
   return null;

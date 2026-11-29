@@ -78,7 +78,7 @@ export function PracticeBuilder({ stage, options }: { stage: "PE" | "ME"; option
         </Field>
       </div>
       {!options.full_access ? (
-        <Alert tone="info">You are practising with Soma&apos;s free sample questions. Premium packages unlock the full question bank.</Alert>
+        <Alert tone="info">You are practising with Merit Guide&apos;s free sample questions. Premium packages unlock the full question bank.</Alert>
       ) : null}
       <Button type="submit" size="lg" disabled={pending}>{pending ? "Preparing your questions…" : "Start practice"}</Button>
     </form>

@@ -568,7 +568,7 @@ with nq as (
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by)
   values ('ME', 'analytical', 'Read the article below and answer the question that follows.
 
-COMMUNITY FORESTS: WHEN VILLAGES LOOK AFTER THEIR OWN TREES (practice passage written by Soma)
+COMMUNITY FORESTS: WHEN VILLAGES LOOK AFTER THEIR OWN TREES (practice passage written by Merit Guide)
 
 In many parts of Bhutan, villagers no longer wait for a permit from a distant office to collect timber for a new house or firewood for the winter. Under the community forestry programme, groups of households form a Community Forest Management Group (CFMG) and take legal responsibility for a nearby patch of government forest. They agree on a management plan, decide who may harvest what and when, and share the benefits.
 
@@ -602,7 +602,7 @@ with nq as (
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by)
   values ('ME', 'analytical', 'Read the article below and answer the question that follows.
 
-COMMUNITY FORESTS: WHEN VILLAGES LOOK AFTER THEIR OWN TREES (practice passage written by Soma)
+COMMUNITY FORESTS: WHEN VILLAGES LOOK AFTER THEIR OWN TREES (practice passage written by Merit Guide)
 
 In many parts of Bhutan, villagers no longer wait for a permit from a distant office to collect timber for a new house or firewood for the winter. Under the community forestry programme, groups of households form a Community Forest Management Group (CFMG) and take legal responsibility for a nearby patch of government forest. They agree on a management plan, decide who may harvest what and when, and share the benefits.
 
@@ -636,7 +636,7 @@ with nq as (
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by)
   values ('ME', 'analytical', 'Read the article below and answer the question that follows.
 
-COMMUNITY FORESTS: WHEN VILLAGES LOOK AFTER THEIR OWN TREES (practice passage written by Soma)
+COMMUNITY FORESTS: WHEN VILLAGES LOOK AFTER THEIR OWN TREES (practice passage written by Merit Guide)
 
 In many parts of Bhutan, villagers no longer wait for a permit from a distant office to collect timber for a new house or firewood for the winter. Under the community forestry programme, groups of households form a Community Forest Management Group (CFMG) and take legal responsibility for a nearby patch of government forest. They agree on a management plan, decide who may harvest what and when, and share the benefits.
 
@@ -670,7 +670,7 @@ with nq as (
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by)
   values ('ME', 'analytical', 'Read the article below and answer the question that follows.
 
-COMMUNITY FORESTS: WHEN VILLAGES LOOK AFTER THEIR OWN TREES (practice passage written by Soma)
+COMMUNITY FORESTS: WHEN VILLAGES LOOK AFTER THEIR OWN TREES (practice passage written by Merit Guide)
 
 In many parts of Bhutan, villagers no longer wait for a permit from a distant office to collect timber for a new house or firewood for the winter. Under the community forestry programme, groups of households form a Community Forest Management Group (CFMG) and take legal responsibility for a nearby patch of government forest. They agree on a management plan, decide who may harvest what and when, and share the benefits.
 

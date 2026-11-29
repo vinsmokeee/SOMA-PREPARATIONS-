@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { footerNav, officialLinks, siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/container";
+import { Wordmark } from "@/components/brand/logo";
 
 export async function SiteFooter() {
   "use cache";
@@ -8,10 +9,10 @@ export async function SiteFooter() {
     <footer className="mt-auto border-t border-border bg-muted/60">
       <Container className="grid gap-10 py-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="max-w-sm">
-          <p className="font-serif text-xl font-semibold text-ink">{siteConfig.name}</p>
-          <p className="mt-1 text-sm font-medium text-primary">{siteConfig.tagline}</p>
+          <Wordmark className="max-w-[260px]" />
+          <p className="mt-3 text-sm font-medium text-primary">{siteConfig.tagline}</p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            An independent preparation platform for the Bhutan Civil Service Examination. Soma is not affiliated with,
+            An independent preparation platform for the Bhutan Civil Service Examination. Merit Guide is not affiliated with,
             endorsed by, or part of the Royal Civil Service Commission (RCSC). For official information always refer to{" "}
             <a href={officialLinks.rcsc} className="font-medium text-primary underline-offset-4 hover:underline" rel="noopener noreferrer" target="_blank">
               rcsc.gov.bt

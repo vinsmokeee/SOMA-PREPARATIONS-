@@ -23,7 +23,7 @@
       "pe_cutoff_note": null,
       "verification_status": "unverified",
       "source_document_id": null,
-      "notes": "Placeholder for Soma's BCSE 2027 preparation cycle. Assumes the BCSR 2023 framework continues; verify against the BCSE 2027 announcement when published."
+      "notes": "Placeholder for Merit Guide's BCSE 2027 preparation cycle. Assumes the BCSR 2023 framework continues; verify against the BCSE 2027 announcement when published."
     },
     {
       "id": "00000000-0000-4000-8000-000000000501",
@@ -113,7 +113,7 @@
       "sort_order": 60,
       "public_group": "technical",
       "is_offered": true,
-      "pe_rule_note": "BCSE 2026 announcement (A.4): medical (clinical and curative subject) and engineering professionals are exempted from the PE; other technical graduates sit the PE. Soma does not assume which specialisations this covers: set \"PE required\" on each specialisation after checking the current year's announcement."
+      "pe_rule_note": "BCSE 2026 announcement (A.4): medical (clinical and curative subject) and engineering professionals are exempted from the PE; other technical graduates sit the PE. Merit Guide does not assume which specialisations this covers: set \"PE required\" on each specialisation after checking the current year's announcement."
     }
   ],
   "papers": [

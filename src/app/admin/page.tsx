@@ -34,14 +34,14 @@ export default async function AdminOverview() {
     { done: (unverified.count ?? 0) === 0, label: "All examination papers verified against an RCSC source", href: "/admin/exam-structure" },
     { done: (counts?.questions_published ?? 0) > 0, label: "Review and publish the sample questions", href: "/admin/questions?status=awaiting_review" },
     { done: false, label: "Publish the sample examinations", href: "/admin/exams" },
-    { done: false, label: "Upload the official Soma logo (see README → Branding)" },
+    { done: false, label: "Upload the official Merit Guide logo (see README → Branding)" },
     { done: false, label: "Confirm package access periods before sales open", href: "/admin/packages" },
     { done: false, label: "Approve the draft terms, privacy notice and disclaimer" },
   ];
 
   return (
     <>
-      <PageTitle title={`Good day${user.fullName ? `, ${user.fullName.split(" ")[0]}` : ""}`} description="Overview of the Soma platform." />
+      <PageTitle title={`Good day${user.fullName ? `, ${user.fullName.split(" ")[0]}` : ""}`} description="Overview of the Merit Guide platform." />
       {error ? <Alert tone="danger" className="mb-6">Overview figures could not be loaded.</Alert> : null}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map(([label, value, href]) => {

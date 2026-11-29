@@ -119,7 +119,7 @@ export default async function ResultsPage({ params }: PageProps<"/dashboard/resu
               ))}
             </ul>
           )}
-          <p className="mt-3 text-xs text-muted-foreground">A Soma estimate from this attempt only — not an official assessment.</p>
+          <p className="mt-3 text-xs text-muted-foreground">A Merit Guide estimate from this attempt only — not an official assessment.</p>
         </div>
         <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-border">
           <h2 className="font-bold text-ink">Your time</h2>

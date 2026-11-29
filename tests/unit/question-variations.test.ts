@@ -69,11 +69,11 @@ describe("near-copy guard", () => {
 });
 
 describe("origin labels for students", () => {
-  it("distinguishes past papers, AI variations, AI originals and Soma questions", () => {
+  it("distinguishes past papers, AI variations, AI originals and Merit Guide questions", () => {
     expect(originLabel("historical_official", 2019)).toBe("From the RCSC 2019 examination paper");
     expect(originLabel("ai_variation")).toMatch(/AI-generated practice question based on another question/);
     expect(originLabel("ai_generated")).toMatch(/AI-generated practice question, reviewed/);
-    expect(originLabel("original")).toBe("Soma practice question");
+    expect(originLabel("original")).toBe("Merit Guide practice question");
     expect(originLabel(null)).toBeNull();
   });
 });

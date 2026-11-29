@@ -379,7 +379,7 @@ async function buildAssessment(db: Db, period: "weekly" | "monthly", start: stri
   if (chosen.length < Math.min(n, 8)) return; // not enough verified questions yet: never publish a thin assessment
   const { data: exam, error } = await db.from("exams").insert({
     slug: `ca-${period}-${start}`, title, stage: "PE", kind: "revision", duration_minutes: minutes, is_free: false, status: "draft",
-    description: `${chosen.length} questions on verified current affairs from ${fmt(start)} to ${fmt(end)}. Soma practice questions (AI-generated), not RCSC questions.`,
+    description: `${chosen.length} questions on verified current affairs from ${fmt(start)} to ${fmt(end)}. Merit Guide practice questions (AI-generated), not RCSC questions.`,
     ca_period: period, ca_period_start: start, shuffle_questions: true,
   }).select("id").single();
   if (error || !exam) return;

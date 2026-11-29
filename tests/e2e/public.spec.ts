@@ -32,7 +32,7 @@ test("PE page shows the four sections, labels unconfirmed values and shows cut-o
     await expect(sections.getByText(s, { exact: true })).toBeVisible();
   }
   await expect(sections.getByText(/General awareness/i)).toHaveCount(0);
-  await expect(page.getByText("Soma's practice format; not stated in the recorded RCSC announcement.")).toHaveCount(3);
+  await expect(page.getByText("Merit Guide's practice format; not stated in the recorded RCSC announcement.")).toHaveCount(3);
   await expect(page.getByText(/For reference only, past cut-offs: 2026: 55%/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Announcement for Bhutan Civil Service Examination \(BCSE\) 2026/ })).toHaveAttribute("href", /rcsc\.gov\.bt/);
 });
@@ -51,9 +51,9 @@ test("ME page shows each category group with official weightages", async ({ page
   await expect(bed).toContainText("Academic Achievement 20%");
   await expect(page.getByText("None of it is an official RCSC mark.")).toBeVisible();
   await expect(page.getByText(/academic marks and the viva\/interview may also count/).first()).toBeVisible();
-  await expect(groups.filter({ hasText: "Technical Graduates" })).toContainText("Technical specialisations Soma covers (47)");
+  await expect(groups.filter({ hasText: "Technical Graduates" })).toContainText("Technical specialisations Merit Guide covers (47)");
   await expect(bed).toContainText("General graduates and Dzongkha graduates write different");
-  await expect(bed).not.toContainText("Soma does not offer preparation for this category yet.");
+  await expect(bed).not.toContainText("Merit Guide does not offer preparation for this category yet.");
 });
 
 test("packages page shows database prices and does not allow buying coming-soon packages", async ({ page }) => {
@@ -67,7 +67,7 @@ test("packages page shows database prices and does not allow buying coming-soon 
 
 test("FAQ accordion opens", async ({ page }) => {
   await page.goto("/faq");
-  await page.getByRole("button", { name: "Is Soma part of the RCSC?" }).click();
+  await page.getByRole("button", { name: "Is Merit Guide part of the RCSC?" }).click();
   await expect(page.getByText(/independent, private preparation platform/)).toBeVisible();
 });
 

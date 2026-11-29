@@ -29,7 +29,7 @@ export type Readiness = { band: ReadinessBand; label: string; summary: string; r
 export const MIN_ANSWERS_FOR_ESTIMATE = 30;
 
 /**
- * A Soma estimate of preparation for one stage, from the student's own practice.
+ * A Merit Guide estimate of preparation for one stage, from the student's own practice.
  * Deliberately coarse and explained — never a probability of passing the BCSE.
  */
 export function readiness(stage: "PE" | "ME", perf: Performance): Readiness {

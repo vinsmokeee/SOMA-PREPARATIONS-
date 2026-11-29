@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import type { Citation, VerificationStatus } from "@/lib/data/types";
 import { formatDate } from "@/lib/utils";
 
-/** Labels official information and distinguishes it from Soma's own features. */
+/** Labels official information and distinguishes it from Merit Guide's own features. */
 export function VerificationBadge({ status }: { status: VerificationStatus }) {
   if (status === "official_verified")
     return (
@@ -43,9 +43,9 @@ export function Citations({ citations, className }: { citations: Citation[]; cla
 
 export function NotOfficialNotice({ className }: { className?: string }) {
   return (
-    <Alert tone="info" title="Soma is independent of the RCSC" className={className}>
-      SOMA Academy is a private preparation platform. Our practice examinations are simulations designed to
-      familiarise you with BCSE conditions — they are not official RCSC papers, and Soma scores are not RCSC marks.
+    <Alert tone="info" title="Merit Guide is independent of the RCSC" className={className}>
+      Merit Guide is a private preparation platform. Our practice examinations are simulations designed to
+      familiarise you with BCSE conditions — they are not official RCSC papers, and Merit Guide scores are not RCSC marks.
       Always confirm dates, rules and requirements in the latest RCSC announcement.
     </Alert>
   );

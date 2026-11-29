@@ -17,7 +17,7 @@ const schema = z.object({
 
 const DB_ERRORS: Record<string, string> = {
   ENTRY_LOCKED: "Your ME subject is confirmed and locked. Please contact support if it needs correcting.",
-  ENTRY_NOT_OFFERED: "Soma does not offer preparation for that entry yet.",
+  ENTRY_NOT_OFFERED: "Merit Guide does not offer preparation for that entry yet.",
   SPECIALISATION_MISMATCH: "Choose a specialisation that belongs to your category.",
 };
 

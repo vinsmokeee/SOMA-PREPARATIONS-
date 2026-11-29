@@ -32,7 +32,7 @@ export function MobileNav() {
             </Dialog.Close>
           </div>
           <nav className="flex flex-1 flex-col overflow-y-auto px-2 py-3" aria-label="Mobile">
-            {[...mainNav, { href: "/samples", label: "Sample examinations" }, { href: "/resources", label: "Study resources" }, { href: "/about", label: "About Soma" }, { href: "/faq", label: "FAQ" }, { href: "/contact", label: "Contact & support" }].map((item) => (
+            {[...mainNav, { href: "/samples", label: "Sample examinations" }, { href: "/resources", label: "Study resources" }, { href: "/about", label: "About Merit Guide" }, { href: "/faq", label: "FAQ" }, { href: "/contact", label: "Contact & support" }].map((item) => (
               <Link key={item.href} href={item.href} onClick={close} className="rounded-md px-3 py-3 text-[15px] font-medium text-ink hover:bg-muted">
                 {item.label}
               </Link>

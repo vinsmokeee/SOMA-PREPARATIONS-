@@ -28,7 +28,7 @@ export default async function SecurityPage() {
     <>
       <PageTitle title="Security" description="Where your account is signed in, recent activity and your password." />
       <div className="space-y-8">
-        <p className="rounded-lg bg-muted p-3 text-sm">One Soma subscription is for one student. You can stay signed in on up to two devices at a time; signing in on another device signs out the oldest one.</p>
+        <p className="rounded-lg bg-muted p-3 text-sm">One Merit Guide subscription is for one student. You can stay signed in on up to two devices at a time; signing in on another device signs out the oldest one.</p>
 
         <section aria-labelledby="sess-h">
           <div className="flex flex-wrap items-center justify-between gap-3">

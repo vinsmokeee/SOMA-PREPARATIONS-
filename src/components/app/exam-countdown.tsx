@@ -38,7 +38,7 @@ function Chip({ saved, onClick, href }: { saved: SavedCountdown; onClick?: () =>
   const cls = cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold shadow-sm ring-1",
     days < 0 ? "bg-muted text-muted-foreground ring-border-strong" : "bg-primary text-primary-foreground ring-primary");
   const body = <><CalendarClock className="size-3.5" aria-hidden /> {countdownLabel(saved.stage, days)}</>;
-  if (href) return <Link href={href} className={cls} aria-label={`${countdownLabel(saved.stage, days)}. Open Soma`}>{body}</Link>;
+  if (href) return <Link href={href} className={cls} aria-label={`${countdownLabel(saved.stage, days)}. Open Merit Guide`}>{body}</Link>;
   return <button type="button" onClick={onClick} className={cls} aria-label={`${countdownLabel(saved.stage, days)}. Change your exam date`}>{body}</button>;
 }
 
@@ -91,7 +91,7 @@ function DateDialog({ stage: initial, saved, action, pending, error, onLater: la
             <p className="flex items-center gap-2 text-primary"><CalendarClock className="size-6" aria-hidden /></p>
             <h2 id="countdown-title" className="mt-2 text-xl font-extrabold text-ink">Set your exam countdown</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              RCSC announces new PE and ME dates every year. Enter the date of your exam and Soma will count down the days for you.
+              RCSC announces new PE and ME dates every year. Enter the date of your exam and Merit Guide will count down the days for you.
             </p>
             <fieldset className="mt-4">
               <legend className="text-sm font-semibold text-ink">Which exam are you appearing for?</legend>

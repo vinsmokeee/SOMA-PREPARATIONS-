@@ -1,7 +1,7 @@
 /**
  * Provider-independent payment interface (Milestone 8).
  *
- * Soma talks to every payment method through this interface. To add a bank
+ * Merit Guide talks to every payment method through this interface. To add a bank
  * gateway, implement PaymentProvider in src/lib/payments/providers/<id>.ts,
  * register it in registry.ts and configure its environment variables — see
  * docs/PAYMENT_INTEGRATION_GUIDE.md. Nothing else in the application changes.
@@ -13,8 +13,8 @@
 export type PaymentStatus = "succeeded" | "pending" | "failed";
 
 export type CreatePaymentInput = {
-  transactionId: string;      // Soma's id; send it to the provider as the merchant reference
-  orderReference: string;     // human-readable order number, e.g. SOMA-3F9A1C2B7D
+  transactionId: string;      // Merit Guide's id; send it to the provider as the merchant reference
+  orderReference: string;     // human-readable order number, e.g. MG-3F9A1C2B7D
   amount: number;             // in Ngultrum (BTN)
   currency: string;
   description: string;
@@ -32,7 +32,7 @@ export type VerifyResult = { status: PaymentStatus; amount?: number; providerRef
 export type WebhookEvent = {
   eventId: string;            // provider's unique event id (duplicates are ignored)
   type: string;
-  transactionId?: string;     // Soma transaction id if the provider echoes it
+  transactionId?: string;     // Merit Guide transaction id if the provider echoes it
   providerRef?: string;
   status: PaymentStatus;
   amount?: number;
