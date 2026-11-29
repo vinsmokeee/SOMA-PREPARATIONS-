@@ -2,9 +2,10 @@
  * Brand and site configuration.
  *
  * NAME (founder, 29 Nov 2026): Merit Guide (was SOMA Academy).
- * LOGO: the official logo is
- * /public/brand/soma-logo.png (the founder's PNG with a transparent background,
- * as supplied). soma-logo-256.png and the app icons are the same image with only
+ * LOGO (founder, 29 Nov 2026): the official logo is /public/brand/merit-logo.png
+ * (the founder's PNG with a transparent background, as supplied). The full
+ * "Merit Guide" banner is /public/brand/merit-guide-wordmark.jpg (white border
+ * trimmed only). merit-logo-256.png and the app icons are the logo with only
  * the empty border trimmed, so the whole logo shows larger (apple-icon gets a
  * white background because iPhones do not allow transparent icons). Never cut
  * into or alter the artwork itself.
@@ -17,11 +18,12 @@ export const siteConfig = {
     "Structured preparation for the Bhutan Civil Service Examination (BCSE): Preliminary Examination (PE) practice, Main Examination (ME) written-paper preparation, realistic timed simulations and clear explanations.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   logo: {
-    src: "/brand/soma-logo-256.png" as string | null, // the founder's logo, white border trimmed only (original: /brand/soma-logo.png)
+    src: "/brand/merit-logo-256.png" as string | null, // the founder's logo, empty border trimmed only (original: /brand/merit-logo.png)
     width: 256,
     height: 256,
     alt: "Merit Guide",
   },
+  wordmark: { src: "/brand/merit-guide-wordmark.jpg", width: 1326, height: 371, alt: "Merit Guide" },
   contact: {
     // Set NEXT_PUBLIC_SUPPORT_EMAIL once the business mailbox exists.
     email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? null,

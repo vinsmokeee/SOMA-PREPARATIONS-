@@ -12,8 +12,18 @@ export function Logo({ className, href = "/" }: { className?: string; href?: str
         <Image src={logo.src} alt="" width={logo.width} height={logo.height} priority className="size-12 shrink-0" />
       ) : null}
       <span className="font-serif text-[1.3rem] font-semibold tracking-tight text-ink">
-        Merit <span className="font-normal text-muted-foreground">Guide</span>
+        Merit <span className="text-primary">Guide</span>
       </span>
     </Link>
+  );
+}
+
+/** The founder's full "Merit Guide" banner (logo and name), shown on a white card because the artwork has a white background. */
+export function Wordmark({ className }: { className?: string }) {
+  const { wordmark } = siteConfig;
+  return (
+    <div className={cn("overflow-hidden rounded-xl bg-white px-4 py-3 shadow-sm ring-1 ring-border", className)}>
+      <Image src={wordmark.src} alt={wordmark.alt} width={wordmark.width} height={wordmark.height} className="h-auto w-full" />
+    </div>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Container, Eyebrow, PageHeader } from "@/components/ui/container";
+import { Wordmark } from "@/components/brand/logo";
 
 export const metadata: Metadata = {
   title: "About Merit Guide",
@@ -18,6 +19,7 @@ export default function AboutPage() {
       />
       <Container className="grid gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_1fr]">
         <section className="space-y-5 text-[17px] leading-relaxed text-foreground">
+          <Wordmark className="mb-8 max-w-md" />
           <p>
             Every year, thousands of graduates sit the BCSE conducted by the Royal Civil Service Commission. Good preparation
             depends on knowing what is tested, practising under realistic conditions and understanding your own mistakes.
