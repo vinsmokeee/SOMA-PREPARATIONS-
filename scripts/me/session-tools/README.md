@@ -8,6 +8,8 @@ paths (`grep -l scratchpad *`) before use.
 Main ones:
 - `q.sh file.sql` - run SQL on the live Supabase project (through the session proxy).
 - `audit.sql` - layout audit: pattern marks vs. marks in the bank (expected leftovers: Traditional Medicine, Clinical Counselling 2025).
+- `liveload.sh <module>...` - load an already built and locally tested `supabase/data/<module>.sql` to live only.
+- `crop2019/gen3_2019_graphs.py` - crops and stacks the two census graphs of General Paper III 2019.
 - `genload.sh <module>...` - build a General/ other module's SQL, apply to the local test DB, then load live.
 - `t2load.sh <module> <group>` - Paper II group loader with a local mock check.
 - `localload.sh`, `localclear.sh "<batch>"` - local test DB only.
