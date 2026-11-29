@@ -81,3 +81,14 @@ def join_lines(text: str) -> str:
         if acc:
             out.append(re.sub(r"[ \t]{2,}", " ", acc))
     return "\n\n".join(out)
+
+
+# Another RCSC font (Technical Paper I 2019) stores some stacked letters as private-use code points that pdftotext
+# copies as-is (they show as empty boxes). Map the ones seen so far back to real letters; add more as they turn up.
+PUA = {"": "སྟ", "": "དྲ", "": "སྡ", "": "བྱ"}
+
+
+def fix_pua(text: str) -> str:
+    for a, b in PUA.items():
+        text = text.replace(a, b)
+    return text

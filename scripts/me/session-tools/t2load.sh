@@ -2,7 +2,7 @@
 # usage: t2load.sh <module-name-without-.py>  - local check (as published, with a group student mock), then live load
 set -e
 cd /home/user/SOMA-PREPARATIONS-
-S=/tmp/claude-0/-home-user-SOMA-PREPARATIONS-/1e5440e4-299a-59c5-8896-aa7b23e5c884/scratchpad; DB=postgresql://postgres:postgres@localhost:5432/soma_test
+S=/tmp/claude-0/-home-user-SOMA-PREPARATIONS-/0bd4e93e-965e-5d59-8f92-3f48621e7a2f/scratchpad; DB=postgresql://postgres:postgres@localhost:5432/soma_test
 A=https://api.supabase.com/v1/projects/ihmyqurrogrodtodxfef; M=$1; G=$2; P=${PAPER:-me-technical-2}; CAT=${CAT:-technical}; SP=${SPEC:-}
 service postgresql start >/dev/null 2>&1 || true
 psql -X -q $DB -c "select tests.create_user('tv@test.bt','V') where not exists (select 1 from auth.users where email='tv@test.bt')" >/dev/null
