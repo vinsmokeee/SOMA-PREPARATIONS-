@@ -5,7 +5,7 @@ import { ContactForm } from "./contact-form";
 
 export const metadata: Metadata = {
   title: "Contact and support",
-  description: "Contact SOMA Academy for help with your account, payments or content.",
+  description: "Contact Merit Guide for help with your account, payments or content.",
 };
 
 export default function ContactPage() {

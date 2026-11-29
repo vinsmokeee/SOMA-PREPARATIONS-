@@ -185,7 +185,7 @@ function CandidateCard({ c, selected, onToggle }: { c: ReviewCandidate; selected
         <span className="font-semibold text-ink">Question {c.number ?? "?"}</span>
         {c.section ? <span>· {c.section}</span> : null}
         {c.page ? <span>· page {c.page}</span> : null}
-        {c.answer_source === "official_key" ? <Badge tone="green">Official answer</Badge> : c.answer_source === "soma" ? <Badge tone="warning">Answer set by Soma</Badge> : null}
+        {c.answer_source === "official_key" ? <Badge tone="green">Official answer</Badge> : c.answer_source === "soma" ? <Badge tone="warning">Answer set by Merit Guide</Badge> : null}
         {c.status !== "pending" ? <Badge tone={c.status === "accepted" ? "solid" : "outline"}>{c.status}</Badge> : null}
         {c.question_id ? <a href={`/admin/questions/${c.question_id}`} className="text-primary underline">Open in question bank</a> : null}
         {c.status === "pending" && !editing ? <button type="button" onClick={() => setEditing(true)} className="ml-auto font-medium text-primary hover:underline">Edit</button> : null}
@@ -218,7 +218,7 @@ function CandidateCard({ c, selected, onToggle }: { c: ReviewCandidate; selected
               Answer source
               <Select value={answerSource} onChange={(e) => setAnswerSource(e.target.value as ReviewCandidate["answer_source"])} className="h-9 w-48">
                 <option value="official_key">Official answer key</option>
-                <option value="soma">Set by Soma</option>
+                <option value="soma">Set by Merit Guide</option>
                 <option value="none">No answer</option>
               </Select>
             </label>

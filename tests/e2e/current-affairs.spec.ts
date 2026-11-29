@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("public current-affairs page explains the source-linked notes", async ({ page }) => {
   await page.goto("/current-affairs");
   await expect(page.getByRole("heading", { level: 1, name: "Current affairs for the BCSE" })).toBeVisible();
-  await expect(page.getByText(/Practice questions are Soma questions, not RCSC questions/)).toBeVisible();
+  await expect(page.getByText(/Practice questions are Merit Guide questions, not RCSC questions/)).toBeVisible();
 });
 
 test("scheduler endpoint refuses callers without the token", async ({ request }) => {

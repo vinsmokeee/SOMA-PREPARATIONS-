@@ -3,7 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
-/** SOMA Academy's logo (the whole square image, never cropped) with the name beside it. */
+/** Merit Guide's logo (the whole square image, never cropped) with the name beside it. */
 export function Logo({ className, href = "/" }: { className?: string; href?: string }) {
   const { logo } = siteConfig;
   return (
@@ -12,7 +12,7 @@ export function Logo({ className, href = "/" }: { className?: string; href?: str
         <Image src={logo.src} alt="" width={logo.width} height={logo.height} priority className="size-12 shrink-0" />
       ) : null}
       <span className="font-serif text-[1.3rem] font-semibold tracking-tight text-ink">
-        SOMA <span className="font-normal text-muted-foreground">Academy</span>
+        Merit <span className="font-normal text-muted-foreground">Guide</span>
       </span>
     </Link>
   );

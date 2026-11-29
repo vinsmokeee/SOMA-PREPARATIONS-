@@ -1,7 +1,8 @@
 /**
  * Brand and site configuration.
  *
- * LOGO (founder, 25 Nov 2026: new name SOMA Academy): the official logo is
+ * NAME (founder, 29 Nov 2026): Merit Guide (was SOMA Academy).
+ * LOGO: the official logo is
  * /public/brand/soma-logo.png (the founder's PNG with a transparent background,
  * as supplied). soma-logo-256.png and the app icons are the same image with only
  * the empty border trimmed, so the whole logo shows larger (apple-icon gets a
@@ -9,9 +10,9 @@
  * into or alter the artwork itself.
  */
 export const siteConfig = {
-  name: "SOMA Academy",
-  shortName: "Soma",
-  tagline: "Study. Observe. Master. Advance.",
+  name: "Merit Guide",
+  shortName: "Merit Guide",
+  tagline: "Your guide to the BCSE.",
   description:
     "Structured preparation for the Bhutan Civil Service Examination (BCSE): Preliminary Examination (PE) practice, Main Examination (ME) written-paper preparation, realistic timed simulations and clear explanations.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
@@ -19,7 +20,7 @@ export const siteConfig = {
     src: "/brand/soma-logo-256.png" as string | null, // the founder's logo, white border trimmed only (original: /brand/soma-logo.png)
     width: 256,
     height: 256,
-    alt: "SOMA Academy",
+    alt: "Merit Guide",
   },
   contact: {
     // Set NEXT_PUBLIC_SUPPORT_EMAIL once the business mailbox exists.
@@ -46,8 +47,8 @@ export const footerNav = {
     { href: "/current-affairs", label: "Current affairs" },
     { href: "/resources", label: "Study resources" },
   ],
-  Soma: [
-    { href: "/about", label: "About Soma" },
+  "Merit Guide": [
+    { href: "/about", label: "About Merit Guide" },
     { href: "/packages", label: "Packages" },
     { href: "/faq", label: "FAQ" },
     { href: "/contact", label: "Contact & support" },

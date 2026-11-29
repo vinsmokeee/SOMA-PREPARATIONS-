@@ -111,7 +111,7 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
                   <TextField name="reference_number" label="Reference no." defaultValue={doc.reference_number} />
                 </div>
                 <SelectField name="permission_id" label="Written permission" defaultValue={doc.permission_id ?? ""} options={[{ value: "", label: "— None recorded —" }, ...(permissions ?? []).map((p) => ({ value: p.id, label: p.title }))]} />
-                <SelectField name="usage_status" label="Use by Soma" defaultValue={doc.usage_status} options={Object.entries(USAGE_LABELS).map(([value, v]) => ({ value, label: v.label }))} />
+                <SelectField name="usage_status" label="Use by Merit Guide" defaultValue={doc.usage_status} options={Object.entries(USAGE_LABELS).map(([value, v]) => ({ value, label: v.label }))} />
                 <AreaField name="usage_notes" label="Rights notes" defaultValue={doc.usage_notes} />
               </ActionForm>
             ) : null}

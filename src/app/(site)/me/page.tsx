@@ -14,7 +14,7 @@ import { formatPercent, toRoman } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Main Examination (ME) preparation",
   description:
-    "BCSE Main Examination structure by category, based on official RCSC information, and how Soma prepares you for the written papers.",
+    "BCSE Main Examination structure by category, based on official RCSC information, and how Merit Guide prepares you for the written papers.",
 };
 
 export default async function MePage() {
@@ -82,7 +82,7 @@ function OfficialMe({ structure, source }: { structure: ExamStructure; source: "
                 {g.categories[0]?.public_group ? `${PUBLIC_GROUP_LABELS[g.categories[0].public_group]}: ` : ""}
                 {g.categories.map((c) => c.name).join(" · ")}
               </h3>
-              {g.categories.every((c) => c.is_offered === false) ? <p className="mt-1 text-sm font-medium text-warning">Soma does not offer preparation for this category yet.</p> : null}
+              {g.categories.every((c) => c.is_offered === false) ? <p className="mt-1 text-sm font-medium text-warning">Merit Guide does not offer preparation for this category yet.</p> : null}
               {g.components.length > 0 ? (
                 <p className="mt-1.5 text-sm text-muted-foreground">
                   {g.components.map((c) => `${COMPONENT_LABELS[c.component]} ${formatPercent(c.weightage_percent)}`).join(" · ")}
@@ -111,7 +111,7 @@ function OfficialMe({ structure, source }: { structure: ExamStructure; source: "
                         {p.max_marks || p.duration_minutes ? (
                           <>
                             {[p.max_marks ? `${p.max_marks} marks` : null, p.duration_minutes ? `${p.duration_minutes} min` : null].filter(Boolean).join(" · ")}
-                            {p.params_source !== "official" ? <span className="block text-muted-foreground">Soma practice format*</span> : null}
+                            {p.params_source !== "official" ? <span className="block text-muted-foreground">Merit Guide practice format*</span> : null}
                           </>
                         ) : (
                           <span className="text-muted-foreground">Not stated</span>
@@ -131,7 +131,7 @@ function OfficialMe({ structure, source }: { structure: ExamStructure; source: "
                   <>
                     {tech.length ? (
                       <details className="mt-4 text-sm">
-                        <summary className="cursor-pointer font-medium text-primary">Technical specialisations Soma covers ({tech.length})</summary>
+                        <summary className="cursor-pointer font-medium text-primary">Technical specialisations Merit Guide covers ({tech.length})</summary>
                         <p className="mt-2 text-muted-foreground">
                           Technical graduates write common papers, papers shared by a group of specialisations, and papers in their own specialisation. The list follows RCSC&apos;s BCSE 2025 papers; check this year&apos;s vacancy announcement.
                         </p>
@@ -165,8 +165,8 @@ function OfficialMe({ structure, source }: { structure: ExamStructure; source: "
         ))}
       </div>
       <p className="text-sm text-muted-foreground">
-        Paper weightages are percentages of the overall ME result. *Marks and times marked &quot;Soma practice format&quot; are what
-        Soma&apos;s practice papers use; the RCSC announces the official durations and marks for each examination.
+        Paper weightages are percentages of the overall ME result. *Marks and times marked &quot;Merit Guide practice format&quot; are what
+        Merit Guide&apos;s practice papers use; the RCSC announces the official durations and marks for each examination.
       </p>
       <Citations citations={citations} />
     </section>
@@ -176,9 +176,9 @@ function OfficialMe({ structure, source }: { structure: ExamStructure; source: "
 function SomaMe() {
   return (
     <section aria-labelledby="soma-me">
-      <Eyebrow>Soma&apos;s preparation</Eyebrow>
+      <Eyebrow>Merit Guide&apos;s preparation</Eyebrow>
       <h2 id="soma-me" className="mt-2 font-serif text-2xl font-semibold sm:text-3xl">
-        How Soma prepares you for the ME
+        How Merit Guide prepares you for the ME
       </h2>
       <p className="mt-4 rounded-lg border border-primary/30 bg-primary-soft p-4 text-sm leading-relaxed text-ink">{ME_RESULT_NOTE}</p>
       <ul className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -207,14 +207,14 @@ function Evaluation() {
         Three kinds of feedback, always clearly labelled
       </h2>
       <p className="mt-2 text-muted-foreground">
-        Soma always tells you how a piece of feedback was produced. None of it is an official RCSC mark.
+        Merit Guide always tells you how a piece of feedback was produced. None of it is an official RCSC mark.
       </p>
       <ul className="mt-6 grid gap-5 sm:grid-cols-3">
         <li>
           <Calculator className="size-5 text-primary" aria-hidden />
           <p className="mt-2 font-semibold text-ink">Automated scoring</p>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            Exact marking of objective questions against Soma&apos;s verified answer key.
+            Exact marking of objective questions against Merit Guide&apos;s verified answer key.
           </p>
         </li>
         <li>

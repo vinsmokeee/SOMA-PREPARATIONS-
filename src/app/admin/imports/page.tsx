@@ -30,7 +30,7 @@ export default async function ImportsPage() {
     <>
       <PageTitle
         title="Imports"
-        description="Bring official documents into Soma. Each file is stored privately with its source; questions found in past papers are extracted for your review. Nothing is published automatically."
+        description="Bring official documents into Merit Guide. Each file is stored privately with its source; questions found in past papers are extracted for your review. Nothing is published automatically."
       />
 
       <div className="grid gap-6 xl:grid-cols-2">
@@ -42,7 +42,7 @@ export default async function ImportsPage() {
         <section className="rounded-xl border border-border p-5">
           <h2 className="font-semibold text-ink">Import from an RCSC link</h2>
           <p className="mb-4 mt-1 text-sm text-muted-foreground">
-            Paste the link to a PDF on rcsc.gov.bt. Soma fetches only that file. If the site refuses automated access, download it yourself and upload it.
+            Paste the link to a PDF on rcsc.gov.bt. Merit Guide fetches only that file. If the site refuses automated access, download it yourself and upload it.
           </p>
           <ActionForm action={importFromUrl} submitLabel="Import link">
             <TextField name="url" label="PDF link" hint="https://www.rcsc.gov.bt/…/paper.pdf" required />

@@ -8,7 +8,7 @@ import { confirmMeEntryAction } from "@/app/dashboard/exam-actions";
 
 /**
  * ME Premium: a pop-up asking the student to confirm their subject before any paper opens (founder, 22 Nov 2026).
- * Once confirmed, all other ME subjects are locked for them; only Soma staff can correct a mistake.
+ * Once confirmed, all other ME subjects are locked for them; only Merit Guide staff can correct a mistake.
  */
 export function ConfirmSubject({ label, category, specialisation, error }: { label: string; category: string; specialisation: string; error?: string | null }) {
   const heading = useRef<HTMLHeadingElement>(null);

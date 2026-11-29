@@ -116,7 +116,7 @@ export function LastMinuteSummary({ stage, s }: { stage: "PE" | "ME"; s: Summary
         <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-white/95">
           {REMINDERS[stage].map((r) => <li key={r}>{r}</li>)}
         </ul>
-        <p className="mt-3 text-sm font-bold">All the best from everyone at Soma! 🙏</p>
+        <p className="mt-3 text-sm font-bold">All the best from everyone at Merit Guide! 🙏</p>
       </section>
     </div>
   );

@@ -7,7 +7,7 @@ import { Container, PageHeader } from "@/components/ui/container";
 
 export const metadata: Metadata = {
   title: "Sample examinations",
-  description: "Free sample PE and ME examinations in Soma's realistic examination environment.",
+  description: "Free sample PE and ME examinations in Merit Guide's realistic examination environment.",
 };
 
 export default function SamplesPage() {

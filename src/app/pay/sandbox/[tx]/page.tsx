@@ -27,7 +27,7 @@ export default async function SandboxBankPage({ params }: PageProps<"/pay/sandbo
   return (
     <main id="main" className="mx-auto max-w-md p-6">
       <p className="rounded-md bg-warning-soft p-2 text-center text-xs font-semibold uppercase tracking-wide text-warning">Test gateway — no real money</p>
-      <h1 className="mt-4 font-serif text-2xl font-semibold">Test Bank of Soma</h1>
+      <h1 className="mt-4 font-serif text-2xl font-semibold">Test Bank of Merit Guide</h1>
       <p className="mt-2 text-sm">Pay <b>{formatNu(t.amount)}</b> for order {ref}. Status: {t.status}.</p>
       <div className="mt-6 space-y-3">
         {btn("succeeded", "0", "Approve payment", "bg-primary text-primary-foreground")}

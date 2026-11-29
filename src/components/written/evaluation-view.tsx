@@ -125,7 +125,7 @@ function ReportForm({ evaluationId, answerId, reported }: { evaluationId: string
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState(reportEvaluationAction, { status: "idle" } as ReportState);
   if (reported || state.status === "success") {
-    return <p className="text-sm text-muted-foreground" role="status">{state.message ?? "You reported this evaluation. The Soma team will review it."}</p>;
+    return <p className="text-sm text-muted-foreground" role="status">{state.message ?? "You reported this evaluation. The Merit Guide team will review it."}</p>;
   }
   if (!open) return <button type="button" onClick={() => setOpen(true)} className="text-sm font-medium text-muted-foreground underline-offset-4 hover:text-ink hover:underline">Report an incorrect or unfair evaluation</button>;
   return (

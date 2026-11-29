@@ -146,7 +146,7 @@ export function PaperHome({ p }: { p: MeProgressPaper }) {
         ) : (
           <p className="mt-4 text-sm text-muted-foreground">{p.marked ? "Answer a few more questions to see your strong areas and what to work on." : "Your strong areas and what to work on appear after your first marked answers."}</p>
         )}
-        <p className="mt-3 text-[11px] text-subtle">Scores are Soma&apos;s indicative estimates, not RCSC marks.</p>
+        <p className="mt-3 text-[11px] text-subtle">Scores are Merit Guide&apos;s indicative estimates, not RCSC marks.</p>
       </section>
     </div>
   );
@@ -202,7 +202,7 @@ export function MeOverall({ papers }: { papers: MeProgressPaper[] }) {
           {focus.recent === null ? "You have not started it yet" : "It is your biggest chance to gain marks"}{focus.weight ? `, and it carries ${Number(focus.weight)}% of the written exam.` : "."}
         </p>
       ) : null}
-      <p className="mt-3 text-[11px] text-subtle">Scores are Soma&apos;s indicative estimates, not RCSC marks.</p>
+      <p className="mt-3 text-[11px] text-subtle">Scores are Merit Guide&apos;s indicative estimates, not RCSC marks.</p>
     </section>
   );
 }

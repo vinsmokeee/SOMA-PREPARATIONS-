@@ -64,7 +64,7 @@ export default async function WrittenPage({ searchParams }: PageProps<"/dashboar
       ) : <div className="mb-6" />}
 
       {list.length === 0 ? (
-        <Alert tone="info">No written questions are published for this selection yet. They will appear here as the Soma ME question bank grows.</Alert>
+        <Alert tone="info">No written questions are published for this selection yet. They will appear here as the Merit Guide ME question bank grows.</Alert>
       ) : (
         <ul className="space-y-3">
           {list.map((q) => (

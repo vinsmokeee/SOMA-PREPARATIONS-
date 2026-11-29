@@ -20,7 +20,7 @@ export default async function WelcomePage() {
     <div className="mx-auto max-w-lg">
       <PageTitle
         title={profile?.onboarded_at ? "My examination" : "One quick step"}
-        description="Tell us what you are preparing for, so Soma shows the right papers and questions."
+        description="Tell us what you are preparing for, so Merit Guide shows the right papers and questions."
       />
       <WelcomeForm
         categories={cats ?? []}

@@ -145,7 +145,7 @@ function QuestionCard({ q }: { q: ResultQuestion }) {
               return (
                 <div key={i} className="rounded-lg border border-border p-3">
                   <p className="flex items-center gap-2 text-sm font-semibold text-ink"><m.Icon className="size-4 text-primary" aria-hidden /> {m.label}</p>
-                  {ev.score !== null ? <p className="mt-1 text-sm tabular-nums">{Number(ev.score)} / {Number(ev.max_score ?? q.marks)} (Soma practice mark — not an RCSC mark)</p> : null}
+                  {ev.score !== null ? <p className="mt-1 text-sm tabular-nums">{Number(ev.score)} / {Number(ev.max_score ?? q.marks)} (Merit Guide practice mark — not an RCSC mark)</p> : null}
                   {ev.feedback ? <p className="mt-1 whitespace-pre-wrap text-sm text-foreground">{ev.feedback}</p> : null}
                 </div>
               );

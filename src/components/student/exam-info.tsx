@@ -9,7 +9,7 @@ type Benefit = { icon: LucideIcon; title: string; text: string };
 export const BENEFITS: Record<Stage, Benefit[]> = {
   PE: [
     { icon: ClipboardCheck, title: "Mock tests like the real PE", text: "Timed tests across English, Dzongkha, Aptitude and Data Interpretation. Premium gives a fresh test every time, built from past-paper style questions and new ones made from them." },
-    { icon: PencilLine, title: "OMR shading practice", text: "In the real PE you shade circles on an OMR sheet. Soma's mock tests use shading circles too, OMR sketch practice shows you how to shade so the scanner reads it, and your coach tells you if any answer would not have been counted." },
+    { icon: PencilLine, title: "OMR shading practice", text: "In the real PE you shade circles on an OMR sheet. Merit Guide's mock tests use shading circles too, OMR sketch practice shows you how to shade so the scanner reads it, and your coach tells you if any answer would not have been counted." },
     { icon: CalendarClock, title: "Exam countdown and last-minute summary", text: "Enter your exam date for a daily countdown. The day before, open your last-minute summary: your weak sections and the past-paper questions you got wrong, with answers." },
     { icon: Brain, title: "AI assistance", text: "Every answer is marked instantly with an explanation. AI also helps us make new practice questions from past papers, and each one is checked before you see it." },
     { icon: MessageCircleHeart, title: "A coach after every test", text: "See where you lost marks, which sections to work on, how to approach each kind of question, and whether you are going too fast or too slow." },
@@ -31,12 +31,12 @@ export const BENEFITS: Record<Stage, Benefit[]> = {
 };
 
 const ABOUT: Benefit[] = [
-  { icon: HeartHandshake, title: "Who we are", text: "SOMA Academy is an online platform that helps graduates in Bhutan prepare for the BCSE: the Preliminary Examination (PE) and the Main Examination (ME)." },
-  { icon: MapPin, title: "For every graduate, wherever you are", text: "Many graduates live in remote places without coaching classes or study materials. With Soma, all you need is your phone: practice, papers, feedback and news, anytime." },
+  { icon: HeartHandshake, title: "Who we are", text: "Merit Guide is an online platform that helps graduates in Bhutan prepare for the BCSE: the Preliminary Examination (PE) and the Main Examination (ME)." },
+  { icon: MapPin, title: "For every graduate, wherever you are", text: "Many graduates live in remote places without coaching classes or study materials. With Merit Guide, all you need is your phone: practice, papers, feedback and news, anytime." },
   { icon: BookOpen, title: "What we teach", text: "English, Dzongkha, Aptitude and Data Interpretation for the PE (with OMR shading practice), and written answers for your ME entry: General, Technical and Dzongkha graduates." },
   { icon: Brain, title: "AI that helps you learn", text: "Instant marking with explanations, AI marking of your written answers (typed or handwritten) with feedback, and a coach that shows you where to gain marks." },
   { icon: Newspaper, title: "Current affairs every day", text: "Short daily notes on Bhutan and world news, with quizzes, so you stay ready for the exam." },
-  { icon: Sparkles, title: "Why sign up", text: "Start free, practise every day, learn from your mistakes and see your progress. Soma helps you prepare well; RCSC sets the exam and the cut-off each year." },
+  { icon: Sparkles, title: "Why sign up", text: "Start free, practise every day, learn from your mistakes and see your progress. Merit Guide helps you prepare well; RCSC sets the exam and the cut-off each year." },
 ];
 
 function Grid({ items, stage }: { items: Benefit[]; stage?: Stage }) {
@@ -58,17 +58,17 @@ function Grid({ items, stage }: { items: Benefit[]; stage?: Stage }) {
   );
 }
 
-/** Below the PE / ME boxes: what each exam includes, and about Soma. */
+/** Below the PE / ME boxes: what each exam includes, and about Merit Guide. */
 export function ChooserInfo({ packages }: { packages: Record<Stage, PackageInfo> }) {
   return (
     <div className="mx-auto mt-10 max-w-lg space-y-8">
       <div className="text-center">
         <HeartHandshake className="mx-auto size-8 text-primary" aria-hidden />
-        <h2 className="mt-2 text-xl font-extrabold text-ink">What you get with Soma</h2>
+        <h2 className="mt-2 text-xl font-extrabold text-ink">What you get with Merit Guide</h2>
         <p className="mt-1 text-sm text-muted-foreground">Who we are, and what is included for each exam.</p>
       </div>
       <section aria-labelledby="info-about" className="space-y-3">
-        <h3 id="info-about" className="text-lg font-extrabold text-ink">About SOMA Academy</h3>
+        <h3 id="info-about" className="text-lg font-extrabold text-ink">About Merit Guide</h3>
         <Grid items={ABOUT} />
       </section>
       {(["PE", "ME"] as const).map((s) => (

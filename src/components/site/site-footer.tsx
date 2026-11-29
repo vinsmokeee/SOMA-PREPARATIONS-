@@ -11,7 +11,7 @@ export async function SiteFooter() {
           <p className="font-serif text-xl font-semibold text-ink">{siteConfig.name}</p>
           <p className="mt-1 text-sm font-medium text-primary">{siteConfig.tagline}</p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            An independent preparation platform for the Bhutan Civil Service Examination. Soma is not affiliated with,
+            An independent preparation platform for the Bhutan Civil Service Examination. Merit Guide is not affiliated with,
             endorsed by, or part of the Royal Civil Service Commission (RCSC). For official information always refer to{" "}
             <a href={officialLinks.rcsc} className="font-medium text-primary underline-offset-4 hover:underline" rel="noopener noreferrer" target="_blank">
               rcsc.gov.bt

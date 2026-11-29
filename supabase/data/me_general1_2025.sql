@@ -612,7 +612,7 @@ insert into public.rubric_criteria (question_id, label, description, max_marks, 
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by)
-  values ('ME', 'passage', 'འོག་གི་ཡིག་རྒྱུགས་འདི་ ལྷག་ཞིནམ་ལས་ དྲི་བའི་ལན་ བྲིས། (Soma གིས་བྲིས་པའི་སྦྱོང་བརྡར་ཡིག་རྒྱུགས།)
+  values ('ME', 'passage', 'འོག་གི་ཡིག་རྒྱུགས་འདི་ ལྷག་ཞིནམ་ལས་ དྲི་བའི་ལན་ བྲིས། (Merit Guide གིས་བྲིས་པའི་སྦྱོང་བརྡར་ཡིག་རྒྱུགས།)
 
 ཆུ་ཁུངས་སྲུང་སྐྱོབ།
 
@@ -638,7 +638,7 @@ insert into public.rubric_criteria (question_id, label, description, max_marks, 
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by)
-  values ('ME', 'passage', 'འོག་གི་ཡིག་རྒྱུགས་འདི་ ལྷག་ཞིནམ་ལས་ དྲི་བའི་ལན་ བྲིས། (Soma གིས་བྲིས་པའི་སྦྱོང་བརྡར་ཡིག་རྒྱུགས།)
+  values ('ME', 'passage', 'འོག་གི་ཡིག་རྒྱུགས་འདི་ ལྷག་ཞིནམ་ལས་ དྲི་བའི་ལན་ བྲིས། (Merit Guide གིས་བྲིས་པའི་སྦྱོང་བརྡར་ཡིག་རྒྱུགས།)
 
 ཆུ་ཁུངས་སྲུང་སྐྱོབ།
 
@@ -664,7 +664,7 @@ insert into public.rubric_criteria (question_id, label, description, max_marks, 
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by)
-  values ('ME', 'passage', 'འོག་གི་ཡིག་རྒྱུགས་འདི་ ལྷག་ཞིནམ་ལས་ དྲི་བའི་ལན་ བྲིས། (Soma གིས་བྲིས་པའི་སྦྱོང་བརྡར་ཡིག་རྒྱུགས།)
+  values ('ME', 'passage', 'འོག་གི་ཡིག་རྒྱུགས་འདི་ ལྷག་ཞིནམ་ལས་ དྲི་བའི་ལན་ བྲིས། (Merit Guide གིས་བྲིས་པའི་སྦྱོང་བརྡར་ཡིག་རྒྱུགས།)
 
 ཆུ་ཁུངས་སྲུང་སྐྱོབ།
 
@@ -690,7 +690,7 @@ insert into public.rubric_criteria (question_id, label, description, max_marks, 
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by)
-  values ('ME', 'passage', 'འོག་གི་ཡིག་རྒྱུགས་འདི་ ལྷག་ཞིནམ་ལས་ དྲི་བའི་ལན་ བྲིས། (Soma གིས་བྲིས་པའི་སྦྱོང་བརྡར་ཡིག་རྒྱུགས།)
+  values ('ME', 'passage', 'འོག་གི་ཡིག་རྒྱུགས་འདི་ ལྷག་ཞིནམ་ལས་ དྲི་བའི་ལན་ བྲིས། (Merit Guide གིས་བྲིས་པའི་སྦྱོང་བརྡར་ཡིག་རྒྱུགས།)
 
 ཆུ་ཁུངས་སྲུང་སྐྱོབ།
 
@@ -716,7 +716,7 @@ insert into public.rubric_criteria (question_id, label, description, max_marks, 
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by)
-  values ('ME', 'passage', 'འོག་གི་ཡིག་རྒྱུགས་འདི་ ལྷག་ཞིནམ་ལས་ དྲི་བའི་ལན་ བྲིས། (Soma གིས་བྲིས་པའི་སྦྱོང་བརྡར་ཡིག་རྒྱུགས།)
+  values ('ME', 'passage', 'འོག་གི་ཡིག་རྒྱུགས་འདི་ ལྷག་ཞིནམ་ལས་ དྲི་བའི་ལན་ བྲིས། (Merit Guide གིས་བྲིས་པའི་སྦྱོང་བརྡར་ཡིག་རྒྱུགས།)
 
 ཆུ་ཁུངས་སྲུང་སྐྱོབ།
 

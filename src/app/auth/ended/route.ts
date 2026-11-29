@@ -3,7 +3,7 @@ import { getSignedOutReason } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 
 /**
- * Ends a session that Soma has revoked (device limit, "sign out other devices",
+ * Ends a session that Merit Guide has revoked (device limit, "sign out other devices",
  * admin action) or whose account is restricted. It only signs out when the
  * server confirms the session is no longer allowed, so it cannot be abused to
  * sign people out.

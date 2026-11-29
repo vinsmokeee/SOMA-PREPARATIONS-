@@ -126,7 +126,7 @@ export default async function ExamStructurePage() {
                 <div className="flex flex-wrap gap-6 text-sm">
                   <label className="flex items-center gap-2"><input type="checkbox" name="pe_exempt" defaultChecked={c.pe_exempt} className="size-4 accent-[var(--primary)]" /> Exempt from PE</label>
                   <label className="flex items-center gap-2"><input type="checkbox" name="is_active" defaultChecked={c.is_active} className="size-4 accent-[var(--primary)]" /> Shown on the site</label>
-                  <label className="flex items-center gap-2"><input type="checkbox" name="is_offered" defaultChecked={c.is_offered} className="size-4 accent-[var(--primary)]" /> Students can choose it (Soma offers preparation)</label>
+                  <label className="flex items-center gap-2"><input type="checkbox" name="is_offered" defaultChecked={c.is_offered} className="size-4 accent-[var(--primary)]" /> Students can choose it (Merit Guide offers preparation)</label>
                 </div>
               </ActionForm>
             </div>
@@ -167,7 +167,7 @@ export default async function ExamStructurePage() {
                     <TextField type="number" name="duration_minutes" label="Duration (minutes)" defaultValue={p.duration_minutes} />
                     <TextField type="number" name="question_count" label="Number of questions" defaultValue={p.question_count} />
                     <TextField type="number" step="0.01" name="max_marks" label="Total marks" defaultValue={p.max_marks} />
-                    <TextField type="number" step="0.01" name="qualifying_marks" label="Qualifying mark (Soma setting)" defaultValue={p.qualifying_marks} hint="Not an RCSC rule. Leave empty if unknown." />
+                    <TextField type="number" step="0.01" name="qualifying_marks" label="Qualifying mark (Merit Guide setting)" defaultValue={p.qualifying_marks} hint="Not an RCSC rule. Leave empty if unknown." />
                     <SelectField name="params_source" label="Values from" defaultValue={p.params_source ?? ""} options={PARAMS_SOURCE_OPTIONS} />
                     <SelectField name="bank_scope" label="Question bank" defaultValue={p.bank_scope} options={BANK_SCOPE_OPTIONS} />
                   </div>

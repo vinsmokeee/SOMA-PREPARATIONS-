@@ -69,12 +69,12 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/da
                 <ul className="mt-3 space-y-2">{options.manual_methods.map((m) => (
                   <li key={m.label} className="rounded-lg border border-border p-3 text-sm">
                     <p className="font-medium text-ink">{m.label}</p>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- payment QR set by Soma */}
+                    {/* eslint-disable-next-line @next/next/no-img-element -- payment QR set by Merit Guide */}
                     {m.image_url ? <img src={m.image_url} alt={`${m.label} QR code — scan to pay`} className="mx-auto my-3 w-56 max-w-full rounded-lg border border-border bg-white p-2" /> : null}
                     {m.details ? <p className="whitespace-pre-wrap text-muted-foreground">{m.details}</p> : null}
                     {m.image_url ? <p className="mt-1 text-xs text-muted-foreground">Scan with your banking app (or save the image and open it from the app), then pay exactly {formatNu(o.amount)}.</p> : null}
                   </li>))}</ul>
-              ) : <p className="mt-2 text-sm text-warning">Payment account details have not been published yet. Please contact Soma support.</p>}
+              ) : <p className="mt-2 text-sm text-warning">Payment account details have not been published yet. Please contact Merit Guide support.</p>}
               <p className="mt-3 text-sm">Use <b>{o.reference}</b> as the payment remark if your bank allows it.</p>
               <div className="mt-4"><ManualPaymentForm orderId={o.id} amount={Number(o.amount)} userId={user.id} /></div>
             </section>
@@ -82,7 +82,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/da
           <form action={cancelOrderAction.bind(null, o.id)}><button type="submit" className="text-sm text-muted-foreground underline-offset-4 hover:underline">Cancel this order</button></form>
         </div>
       ) : o.status === "awaiting_verification" ? (
-        <p className="mt-8 rounded-lg bg-muted p-4 text-sm">We received your payment details (reference {txs.find((t) => t.status === "submitted")?.payer_reference}). Soma will verify them, usually within one working day, and you will be notified.</p>
+        <p className="mt-8 rounded-lg bg-muted p-4 text-sm">We received your payment details (reference {txs.find((t) => t.status === "submitted")?.payer_reference}). Merit Guide will verify them, usually within one working day, and you will be notified.</p>
       ) : o.status === "paid" ? (
         <p className="mt-8 rounded-lg bg-primary-soft p-4 text-sm text-primary">Payment confirmed. Your access is active. <Link href="/dashboard" className="font-medium underline">Start preparing</Link></p>
       ) : (

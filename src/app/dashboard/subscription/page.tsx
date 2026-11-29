@@ -12,7 +12,7 @@ type Ent = { id: string; starts_at: string; ends_at: string | null; status: stri
 type Ord = { id: string; reference: string; amount: number; discount: number; status: string; kind: string; created_at: string; paid_at: string | null; packages: { name: string } | null; coupons: { code: string } | null };
 
 const ORDER_LABEL: Record<string, string> = { pending_payment: "Waiting for payment", awaiting_verification: "Being verified", paid: "Paid", cancelled: "Cancelled", refunded: "Refunded", failed: "Failed", expired: "Expired" };
-const SOURCE_LABEL: Record<string, string> = { purchase: "Purchased", renewal: "Renewed", complimentary: "Complimentary", promotional: "Promotional", manual: "Granted by Soma" };
+const SOURCE_LABEL: Record<string, string> = { purchase: "Purchased", renewal: "Renewed", complimentary: "Complimentary", promotional: "Promotional", manual: "Granted by Merit Guide" };
 
 export default async function SubscriptionPage() {
   await requireUser("/dashboard/subscription");
@@ -100,7 +100,7 @@ export default async function SubscriptionPage() {
             <ul className="mt-2 space-y-1 text-sm">{past.map((e) => <li key={e.id}>{e.packages?.name} · {formatDate(e.starts_at)} – {e.ends_at ? formatDate(e.ends_at) : "—"} · <span className="text-muted-foreground">{e.status === "active" ? "expired" : e.status}{e.status_reason ? ` (${e.status_reason})` : ""}</span></li>)}</ul>
           </section>
         ) : null}
-        <p className="text-xs text-muted-foreground">Questions about a payment? <Link href="/contact" className="underline">Contact Soma</Link> with your order number. See the <Link href="/refunds" className="underline">refund policy</Link>.</p>
+        <p className="text-xs text-muted-foreground">Questions about a payment? <Link href="/contact" className="underline">Contact Merit Guide</Link> with your order number. See the <Link href="/refunds" className="underline">refund policy</Link>.</p>
       </div>
     </>
   );

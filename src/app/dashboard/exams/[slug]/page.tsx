@@ -31,8 +31,8 @@ export default async function ExamInstructionsPage({ params }: PageProps<"/dashb
         "Use the question palette to move between questions in any order.",
         exam.omr_mode ? "You can also answer on the OMR-style answer sheet to practise the marking procedure." : null,
         exam.negative_mark_per_wrong > 0
-          ? `In this Soma practice examination, ${exam.negative_mark_per_wrong} mark is deducted for each wrong answer. Unanswered questions score zero.`
-          : "There is no negative marking in this Soma practice examination.",
+          ? `In this Merit Guide practice examination, ${exam.negative_mark_per_wrong} mark is deducted for each wrong answer. Unanswered questions score zero.`
+          : "There is no negative marking in this Merit Guide practice examination.",
       ]
     : [
         "Write your answers in the answer boxes. Word counts are shown as a guide.",
@@ -87,8 +87,8 @@ export default async function ExamInstructionsPage({ params }: PageProps<"/dashb
 
       <Alert tone="info" className="mt-6">
         {exam.kind === "historical"
-          ? "This is a past BCSE paper presented in Soma's practice environment. Timing and marking follow Soma's settings; Soma scores are not RCSC marks."
-          : "This is a Soma practice simulation. Its duration and number of questions are set by Soma and may differ from the official RCSC examination. Soma scores are not RCSC marks."}
+          ? "This is a past BCSE paper presented in Merit Guide's practice environment. Timing and marking follow Merit Guide's settings; Merit Guide scores are not RCSC marks."
+          : "This is a Merit Guide practice simulation. Its duration and number of questions are set by Merit Guide and may differ from the official RCSC examination. Merit Guide scores are not RCSC marks."}
       </Alert>
 
       <div className="mt-8">

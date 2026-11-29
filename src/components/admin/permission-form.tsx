@@ -41,11 +41,11 @@ export function PermissionForm() {
       </div>
       <label className="flex items-start gap-2 text-sm">
         <input type="checkbox" name="allows_reproduction" className="mt-0.5 size-4 accent-[var(--primary)]" />
-        <span>Soma may show the original questions to students (reproduction is permitted)</span>
+        <span>Merit Guide may show the original questions to students (reproduction is permitted)</span>
       </label>
       <Field>
         <Label htmlFor="p-scope">What the permission covers</Label>
-        <Textarea id="p-scope" name="scope" rows={3} required placeholder="e.g. Use of past BCSE PE and ME question papers from 2010 onwards for practice on the Soma platform." />
+        <Textarea id="p-scope" name="scope" rows={3} required placeholder="e.g. Use of past BCSE PE and ME question papers from 2010 onwards for practice on the Merit Guide platform." />
       </Field>
       <Field>
         <Label htmlFor="p-cond">Conditions</Label>

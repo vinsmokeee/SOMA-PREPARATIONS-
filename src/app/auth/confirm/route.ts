@@ -8,7 +8,7 @@ const OTP_TYPES: EmailOtpType[] = ["signup", "invite", "magiclink", "recovery", 
 /**
  * Handles links from authentication emails (sign-up confirmation, password recovery).
  *
- *  - `token_hash` + `type` (Soma's email templates): verified server-side, so the
+ *  - `token_hash` + `type` (Merit Guide's email templates): verified server-side, so the
  *    link works even when opened on a different device or browser.
  *  - `code` (Supabase's default templates, PKCE): exchanged for a session. This
  *    only works in the browser that started the flow.

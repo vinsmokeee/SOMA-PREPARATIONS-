@@ -1,7 +1,7 @@
 import type { z } from "zod";
 
 /**
- * Provider-agnostic AI interface. Soma's features depend only on this, so the
+ * Provider-agnostic AI interface. Merit Guide's features depend only on this, so the
  * underlying AI company can change without touching question generation or
  * analysis code. Implementations live in server-only modules and read their
  * API keys from server environment variables.

@@ -93,7 +93,7 @@ export default async function WrittenAnswerPage({ params }: PageProps<"/dashboar
           {q.rubric.length ? (
             <ul className="mt-3 space-y-1 text-sm">{q.rubric.map((r) => <li key={r.label}><span className="font-medium">{r.label}</span> ({Number(r.max_marks)} marks){r.description ? ` — ${r.description}` : ""}</li>)}</ul>
           ) : null}
-          <p className="mt-3 text-xs text-muted-foreground">Prepared by Soma for practice — not an official RCSC answer.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Prepared by Merit Guide for practice — not an official RCSC answer.</p>
         </details>
       ) : null}
     </div>

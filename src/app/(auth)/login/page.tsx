@@ -9,9 +9,9 @@ export const metadata: Metadata = { title: "Sign in" };
 export default function LoginPage() {
   return (
     <AuthCard
-      title="Sign in to Soma"
+      title="Sign in to Merit Guide"
       description="Continue your BCSE preparation."
-      footer={<>New to Soma? <Link href="/register" className="font-medium text-primary hover:underline">Create a free account</Link></>}
+      footer={<>New to Merit Guide? <Link href="/register" className="font-medium text-primary hover:underline">Create a free account</Link></>}
     >
       <Suspense>
         <LoginForm />

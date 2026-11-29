@@ -66,7 +66,7 @@ export function PackageChoice({ stage, entryLabel, pkg, free, onFree = false }: 
 
       <div className={cn("rounded-3xl bg-white p-5 shadow-sm ring-1 ring-border", onFree && "order-last")}>
         <p className="text-lg font-extrabold text-ink">Free</p>
-        <p className="text-sm text-muted-foreground">Try Soma at no cost</p>
+        <p className="text-sm text-muted-foreground">Try Merit Guide at no cost</p>
         <ul className="mt-3 space-y-1.5 text-sm">
           {free.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />{f}</li>)}
         </ul>
@@ -428,7 +428,7 @@ export function ExamArea({ d }: { d: AreaData }) {
           </div>
         ))}
       </div>
-      <p className="text-center text-[11px] text-subtle">Soma&apos;s figures are estimates from your practice, not RCSC assessments.</p>
+      <p className="text-center text-[11px] text-subtle">Merit Guide&apos;s figures are estimates from your practice, not RCSC assessments.</p>
     </div>
   );
 }

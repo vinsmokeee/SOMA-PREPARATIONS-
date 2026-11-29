@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "ME" };
 const ERRORS: Record<string, string> = {
   locked: "Your ME subject is confirmed and locked. Contact support if it needs correcting.",
   changed: "Your subject changed on another screen. Please check it and confirm again.",
-  "not-offered": "Soma does not offer preparation for that entry yet.",
+  "not-offered": "Merit Guide does not offer preparation for that entry yet.",
   mismatch: "Please choose again.",
   failed: "Could not save. Please try again.",
 };

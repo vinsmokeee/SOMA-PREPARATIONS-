@@ -26,7 +26,7 @@ export default async function AiReviewPage({ searchParams }: PageProps<"/admin/a
   const section = typeof sp.section === "string" && sp.section ? sp.section : null;
   const onlyBatch = typeof sp.batch === "string" && sp.batch ? sp.batch : null;
   const db = await createClient();
-  // AI drafts, plus every question loaded in a named batch (for ME this includes the real RCSC questions with Soma's model answers).
+  // AI drafts, plus every question loaded in a named batch (for ME this includes the real RCSC questions with Merit Guide's model answers).
   const DRAFTS = "origin.in.(ai_generated,ai_variation),ai_review->>batch.not.is.null";
   const WAITING = ["ai_generated", "awaiting_review", "verified"];
   const [{ data: batchRows }, { count: otherCount }] = await Promise.all([

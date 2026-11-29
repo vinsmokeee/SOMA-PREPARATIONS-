@@ -82,7 +82,7 @@ export default async function StoryPage({ params }: PageProps<"/dashboard/curren
             </li>
           ))}
         </ol>
-        <p className="mt-3 text-xs text-muted-foreground">Fact numbers refer to these sources. Soma writes its own notes; read the full reports at the original sources.</p>
+        <p className="mt-3 text-xs text-muted-foreground">Fact numbers refer to these sources. Merit Guide writes its own notes; read the full reports at the original sources.</p>
       </section>
     </article>
   );

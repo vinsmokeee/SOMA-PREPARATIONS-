@@ -14,7 +14,7 @@ function subscribe(onChange: () => void) {
 }
 
 /**
- * Shows which day Today's plan is for, and fetches the new plan when the day changes while Soma is open
+ * Shows which day Today's plan is for, and fetches the new plan when the day changes while Merit Guide is open
  * (or when the student comes back to it the next day). Founder, 23 Nov 2026.
  */
 export function PlanDay() {

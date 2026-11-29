@@ -134,7 +134,7 @@ export default async function VariationsPage({ searchParams }: PageProps<"/admin
 
         <section className="rounded-xl border border-border p-5">
           <h2 className="text-lg font-semibold">Batch: vary several questions in a subject</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Soma picks the questions with the fewest variations, past RCSC questions first.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Merit Guide picks the questions with the fewest variations, past RCSC questions first.</p>
           <ActionForm action={batchVariationsAction} submitLabel="Write batch" className="mt-4 space-y-4">
             <Field>
               <Label htmlFor="b-subject">Subject</Label>

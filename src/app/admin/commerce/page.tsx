@@ -119,9 +119,9 @@ async function Approvals({ db }: { db: Db }) {
             {t.raw?.duplicate_reference ? <p className="mt-1 font-medium text-danger">⚠ This reference was already used in another payment. Check carefully.</p> : null}
             {mismatch ? <p className="mt-1 font-medium text-danger">⚠ The amount entered is less than the order total.</p> : null}
             {url(t.proof_path) ? <a href={url(t.proof_path)} target="_blank" rel="noreferrer" className="mt-2 inline-block font-medium text-primary hover:underline">Open payment screenshot</a> : <p className="mt-2 text-muted-foreground">No screenshot attached.</p>}
-            <p className="mt-2 text-xs text-muted-foreground">Approve only after you see the money in Soma’s bank account statement.</p>
+            <p className="mt-2 text-xs text-muted-foreground">Approve only after you see the money in Merit Guide’s bank account statement.</p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <ActionForm action={reviewPaymentAction} submitLabel="Approve — money received" className="space-y-2" confirm="Confirm the money is in Soma’s account?">
+              <ActionForm action={reviewPaymentAction} submitLabel="Approve — money received" className="space-y-2" confirm="Confirm the money is in Merit Guide’s account?">
                 <input type="hidden" name="id" value={t.id} /><input type="hidden" name="decision" value="approve" />
                 <Input name="note" placeholder="Note (optional)" aria-label="Approval note" className="h-10" />
               </ActionForm>
@@ -178,7 +178,7 @@ async function Orders({ db, q, status }: { db: Db; q: string; status: string }) 
                       <Input name="reason" placeholder="Reason" aria-label="Refund reason" className="h-10" />
                     </ActionForm>
                   ) : null}
-                  {o.status === "paid" && tx?.provider === "manual" ? <p className="text-xs text-muted-foreground">Manual payment: send the money back from Soma’s bank first, then record it here.</p> : null}
+                  {o.status === "paid" && tx?.provider === "manual" ? <p className="text-xs text-muted-foreground">Manual payment: send the money back from Merit Guide’s bank first, then record it here.</p> : null}
                 </div>
               </details>
             </li>
@@ -209,7 +209,7 @@ async function Subscriptions({ db, q }: { db: Db; q: string }) {
             <Field><Label htmlFor="g-email">Student e-mail</Label><Input id="g-email" name="email" type="email" className="h-10" /></Field>
             <Field><Label htmlFor="g-pkg">Package</Label><Select id="g-pkg" name="package" className="h-10">{(pkgs ?? []).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</Select></Field>
             <Field><Label htmlFor="g-days">Days</Label><Input id="g-days" name="days" type="number" defaultValue={30} className="h-10" /></Field>
-            <Field><Label htmlFor="g-src">Type</Label><Select id="g-src" name="source" className="h-10"><option value="complimentary">Complimentary</option><option value="promotional">Promotional</option><option value="manual">Manual (e.g. paid outside Soma)</option></Select></Field>
+            <Field><Label htmlFor="g-src">Type</Label><Select id="g-src" name="source" className="h-10"><option value="complimentary">Complimentary</option><option value="promotional">Promotional</option><option value="manual">Manual (e.g. paid outside Merit Guide)</option></Select></Field>
           </div>
           <Field><Label htmlFor="g-note">Reason (kept in the history)</Label><Input id="g-note" name="note" className="h-10" /></Field>
         </ActionForm>

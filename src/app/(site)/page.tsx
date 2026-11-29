@@ -45,7 +45,7 @@ function Hero() {
             Prepare for the BCSE with structure, realism and clarity.
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Soma prepares Bhutanese graduates for both stages of the BCSE: the Preliminary Examination (PE) and the Main
+            Merit Guide prepares Bhutanese graduates for both stages of the BCSE: the Preliminary Examination (PE) and the Main
             Examination (ME). Sit realistic timed examinations, learn from clear explanations and see exactly where to
             improve.
           </p>
@@ -75,7 +75,7 @@ function ExamPreview() {
   const answered = new Set([1, 2, 3, 4, 6, 7, 8, 10, 11]);
   const flagged = new Set([5, 9]);
   return (
-    <figure aria-label="Illustration of the Soma examination interface" className="relative">
+    <figure aria-label="Illustration of the Merit Guide examination interface" className="relative">
       <div className="rounded-2xl border border-border bg-background shadow-[0_24px_60px_-28px_rgba(14,16,15,0.35)]">
         <div className="flex items-center justify-between border-b border-border px-5 py-3">
           <div>
@@ -146,7 +146,7 @@ function ExamPreview() {
           </span>
         </div>
       </div>
-      <figcaption className="mt-3 text-center text-xs text-muted-foreground">Illustration of the Soma examination interface</figcaption>
+      <figcaption className="mt-3 text-center text-xs text-muted-foreground">Illustration of the Merit Guide examination interface</figcaption>
     </figure>
   );
 }
@@ -185,7 +185,7 @@ function Stages() {
           <Eyebrow>Two stages, one plan</Eyebrow>
           <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">Preparation for both stages of the BCSE</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            The BCSE is conducted by the Royal Civil Service Commission in two stages. Soma prepares you for each one
+            The BCSE is conducted by the Royal Civil Service Commission in two stages. Merit Guide prepares you for each one
             differently, because they test different things.
           </p>
         </div>
@@ -238,7 +238,7 @@ function Simulation() {
           <Eyebrow>Realistic simulation</Eyebrow>
           <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">An examination room, not a quiz</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            Soma&apos;s examination environment is built to feel like the real thing: clear instructions, a fixed time
+            Merit Guide&apos;s examination environment is built to feel like the real thing: clear instructions, a fixed time
             limit and a calm, focused interface.
           </p>
         </div>
@@ -265,7 +265,7 @@ function Learning() {
           <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">Know exactly what to revise next</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
             After each examination you see your score, accuracy and time use, a full explanation for every question and a
-            breakdown by subject and topic. Soma then points you to the practice that will help most.
+            breakdown by subject and topic. Merit Guide then points you to the practice that will help most.
           </p>
         </div>
         <ul className="grid gap-4 sm:grid-cols-2">
@@ -302,8 +302,8 @@ function Trust() {
           {[
             ["Sourced official information", "Examination structure, papers and weightages are taken from official RCSC documents, and every page cites its source."],
             ["Human-verified content", "Every question is reviewed before publication. AI may assist with drafting, but nothing reaches students unverified."],
-            ["Original practice questions", "Soma writes its own questions. Historical papers are used for research and only reproduced where permitted."],
-            ["Honest estimates", "Readiness indicators are Soma estimates, never official assessments or guarantees of selection."],
+            ["Original practice questions", "Merit Guide writes its own questions. Historical papers are used for research and only reproduced where permitted."],
+            ["Honest estimates", "Readiness indicators are Merit Guide estimates, never official assessments or guarantees of selection."],
           ].map(([title, body]) => (
             <li key={title} className="border-t border-white/15 pt-4">
               <p className="flex items-center gap-2 font-semibold text-white">
