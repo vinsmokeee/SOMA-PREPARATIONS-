@@ -18,6 +18,7 @@ export default async function AnalyticsPreview() {
     ["Logic, analytical ability and problem-solving", 40, 22],
     ["Data interpretation ability", 36, 25],
     ["General awareness and current affairs", 30, 13],
+    ["Bhutan: socio-political institutions and socio-economic development", 12, 5],
   ] as const;
   const p: Performance = {
     totals: { attempts: 9, answered: 154, correct: 99, time_seconds: 9400, written_answers: 2, distinct_questions: 120 },
@@ -42,10 +43,17 @@ export default async function AnalyticsPreview() {
         <h2 className="font-semibold">Accuracy over time</h2>
         <div className="mt-4"><AccuracyTrend data={p.trend.map((t) => ({ id: t.id, label: t.title, date: t.submitted_at, accuracy: accuracy(t.correct, t.answered) ?? 0, answered: t.answered }))} /></div>
       </section>
-      <section className="rounded-xl border border-border p-5">
-        <h2 className="mb-4 font-semibold">By subject</h2>
-        <AccuracyBars data={p.by_subject.map((s) => ({ id: s.id, label: s.name, accuracy: accuracy(s.correct, s.answered), detail: `${s.correct}/${s.answered}` }))} />
-      </section>
+      {/* Same grid as the real analytics page; a long subject name must not widen the page (founder, 29 Nov 2026). */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="rounded-xl border border-border p-5">
+          <h2 className="mb-4 font-semibold">By subject</h2>
+          <AccuracyBars data={p.by_subject.map((s) => ({ id: s.id, label: s.name, accuracy: accuracy(s.correct, s.answered), detail: `${s.correct}/${s.answered} · ${s.avg_seconds} s each` }))} />
+        </section>
+        <section className="rounded-xl border border-border p-5">
+          <h2 className="mb-4 font-semibold">Weakest topics</h2>
+          <AccuracyBars data={[{ id: "w1", label: "Local government and decentralisation", accuracy: 20, detail: "Bhutan: socio-political institutions and socio-economic development · 1/5" }]} />
+        </section>
+      </div>
     </main>
   );
 }

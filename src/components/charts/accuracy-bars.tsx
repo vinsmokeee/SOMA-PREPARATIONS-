@@ -10,9 +10,11 @@ export function AccuracyBars({ data }: { data: BarDatum[] }) {
     <ul className="space-y-3" aria-label="Accuracy by area">
       {data.map((d) => (
         <li key={d.id} tabIndex={0} title={`${d.label}: ${d.accuracy === null ? "not practised" : `${d.accuracy}%`} — ${d.detail}`} className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2">
-          <div className="flex items-baseline justify-between gap-3 text-sm">
-            <span className="truncate text-ink">{d.label}</span>
-            <span className="shrink-0 text-xs text-muted-foreground">{d.detail}</span>
+          {/* w-0 flex-1 on the label and a wrapping, capped detail: long subject names must
+              never widen the page (founder, 29 Nov 2026: ME scores shown at half size on iPhone). */}
+          <div className="flex items-baseline gap-3 text-sm">
+            <span className="w-0 min-w-0 flex-1 truncate text-ink">{d.label}</span>
+            <span className="max-w-[50%] shrink-0 text-right text-xs text-muted-foreground">{d.detail}</span>
           </div>
           <div className="mt-1.5 flex items-center gap-2">
             <div className="h-3 flex-1 rounded-r-[4px] bg-muted">

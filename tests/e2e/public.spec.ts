@@ -9,7 +9,9 @@ for (const path of PUBLIC_PAGES) {
     const res = await page.goto(path);
     expect(res?.status()).toBe(200);
     await expect(page.locator("h1").first()).toBeVisible();
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    // Compare with the device width: a too-wide page on a phone also widens window.innerWidth.
+    const vw = page.viewportSize()!.width;
+    const overflow = await page.evaluate((w) => document.documentElement.scrollWidth > w + 1, vw);
     expect(overflow, "page scrolls horizontally").toBe(false);
     expect(errors).toEqual([]);
   });
