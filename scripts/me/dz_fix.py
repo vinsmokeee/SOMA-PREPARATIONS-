@@ -92,3 +92,9 @@ def fix_pua(text: str) -> str:
     for a, b in PUA.items():
         text = text.replace(a, b)
     return text
+
+
+# Another RCSC font (Dzongkha category Paper I 2021) ADDS a subjoined TSA before the vowel O in most syllables
+# (ལོ -> ལྩོ, ཐོག -> ཐྩོག). Remove it, except after RA where རྩ is real (རྩོམ, རྩོད). Run this BEFORE fix().
+def fix_extra_tsa(text: str) -> str:
+    return re.sub(r"(?<=[ཀ-ཬྐ-ྼ])(?<!ར)ྩ(?=ོ)", "", text)
