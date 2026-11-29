@@ -36,12 +36,16 @@ export function AccuracyTrend({ data }: { data: TrendDatum[] }) {
   const a = active !== null ? data[active] : null;
 
   return (
-    <figure ref={ref} className="relative">
+    // min-w-0 + CSS width 100%: the chart must never widen the page. Before this, the
+    // first draw at 640px pushed phone pages wider and the chart kept that width
+    // (founder, 29 Nov 2026: ME scores shown at half size on iPhone).
+    <figure ref={ref} className="relative w-full min-w-0">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         width={W}
         height={H}
-        className="block max-w-full overflow-visible"
+        style={{ width: "100%", height: H }}
+        className="block overflow-visible"
         role="img"
         aria-labelledby={titleId}
         onMouseLeave={() => setActive(null)}
