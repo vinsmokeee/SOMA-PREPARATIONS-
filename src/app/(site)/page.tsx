@@ -10,6 +10,7 @@ import {
   Flag,
   LayoutGrid,
   PenLine,
+  PencilLine,
   Save,
   ShieldCheck,
 } from "lucide-react";
@@ -79,7 +80,7 @@ function ExamPreview() {
       <div className="rounded-2xl border border-border bg-background shadow-[0_24px_60px_-28px_rgba(14,16,15,0.35)]">
         <div className="flex items-center justify-between border-b border-border px-5 py-3">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">PE practice simulation</p>
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">PE practice simulation · OMR</p>
             <p className="text-sm font-semibold text-ink">Question 12 of 20</p>
           </div>
           <div className="flex items-center gap-2 rounded-md bg-ink px-3 py-1.5 font-mono text-sm tabular-nums text-white">
@@ -91,29 +92,29 @@ function ExamPreview() {
             <p className="text-[15px] leading-relaxed text-ink">
               A train covers 180 km in 3 hours. At the same speed, how long will it take to cover 300 km?
             </p>
-            <ul className="mt-4 space-y-2">
+            {/* OMR style like the real PE and our exam room (founder, 29 Nov 2026): shade the circle beside the answer. */}
+            <ul className="mt-4 space-y-1.5">
               {["4 hours", "5 hours", "5 hours 30 minutes", "6 hours"].map((o, i) => (
                 <li
                   key={o}
                   className={
                     i === 1
-                      ? "flex items-center gap-3 rounded-lg border border-primary bg-primary-soft px-3 py-2 text-sm text-ink"
-                      : "flex items-center gap-3 rounded-lg border border-border px-3 py-2 text-sm text-foreground"
+                      ? "flex items-center gap-3 rounded-lg border border-ink/40 bg-muted/60 px-2 py-1 text-sm text-ink"
+                      : "flex items-center gap-3 rounded-lg border border-border px-2 py-1 text-sm text-foreground"
                   }
                 >
-                  <span
-                    className={
-                      i === 1
-                        ? "flex size-6 items-center justify-center rounded-full bg-primary text-xs font-semibold text-white"
-                        : "flex size-6 items-center justify-center rounded-full border border-border-strong text-xs font-semibold"
-                    }
-                  >
-                    {"ABCD"[i]}
+                  <span aria-hidden className="relative inline-block size-12 shrink-0">
+                    <span className={i === 1 ? "absolute left-[9px] top-[6px] size-[30px] rounded-full border-2 border-ink/60 bg-[#2b2b2b]" : "absolute left-[9px] top-[6px] size-[30px] rounded-full border-2 border-ink/60 bg-white"} />
+                    <span className="absolute -bottom-0.5 left-0 right-0 text-center text-[10px] font-bold text-muted-foreground">{"ABCD"[i]}</span>
                   </span>
                   {o}
                 </li>
               ))}
             </ul>
+            <p className="mt-3 flex items-start gap-2 rounded-xl bg-slate-100 px-3 py-2 text-xs text-ink">
+              <PencilLine className="mt-0.5 size-3.5 shrink-0 text-slate-600" aria-hidden />
+              <span><span className="font-semibold">Sketch your answer:</span> shade the circle completely with your finger, like on the real OMR sheet.</span>
+            </p>
           </div>
           <div className="hidden sm:block">
             <p className="mb-2 text-xs font-medium text-muted-foreground">Questions</p>
