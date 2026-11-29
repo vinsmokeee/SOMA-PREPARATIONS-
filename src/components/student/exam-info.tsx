@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Brain, CalendarCheck, CalendarClock, PencilLine, Camera, ClipboardCheck, Clock, FileText, HeartHandshake, MapPin, MessageCircleHeart, Newspaper, RotateCcw, Sparkles, type LucideIcon } from "lucide-react";
+import { BarChart3, BookOpen, Brain, CalendarCheck, CalendarClock, PencilLine, Camera, ClipboardCheck, Clock, FileText, HeartHandshake, MapPin, MessageCircleHeart, Newspaper, RotateCcw, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
 import type { PackageInfo } from "./exam-flow";
 import { cn } from "@/lib/utils";
 
@@ -34,6 +34,7 @@ const ABOUT: Benefit[] = [
   { icon: HeartHandshake, title: "Who we are", text: "Merit Guide is an online platform that helps graduates in Bhutan prepare for the BCSE: the Preliminary Examination (PE) and the Main Examination (ME)." },
   { icon: MapPin, title: "For every graduate, wherever you are", text: "Many graduates live in remote places without coaching classes or study materials. With Merit Guide, all you need is your phone: practice, papers, feedback and news, anytime." },
   { icon: BookOpen, title: "What we teach", text: "English, Dzongkha, Aptitude and Data Interpretation for the PE (with OMR shading practice), and written answers for your ME entry: General, Technical and Dzongkha graduates." },
+  { icon: ShieldCheck, title: "Verified by our team", text: "Every question, answer key and model answer is checked and verified by our team of subject editors before it is published, including questions made with AI help. Past-paper questions are taken from the official RCSC papers. Daily current-affairs notes are checked automatically against trusted news sources." },
   { icon: Brain, title: "AI that helps you learn", text: "Instant marking with explanations, AI marking of your written answers (typed or handwritten) with feedback, and a coach that shows you where to gain marks." },
   { icon: Newspaper, title: "Current affairs every day", text: "Short daily notes on Bhutan and world news, with quizzes, so you stay ready for the exam." },
   { icon: Sparkles, title: "Why sign up", text: "Start free, practise every day, learn from your mistakes and see your progress. Merit Guide helps you prepare well; RCSC sets the exam and the cut-off each year." },
