@@ -129,6 +129,15 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **Review page fix (30 Nov):** founder saw "No drafts waiting in this section" under the pe-batch-6/7 cards. The
+  list matched only "<section>:%" batch names (ME style), so colon-less PE batches showed nothing (card count was
+  right). `src/app/admin/ai/review/page.tsx` now uses an exact match when the section is itself a batch name.
+- **PE real data (founder, 30 Nov):** from batch 10, 2-3 DI charts per batch use REAL Bhutan figures from news
+  (Kuensel, BBS, The Bhutanese, Business Bhutan) or official reports (NSB, Department of Tourism "Tashel Melong",
+  Ministry of Finance). Rules: a figure is used only if found in an official report or two news sources (official
+  report wins if they differ); the chart and question name the source and year; anything unconfirmed stays
+  "illustrative". Example checked: tourists 103,066 (2023), 145,065 (2024), 209,376 (2025) - Department of Tourism.
+
 - **PE batch 9 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, 100 = 25 × 4:** English passage
   `soma-b9-english` (honeybee waggle dance, von Frisch Nobel 1973) ×5 + grammar, vocabulary, synonyms, antonyms 5 each.
   Aptitude 25 incl. shaded-quarter figure series (`b9-quarters`). DI 25: cranes bar chart, two-shop sales line graph,
