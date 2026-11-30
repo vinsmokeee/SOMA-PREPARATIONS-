@@ -8,7 +8,8 @@ Layout read from the paper itself:
   2022: Section B has two 50-mark case studies (ཞིབ་འཇུག་དང་པ / གཉིས་པ), choose one - stored as two case groups.
 Mock layout: the latest paper's (set by load_tradmed_2025_images.py); see the founder rule below.
 
-Usage: python3 -I scripts/me/load_drungtsho_questions.py <paper.txt> <year> <out.sql>
+Usage: python3 -I scripts/me/load_drungtsho_questions.py <paper.txt> <year> <out.sql> [repeat MCQ numbers, e.g. 4,8,9]
+  2021: same layout as 2022 (one 50-mark case or the other).
 """
 import json
 import re
@@ -41,8 +42,8 @@ def marks_of(text):
 t = open(src).read()
 IMAGE = {}  # item index -> image path (figures cropped from the paper)
 CASES = None  # 2022 layout: [(group, [(stem, marks, image)])] - two 50-mark cases, choose one (as the 2025 layout)
-MARK = r'\(\s*(?:སྐུགས་?\s*)?([༠-༩0-9]+)\s*\)'
-if 'ཞིབ་འཇུག' in t and '༼དྲི་བ་གཉིས་པ།༽' in t:  # 2022 layout: 30 MCQ ༡༽.., 4 short answers x 5, Case I / Case II x 50
+MARK = r'\(\s*(?:སྐུགས་*\s*)?([༠-༩0-9]+)\s*\)'
+if 'ཞིབ་འཇུག' in t and '༼དྲི་བ་གཉིས་པ།༽' in t:  # 2022 (and 2021) layout: 30 MCQ ༡༽.., 4 short answers x 5, Case I / Case II x 50
     t = re.sub(r'\n\s*\d+\s*\n', '\n', t.replace('\x0c', ''))  # page numbers and page breaks
     q2s = t.index('༼དྲི་བ་གཉིས་པ།༽')
     mcq_block = t[t.index('(ཀ) སྦེ་བཀོད་གནང་།'):q2s]
@@ -64,6 +65,8 @@ if 'ཞིབ་འཇུག' in t and '༼དྲི་བ་གཉིས་པ�
     case1, case2 = b[c1.end():c2.start()], b[c2.end():]
     CASES = []
     for k, (txt, lead, split) in enumerate([(case1, 'བཀོད་བརྒྱ', r'\n\s*(?=[༠-༩]+༽)'), (case2, 'གོང་གི་གནད་དོན་ཐོག་ལུ', r'\n(?=[༠-༩]+༽)')], 1):
+        if lead not in txt:  # 2021: both cases lead into their questions with 'གོང་གི་གནད་དོན་(ཐོག་)ལུ ...'
+            lead = next(x for x in ('གོང་གི་གནད་དོན་ཐོག་ལུ', 'གོང་གི་གནད་དོན་ལུ') if x in txt)
         intro = clean(txt[:txt.index(lead)]).replace('༉', '').strip()
         qs = [p for p in re.split(split, txt[txt.index(lead):]) if re.match(r'\s*[༠-༩]+༽', p)]
         name = 'དང་པ' if k == 1 else 'གཉིས་པ'
@@ -73,7 +76,7 @@ if 'ཞིབ་འཇུག' in t and '༼དྲི་བ་གཉིས་པ�
             body = clean(p)
             nums = [int(x.translate(TIB)) for x in re.findall(MARK, body)]
             mk = sum(nums) if re.search(r'[༠-༩]\.[༠-༩]༽', body) else nums[-1]
-            img = '/papers/me/tech3-drungtsho-2022-form.png' if (k == 2 and body.startswith('༡༽')) else None
+            img = '/papers/me/tech3-drungtsho-2022-form.png' if (year == 2022 and k == 2 and body.startswith('༡༽')) else None
             items_k.append((head + body, mk, img))
         assert sum(m for _, m, _ in items_k) == 50, (k, [m for _, m, _ in items_k])
         CASES.append((f'me-technical-3-tradmed{year}-case{k}', items_k))
@@ -149,7 +152,11 @@ def rubric(marks):
     return rows
 
 
-items = [dict(type='mcq', marks=1, stem=x['stem'], opts=x['opts']) for x in mcqs]
+# MCQs that repeat a question already in the bank are recorded as appearances (repeats SQL), never loaded twice.
+SKIP = {int(x) for x in sys.argv[4].split(',')} if len(sys.argv) > 4 and sys.argv[4] else set()
+if SKIP:
+    print('skipped repeat MCQs:', sorted(SKIP))
+items = [dict(type='mcq', marks=1, stem=x['stem'], opts=x['opts']) for x in mcqs if x['n'] not in SKIP]
 # Founder rule (21 Nov 2026): older-year questions follow the LATEST paper's layout and marks (2025: short answers
 # 5 marks each, picked singly; Section B = choose 1 of 2 sets worth 50). So each Section A short answer becomes a
 # single 5-mark question, and Section B's long questions become one 50-mark set (passage group, 5 marks per question)
