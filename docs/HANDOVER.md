@@ -1,6 +1,6 @@
 # Handover — read this first in a new conversation
 
-Last updated: 2026-11-29. This note lets a new Claude session continue the work
+Last updated: 2026-11-30. This note lets a new Claude session continue the work
 without the previous chat. Keep it up to date at the end of every working session.
 
 ## Start here next session (updated 29 Nov 2026, renamed to Merit Guide)
@@ -171,6 +171,17 @@ without the previous chat. Keep it up to date at the end of every working sessio
   module docstring. Flagged for experts: Biomedical SAQ 2 (wheelchair "not medical equipment" = True as the paper
   intends), Agriculture Case I Q1 (five agroecosystem properties, Conway), Forestry Case II Q4 (carbon-neutral pledge in
   NDC), Animal Science MCQ 27 (no AI vaccination in poultry). Next: 2022 round 2 (about 22 more subjects; Civil done).
+
+- **PE batch 17 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, with real data → 16 FRESH MOCKS:**
+  REAL DI (9 questions): `b17-turnout` National Council/ general-round voter turnout 2013 66.13% / 2018 71.46% /
+  2024 65.6% (ECB; BBS; Business Bhutan) and a registered voters/ votes cast table 2018 438,663 / 313,473 and 2024
+  498,135 / 326,775 (ECB; BBS; Business Bhutan). Aptitude: Gelephu Mindfulness City ~1,000 km² ≈ 2.5% of Bhutan
+  (CNBC; The Diplomat). Illustrative: apple-crate bar chart, gewog grant pie, magic square, shaded-sector figure
+  series. English passage `soma-b17-english` (vaccines: Jenner 1796, memory cells, herd immunity). Dzongkha:
+  BIOGRAPHY of the Third King `soma-b17-dzongkha` (born 1928, throne 1952, National Assembly 1953, UN 1971) +
+  synonyms, antonyms, word usage, grammar and spelling - **needs a Dzongkha speaker's check**. After publishing
+  b7-b17: about 1,877 PE questions + current affairs; 16 passages per language → **16 fresh full mocks**.
+  Next Dzongkha text type (b18 if wanted): a poem or a proverb-based passage.
 
 - **PE batch 16 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, with real data → 15 FRESH MOCKS:**
   REAL DI (9 questions): `b16-tourism` line 2019 315,599 / 2023 103,066 / 2024 145,065 / 2025 209,376 (NSB; The
