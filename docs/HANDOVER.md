@@ -178,6 +178,15 @@ without the previous chat. Keep it up to date at the end of every working sessio
   vs all live PE stems, parents, answer spread) and `--words w1 w2 ...` to see whether a word is already used;
   verify live with `scripts/me/session-tools/pe/verify_batch.sql` (replace BATCH). **Always grep older chart scripts
   too: batch 19's first pie was identical to batch 8's.**
+- **PE batch 24 LOADED AS DRAFTS (30 Nov; awaiting review) → 23 FRESH MOCKS (target 30):** REAL DI (7):
+  `b24-reserves` external reserves USD 603 m (Jan 2024), 854 m (Jan 2025) (RMA via Business Bhutan) and 1,116 m
+  (Dec 2025, RMA via Trading Economics); `b24-power` 2023 electricity sales Nu 25.17 bn = exports 16.9 + domestic
+  8.27 (Druk Green Power, reported by Kuensel). Not used: Business Bhutan's Nu 23.8 bn "exports" (different basis),
+  hospital counts. Illustrative: boys/girls double bar, courier-charge table, cross-sum figures, moving shaded square
+  figure series. English passage `soma-b24-english` (why the sea is salty). Dzongkha: SELF-INTRODUCTION
+  `soma-b24-dzongkha` - **needs a Dzongkha speaker's check**. Next Dzongkha text type (b25): a poem, folk tale or
+  a thank-you letter.
+
 - **PE batch 23 LOADED AS DRAFTS (30 Nov; awaiting review) → 22 FRESH MOCKS (target 30):** REAL DI (7):
   `b23-doctors` physicians 2020 336 / 2024 411 and `b23-per10k` 2024 doctors 5.3 / nurses 20 per 10,000 people (MoH
   Annual Health Bulletin 2025, reported by Bhutan Today). Not used: hospital/BHU counts (no current official total
