@@ -178,6 +178,16 @@ without the previous chat. Keep it up to date at the end of every working sessio
   vs all live PE stems, parents, answer spread) and `--words w1 w2 ...` to see whether a word is already used;
   verify live with `scripts/me/session-tools/pe/verify_batch.sql` (replace BATCH). **Always grep older chart scripts
   too: batch 19's first pie was identical to batch 8's.**
+- **PE batch 26 LOADED AS DRAFTS (30 Nov; awaiting review) → 25 FRESH MOCKS (target 30):** REAL DI (7):
+  `b26-poverty` 2022 poverty rate 12.4%, poverty line Nu 6,204 per person a month (NSB Poverty Analysis Report 2022;
+  BBS), about 97,000 poor (World Bank), richest 20% consume about 4x the poorest 20% (The Bhutanese, from PAR 2022);
+  `b26-pop2425` NSB projected population 2024 777,224 / 2025 784,043. Not used: 2017 poverty rate (8.2% not found;
+  World Bank's 28% → 11.6% uses another method), vital statistics (2024 report figures not seen). Illustrative:
+  reservoir line, books-read table, row-difference grid, circle-sectors figure series. English passage
+  `soma-b26-english` (history of money; ngultrum 1974, pegged 1:1 to the rupee). Dzongkha: FABLE (the thirsty crow)
+  `soma-b26-dzongkha` - **needs a Dzongkha speaker's check**. Next Dzongkha text type (b27): a poem or a minutes/
+  meeting report.
+
 - **PE batch 25 LOADED AS DRAFTS (30 Nov; awaiting review) → 24 FRESH MOCKS (target 30):** REAL DI (7): `b25-pop`
   population 2017 census 727,145, NSB projections 2025 784,043 and 2047 883,866 (NSB; The Bhutanese), 0-14 share
   26% → 17%; `b25-pop2025` projected 2025 males 407,663 / females 376,380 (NSB Socio-Economic Indicators Q2 2025).
