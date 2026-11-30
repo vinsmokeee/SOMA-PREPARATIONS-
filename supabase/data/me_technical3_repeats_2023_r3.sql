@@ -15,7 +15,10 @@ from (values ('physiotherapy', 'A cystic swelling of the dura and arachnoid, tha
             ('survey-engineering', 'What is the process of aligning geographic data to a known coordinate system called?%', 'Survey MCQ 25'),
             ('survey-engineering', 'Which of the following characteristic of a satellite imagery is most relevant fo%', 'Survey MCQ 28'),
             ('survey-engineering', 'The unique identifier or primary key that is used to link cadastral data to Thram data is%', 'Survey MCQ 29'),
-            ('nutrition-dietetics', 'Which of the following macronutrients provides the most energy per gram?%', 'Nutrition MCQ 26')
+            ('nutrition-dietetics', 'Which of the following macronutrients provides the most energy per gram?%', 'Nutrition MCQ 26'),
+            ('instrumentation-control-engineering', 'What is the role of a Distributed Control System (DCS) in industrial automation?%', 'ICE short answer 1'),
+            ('instrumentation-control-engineering', 'Discuss the concept of feedback control and feedforward control in industrial processes.%', 'ICE short answer 3'),
+            ('instrumentation-control-engineering', '%Control System Optimization for a Chemical Plant%', 'ICE Case II (all parts)')
      ) as x(spec, pat, note)
 join public.specialisations sp on sp.code = x.spec
 join public.questions q on q.specialisation_id = sp.id and q.stem like x.pat and q.status <> 'archived'
