@@ -33,7 +33,308 @@ SOURCE = {"title": "BCSE 2021 Main Examination, Technical Paper III, ICT", "year
 TOPIC = "ICT"
 DRAW = ["Drawing answer: students sketch on paper and upload a photo; the model answer describes what the drawing should show."]
 
-MCQ = r"""__MCQ__"""
+MCQ = r"""[
+{
+"n": 1,
+"stem": "Which testing is concerned with behaviour of whole product as per specified requirements?",
+"opts": [
+"Component testing",
+"System testing",
+"Acceptance testing",
+"Integration testing"
+]
+},
+{
+"n": 2,
+"stem": "What is the size of MSS if the MTU is 1500 bytes, and the IP and TCP headers are 20 bytes each?",
+"opts": [
+"1460 bytes",
+"1540 bytes",
+"1480 bytes",
+"1520 bytes"
+]
+},
+{
+"n": 3,
+"stem": "Which one of the following is the most important language for Data Science?",
+"opts": [
+"Java",
+"Ruby",
+"R or Python",
+"None of the above"
+]
+},
+{
+"n": 4,
+"stem": "How many /48 networks can you build from a /32 IPv6 allocation?",
+"opts": [
+"232",
+"28",
+"248",
+"216"
+]
+},
+{
+"n": 5,
+"stem": "The huge numbers of devices connected to the IoT has to communicate automatically, not via humans is called as",
+"opts": [
+"Bot to Bot (B2B)",
+"Machine to Machine (M2M)",
+"InterCloud",
+"Skynet"
+]
+},
+{
+"n": 6,
+"stem": "Assume that the source “S” and the destination “D” are connected through four intermediate routers labeled R as shown in the diagram. Determine how many times each packet must visit the network layer and the data link layer during a transmission from S to D. S R R R R D",
+"opts": [
+"Network layer – 6 times and Data link layer – 10 times",
+"Network layer – 4 times and Data link layer – 4 times",
+"Network layer – 4 times and Data link layer – 6 times",
+"Network layer – 6 times and Data link layer – 6 times"
+]
+},
+{
+"n": 7,
+"stem": "What is the MAC address used to send Layer 2 broadcast traffic in the IPv4 broadcast domain?",
+"opts": [
+"FF:FF:FF:FF:FF:FF",
+"AA:AA:AA:AA:AA",
+"FF:FF:FF:FF:FF:11",
+"11:FF:FF:FF:FF:11"
+]
+},
+{
+"n": 8,
+"stem": "Each block of a Blockchain consist of __________________.",
+"opts": [
+"a hash pointer to the previous block",
+"timestamp",
+"list of transactions",
+"All of the above"
+]
+},
+{
+"n": 9,
+"stem": "___________________ is an “umbrella” activity that is applied throughout the software engineering process.",
+"opts": [
+"Debugging",
+"Software quality assurance",
+"Testing",
+"Designing"
+]
+},
+{
+"n": 10,
+"stem": "Which of the following is IPv6 loopback address?",
+"opts": [
+"::/128",
+"FE80::/48",
+"::1/128",
+"FF00::/64"
+]
+},
+{
+"n": 11,
+"stem": "Which one of the following is Database Language?",
+"opts": [
+"Query Language",
+"Data Definition Language",
+"Data Manipulation Language",
+"All of the above"
+]
+},
+{
+"n": 12,
+"stem": "Which of the following keys are known only to the owner in the Public-key Infrastructure?",
+"opts": [
+"Protected key",
+"Private key",
+"Public key",
+"Unique key"
+]
+},
+{
+"n": 13,
+"stem": "Which of the following is the broadcast address of 10.1.1.0/26?",
+"opts": [
+"10.1.1.64",
+"10.1.1.63",
+"10.1.1.255",
+"255.255.255.255"
+]
+},
+{
+"n": 14,
+"stem": "Conversion method in which users being used to an old system continue to use the old system along with the new system is",
+"opts": [
+"Multi processing",
+"Multitasking",
+"Parallel run",
+"None of the above"
+]
+},
+{
+"n": 15,
+"stem": "Which one of the following is NOT one of the Data Link layer features?",
+"opts": [
+"VLAN",
+"STP",
+"LACP",
+"OSPF"
+]
+},
+{
+"n": 16,
+"stem": "The RCSC’s MaX-Managing for Excellence System is an example of",
+"opts": [
+"Transaction processing system",
+"Interactive decision support system",
+"Management control system",
+"Expert system"
+]
+},
+{
+"n": 17,
+"stem": "FF02::1 is __________________.",
+"opts": [
+"Global IPv6 Address",
+"Loopback IPv6 Address",
+"Link-local IPv6 Address",
+"Multicast IPv6 Address"
+]
+},
+{
+"n": 18,
+"stem": "Which of the following statements is TRUE about blockchain?",
+"opts": [
+"A blockchain is a decentralized, distributed, and oftentimes public, digital ledger consisting of records called blocks.",
+"A blockchain database is managed autonomously using a peer-to-peer network and a distributed timestamping server.",
+"A blockchain has been described as a value-exchange protocol.",
+"All of the above."
+]
+},
+{
+"n": 19,
+"stem": "What types of errors are not done by Black-Box Testing and can be uncovered by White-Box testing?",
+"opts": [
+"Performance errors",
+"Behavioral errors",
+"Logic errors",
+"None of the above."
+]
+},
+{
+"n": 20,
+"stem": "After obtaining the IPv4 address from the DHCP server, which protocol is used by the DHCP client to prevent the IP conflict?",
+"opts": [
+"Internet relay chat",
+"Border gateway protocol",
+"Address resolution protocol",
+"Neighbor discovery protocol"
+]
+},
+{
+"n": 21,
+"stem": "What is the primary goal of an Ethical Hacker?",
+"opts": [
+"Avoiding detection",
+"Determining return of investment (RoI) for security measures",
+"Resolving security vulnerabilities",
+"Testing security controls"
+]
+},
+{
+"n": 22,
+"stem": "Which of the following byte is the start frame delimeter (SFD) in the ethernet frame?",
+"opts": [
+"10101010",
+"10101011",
+"00000000",
+"11111111"
+]
+},
+{
+"n": 23,
+"stem": "Which multiple access technique is used by IEEE 802.11 standard for wireless LAN?",
+"opts": [
+"CSMA/CA",
+"CDMA",
+"TDMA",
+"CSMA/CD"
+]
+},
+{
+"n": 24,
+"stem": "Bluetooth transceiver devices operate in _______________ band.",
+"opts": [
+"2.7 GHz ISM",
+"2.5 GHz ISM",
+"2.6 GHz ISM",
+"2.4 GHz ISM"
+]
+},
+{
+"n": 25,
+"stem": "The TTL field has value 10. How many routers (maximum) can process this datagram?",
+"opts": [
+"11",
+"5",
+"10",
+"210"
+]
+},
+{
+"n": 26,
+"stem": "A websites URL contains index.php?page=home.php. The page=parameter allows remote URLs to be passed and it loads them. What is this an example of?",
+"opts": [
+"Remote File Inclusion",
+"Remote File Injection",
+"Remote File Impersonation",
+"Remote File Implementation"
+]
+},
+{
+"n": 27,
+"stem": "What makes cryptocurrency secure?",
+"opts": [
+"Servers",
+"Cryptographic Math",
+"Government Banks",
+"Insurance Companies"
+]
+},
+{
+"n": 28,
+"stem": "Which of the following usually observe each activity on the Internet of the victim, gather all information in the background, and send it to someone else?",
+"opts": [
+"Malware",
+"Spyware",
+"Adware",
+"All of the above"
+]
+},
+{
+"n": 29,
+"stem": "What is a node in Cryptocurrency?",
+"opts": [
+"A computer connected to a blockchain network",
+"A blockchain server",
+"A type of cryptocurrency",
+"An exchange"
+]
+},
+{
+"n": 30,
+"stem": "The keys used in cryptography is/are",
+"opts": [
+"Secret key",
+"Private key",
+"Public key",
+"All of the above"
+]
+}
+]"""
 FIX = {4: {"opts": ["2³²", "2⁸", "2⁴⁸", "2¹⁶"]},
        6: {"stem": "Assume that the source “S” and the destination “D” are connected through four intermediate routers labeled R as shown in the diagram. Determine how many times each packet must visit the network layer and the data link layer during a transmission from S to D.\nS — R — R — R — R — D"},
        22: {"stem": "Which of the following byte is the start frame delimiter (SFD) in the ethernet frame?"}}
