@@ -178,6 +178,16 @@ without the previous chat. Keep it up to date at the end of every working sessio
   vs all live PE stems, parents, answer spread) and `--words w1 w2 ...` to see whether a word is already used;
   verify live with `scripts/me/session-tools/pe/verify_batch.sql` (replace BATCH). **Always grep older chart scripts
   too: batch 19's first pie was identical to batch 8's.**
+- **PE batch 20 LOADED AS DRAFTS (30 Nov; awaiting review) → 19 FRESH MOCKS (target 30):** REAL DI (9):
+  `b20-inflation` annual CPI inflation 2021 7.35% / 2022 5.64% / 2023 4.23% / 2024 2.82% (NSB; NSB 2024 figure via
+  ANN/Kuensel; World Bank shows 2.76% for 2024 - official NSB used); `b20-trade` 2023 goods exports Nu 52.9 bn /
+  imports Nu 108.4 bn / deficit Nu 55.5 bn (MoF Bhutan Trade Statistics, reported by BBS); students per teacher
+  155,159 ÷ 10,158 (NSB Socio-Economic Indicators Q2 2024; a news report says 156,272/10,096 - official used). Not
+  used: vehicle totals (no dated official figure), NSB goods-and-services trade deficit (different scope).
+  Illustrative: student-numbers line, marks table, doubling wheel, rotating-arrow figure series. English passage
+  `soma-b20-english` (time zones, Greenwich 1884). Dzongkha: JOB ADVERTISEMENT `soma-b20-dzongkha` (drivers wanted)
+  - **needs a Dzongkha speaker's check**. Next Dzongkha text type (b21): a poem or a weather forecast/ instructions.
+
 - **PE batch 19 LOADED AS DRAFTS (30 Nov; awaiting review) → 18 FRESH MOCKS:** REAL DI (8): `b19-sex` 2017 census
   males 380,453 / females 346,692 (NSB PHCB 2017), `b19-urban` urban share 30.9% (2005) / 37.8% (2017) (NSB census;
   NSB rural-urban brief; World Bank), population density 727,145 ÷ 38,394 km² ≈ 19/km². Not used: labour-force
