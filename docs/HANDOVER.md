@@ -111,6 +111,14 @@ without the previous chat. Keep it up to date at the end of every working sessio
   PE (notice, letter, short news report, story, speech), longer and with detail/meaning/main-idea questions. The
   batch 4–5 passages (Karmo's family, Bumthang tshechu) stay.
 
+- **PE batch 6 LOADED AS DRAFTS (30 Nov; awaiting review):** 120 = 30 English (passage `soma-b6-english` ×5, planning
+  fallacy), 30 Aptitude, 30 DI (charts `charts_batch6.py` → `public/papers/soma/b6-*.png`: hydropower, rainfall, budget
+  pie, saplings, cooperative; plus an exam-results table), 30 Dzongkha (passage `soma-b6-dzongkha` is a NOTICE - first of
+  the different text types; 8 honorifics, 8 opposites, 9 vocabulary - **needs a Dzongkha speaker's check**; no DDC page
+  numbers cited this time). 55 twins; parents checked live (all resolve). Batch `pe-batch-6`. Founder: MERGE first
+  (charts), then publish with the batch card on /admin/ai/review. Target 375 per PE subject (15 mocks × 25); after
+  batch 6 ≈ Aptitude 196, English 191, DI 175, Dzongkha 156. Next: batch 7 (Dzongkha passage = a letter).
+
 - **PE batch 5 PUBLISHED (20 Nov; live PE total 604: Aptitude 166, English 161, DI 145, Dzongkha 126, CA 6):** 120, same structure as batch 4 (passages `soma-b5-english`,
   `soma-b5-dzongkha`; charts `charts_batch5.py` → `public/papers/soma/b5-*.png`; 59 twins). Batch `pe-batch-5`.
   Founder must MERGE before publishing (chart images). Then live total ≈ 604.
