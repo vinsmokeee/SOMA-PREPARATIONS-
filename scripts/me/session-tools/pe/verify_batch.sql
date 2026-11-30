@@ -1,0 +1,1 @@
+select s.slug, count(*) n, count(q.parent_question_id) par, count(q.image_url) img, string_agg(distinct q.status::text, ',') st from public.questions q join public.subjects s on s.id=q.subject_id where q.ai_review->>'batch'='BATCH' group by 1;
