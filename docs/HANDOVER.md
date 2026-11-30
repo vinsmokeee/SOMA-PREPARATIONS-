@@ -129,6 +129,19 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **PE batch 11 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, with real data:** 100 = 25 × 4.
+  REAL DI (9 questions, source on chart + in explanation): `b11-markets` arrivals by market 2024 India 94,280 / other
+  50,785 → 2025 India 130,299 / other 79,077 (Tashel Melong 2025 shares 62%/38%, numbers via Daily Bhutan; 2024 via The
+  Bhutanese; both sum to the year totals); `b11-budget` FY 2025-26 estimated expenditure recurrent Nu 58,481.2 m /
+  capital Nu 60,730.1 m / total Nu 119,211.3 m (MoF Budget Report FY 2025-26 + The Bhutanese). Not used: the
+  appropriation (Nu 138,500.7 m) and the revised Nu 139.6 bn - different measures, kept out to avoid confusion.
+  Illustrative: health-centre line graph, football league table, triangle-number figure series. English passage
+  `soma-b11-english` (why leaves change colour). Aptitude incl. shape-cycle figure series. Dzongkha: APPLICATION LETTER
+  for leave `soma-b11-dzongkha` + synonyms, antonyms, word usage, grammar and spelling - **needs a Dzongkha speaker's
+  check**. PRs are now opened with `gh api -X POST repos/vinsmokeee/SOMA-PREPARATIONS-/pulls` (the GitHub MCP tool
+  was retired); title/body go in files in the scratchpad. Next: batch 12 (Dzongkha passage: a notice again or a
+  poem-like folk saying), 2-3 more real-data charts.
+
 - **PE batch 10 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, FIRST WITH REAL DATA:** 100 = 25 × 4.
   REAL DI (9 questions, source printed on chart + in each explanation): `b10-tourists` arrivals 103,066 (2023) /
   145,065 (2024) / 209,376 (2025) - Department of Tourism Tashel Melong 2025 + The Bhutanese; 2024 target 150,000
