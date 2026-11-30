@@ -371,9 +371,9 @@ T = TOPIC
 Q = mcqs(MCQ, KEY, T, fix=FIX) + [
     new_mcq(1, T, "Climate change increases the risk of glacial lake outburst floods (GLOFs) in the Himalaya mainly because", ["rising temperatures melt glaciers and enlarge glacial lakes", "sea level is rising", "volcanic activity is increasing", "cloud cover is decreasing"], "a",
             "Warming makes glaciers retreat and meltwater lakes grow behind weak moraine dams, raising the GLOF hazard."),
-    new_mcq(2, T, "Compared with a geostationary weather satellite, a polar-orbiting weather satellite", ["orbits much lower and passes over the poles, viewing each place only a few times a day", "stays fixed over one point on the equator", "orbits at about 35 800 km", "cannot observe clouds"], "a",
+    new_mcq(2, T, "Compared with a geostationary weather satellite, a polar-orbiting weather satellite", ["stays fixed over one point on the equator", "orbits at about 35 800 km", "orbits much lower and passes over the poles, viewing each place only a few times a day", "cannot observe clouds"], "c",
             "Polar orbiters fly at about 800-850 km in near-polar orbits, giving higher-resolution global coverage but only a few passes a day over any place."),
-    new_mcq(3, T, "A METAR is", ["a routine weather observation report for an aerodrome", "a terminal aerodrome forecast", "an upper-air radiosonde sounding", "a seasonal climate outlook"], "a",
+    new_mcq(3, T, "A METAR is", ["a terminal aerodrome forecast", "a routine weather observation report for an aerodrome", "an upper-air radiosonde sounding", "a seasonal climate outlook"], "b",
             "METAR is the routine (usually hourly or half-hourly) aerodrome weather report; a TAF is the aerodrome forecast."),
     saq(1, T, "Drying of streams, shortage of drinking water and irrigation water are reported frequently in the news. What is causing this? Suggest ways to resolve this issue.",
         [("Causes - climate: rising temperatures and evaporation, erratic/ less evenly distributed rainfall, longer dry spells, less snowfall/ glacier and snow storage, more intense short rains that run off instead of recharging", 1.5),
