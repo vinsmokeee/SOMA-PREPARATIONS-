@@ -1,0 +1,305 @@
+{
+"mcq": [
+{
+"n": 1,
+"stem": "The methods of strain improvement is",
+"opts": [
+"Protoplast fusion",
+"Recombinant DNA technique",
+"Genetic recombination",
+"All of the above"
+]
+},
+{
+"n": 2,
+"stem": "First genetically engineered and biotechnologically produced vaccine was against",
+"opts": [
+"AIDS",
+"Small pox",
+"Herpes simplex",
+"Hepatitis B"
+]
+},
+{
+"n": 3,
+"stem": "Which of the following cytochrome is observed in bacteria and can react with molecular oxygen?",
+"opts": [
+"Cyt b",
+"Cyt c",
+"Cyt d",
+"Cyt o"
+]
+},
+{
+"n": 4,
+"stem": "Community acquired atypical pneumonia can be caused by which one of the following organisms?",
+"opts": [
+"Legionella pneumophilia",
+"Staphylococcus aureus",
+"Klebsiella pneumonia",
+"Mycoplasma pneumonia"
+]
+},
+{
+"n": 5,
+"stem": "The technique involved in comparing the DNA components of two samples is known as",
+"opts": [
+"Monoclonal antibody techniques",
+"Genetic finger printing",
+"Recombinant DNA technology",
+"Polymerase chain reaction"
+]
+},
+{
+"n": 6,
+"stem": "The bases Adenine and Thymine are paired with",
+"opts": [
+"Double hydrogen bonds",
+"Single hydrogen bonds",
+"Triple hydrogen bonds",
+"Both b) and c)"
+]
+},
+{
+"n": 7,
+"stem": "Salmonella typhi is causative organism of",
+"opts": [
+"Undulent fever",
+"Remittent fever",
+"Dengue fever",
+"Enteric fever"
+]
+},
+{
+"n": 8,
+"stem": "Virulent factor in pneumococcus is",
+"opts": [
+"Cell wall",
+"Capsule",
+"Mesosomes",
+"Emdotoxins"
+]
+},
+{
+"n": 9,
+"stem": "The most important energy-yielding reaction for an aerobic organism is",
+"opts": [
+"Glycosis",
+"EMP",
+"KDPG",
+"both b) and c)"
+]
+},
+{
+"n": 10,
+"stem": "Differential staining of bacteria spore is related to",
+"opts": [
+"Albert’s staining",
+"Lugol’ s staining",
+"Moller’s staining",
+"Indian ink preparation"
+]
+},
+{
+"n": 11,
+"stem": "Nagler’s reaction detects",
+"opts": [
+"Coagulase",
+"Hyaluronidase",
+"Lecithinase",
+"None of the above"
+]
+},
+{
+"n": 12,
+"stem": "L-Lysine is produced from",
+"opts": [
+"Corynebacterium glutamicum",
+"Clostridium botulinum",
+"Mycobacterium sps",
+"Pseudomonas"
+]
+},
+{
+"n": 13,
+"stem": "Treponema pallidum can be best identified using",
+"opts": [
+"Fluorescence microscope",
+"Bright field microscope",
+"Dark field microscope",
+"Fluorescence microscope"
+]
+},
+{
+"n": 14,
+"stem": "Which of the following is a neutral stain?",
+"opts": [
+"Picric acid",
+"Gmiemsa",
+"Neutral red",
+"Malachite green"
+]
+},
+{
+"n": 15,
+"stem": "Multiple antibiotic resistance is mediated by",
+"opts": [
+"Episome",
+"Plasmid",
+"Colplasmid",
+"both b) and c)"
+]
+},
+{
+"n": 16,
+"stem": "Which one of the following organisms requires tryptophan for growth?",
+"opts": [
+"H.influenza",
+"Vibrio",
+"Gonococci",
+"S.typhi"
+]
+},
+{
+"n": 17,
+"stem": "Plasmids are ideal vectors for gene cloning as they",
+"opts": [
+"can be multiplied by culturing.",
+"can be multiplied in the laboratory using enzymes.",
+"can replicate freely outside the bacterial cell.",
+"are self-replicating within the bacterial cell."
+]
+},
+{
+"n": 18,
+"stem": "The enzyme required for DNA from RNA template is",
+"opts": [
+"RNA polymerase",
+"Reverse transcriptase",
+"DNA polymerase",
+"Terminal transferase"
+]
+},
+{
+"n": 19,
+"stem": "The gene transfer occurs by",
+"opts": [
+"Transformation",
+"Transduction",
+"Conjugation",
+"Cell fusion"
+]
+},
+{
+"n": 20,
+"stem": "The antibody that is first formed after infection is",
+"opts": [
+"IgG",
+"IgM",
+"IgD",
+"IgE"
+]
+},
+{
+"n": 21,
+"stem": "Which of the following contains structures composed of N-acetylmuramic acid and N- acetylglucosamine?",
+"opts": [
+"Mycoplasmas",
+"Amoeba",
+"E.coli",
+"Spheroplast"
+]
+},
+{
+"n": 22,
+"stem": "Which one of the following statements regarding gram staining is wrong?",
+"opts": [
+"Mycobacterium tuberculosis stains blue because of the thick lipid layer.",
+"Streptococcus pyogenes stains blue because of a thick peptidoglycan layer.",
+"Escherichia coli stains pink because of a thin peptidoglycan layer.",
+"Mycoplasma pneumoniae is not visible in the Gram’s stain because it has no cell wall."
+]
+},
+{
+"n": 23,
+"stem": "Which bacterial components is least likely to contain useful antigens?",
+"opts": [
+"Cell wall",
+"Flagella",
+"Ribosomes",
+"Capsule"
+]
+},
+{
+"n": 24,
+"stem": "The association of endotoxin in gram-negative bacteria is due to the presence of",
+"opts": [
+"Steroids",
+"Peptidoglycan",
+"Lipopolysaccharides",
+"Polypeptide"
+]
+},
+{
+"n": 25,
+"stem": "The prokaryotic cell membrane",
+"opts": [
+"contains metabolic enzymes.",
+"is selectively permeable.",
+"regulates the entry and exit of materials.",
+"contains proteins and phospholipids."
+]
+},
+{
+"n": 26,
+"stem": "Cytochromes are",
+"opts": [
+"Oxygen acceptors",
+"ATP acceptors",
+"Electron acceptors",
+"Protein acceptors"
+]
+},
+{
+"n": 27,
+"stem": "Attenuation means",
+"opts": [
+"killing of the bacteria (microorganism)",
+"inactivation of bacteria",
+"activating the bacteria",
+"both a) and b)"
+]
+},
+{
+"n": 28,
+"stem": "The properties which is common to Gram positive and negative cell walls are",
+"opts": [
+"equal susceptibility to hydrolysis by lysozyme.",
+"peptide crosslinks between polysaccharides.",
+"rigid peptoglycon activity.",
+"greater resistance to drying than vegetative cell."
+]
+},
+{
+"n": 29,
+"stem": "Drug resistance in bacteria is mainly determined by factor",
+"opts": [
+"F",
+"R",
+"Col",
+"Lysogenic factor"
+]
+},
+{
+"n": 30,
+"stem": "The major immunoglobulin present in the human serum is",
+"opts": [
+"IgG",
+"IgA",
+"IgE",
+"IgG"
+]
+}
+],
+"rest": "\n\n                          PART II – Short Answer Questions [20 marks]\n\nThis part has 4 Short Answer Questions. Answer ALL the questions. Each question carries 5\nmarks.\n\n 1. Define serial dilution and its objectives. What is the dilution factor if you add 0.2 mL of a stock\n    solution to 3.8 mL of diluent?\n\n 2. What is IMViC test? Explain its procedures for Escherichia coli.\n\n 3. What are the types of Staining Techniques used in Microbiology?\n\n 4. What are the different types of bacterial culture media? State its classification, types and uses with\n     examples.\n\n\n\n                                SECTION B: Case Study [50 marks]\nChoose either CASE I OR CASE II from this section. Each case study carries 50 marks. Mark\nfor each sub-question is indicated in the brackets.\n\nCASE I\n\nA 65-year-old dairy farmer and his family develops a severe headache, muscle ache, neck stiffness,\npossibly after eating contaminated food. He has no papilledema. A lumbar puncture is performed, and\na Gram stain of the CSF obtained shows many short, gram-positive rods.\n\nQuestion 1\nBased on the clinical findings presented, what is the most likely causative agent and the condition of\nthe case above? Define outbreak and state reasons for investigating the outbreak. (20 marks)\n\nQuestion 2\nWhat is hypothesis generation and explain how it can be done .What are the ways by which you can\nevaluate your hypothesis. (20 marks)\n\nQuestion 3\nAs a Microbiologist, the main goal of outbreak investigation is to minimize the public health impact of\ndisease outbreaks. When investigating, an outbreak approach to investigation should be very\nsystematic. What would be some of the steps you would take to investigate the outbreak? (10 marks)\n\nCASE II\nA non-lactose fermenting microorganism on MacConkey was isolated from the sputum of a 75-year-\nold man admitted in a medical ward. The man has a previous history of admission in hospital and\nreceived various antibiotics during the visits. The direct microscopy of the sputum showed\n15WBSc/HPF and more than 10 epithelial cells/HPF. Subsequent antimicrobial susceptibility result\nshowed that the isolate was highly resistant to most of the antibiotic prescribed by the physician.\n\nQuestion 1\nWhat are the components of MacConkey agar that supports the growth of different microorganism?\n                                                                                     (20 marks)\n\nQuestion 2\nWhat is Minimum Inhibitory Concentration (MIC) and what are the types of test carried out to\ndetermine MIC? How would you interpret the Antimicrobial susceptibility test results? (20 marks)\n\nQuestion 3\nName two non-lactose and lactose fermentative bacteria. What are the two main pathways through\nwhich AMR is achieved? (10 marks)\n\n\n\n\n                                         TASHI DELEK\n\n\n\n\n\f"
+}

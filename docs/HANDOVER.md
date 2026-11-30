@@ -5,7 +5,7 @@ without the previous chat. Keep it up to date at the end of every working sessio
 
 ## Start here next session (updated 29 Nov 2026, renamed to Merit Guide)
 
-- **Working style (founder, 30 Nov 2026): never ask, just work.** Keep going on your own, post short progress reports, and at the end send ONE merge link plus a plain-words report. Only ask before anything destructive. PR #205 (2022 Paper III round 3) is merged. **Next:** 2021 Paper III round 3 (rounds 1-2 done, see below).
+- **Working style (founder, 30 Nov 2026): never ask, just work.** Keep going on your own, post short progress reports, and at the end send ONE merge link plus a plain-words report. Only ask before anything destructive. PR #205 (2022 Paper III round 3) is merged. **Next:** 2021 Paper III: only Urban Planning and Veterinary Science left (rounds 1-3 done, see below).
   **RCSC 2021 Paper III list (37, founder's screenshot 30 Nov 2026):** Aeronautics & Avionic, Agricultural Engineering,
   Agriculture, Architecture, Audiology*, Biotechnology (questions only), Civil (already loaded), Clinical Counselling,
   Dentistry, Electrical, ECE, Environmental Science, Food Science, Forestry, Genetics Engineering*, GIS, Geology,
@@ -139,6 +139,26 @@ without the previous chat. Keep it up to date at the end of every working sessio
   - From batch 7 each batch is one complete PE paper of 100 (25 per section) in this mix. Dzongkha passage text type
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
+
+- **Technical Paper III 2021, round 3 loaded (1 Dec 2026, drafts, 10 papers, 466 parts).** Microbiology (QUESTIONS ONLY,
+  36 drafts; input `scripts/me/session-tools/archive/microbio2021_questions.json`), Traditional Medicine (QUESTIONS ONLY,
+  45 drafts; `scripts/me/load_drungtsho_questions.py` now reads the 2021 case wording and takes an optional 4th argument
+  of repeat MCQ numbers to skip - 2021 used `4,8,9,11,17,23,24,30`), Mining, Nursing, Nutrition and Dietetics,
+  Optometry, Physiotherapy, Public Health, Radiodiagnosis, Statistics. Modules
+  `scripts/me/me_technical3_{mining,nursing,nutrition,optometry,physio,publichealth,radiology,statistics}_2021.py`
+  (4 helper agents; brief `t3_2021c/BRIEF.md`; helper `scripts/me/session-tools/fillmcq.py`). Figures
+  `public/papers/me/tech3-{mining,stat}-2021-*.png`. Repeats `supabase/data/me_technical3_repeats_2021_r3.sql`
+  (45 appearances): Radiology 13, Physio 10, Traditional Medicine 8 MCQs, Mining 7, Optometry 6 rows (3 items), Nutrition
+  1, Statistics 1. Re-layouts: Mining -> 5 SAQ (one new) and cases 45; Nutrition cases -> two compulsory 25-mark cases;
+  Radiology, Optometry, Physio cases re-marked to 50 after repeats were dropped; Statistics Part II (one ANOVA problem)
+  -> 4 x 5. Replaced MCQs (marked new): Mining 18 (mostly Bhutan rule details - expert review), Nutrition 10, Public
+  Health 8, Optometry 7 left out/6 new (MCQ 10 instrument photo unidentified), Statistics 6, Physio 5, Radiology 5,
+  Nursing 4. Public Health Case I Q2 blanks a-f replaced (Bhutan TB figures unconfirmable). Flagged for experts:
+  Mining Case I map readings and Case II estimates; Optometry Case II acuities read from spreadsheet-date misprints;
+  Statistics MCQ 12 expected frequencies, Case II units; Radiology MCQs 2/20/26/28 and heavy Case II re-marking;
+  Public Health Case II COVID dates, SAQ 3 (90-90-90 is the 2020 target); Physio burn % and drugs; Nursing Case II
+  calcium dosing; Nutrition menu calorie estimates. **Next 2021 (2 left on Merit Guide):** Urban Planning, Veterinary
+  Science. Then 2020 Paper III (founder's screenshot of the RCSC 2020 list needed) and the missing subjects decision.
 
 - **Technical Paper III 2021, round 2 loaded (30 Nov 2026, drafts awaiting review, 10 papers, 447 parts).** Food Science,
   Forestry, GIS, Geology, Horticulture, ICT, Law, MBBS, Mechanical, Meteorology & Climate. Modules
