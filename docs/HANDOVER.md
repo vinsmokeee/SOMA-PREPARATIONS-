@@ -129,6 +129,26 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **Technical Paper III 2022, round 3 loaded (30 Nov 2026, drafts awaiting review, 10 papers, 452 parts) - 2022 Paper III
+  is now COMPLETE for every subject on Merit Guide.** Statistics, Nutrition and Dietetics, Water Engineering, Public Health,
+  Traditional Medicine (QUESTIONS ONLY, 48 items), Radiology, Optometry, Physiotherapy, MBBS, Veterinary Science. Modules
+  `scripts/me/me_technical3_{statistics,nutrition,water,publichealth,radiology,optometry,physio,mbbs,veterinary}_2022.py`;
+  Drungtsho via `scripts/me/load_drungtsho_questions.py` (new 2022 layout branch: Case I or Case II, each 50; Case II Q1
+  form figure `public/papers/me/tech3-drungtsho-2022-form.png`). Other figures `public/papers/me/tech3-{ph-2022-pertussis-
+  table, stat-2022-dotplot, stat-2022-histogram, stat-2022-scatterplots, optom-2022-pal}.png`. Repeats file
+  `supabase/data/me_technical3_repeats_2022_r3.sql` (57 appearances: Water 27, Vet 8, MBBS 6, Physio 5, Nutrition 4,
+  Optometry 4, Radiology 2, Public Health 1). Water 2022 mostly repeats later Water papers - only 12 items loaded, not
+  padded. Re-layouts to the latest year: MBBS and Optometry cases re-marked to 50; Nutrition cases -> two compulsory
+  25-mark cases and one new Part II SAQ (double burden of malnutrition) to keep Part II at 20 (added live by
+  `supabase/data/me_technical3_nutrition_2022_partii_fix.sql`); Radiology Case I re-marked; Vet SAQs -> 6 x 6 (new ones
+  added) and long questions 3 x 20. Replaced (marked new): MBBS 8 MCQs, Physio 10, Optometry 7, Public Health 3, Radiology
+  3, Stats 2, Vet 2, Nutrition 1, Water 6 MCQs + SAQs. Flagged for experts: Public Health SAQ 3 c/d (same measure twice),
+  MCQs 24-25; Radiology MCQs 10/21/22/28, SAQ 1b/2b; MBBS SAQ 1 (Bhutan EPI schedule), Case II Q7 (TB regimen), MCQ 28;
+  Nutrition MCQ 27 ("and/or"), juice panel figures; Optometry MCQs 8/22/30; Physio MCQs 3/10/23/29 and Case II details;
+  Stats MCQ 9; Vet gid (yak age), NCAH FMD tests, FMD species; Water Section B Q4 velocity. Audit clean (only the two
+  known 2025 leftovers). **Next:** 2021 Paper III (founder sends ~10 PDFs per round), then add the missing subjects
+  (decision below) with their papers.
+
 - **Technical Paper III 2022, round 2 loaded (30 Nov 2026, drafts awaiting review, 9 papers, 429 parts).** Geology,
   Mining, Horticulture, Nursing, ICT, Mechanical, MLT, Meteorology & Climate, and **Law (FIRST Law Paper III on the
   site - it sets the Law pattern: 50 MCQ × 1, 4 SAQ × 5, Case I or II × 30; RCSC has not set Law since 2022)**. Modules
@@ -144,9 +164,8 @@ without the previous chat. Keep it up to date at the end of every working sessio
   Chemistry, Civil, Clinical Counselling, Dentistry, Environmental Science, Food Science, Forestry, GIS, Geology,
   Horticulture, ICT, Law, MBBS, Mechanical, MLT, Meteorology & Climate, Mining, Nursing, Nutrition and Dietetics,
   Occupational Therapy*, Optometry, Pharmacy*, Physiotherapy, Public Health, Radiology, Statistics, Traditional Medicine,
-  Veterinary Science, Water Engineering (* not on Merit Guide yet - see decision below). **Still to load for 2022:**
-  MBBS (founder did not send it yet), Nutrition and Dietetics, Optometry, Physiotherapy, Public Health, Radiology,
-  Statistics, Traditional Medicine (questions only), Veterinary Science, Water Engineering.
+  Veterinary Science, Water Engineering (* not on Merit Guide yet - see decision below). All of these on Merit Guide
+  are now loaded for 2022 (round 3 above).
 
 - **DECISION (founder, 30 Nov 2026): ADD the missing Paper III subjects to Merit Guide.** Subjects RCSC set that are not
   on the site yet: Pharmacy (2019-2023), Fishery Science (2019, 2020, 2023), Dairy Technology (2023), Renal Technologist

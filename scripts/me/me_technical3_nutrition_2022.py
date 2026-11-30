@@ -9,7 +9,7 @@ Case I Q3 "Draw the food guide pyramid" now reads "draw or describe" (typed answ
 Repeats (already in the bank; recorded as 2022 appearances, not loaded again): MCQ 1 (definition of fortification -
 2025 MCQ 25), MCQ 9 (folate and neural tube defects - 2025 MCQ 7), MCQ 23 (vitamin C/ citrus improves iron absorption -
 2025 MCQ 21), short answer 1 (steps of the Nutrition Care Process - 2024 Part II question 6). So this paper loads
-27 MCQs and 15 marks of Part II (not padded).
+27 MCQs; Part II keeps the latest layout's 20 marks with one new short answer (marked new) in place of the repeat.
 Replaced by a new MCQ (marked new): 22 (metabolic syndrome criteria - no option is correct: FBS criterion is >= 100,
 HDL criterion is LOW HDL, LDL is not a criterion).
 MCQ 27: WHO 2009 SAM criteria are weight-for-height < -3 SD OR MUAC < 115 mm (either one); option c is the intended answer.
@@ -384,6 +384,14 @@ SA = [
 for i, (k, s, mk, kp, mod) in enumerate(SA):
     Q.append(dict(key=k, real=True, type="short_answer", marks=mk, topic=T, group="me-technical-3-nutri2022-part2", pos=i + 1,
                   stem=s, key_points=kp, model=mod))
+# New (marked new): short answer 1 repeated a live question, so this keeps Part II at the latest layout's 20 marks.
+Q.append(dict(key="SN1", real=False, new=True, type="short_answer", marks=5, topic=T, group="me-technical-3-nutri2022-part2", pos=len(SA) + 1,
+              stem="Part II, question 5. What is meant by the \"double burden of malnutrition\"? Give two ways it can appear in a population and two actions a dietitian can take to address it. (5 marks)",
+              key_points=[("Definition: undernutrition (stunting, wasting, micronutrient deficiency) and overweight/ obesity or diet-related NCDs occurring together", 1),
+                          ("Can appear in the same population, the same household or the same person over the life course", 1),
+                          ("Two examples, e.g. a stunted child with an overweight mother; anaemia alongside rising obesity/ diabetes in adults", 1),
+                          ("Two actions, e.g. promote breastfeeding and diverse diets; limit sugary drinks and processed foods; growth and BMI monitoring; school meal and nutrition education", 2)],
+              model="The double burden of malnutrition is the presence of undernutrition (stunting, wasting, underweight or micronutrient deficiencies such as anaemia) together with overweight, obesity or diet-related non-communicable diseases (such as diabetes and hypertension). It can occur within the same population, the same household (for example a stunted child living with an overweight mother) or even the same person at different stages of life (a child stunted in early life who later becomes obese). Another example is a community where many women are anaemic while adult obesity and diabetes are rising. A dietitian can address both sides at once with 'double-duty' actions: promoting exclusive breastfeeding and diverse, nutrient-rich diets; counselling families to limit sugary drinks, refined snacks and highly processed foods; monitoring children's growth and adults' BMI and waist circumference; and supporting school meals and nutrition education that improve diet quality rather than just calories."))
 C1 = """Question 1: Nutrition assessment in a man with COPD
 Tenzin is a 42-year-old man with severe chronic obstructive pulmonary disease (COPD). He has been referred to your clinic for a nutrition assessment. Tenzin looks pale and has very little energy. His health affects his day-to-day functions and he is very limited in what he is able to do. He has never seen a dietitian before.
 Weight history: height 168 cm; current weight 49 kg; usual weight 62 kg. The weight loss has occurred gradually over the last 6 years. Tenzin has had 5 hospital admissions this year. To feel much better, Tenzin must reach a goal weight of 62 kg.
