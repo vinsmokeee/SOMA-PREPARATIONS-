@@ -85,12 +85,16 @@ export default async function AiReviewPage({ searchParams }: PageProps<"/admin/a
   }
 
   const isOther = section === OTHER;
+  // A batch named without a colon (e.g. "pe-batch-6") is a section on its own, so the "<section>:%" pattern used for
+  // "<subject>: <year>" batches would find none of its drafts (founder, 30 Nov 2026: PE batch lists were empty).
+  const sectionIsBatch = batches.some((b) => b.batch === section);
   let q = db.from("questions")
     .select("id, status, stem, question_type, origin, variation_type, difficulty, explanation, model_answer, ai_review, parent_question_id, subjects(name), question_options(body, is_correct, position)", { count: "exact" })
     .or(DRAFTS).in("status", WAITING)
     .order("created_at", { ascending: true }).limit(400);
   if (isOther) q = q.is("ai_review->>batch", null);
   else if (onlyBatch) q = q.eq("ai_review->>batch", onlyBatch);
+  else if (sectionIsBatch) q = q.eq("ai_review->>batch", section);
   else q = q.like("ai_review->>batch", `${section.replace(/[\\%_]/g, "\\$&")}:%`);
   if (filter === "flagged") q = q.eq("ai_review->>verdict", "flag");
   if (filter === "passed") q = q.eq("ai_review->>verdict", "pass");
