@@ -5,6 +5,13 @@ without the previous chat. Keep it up to date at the end of every working sessio
 
 ## Start here next session (updated 29 Nov 2026, renamed to Merit Guide)
 
+- **Progress follows the current subject (founder, 1 Dec 2026, migration 20261231002200, applied live):** the founder's
+  staff account showed Paper III mocks (1%) and "5 answers marked, 6%" on a subject whose papers are not ready yet, because
+  `my_me_progress()` counted all ME answers and mocks by paper only. Now only answers to questions that fit the current
+  entry (`entry_fits`) and mocks whose questions all fit it (`exam_fits_me`) count, so a subject not yet attempted shows
+  zero. Nothing is deleted; switching back shows the old progress. Test `supabase/tests/99_me_progress_subject.sql`.
+  (Students are locked to one subject once confirmed, so this mostly affected staff who switch subjects.)
+
 - **Working style (founder, 30 Nov 2026): never ask, just work.** Keep going on your own, post short progress reports, and at the end send ONE merge link plus a plain-words report. Only ask before anything destructive. PR #205 (2022 Paper III round 3) is merged. **Next:** 2021 Paper III: only Urban Planning and Veterinary Science left (rounds 1-3 done, see below).
   **RCSC 2021 Paper III list (37, founder's screenshot 30 Nov 2026):** Aeronautics & Avionic, Agricultural Engineering,
   Agriculture, Architecture, Audiology*, Biotechnology (questions only), Civil (already loaded), Clinical Counselling,
