@@ -129,6 +129,18 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **PE batch 10 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, FIRST WITH REAL DATA:** 100 = 25 × 4.
+  REAL DI (9 questions, source printed on chart + in each explanation): `b10-tourists` arrivals 103,066 (2023) /
+  145,065 (2024) / 209,376 (2025) - Department of Tourism Tashel Melong 2025 + The Bhutanese; 2024 target 150,000
+  (The Bhutanese, BBS); `b10-markets` 2024 India 94,280 / others 50,785 (The Bhutanese + Daily Bhutan; sums to the
+  total). Checked but NOT used: dzongkhag populations (Paro/Samtse had one source only; citypopulation.de is
+  blocked here); GDP growth 2023 (sources disagree: 4.0/4.1/4.63). Illustrative: library line graph, data-plan
+  table, border-squares figure series. English passage `soma-b10-english` (printing: Bi Sheng ~1040, Jikji 1377,
+  Gutenberg ~1440). Aptitude incl. rotating-F figure series. Dzongkha: SPEECH passage `soma-b10-dzongkha`
+  (principal at annual day) + synonyms, antonyms, word usage, grammar and spelling - **needs a Dzongkha speaker's
+  check**. Next: batch 11 (Dzongkha passage: notice/letter/news/story/speech cycle repeats - next a letter of
+  application), with 2-3 more real-data charts.
+
 - **Review page fix (30 Nov):** founder saw "No drafts waiting in this section" under the pe-batch-6/7 cards. The
   list matched only "<section>:%" batch names (ME style), so colon-less PE batches showed nothing (card count was
   right). `src/app/admin/ai/review/page.tsx` now uses an exact match when the section is itself a batch name.
