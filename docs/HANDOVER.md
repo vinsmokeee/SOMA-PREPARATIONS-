@@ -178,10 +178,18 @@ without the previous chat. Keep it up to date at the end of every working sessio
   vs all live PE stems, parents, answer spread) and `--words w1 w2 ...` to see whether a word is already used;
   verify live with `scripts/me/session-tools/pe/verify_batch.sql` (replace BATCH). **Always grep older chart scripts
   too: batch 19's first pie was identical to batch 8's.**
-- **PE fresh-mock count after batch 30 (30 Nov 2026): 29 of the 30 target** (15 after batch 16, +1 per batch). One more
-  batch (b31) reaches 30. Batches 7-30 are drafts awaiting review (founder publishes after the Dzongkha check); batch
-  6 is already published. Live PE batch questions: 2,760 across 27 batch names.
-- **PE batch 30 LOADED AS DRAFTS (30 Nov; awaiting review) → 29 FRESH MOCKS (target 30; one batch left):** REAL DI (8): `b30-primary` National Assembly primary round 2023 votes PDP 133,217, BTP
+- **PE TARGET OF 30 FRESH MOCKS REACHED with batch 31 (30 Nov 2026)** (15 after batch 16, +1 per batch). Batches 7-31
+  are drafts awaiting review (founder publishes after the Dzongkha check); batch 6 is already published. Live PE batch
+  questions: 2,860 across 28 batch names. For more, continue from b32 with the same tools and rules.
+- **PE batch 31 LOADED AS DRAFTS (30 Nov; awaiting review) → 30 FRESH MOCKS (target met):** REAL DI (7): `b31-growth`
+  real GDP growth 2024 7.84% (revised) and 2025 8.52%, electricity sector +27.16% (NSB National Accounts Statistics
+  2026, reported by Kuensel/ANN; MoF cites the same drivers); `b31-youth` youth unemployment 2022 28.6% and 2025
+  18.0%, youth = 45.1% of all unemployed (NSB Labour Force Survey reports). Not used: 2025 overall annual
+  unemployment (not found), Q2 2025 rate (2.9% vs 2.7% by NSB product). Illustrative: pocket-money pie, town
+  distance table, row-rule grid, plus-sign figure series. English passage `soma-b31-english` (rhododendrons; about 46
+  kinds; Lamperi festival). Dzongkha: INTERVIEW `soma-b31-dzongkha` (reporter and farmer) - **needs a Dzongkha
+  speaker's check**.
+- **PE batch 30 LOADED AS DRAFTS (30 Nov; awaiting review) → 29 FRESH MOCKS:** REAL DI (8): `b30-primary` National Assembly primary round 2023 votes PDP 133,217, BTP
   61,331, DPT 46,694, DNT 41,106, DTT 30,814 (total 313,162) and `b30-shares` published shares 42.53 / 19.58 / 14.91 /
   13.12 / 9.83%, turnout 63% (ECB declaration, 1 Dec 2023; IDSA reproduces it). Not used: Wikipedia's 65.60%
   primary turnout (conflicts with ECB's 63%). Illustrative: valley temperature line, canteen sales table, fraction
