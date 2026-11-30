@@ -11,9 +11,10 @@ tonnage - none of the options is right: 220 x 6 x 6 x 2.65 = 20 988 t), 7 (MMMA 
 9 (longwall - 'deep mining' and 'thin coal seams' both defensible), 13 (number of leases per individual - could not be
 confirmed), 15 (MMMR 2022 sectoral clearance for an exploration permit - could not be confirmed), 22 (stripping ratio
 definition - more than one definition is in use).
-Flagged for an expert (Bhutan mining law): SAQ 4 and Case II Q4 (MMMA 1995 offences and penalties), Case I Q1 (lease
-procedure under MMMA 1995/ MMMR 2022), Case I Q4 (ERB formula Ax + By + Cz - meaning of the terms and the rates are
-assumed), Case II Q1 (ad valorem royalty) and Q4/ Q5 details. The model answers describe these in general terms.
+Flagged for an expert (Bhutan mining law): SAQ 4 and Case II Q3 (paper's Q4: MMMA 1995 offences and penalties), Case I
+Q1 (lease procedure under MMMA 1995/ MMMR 2022), Case I Q4 (ERB formula Ax + By + Cz - meaning of the terms and the rates
+are assumed), Case II Q1 (ad valorem royalty - example rate is illustrative). The model answers describe these in general
+terms.
 Answer keys and model answers were written by Claude: please check before publishing.
 """
 import os, runpy
