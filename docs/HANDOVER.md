@@ -178,6 +178,14 @@ without the previous chat. Keep it up to date at the end of every working sessio
   vs all live PE stems, parents, answer spread) and `--words w1 w2 ...` to see whether a word is already used;
   verify live with `scripts/me/session-tools/pe/verify_batch.sql` (replace BATCH). **Always grep older chart scripts
   too: batch 19's first pie was identical to batch 8's.**
+- **PE batch 23 LOADED AS DRAFTS (30 Nov; awaiting review) → 22 FRESH MOCKS (target 30):** REAL DI (7):
+  `b23-doctors` physicians 2020 336 / 2024 411 and `b23-per10k` 2024 doctors 5.3 / nurses 20 per 10,000 people (MoH
+  Annual Health Bulletin 2025, reported by Bhutan Today). Not used: hospital/BHU counts (no current official total
+  found), dzongkhag populations (not confirmed), Paro airport passengers (single unofficial source). Illustrative:
+  electricity-bill line, guest-house table, row-sum grid, stick-squares figure series. English passage
+  `soma-b23-english` (tectonic plates, Himalayas, earthquakes). Dzongkha: TELEPHONE CONVERSATION `soma-b23-dzongkha`
+  (booking a room) - **needs a Dzongkha speaker's check**. Next Dzongkha text type (b24): a poem or a folk tale.
+
 - **PE batch 22 LOADED AS DRAFTS (30 Nov; awaiting review) → 21 FRESH MOCKS (target 30):** REAL DI (8): `b22-lfs`
   unemployment all workers / youth: Q4 2024 3.12% / 17.7% (NSB Q4 LFS; The Bhutanese), Q3 2025 3.2% / 17.8% (NSB Q3
   2025 LFS); `b22-phpa` Punatsangchhu-II capacity online: Dec 2024 340 MW, Mar 2025 510, May 680, Jul 850, Aug 1,020
