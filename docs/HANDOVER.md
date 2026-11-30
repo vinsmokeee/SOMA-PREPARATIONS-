@@ -178,6 +178,15 @@ without the previous chat. Keep it up to date at the end of every working sessio
   vs all live PE stems, parents, answer spread) and `--words w1 w2 ...` to see whether a word is already used;
   verify live with `scripts/me/session-tools/pe/verify_batch.sql` (replace BATCH). **Always grep older chart scripts
   too: batch 19's first pie was identical to batch 8's.**
+- **PE batch 29 LOADED AS DRAFTS (30 Nov; awaiting review) → 28 FRESH MOCKS (target 30):** REAL DI (7): `b29-nc`
+  National Council election 2023 turnout 54.64% (ECB declaration of results; highest NC turnout) plus NC = 20 elected
+  + 5 eminent members (Constitution, Art. 11); `b29-sdf` Sustainable Development Fee revenue Q3 2024 USD 4.70 m and
+  Q4 2024 USD 12.10 m (NSB Socio-Economic Indicators Q4 2024, Department of Tourism estimates). Not used: 2018/2013 NC
+  turnout (not found), Q4 2024 tourist count ("over 49,000" - imprecise). Illustrative: two-shop bicycle line, hotel
+  rates table, column-sum grid, joined-dots figure series. English passage `soma-b29-english` (bamboo). Dzongkha:
+  HEALTH NOTICE `soma-b29-dzongkha` (hand-washing, boiled water) - **needs a Dzongkha speaker's check**. Next Dzongkha
+  text type (b30, last for the 30-mock target): a poem or a book review.
+
 - **PE batch 28 LOADED AS DRAFTS (30 Nov; awaiting review) → 27 FRESH MOCKS (target 30):** REAL DI (8): `b28-civil`
   civil servants 28,406 (31 Dec 2023, 40.03% women) and 30,159 (31 Dec 2025: 17,523 men, 12,636 women; 24,689
   regular, 5,470 contract) (RCSC Civil Service Statistics 2023, 2025); `b28-mobile` mobile subscribers 762,975
