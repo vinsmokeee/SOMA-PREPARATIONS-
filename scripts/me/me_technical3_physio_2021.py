@@ -43,7 +43,308 @@ MIN_WORDS = 0
 SOURCE = {"title": "BCSE 2021 Main Examination, Technical Paper III, Physiotherapy", "year": 2021, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
 TOPIC = "Physiotherapy"
 
-MCQ = r"""__MCQ__"""
+MCQ = r"""[
+{
+"n": 1,
+"stem": "Shoulder abduction and adduction movement occurs in which plane and about which axis?",
+"opts": [
+"In the sagittal plane and about lateral axis.",
+"In the coronal plane and about anteroposterior axis.",
+"In the scapular plane and about anteroposterior axis.",
+"In the transverse plane and about the vertical axis."
+]
+},
+{
+"n": 2,
+"stem": "The maximum amount of air expelled from the lungs after a maximum inhalation is the vital capacity and ranges from 3 to 5 liters. Which of the following explains the vital capacity?",
+"opts": [
+"Inspiratory reserve volume + Tidal volume + Expiratory reserve volume.",
+"Inspiratory reserve volume + Tidal volume.",
+"Expiratory reserve volume + Residual volume.",
+"Inspiratory reserve volume + Tidal volume + Expiratory reserve volume + Residual volume."
+]
+},
+{
+"n": 3,
+"stem": "The metabolic equivalent (MET) is the amount of energy it costs to complete a task, and is determined by the amount of oxygen it requires. What is the MET value of a person who is sitting comfortably in a chair?",
+"opts": [
+"1 MET",
+"2 METs",
+"3 METs",
+"4 METs"
+]
+},
+{
+"n": 4,
+"stem": "A child holds the head steady and unsupported, pushes down on legs when the feet are on hard surfaces, rolls over from tummy to back, holds the toy and shakes it, brings hands to mouth, and pushes to elbow when lying on stomach. These are the physical development milestones for a child at which age?",
+"opts": [
+"2 months",
+"4 months",
+"6 months",
+"8 months"
+]
+},
+{
+"n": 5,
+"stem": "The largest parts of the motor homunculus are the lips, tongues, and toes, which means number of alpha motor neurons innervating these organs are:",
+"opts": [
+"Less than other regions of the body.",
+"More than other regions of the body.",
+"Equal to other regions of the body.",
+"Motor homunculus and motor units do not have any relationship."
+]
+},
+{
+"n": 6,
+"stem": "Which of the following is NOT an example of a synarthrodial joint in the body?",
+"opts": [
+"Coronal suture",
+"The fibrous joint between shaft of tibia and fibula",
+"Symphysis pubis",
+"Metacarpophalangeal joint"
+]
+},
+{
+"n": 7,
+"stem": "A patient is on Verapamil medication. As a calcium antagonist, which of the following is the action of Verapamil?",
+"opts": [
+"Causes decreased contractility of heart and vasodilation of coronary arteries.",
+"Causes decreased contractility of heart and vasoconstriction of coronary arteries.",
+"Causes increased contractility of heart and vasodilation of coronary arteries.",
+"Causes increased contractility of heart and vasoconstriction of coronary arteries."
+]
+},
+{
+"n": 8,
+"stem": "You are assessing a comatosed patient who is breathing independently in the intensive care unit. During the assessment of the range of motion of the right upper extremity, you notice that the patient is breathing unusually. The pattern shows an increase in breathing rate and depth followed by brief pauses in breathing. You should notify the appropriate personnel that the patient is exhibiting which of the following pattern?",
+"opts": [
+"Biot’s respiration",
+"Cheyne-Stokes respiration",
+"Kussmaul respiration",
+"Paroxysmal nocturnal dyspnea"
+]
+},
+{
+"n": 9,
+"stem": "On assessment of a patient who has had a stroke, you notice that the patient demonstrates contralateral weakness, contralateral sensory loss of the toes, foot and leg, and inability to make decisions. Urinary incontinence is also noted. The artery that was most likely affected is",
+"opts": [
+"Internal carotid artery",
+"Vertebral artery",
+"Anterior cerebral artery",
+"Middle cerebral artery"
+]
+},
+{
+"n": 10,
+"stem": "A patient who complains of fatigue, difficulty swallowing and weakness is diagnosed with myasthenia gravis. The physiotherapist, who is teaching the patient with various conservation methods, understands that this condition is most likely caused by which of the following?",
+"opts": [
+"Insufficient secretion of acetylcholine.",
+"Insufficient dopamine levels.",
+"Demyelination of the neurons.",
+"Inflammation of the arachnoid and pia mater."
+]
+},
+{
+"n": 11,
+"stem": "The following are the physiological responses to cold therapy during the first 15 to 20 minutes of cold exposure, EXCEPT",
+"opts": [
+"Decreased tissue stiffness",
+"Decreased circulation",
+"Decreased arthrogenic muscle inhibition",
+"Decreased muscle spasm"
+]
+},
+{
+"n": 12,
+"stem": "When utilizing heat modalities, the physiotherapist considers the different conductivity properties of each tissue type. Which of the following tissues has the highest thermal conductivity?",
+"opts": [
+"Muscle",
+"Skin",
+"Adipose tissue",
+"Cortical bone"
+]
+},
+{
+"n": 13,
+"stem": "You are assessing the skin of an elderly patient. Understanding the normal age-related changes of the integumentary system, an elderly patient is at risk of the following conditions, EXCEPT",
+"opts": [
+"Extravasation of blood into the skin and mucous membranes after a minor injury.",
+"Heat exhaustion.",
+"Skin infections.",
+"Increased rate of wound healing."
+]
+},
+{
+"n": 14,
+"stem": "The deep veins of the legs and the pelvis are the most hospitable sites for venous thrombosis, a condition where a clot forms on the wall of a vein. Which of the following veins is LEAST likely involved in deep vein thrombosis?",
+"opts": [
+"Peroneal vein",
+"Popliteal vein",
+"Posterior tibial vein",
+"Great saphenous vein"
+]
+},
+{
+"n": 15,
+"stem": "A woman at 12 weeks’ gestation is informed what to expect during labor and delivery. The patient is diagnosed with spinal cord injury affecting T1. The patient is informed that the following is more likely to occur during birth, EXCEPT",
+"opts": [
+"A painful birth",
+"Ineffective uterine contraction",
+"Autonomic hyperreflexia",
+"Abnormal progression of labor"
+]
+},
+{
+"n": 16,
+"stem": "The healing process is subtly or significantly influenced by external factors, which include various treatment modalities. The application of electrical stimulation has the following effects during rehabilitation, EXCEPT",
+"opts": [
+"Reduced tissue viscosity",
+"Enhanced protein synthesis",
+"Relaxed muscle spasm",
+"Re-established lymphatic flow"
+]
+},
+{
+"n": 17,
+"stem": "Which of the following drugs is prescribed as a first line therapy for trigeminal neuralgia?",
+"opts": [
+"Gabapentin",
+"Carbamazepine",
+"Phenytoin",
+"Baclofen"
+]
+},
+{
+"n": 18,
+"stem": "Which of the following is the correct way of performing the McMurray test?",
+"opts": [
+"Patient position: seated with the knee flexed at 90-degrees; Action: the therapist internally and externally rotates the tibia.",
+"Patient position: prone with the knee flexed at 90-degrees; Action: the therapist applies an axial loads as the lower leg is internally and externally rotated.",
+"Patient position: supine; Action: the therapist extends the knee with the tibia internally rotated and applies varus stress, and then extends the knee with tibia externally rotated and applies valgus stress.",
+"Patient position: supine; Action: the therapist flexes the knee and medially rotates the tibia as the patella is pressed medially with the heel of the other hand, using the fingers to palpate for the medial femoral condyle."
+]
+},
+{
+"n": 19,
+"stem": "On gait assessment and balance evaluation, the patient demonstrates difficulty in advancing the trunk forward in terminal stance. The pelvis flexes forward to maintain vertical orientation of the trunk. Increased lumbar spine extension is observed. Based on these findings and on the gait pattern of the patient, which of the following conditions is most likely?",
+"opts": [
+"Hip extensor weakness",
+"Hip abductor weakness",
+"Hip pain",
+"Hip flexion contracture"
+]
+},
+{
+"n": 20,
+"stem": "A patient with cervical pain that radiates to the deltoid area and anterior aspect of the entire arm to the ase of the thumb is being evaluated by the physiotherapist. Physical examination reveals a positive result for a foraminal compression test or spurling test. Cervical radiculopathy is suspected. Which of the following is the diagnostic method of choice for the evaluation of cervical radiculopathy?",
+"opts": [
+"Magnetic resonance imaging",
+"Plain radiography",
+"CT scan",
+"Myelography with CT scanning"
+]
+},
+{
+"n": 21,
+"stem": "A total rehabilitation program consists of two basic elements: therapeutic modalities and therapeutic exercise. For a therapeutic exercise to be effective, specific parameters must be followed sequentially. I. Flexibility and range of motion. II. Strength and muscle endurance. III. Proprioception, coordination, and agility. The parameters in their proper sequence are:",
+"opts": [
+"I, II, III",
+"I, III, II",
+"II, I, III",
+"III, I, II"
+]
+},
+{
+"n": 22,
+"stem": "Direct-thrust, a direct manipulation technique, requires well-localized and specifically-directed forces. This technique is contraindicated to the following patients, EXCEPT",
+"opts": [
+"A patient with spinal deformity.",
+"A patient with osteomalacia.",
+"A patient on systemic anticoagulation treatment.",
+"A patient with atlanto-occipital dysfunction."
+]
+},
+{
+"n": 23,
+"stem": "The child’s left leg is shorter than the right in supine position with the hips and news flexed. Assessment findings indicate that the child has developmental dysplasia of the hip. Before the surgery, traction is advised to the patient. Which of the following is the most appropriate traction for the patient?",
+"opts": [
+"Buck’s extension traction",
+"Bryant’s traction",
+"Russel traction",
+"90-90 traction"
+]
+},
+{
+"n": 24,
+"stem": "When suctioning the patient, the following actions by the physiotherapist ensures safety and maximal benefit of the therapy, EXCEPT",
+"opts": [
+"Use of sterile technique.",
+"Suctioning intermittently for 10 seconds.",
+"Lubricating the catheter with sterile water before suctioning.",
+"Application of suction when inserting the catheter."
+]
+},
+{
+"n": 25,
+"stem": "Chest physiotherapy intervention uses percussion and vibration over the thorax to loosen the respiratory secretions in the affected segments of the lung. Which of the following is the best time to perform chest physiotherapy manipulations?",
+"opts": [
+"Before sleeping.",
+"2 to 3 hours before meals.",
+"2 to 3 hours after meals.",
+"After a morning exercise"
+]
+},
+{
+"n": 26,
+"stem": "Non-steroidal anti-inflammatory drugs are the most frequently used anti-inflammatory drugs for the treatment of musculoskeletal injuries. Which of the following NSAIDs is the most recommended drug for a patient who has a history of peptic ulcer disease?",
+"opts": [
+"Ibuprofen",
+"Celecoxib",
+"Aspirin",
+"Indomethacin"
+]
+},
+{
+"n": 27,
+"stem": "Manipulative care is included in the comprehensive program for a female patient with a musculoskeletal problem involving the neck. Before the start of the therapy, the patient should be informed that which of the following is most likely to occur as a side effect of manipulation?",
+"opts": [
+"Increased or early menses",
+"Weakness",
+"Increased sweating",
+"Increased neck discomfort"
+]
+},
+{
+"n": 28,
+"stem": "You are looking at the complete blood count report of a patient who had come to you with complaints of severe right knee pain that is swollen and limited in range of motion. You observe that total white blood cells had raised over 13000/microlitre, Neutrophils count had raised over 70%, and the inflammatory markers the CRP level is raised more than normal and ESR is extremely high. From the blood report, which of the following will you suspect the most?",
+"opts": [
+"Acute stage septic arthritis of the right knee or the peri-articular infection.",
+"Acute primary osteoarthritis of the right knee.",
+"Secondary osteoarthritis.",
+"Referred pain of the psoas abscess."
+]
+},
+{
+"n": 29,
+"stem": "A patient complains of low back pain that radiates down to the leg. The patient reports that the pain is usually aggravated by bending or sitting and alleviated by standing. Which of the following tests is the most specific for disk herniation?",
+"opts": [
+"Straight-leg raise test",
+"Contralateral-leg raise test",
+"Slump test",
+"Nachlas test"
+]
+},
+{
+"n": 30,
+"stem": "A patient has limited knee extension owing to tight semimembranosus tendon of the hamstrings. You want to increase the extensibility of this tendon before applying stretching manipulation. Which of the following electrotherapy agents is most effective in heating this tendon?",
+"opts": [
+"Ultrasonotherapy",
+"Shortwave diathermy",
+"Microwave diathermy",
+"Contrast bath"
+]
+}
+]"""
 
 KEY = {
     1: ("b", "Abduction and adduction take place in the coronal (frontal) plane about an anteroposterior (sagittal) axis."),

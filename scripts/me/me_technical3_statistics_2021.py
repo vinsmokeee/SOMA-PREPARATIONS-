@@ -41,7 +41,308 @@ MIN_WORDS = 0
 SOURCE = {"title": "BCSE 2021 Main Examination, Technical Paper III, Statistics", "year": 2021, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
 TOPIC = "Statistics"
 
-MCQ = r"""__MCQ__"""
+MCQ = r"""[
+{
+"n": 1,
+"stem": "All of the following can bring bias to the statistics, EXCEPT",
+"opts": [
+"Selecting the wrong sample from the population.",
+"Designing improper data collection instrument.",
+"Collecting data at odd time.",
+"Uses the non-random process to select the sample from the population."
+]
+},
+{
+"n": 2,
+"stem": "What measures the strength and direction of the linear relationship between two quantitative variables?",
+"opts": [
+"Mean",
+"Median",
+"Mode",
+"Correlation"
+]
+},
+{
+"n": 3,
+"stem": "Big data concept has recently evolved in Statistical data science. Which of the following statements is NOT TRUE about the Big data?",
+"opts": [
+"Big data refers to sets of data that are far too massive to handle with traditional hardware.",
+"Big data is so big in size that statisticians or analysts can’t even process, analyse and cannot apply any forecasting techniques.",
+"Big data is gathered on a massive scale by search engines such as Google and social media sites like Facebook and Twitter.",
+"The three characteristics of big data that distinguish from other types of data re volume, velocity and variety."
+]
+},
+{
+"n": 4,
+"stem": "All of the following are factors associated with the margin of error in statistics, EXCEPT",
+"opts": [
+"The standard deviation of the population",
+"The population size, N",
+"The sample size, n",
+"The level of confidence"
+]
+},
+{
+"n": 5,
+"stem": "Before we apply statistical techniques to a dataset, it’s important to examine the data to understand its basic properties. We use a series of techniques that are collectively called as Exploratory Data Analysis (EDA). Which of the following is NOT the graphical EDA techniques?",
+"opts": [
+"Box plots",
+"Histograms",
+"Scatter plots",
+"Hypothesis testing"
+]
+},
+{
+"n": 6,
+"stem": "Which of the following is NOT the summary of statistical measures?",
+"opts": [
+"Measures of central tendency",
+"Measures of dispersion",
+"Measures of association",
+"Measures of hypothesis testing"
+]
+},
+{
+"n": 7,
+"stem": "A set of observations of a single variable collected over time and its analysis is called",
+"opts": [
+"Time series analysis",
+"Forecasting techniques",
+"Regression analysis",
+"Data analysis Use the following scatter plot to answer Question 8. It shows the number of poultry (‘000) and egg production (‘000) by 20 dzongkhags in Bhutan from 2018 to 2020."
+]
+},
+{
+"n": 8,
+"stem": "How do you interpret the relationship between the number of poultry (‘000) and egg production (‘000) in the country?",
+"opts": [
+"There is a positive and strong relationship between the number of poultry and egg production.",
+"There is a negative and weak relationship between the number of poultry and egg production.",
+"There is a positive but not so strong relationship between the number of poultry and egg production.",
+"There is no relationship between the number of poultry and egg production."
+]
+},
+{
+"n": 9,
+"stem": "Which of the following is a negatively skewed distribution?",
+"opts": [
+"Mean=5, median=6, mode=7",
+"Mean=6, median=5, mode=7",
+"Mean=5, median=5, mode=7",
+"Mean=5, median=5, mode=5"
+]
+},
+{
+"n": 10,
+"stem": "Which of the following statistical measures is the robust statistics?",
+"opts": [
+"Mean",
+"Median",
+"Mode",
+"Standard deviation"
+]
+},
+{
+"n": 11,
+"stem": "Which of the following is NOT TRUE about the basic properties of all probability measures?",
+"opts": [
+"All probabilities are not between 0 and 1",
+"The probability of the entire event space is 1",
+"The probability of nothing happening is 0",
+"If two events do not overlap, then the probability of the one or the other happening is the sum of their individual probabilities. Use the following table to answer Questions 12 and 13. It shows the observed and expected returns of a company. Returns -15% to -5% -5% to +5% +5% to +15% +15% to +25% Observed frequency 22 29 37 12 Expected frequency 13.59 34.13 34.13 13.59"
+]
+},
+{
+"n": 12,
+"stem": "What is the test statistics if the returns of the company above follows distribution?",
+"opts": [
+"6.10",
+"6.20",
+"6.40",
+"6.60"
+]
+},
+{
+"n": 13,
+"stem": "What is the degree of freedom ( ) for the goodness of fit test taken from the distribution above?",
+"opts": [
+"2",
+"3",
+"4",
+"5"
+]
+},
+{
+"n": 14,
+"stem": "Which of the following show how the geometric mean, harmonic mean and arithmetic mean are related?",
+"opts": [
+"b)",
+"",
+"d)",
+""
+]
+},
+{
+"n": 15,
+"stem": "What is the order of mean, median and mode in a negatively skewed distribution?",
+"opts": [
+"b)",
+"",
+"d) Use the bar graph of three datasets given below to answer Question 16.",
+""
+]
+},
+{
+"n": 16,
+"stem": "Based on the information provided in the bar graph, which of the following is TRUE?",
+"opts": [
+"Dataset 3 is more variable compared to Dataset 1 and Dataset 2.",
+"Dataset 1 has more variation compared to Dataset 2 and Dataset 3.",
+"Dataset 2 has more variation compared to Dataset 1 and Dataset 3.",
+"Dataset 1, Dataset 2 and Dataset 3 have equal variation."
+]
+},
+{
+"n": 17,
+"stem": "The Co-efficient of Variation (CV) for product x is 9.3% while for the product y is 8.9%. What can you say about the sale of product x and product y?",
+"opts": [
+"Product x is higher",
+"Product y is higher",
+"Product x is lower",
+"Both the product x and y are lower"
+]
+},
+{
+"n": 18,
+"stem": "Regardless of difference in the distribution of sample and population, the mean of sampling distribution must be equal to",
+"opts": [
+"Degrees of freedom",
+"Population mean",
+"Standard error",
+"Statistics error"
+]
+},
+{
+"n": 19,
+"stem": "All of the following are non-random sampling, EXCEPT",
+"opts": [
+"Quota sampling",
+"Judgement sampling",
+"Convenience sampling",
+"Stratified sampling"
+]
+},
+{
+"n": 20,
+"stem": "Population A has a standard deviation of 3 and a sample size of 8 while population B has a standard deviation of 5 and a sample size of 7. What is the standard deviation of sampling distribution?",
+"opts": [
+"4.044",
+"3.044",
+"2.044",
+"1.044"
+]
+},
+{
+"n": 21,
+"stem": "What is the confidence interval if the point estimate is 8 and the margin of error is 5?",
+"opts": [
+"3 to 13",
+"4 to 14",
+"5 to 15",
+"6 to 16"
+]
+},
+{
+"n": 22,
+"stem": "What is the formula for calculating confidence interval in confidence interval estimation?",
+"opts": [
+"b)",
+"",
+"d)",
+""
+]
+},
+{
+"n": 23,
+"stem": "In stem and leaf display diagram used in exploratory analysis, what is the stem considered as?",
+"opts": [
+"Central digits",
+"Trailing digits",
+"Leading digits",
+"Dispersed digits"
+]
+},
+{
+"n": 24,
+"stem": "What is the name for cumulative frequency curve?",
+"opts": [
+"Ogive",
+"A-give",
+"B-give",
+"C-give"
+]
+},
+{
+"n": 25,
+"stem": "In probability theories, the events which can never occur together is classified as",
+"opts": [
+"Collectively exclusive event",
+"Collectively exhaustive event",
+"Mutually exhaustive event",
+"Mutually exclusive event"
+]
+},
+{
+"n": 26,
+"stem": "A person buys a lottery. His chance of winning a Toyota car is 60% while his chances of winning Hyundai car is 70% and the chance of winning both is 40%. What is his chances of winning Toyota or Hyundai?",
+"opts": [
+"0.50",
+"0.60",
+"0.80",
+"0.90"
+]
+},
+{
+"n": 27,
+"stem": "What is the branch of statistics called in which the data is collected according to ordinal scale or nominal scale?",
+"opts": [
+"Distribution statistics",
+"Sampling statistics",
+"Parametric statistics",
+"Non-parametric statistics"
+]
+},
+{
+"n": 28,
+"stem": "What is the sum of all values if the number of observations is 30 and the value of arithmetic mean is 15?",
+"opts": [
+"15",
+"45",
+"200",
+"450"
+]
+},
+{
+"n": 29,
+"stem": "What is the value of geometric mean if the arithmetic mean is 20 and the harmonic mean is 30?",
+"opts": [
+"14.94",
+"24.94",
+"34.94",
+"44.94"
+]
+},
+{
+"n": 30,
+"stem": "For Binomial distribution, what is the formula for calculating mean?",
+"opts": [
+"b)",
+"",
+"d)",
+""
+]
+}
+]"""
 
 KEY = {
     2: ("d", "The correlation coefficient measures the strength and direction of a linear relationship between two quantitative variables."),
