@@ -129,6 +129,15 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **PE batch 9 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, 100 = 25 × 4:** English passage
+  `soma-b9-english` (honeybee waggle dance, von Frisch Nobel 1973) ×5 + grammar, vocabulary, synonyms, antonyms 5 each.
+  Aptitude 25 incl. shaded-quarter figure series (`b9-quarters`). DI 25: cranes bar chart, two-shop sales line graph,
+  exam-results pie, vegetable-price table, mean/mode, average speed, choosing graphs, matchstick figure series
+  (`b9-sticks`). Dzongkha 25 all in Dzongkha: STORY passage `soma-b9-dzongkha` (མཐུན་པ་སྤུན་བཞི, the Four Harmonious
+  Friends) ×5, synonyms 5, antonyms 5 (2 in sentences), word usage 5, grammar and spelling 5 - **needs a Dzongkha
+  speaker's check**. 55 twins, all parents resolve. Founder (30 Nov): will publish batches 6-9 all together later.
+  Next: batch 10 (Dzongkha passage: a speech).
+
 - **PE batch 8 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, 100 = 25 × 4:** English passage
   `soma-b8-english` (tragedy of the commons, Hardin 1968 / Ostrom Nobel 2009) ×5 + grammar, vocabulary, synonyms,
   antonyms 5 each. Aptitude 25 incl. shapes figure series (`b8-shapes`). DI 25: rice/maize bar chart, internet-users
