@@ -14,7 +14,7 @@ export default async function MePaperPage({ params }: { params: Promise<{ paperI
   const state = await loadExamState(user.id);
   if (!state.premium.ME) redirect("/dashboard/me#join-me");
   if (!state.entry.confirmed && !can(user, "users.manage")) redirect("/dashboard/me"); // confirm the subject first
-  const paper = (await loadMeProgress()).find((p) => p.id === paperId);
+  const paper = (await loadMeProgress(paperId)).find((p) => p.id === paperId);
   if (!paper) notFound();
   return <PaperHome p={paper} />;
 }

@@ -5,11 +5,13 @@ without the previous chat. Keep it up to date at the end of every working sessio
 
 ## Start here next session (updated 29 Nov 2026, renamed to Merit Guide)
 
-- **Performance audit (1 Dec 2026, founder asked; NO changes made yet):** see `docs/PERFORMANCE_AUDIT.md`. Cause:
-  per-question database checks (`entry_fits` re-reads the profile for each of 16,908 questions = 2.1 s), the staff
-  security rule calling `has_permission()` per row (+300 ms per admin list), and `practice_options` (0.9 s) computed
-  for both stages on every ME/PE home. Plan items 1-8 await the founder's OK. Scripts: `scripts/me/session-tools/perf/`.
-  The environment now allows soma-preparations.vercel.app and the Supabase project host (for measuring).
+- **Performance fixes LIVE (1 Dec 2026; founder: "Do what's best ... 5000 students"):** see `docs/PERFORMANCE_AUDIT.md`
+  sections 7-8. Migrations 20261231002300-002700 applied live (entry_fits memo + reset trigger, 105 RLS rules evaluated
+  once per query, practice_options single pass, admin review index, my_me_progress(_paper)). Verified on live data for
+  every account before applying: 0 differing results; all accounts' slow calls 41.7 s -> 2.3 s. Code: pages ask for their
+  own stage/paper only; header loads the Supabase browser library lazily. NEXT for 5,000 simultaneous students:
+  founder to decide on a Supabase compute upgrade; then cache per-student summaries; then a load test with test
+  accounts. Measuring scripts: `scripts/me/session-tools/perf/`. Environment allows the live site + Supabase host.
 
 - **Progress follows the current subject (founder, 1 Dec 2026, migration 20261231002200, applied live):** the founder's
   staff account showed Paper III mocks (1%) and "5 answers marked, 6%" on a subject whose papers are not ready yet, because

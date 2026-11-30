@@ -2,13 +2,19 @@ import "server-only";
 import type { PracticeOptions, Performance } from "@/lib/analytics";
 import { createClient } from "@/lib/supabase/server";
 
-/** Loads the signed-in student's analytics and practice options for both stages. */
-export async function loadLearningData() {
+type Stage = "PE" | "ME";
+
+/**
+ * Loads the signed-in student's analytics and the practice options of the given stages (default both).
+ * Pages pass only the stage they show: each stage's options cost a database pass over the question bank.
+ */
+export async function loadLearningData(stages: readonly Stage[] = ["PE", "ME"]) {
   const db = await createClient();
+  const want = (s: Stage) => stages.includes(s);
   const [perf, pe, me] = await Promise.all([
     db.rpc("my_performance", { _stage: null }),
-    db.rpc("practice_options", { _stage: "PE" }),
-    db.rpc("practice_options", { _stage: "ME" }),
+    want("PE") ? db.rpc("practice_options", { _stage: "PE" }) : Promise.resolve({ data: null }),
+    want("ME") ? db.rpc("practice_options", { _stage: "ME" }) : Promise.resolve({ data: null }),
   ]);
   return {
     performance: (perf.data ?? null) as Performance | null,

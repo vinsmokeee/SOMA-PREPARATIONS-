@@ -128,3 +128,59 @@ same scripts), then 6–8.
   so signed-in timings come from the database measurements above, not from browser runs.
 - Network speed from Bhutan (all browser tests ran from a US machine).
 - Vercel's own function logs/durations (no Vercel access from this workspace).
+
+## 7. Done (1 Dec 2026, founder: "Do what's best") - results measured on the live database
+
+Five database changes went live (migrations `20261231002300` to `20261231002700`). Before going live, the old and
+new versions were compared on the live data for **every account** inside a rolled-back transaction: **0 differing
+results**. The slow calls for all 13 accounts together took **41.7 s → 2.3 s**; the slowest account went
+**9.2 s → 0.34 s**.
+
+| Operation (live, after) | Before | After |
+|---|---|---|
+| Subject check over all 16,908 questions | 2,087 ms | 137–152 ms |
+| ME practice menu (`practice_options('ME')`) | 926 ms | 76 ms |
+| PE practice menu | 257 ms | 47 ms |
+| ME progress, all three papers | 430 ms | 125 ms |
+| **Opening one ME paper** (progress for that paper only) | 430–810 ms | **52 ms** |
+| Training plan (`my_training`) | 297 ms | 97 ms |
+| Admin: draft count as staff | 315 ms | 11 ms |
+| Admin: waiting batches list | 323 ms | 16 ms |
+| Start a PE mock (`create_mock_test`) | 138 ms average | 94 ms |
+
+What changed (same rules, same results, nothing deleted, no tables restructured):
+
+1. `entry_fits`: the student's entry and each paper's verdict are looked up once per request instead of once per
+   question. A trigger clears the remembered entry whenever a profile's entry changes in the same transaction.
+2. 105 security rules: `has_permission()`, `is_staff()`, `is_super_admin()`, `has_any_package()` and `auth.uid()`
+   are now worked out once per query (`(select …)`). The rule logic is unchanged.
+3. `practice_options`: the question pool is built once per call, not once per subject/topic.
+4. One added index for the admin review queue (`questions_review_batch_idx`).
+5. `my_me_progress(_paper)`: a paper page asks for its own paper only. Called without an argument, it returns all
+   papers as before.
+6. Code: the ME/PE home and Analytics pages request only the stage they show. The header loads the Supabase browser
+   library (261 KB) after the page is shown, not before.
+
+Not changed: the figure images were already optimally compressed (a lossless re-save gave 0% saving). Serving
+smaller copies would need Vercel image optimisation, which has a monthly quota, so it is left for a later decision.
+
+## 8. 5,000 students at the same time
+
+The code fixes cut the database work per page roughly 5–18 times. Estimated database time per page now:
+
+| Page | Database time |
+|---|---|
+| ME home | ~0.35 s |
+| PE home | ~0.2 s |
+| Opening a paper | ~0.07 s |
+| Saving an answer | ~0.007 s |
+
+The database is the smallest Supabase size (shared_buffers 224 MB and max_connections 60 suggest the "Micro" compute:
+about 1 GB of memory and 2 shared CPU cores). **Estimate:** that is enough for a few hundred students clicking at the
+same time, not 5,000. For 5,000 simultaneous students:
+
+- **(a)** Upgrade the Supabase compute size before launch or exam season. This is a billing decision for the founder;
+  it is changed in the Supabase dashboard with no code change.
+- **(b)** Next code step: keep each student's heavy summaries (training plan, ME progress) ready and refresh them only
+  when the student answers, so page views do almost no database work.
+- **(c)** Run a load test with test accounts (not real students) before launch, to confirm the numbers.

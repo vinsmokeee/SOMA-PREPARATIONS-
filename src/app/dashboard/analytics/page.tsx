@@ -25,7 +25,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/dashbo
   const db = await createClient();
   const stage: "PE" | "ME" = sp.stage === "PE" || sp.stage === "ME" ? sp.stage : ((await loadExamState(user.id)).lastStage ?? "PE");
   const [{ performance: all, options, error }, written, { data: peAccess }, mePapers] = await Promise.all([
-    loadLearningData(), stage === "ME" ? loadWritten() : Promise.resolve(null), db.rpc("has_stage_access", { _stage: "PE" }),
+    loadLearningData([stage]), stage === "ME" ? loadWritten() : Promise.resolve(null), db.rpc("has_stage_access", { _stage: "PE" }),
     stage === "ME" ? loadMeProgress() : Promise.resolve([]),
   ]);
   if (error || !all) return <Alert tone="danger">Your performance could not be loaded. Please try again.</Alert>;
