@@ -1,0 +1,305 @@
+{
+"mcq": [
+{
+"n": 1,
+"stem": "The Safety Assessment of a food derived from a transgenic plant requires",
+"opts": [
+"description of the recombinant-DNA Plant.",
+"description of the host plant and its use as food.",
+"description of the donor organisms.",
+"All of the above."
+]
+},
+{
+"n": 2,
+"stem": "The organic compounds are classified into four groups namely",
+"opts": [
+"carbohydrates, proteins, lipids and nucleic acids.",
+"carbohydrates, vitamins, lipids and ascorbic acids.",
+"carbohydrates, proteins, biomolecules and enzymes.",
+"proteins, lipids, nucleic acids and vitamins."
+]
+},
+{
+"n": 3,
+"stem": "Ribose is",
+"opts": [
+"a monosaccharide containing 5 carbon atoms.",
+"soluble in water.",
+"both a) and b)",
+"None of the Above"
+]
+},
+{
+"n": 4,
+"stem": "All of the following statements are true, EXCEPT",
+"opts": [
+"Insulin has two polypeptide chains, namely A chain and B chain.",
+"The sequence of amino acids in a protein is closely related to the genetic code.",
+"Haemoglobin is an example of fibrous protein.",
+"Prolamines are insoluble in water and absolute alcohol."
+]
+},
+{
+"n": 5,
+"stem": "Under aerobic conditions, pyruvic acid is oxidatively decarboxylated to acetyl coenzyme-A and this reaction occurs in",
+"opts": [
+"Cytoplasm",
+"Outer mitochondrial membrane",
+"Inner mitochondrial membrane",
+"Mitochondrial matrix"
+]
+},
+{
+"n": 6,
+"stem": "The herbicide glyphosate controls the weeds by inhibiting an enzyme called",
+"opts": [
+"Insecticidal crystal protease",
+"5-enolpyruvylshikimate-3-phosphate synthase",
+"Cry1Ac",
+"Trypsin protease"
+]
+},
+{
+"n": 7,
+"stem": "The concept of substantial equivalence focusses on",
+"opts": [
+"premarket approval system for food derived from GM plants.",
+"post Market surveillance for food derived from GM plants.",
+"determination of safety of the food derived from GM plants rather than the process involved.",
+"All of the above."
+]
+},
+{
+"n": 8,
+"stem": "In Food Fermentation, conditions of treatment and storage produce an environment in which certain types of organism can flourish. The overwhelming majority of the fermented foods is produced by the activity of",
+"opts": [
+"lactic acid bacteria and fungi, principally yeasts but also to a lesser extent, molds.",
+"lactic acid bacteria, Bacillus and starter cultures.",
+"starter cultures, Bacillus and Streptococcus.",
+"lactobacillus, Lactococcus and Pediococcus."
+]
+},
+{
+"n": 9,
+"stem": "A segment of DNA which contains the code for synthesis for one complete polypeptide chain is termed as:",
+"opts": [
+"Introns",
+"Exons",
+"Genetic code",
+"Gene"
+]
+},
+{
+"n": 10,
+"stem": "The Law of Segregation states that",
+"opts": [
+"each individual possesses two factor (genes) for a particular character. At the time of formation of gametes, each member of the pair of genes separate from one another.",
+"members of different gene pairs assort independently of one another at the time of gametogenesis.",
+"when plants with two contrasting characters are crossed, the characters do not blend. The characters which are not expressed in the first generation may reappear without change in subsequent generation.",
+"a trait can express itself even in heterozygous state for a particular gene."
+]
+},
+{
+"n": 11,
+"stem": "The optimum growth temperature for Escherichia coli is:",
+"opts": [
+"27 °C",
+"47 °C",
+"37 °C",
+"25 °C"
+]
+},
+{
+"n": 12,
+"stem": "The deficiency of the enzyme ________________ leads to Albinism.",
+"opts": [
+"tyrosinase",
+"phenylalanine hydroxylase",
+"arginase",
+"ligase"
+]
+},
+{
+"n": 13,
+"stem": "Replication of DNA occurs in",
+"opts": [
+"G0 phase",
+"G1 phase",
+"G2 phase",
+"S phase"
+]
+},
+{
+"n": 14,
+"stem": "Recombination between the paternal and maternal chromosomal pair is an example of",
+"opts": [
+"Transposition",
+"Non-homologous recombination",
+"Homologous recombination",
+"Illegitimate recombination"
+]
+},
+{
+"n": 15,
+"stem": "The insertion or deletion of one or more base pairs from the DNA results in",
+"opts": [
+"Frameshift Mutation",
+"Silent Mutation",
+"Missense Mutation",
+"Nonsense Mutation"
+]
+},
+{
+"n": 16,
+"stem": "Different stages involved in transcription are",
+"opts": [
+"Denaturation, annealing and extension.",
+"Initiation, elongation and termination.",
+"Replication, translation and termination.",
+"Binding, splicing and ligation."
+]
+},
+{
+"n": 17,
+"stem": "The three codons that do not code for amino acids are",
+"opts": [
+"UAA, UAG and UGA",
+"CUU, CUC and CUA",
+"AUU, AUC and AUA",
+"GUU, GAA and GGA"
+]
+},
+{
+"n": 18,
+"stem": "The extrachromosomal, double stranded, circular, self-replicating DNA molecule is a",
+"opts": [
+"Vector",
+"Phage",
+"Mitochondria",
+"Plasmid"
+]
+},
+{
+"n": 19,
+"stem": "All the following statements are true EXCEPT",
+"opts": [
+"Nucleases are the enzymes that break the phosphodiester bonds of DNA.",
+"Codon AUG is a termination codon.",
+"Southern blot is a technique to detect a known fragment of DNA.",
+"Bacillus subtilis is used as a model organism and is a gram-positive bacterium."
+]
+},
+{
+"n": 20,
+"stem": "The covalent attachment of carbohydrate moiety to protein is termed as",
+"opts": [
+"Hydroxylation",
+"Phosphorylation",
+"Glycosylation",
+"Alpha carboxylation"
+]
+},
+{
+"n": 21,
+"stem": "Antibiotics can be sterilized by",
+"opts": [
+"Autoclave",
+"Dry Heat",
+"Filters",
+"All of the above."
+]
+},
+{
+"n": 22,
+"stem": "The stage when the cultured cells make close contact with one another by fully utilizing the available growth area is called",
+"opts": [
+"Confluence",
+"Saturation density",
+"Cell density",
+"Contact inhibition"
+]
+},
+{
+"n": 23,
+"stem": "Any DNA sequence can be cloned to a target cell by",
+"opts": [
+"Plating",
+"Physical contact",
+"Tissue culture",
+"Calcium-phosphate precipitation"
+]
+},
+{
+"n": 24,
+"stem": "The cell-mediated immunity is achieved through",
+"opts": [
+"transformation of B-lymphocytes to Plasma cells.",
+"activation of T lymphocytes.",
+"synthesis of antibodies.",
+"lymphatic system."
+]
+},
+{
+"n": 25,
+"stem": "Loss or gain of a part of the chromosome set is called",
+"opts": [
+"Aneuploidy",
+"Euploidy",
+"Haploidy",
+"Polyploidy"
+]
+},
+{
+"n": 26,
+"stem": "Which of the following is an example of a chemical mutagen that can cause oxidative deamination of DNA bases?",
+"opts": [
+"Nitrous acid",
+"Ethyl methane sulphonate",
+"Diethyl sulphate",
+"Sulfonic acid"
+]
+},
+{
+"n": 27,
+"stem": "Which of the following chemical is a DNA intercalator?",
+"opts": [
+"5-bromouracil",
+"UV",
+"Acridine orange",
+"Ethyl methane sulfonate"
+]
+},
+{
+"n": 28,
+"stem": "The function of β-mercaptoethanol in SDS-page is",
+"opts": [
+"to give negative charges to the nucleic acids.",
+"for the oxidation of disulfide bonds in the proteins.",
+"for the reduction of disulfide bonds in the proteins.",
+"for breaking hydrogen bonds in the proteins."
+]
+},
+{
+"n": 29,
+"stem": "Variable number of tandem repeats (VNTR) in DNA molecule are highly useful in",
+"opts": [
+"Fingerprinting",
+"DNA Microarrays",
+"PCR",
+"Replication"
+]
+},
+{
+"n": 30,
+"stem": "The gene that is introduced in Round Up Ready Soy is",
+"opts": [
+"Cp4epsps",
+"Cry1Ab",
+"Goxv247",
+"Pat"
+]
+}
+],
+"rest": "\n\n\n                           PART II – Short Answer Questions [20 marks]\n\nThis part has 4 Short Answer Questions. Answer ALL the questions. Each question carries 5\nmarks.\n\n 1. Describe the molecular structure of DNA. (5 marks)\n\n 2. There are four different special sites in the molecule of tRNA. Name and describe the functions of\n    each one of them. (5 marks)\n\n 3. Describe the mechanism on how an antigen elicits immune response? (5 marks)\n\n 4. What kind of replication does Polymerase Chain Reaction use? Name the basic PCR reagents and\n    explain the steps in PCR. (1+2+2 marks)\n\n\n\n                                 SECTION B: Case Study [50 marks]\n\nChoose either Case I OR Case II from this section. Each case study carries 50 marks. Mark for\neach sub-question is indicated in the brackets.\n\nCASE I\nBiotechnology has received enormous importance and significance during last two decades, which is\njust unprecedented. Unlike traditional approaches to overcome agriculture, health, and environmental\nissues, the genetic engineering utilizes modern tools and approaches, such as molecular cloning and\ntransformation, which are less time consuming and yield more reliable products.\nIn this context, answer the following questions:\n 1. What is recombinant DNA technology and describe the important tools used in this technology.\n                                                                                        (6 marks)\n 2. Describe the semi conservative and conservative methods of DNA replication. (4 marks)\n\n 3. Explain the mechanism of control of gene expression in lower organisms. (5 marks)\n\n 4. Explain the difference between the embryonic stem cell-mediated gene transfer and pronuclear\n    microinjection. (5 marks)\n\n 5. Define and briefly explain the following terms/processes: (5x3=15 marks)\n    a) Shuttle Vector\n    b) Transduction\n    c) Pyrosequencing\n    d) Attenuated recombinant vaccine\n    e) Photobioreactor\n\n 6. What is Wobble Hypothesis? (5 marks)\n\n 7. Describe the principle of Agrobacterium-mediated gene transfer. (10 marks)\n\n\nCASE II\n\n 1. What are positive regulators (activators) and negative regulators (repressors)? Describe them.\n                                                                                             (5 marks)\n 2. Describe the structural differences between a Plant Cell Wall and Bacterial Cell wall. (10 marks)\n\n 3. With reference to the structural chromosomal aberrations, explain the following: (5x3=15 marks)\n    a) Ring Chromosome\n    b) Isochromosome\n    c) Translocation\n    d) Non-disjunction\n    e) Inversion\n\n 4. What is difference between the homofermentative and heterofermentative pathways of glucose\n    fermentation? (5 marks)\n\n 5. Explain the processes of Western Blotting and Southern Blotting. (10 marks)\n\n 6. Explain Gregor Mendel’s monohybrid cross in Pea and what are his findings? (5 marks)\n\n\n\n\n                                          TASHI DELEK\n\n\n\n\n\f"
+}
