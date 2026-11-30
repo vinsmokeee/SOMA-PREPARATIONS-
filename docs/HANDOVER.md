@@ -129,6 +129,17 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **PE batch 12 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, with real data:** 100 = 25 × 4.
+  REAL DI (10 questions, source on chart/table + in explanation): `b12-hydro` installed capacity Tala 1,020 /
+  Mangdechhu 720 / Chhukha 336 (4 × 84) / Dagachhu 126 / Kurichhu 60 MW (DGPC Corporate Profile 2024; Wikipedia;
+  Embassy of India) - Basochhu left out (64 vs 40 MW in different sources); census table 2005 634,982 (M 333,595,
+  F 301,387) and 2017 735,553, Thimphu 92,928 → 138,736 (NSB PHCB 2005/2017; Kuensel; BBS). Not used: 2017
+  male/female split (sources disagree). Illustrative: rice-price line graph, 24-hour-day pie, number-pyramid figure.
+  English passage `soma-b12-english` (the takin). Aptitude incl. divided-circle figure series. Dzongkha: DESCRIPTION
+  passage `soma-b12-dzongkha` (Punakha Dzong: Zhabdrung, 1637, Pho Chhu/Mo Chhu, second-oldest dzong, Je Khenpo's
+  winter seat) + synonyms, antonyms, word usage, grammar and spelling - **needs a Dzongkha speaker's check**.
+  PE drafts now waiting: batches 6-12 (720 questions). Next: batch 13.
+
 - **PE batch 11 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, with real data:** 100 = 25 × 4.
   REAL DI (9 questions, source on chart + in explanation): `b11-markets` arrivals by market 2024 India 94,280 / other
   50,785 → 2025 India 130,299 / other 79,077 (Tashel Melong 2025 shares 62%/38%, numbers via Daily Bhutan; 2024 via The
