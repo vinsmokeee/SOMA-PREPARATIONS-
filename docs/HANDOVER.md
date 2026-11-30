@@ -114,8 +114,10 @@ without the previous chat. Keep it up to date at the end of every working sessio
 - **PE batch 6 LOADED AS DRAFTS (30 Nov; awaiting review):** 120 = 30 English (passage `soma-b6-english` ×5, planning
   fallacy), 30 Aptitude, 30 DI (charts `charts_batch6.py` → `public/papers/soma/b6-*.png`: hydropower, rainfall, budget
   pie, saplings, cooperative; plus an exam-results table), 30 Dzongkha (passage `soma-b6-dzongkha` is a NOTICE - first of
-  the different text types; 8 honorifics, 8 opposites, 9 vocabulary - **needs a Dzongkha speaker's check**; no DDC page
-  numbers cited this time). 55 twins; parents checked live (all resolve). Batch `pe-batch-6`. Founder: MERGE first
+  the different text types; 8 honorifics, 8 opposites, 9 particles ཚིག་ཕྲད - **needs a Dzongkha speaker's check**; no DDC page
+  numbers cited this time). Founder (30 Nov): "questions must be like RCSC PE" - the 9 easy English-answer
+  word-meaning items were swapped live for 9 genitive/ergative particle items (`scripts/me/session-tools/archive/pe_batch6_vocab_to_particles_swap.sql`).
+  From batch 7: no English-answer Dzongkha vocabulary; more Dzongkha grammar; add a few picture-pattern puzzles (real paper has them). 55 twins; parents checked live (all resolve). Batch `pe-batch-6`. Founder: MERGE first
   (charts), then publish with the batch card on /admin/ai/review. Target 375 per PE subject (15 mocks × 25); after
   batch 6 ≈ Aptitude 196, English 191, DI 175, Dzongkha 156. Next: batch 7 (Dzongkha passage = a letter).
 

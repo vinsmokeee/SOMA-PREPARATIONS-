@@ -16,7 +16,7 @@ insert into public.topics (subject_id, slug, name) select id, 'honorific-words',
 
 insert into public.topics (subject_id, slug, name) select id, 'opposites', 'Opposites (འགལ་མིང)' from public.subjects where slug = 'dzongkha-communication' on conflict (subject_id, slug) do nothing;
 
-insert into public.topics (subject_id, slug, name) select id, 'vocabulary', 'Vocabulary' from public.subjects where slug = 'dzongkha-communication' on conflict (subject_id, slug) do nothing;
+insert into public.topics (subject_id, slug, name) select id, 'particles', 'Particles (ཚིག་ཕྲད)' from public.subjects where slug = 'dzongkha-communication' on conflict (subject_id, slug) do nothing;
 
 insert into public.topics (subject_id, slug, name) select id, 'antonyms', 'Antonyms' from public.subjects where slug = 'english-communication' on conflict (subject_id, slug) do nothing;
 
@@ -1789,136 +1789,154 @@ select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'ཡང་བ'
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'What does the Dzongkha word “སློབ་གྲྭ” mean?
+  values ('PE', 'mcq', 'སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
 
-(“སློབ་གྲྭ” ཟེར་བའི་ཚིག་འདི་གི་ དོན་ ག་ཅི་སྨོ?)', '“སློབ་གྲྭ” means school.', (select id from public.subjects where slug = 'dzongkha-communication'),
-    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'vocabulary'),
-    'foundation', 1, 90, 'ai_generated', 'awaiting_review', null, null,
+སྨན་ཁང་______་སྨན་པ།
+
+(Choose the correct genitive particle: “the doctor of the hospital”.)', 'The genitive particle is written གི after ག and ང. “སྨན་ཁང” ends in ང, so: སྨན་ཁང་གི་སྨན་པ། (rule from The Grammar of Dzongkha, Tshering & van Driem 2019, ch. 4).', (select id from public.subjects where slug = 'dzongkha-communication'),
+    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'particles'),
+    'standard', 1, 90, 'ai_generated', 'awaiting_review', null, null,
     '{"verdict": "pass", "issues": [], "checker_notes": "Written by Claude; every answer worked out twice and the calculations re-checked by a script. This is not the in-app independent checker: please review before publishing.", "batch": "pe-batch-6"}'::jsonb, null,
     null, null)
   returning id
 )
 insert into public.question_options (question_id, label, body, is_correct, position)
-select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'Temple', false, 1), ('B', 'School', true, 2), ('C', 'Hospital', false, 3), ('D', 'Market', false, 4)) as v(label, body, ok, pos);
+select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'གི', true, 1), ('B', 'འི', false, 2), ('C', 'གྱི', false, 3), ('D', 'ཀྱི', false, 4)) as v(label, body, ok, pos);
 
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'What does the Dzongkha word “ཞིང་ཁ” mean?
+  values ('PE', 'mcq', 'སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
 
-(“ཞིང་ཁ” ཟེར་བའི་ཚིག་འདི་གི་ དོན་ ག་ཅི་སྨོ?)', '“ཞིང་ཁ” means field.', (select id from public.subjects where slug = 'dzongkha-communication'),
-    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'vocabulary'),
-    'foundation', 1, 90, 'ai_generated', 'awaiting_review', null, null,
+ཁྲིམས་______་དོན་ཚན།
+
+(Choose the correct genitive particle: “the articles of the law”.)', 'The genitive particle is written ཀྱི after བ, ད and ས. “ཁྲིམས” ends in ས, so: ཁྲིམས་ཀྱི་དོན་ཚན། (rule from The Grammar of Dzongkha, Tshering & van Driem 2019, ch. 4).', (select id from public.subjects where slug = 'dzongkha-communication'),
+    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'particles'),
+    'standard', 1, 90, 'ai_generated', 'awaiting_review', null, null,
     '{"verdict": "pass", "issues": [], "checker_notes": "Written by Claude; every answer worked out twice and the calculations re-checked by a script. This is not the in-app independent checker: please review before publishing.", "batch": "pe-batch-6"}'::jsonb, null,
     null, null)
   returning id
 )
 insert into public.question_options (question_id, label, body, is_correct, position)
-select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'River', false, 1), ('B', 'Forest', false, 2), ('C', 'Field', true, 3), ('D', 'Road', false, 4)) as v(label, body, ok, pos);
+select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'འི', false, 1), ('B', 'གྱི', false, 2), ('C', 'ཀྱི', true, 3), ('D', 'གི', false, 4)) as v(label, body, ok, pos);
 
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'What does the Dzongkha word “བྱ” mean?
+  values ('PE', 'mcq', 'སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
 
-(“བྱ” ཟེར་བའི་ཚིག་འདི་གི་ དོན་ ག་ཅི་སྨོ?)', '“བྱ” means bird.', (select id from public.subjects where slug = 'dzongkha-communication'),
-    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'vocabulary'),
-    'foundation', 1, 90, 'ai_generated', 'awaiting_review', null, null,
+གནམ་______་གནས་སྟངས།
+
+(Choose the correct genitive particle: “the state of the weather”.)', 'The genitive particle is written གྱི after ན, ར, ལ and མ. “གནམ” ends in མ, so: གནམ་གྱི་གནས་སྟངས། (rule from The Grammar of Dzongkha, Tshering & van Driem 2019, ch. 4).', (select id from public.subjects where slug = 'dzongkha-communication'),
+    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'particles'),
+    'standard', 1, 90, 'ai_generated', 'awaiting_review', null, null,
     '{"verdict": "pass", "issues": [], "checker_notes": "Written by Claude; every answer worked out twice and the calculations re-checked by a script. This is not the in-app independent checker: please review before publishing.", "batch": "pe-batch-6"}'::jsonb, null,
     null, null)
   returning id
 )
 insert into public.question_options (question_id, label, body, is_correct, position)
-select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'Horse', false, 1), ('B', 'Snake', false, 2), ('C', 'Bird', true, 3), ('D', 'Fish', false, 4)) as v(label, body, ok, pos);
+select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'གི', false, 1), ('B', 'འི', false, 2), ('C', 'གྱི', true, 3), ('D', 'ཀྱི', false, 4)) as v(label, body, ok, pos);
 
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'What does the Dzongkha word “རྟ” mean?
+  values ('PE', 'mcq', 'སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
 
-(“རྟ” ཟེར་བའི་ཚིག་འདི་གི་ དོན་ ག་ཅི་སྨོ?)', '“རྟ” means horse.', (select id from public.subjects where slug = 'dzongkha-communication'),
-    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'vocabulary'),
-    'foundation', 1, 90, 'ai_generated', 'awaiting_review', null, null,
+རྫོང་ཁག་______་འགོ་དཔོན།
+
+(Choose the correct genitive particle: “the officials of the dzongkhag”.)', 'The genitive particle is written གི after ག and ང. “རྫོང་ཁག” ends in ག, so: རྫོང་ཁག་གི་འགོ་དཔོན། (rule from The Grammar of Dzongkha, Tshering & van Driem 2019, ch. 4).', (select id from public.subjects where slug = 'dzongkha-communication'),
+    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'particles'),
+    'standard', 1, 90, 'ai_generated', 'awaiting_review', null, null,
     '{"verdict": "pass", "issues": [], "checker_notes": "Written by Claude; every answer worked out twice and the calculations re-checked by a script. This is not the in-app independent checker: please review before publishing.", "batch": "pe-batch-6"}'::jsonb, null,
     null, null)
   returning id
 )
 insert into public.question_options (question_id, label, body, is_correct, position)
-select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'Goat', false, 1), ('B', 'Cow', false, 2), ('C', 'Horse', true, 3), ('D', 'Dog', false, 4)) as v(label, body, ok, pos);
+select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'གི', true, 1), ('B', 'གྱི', false, 2), ('C', 'འི', false, 3), ('D', 'ཀྱི', false, 4)) as v(label, body, ok, pos);
 
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'What does the Dzongkha word “མེ་ཏོག” mean?
+  values ('PE', 'mcq', 'སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
 
-(“མེ་ཏོག” ཟེར་བའི་ཚིག་འདི་གི་ དོན་ ག་ཅི་སྨོ?)', '“མེ་ཏོག” means flower.', (select id from public.subjects where slug = 'dzongkha-communication'),
-    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'vocabulary'),
-    'foundation', 1, 90, 'ai_generated', 'awaiting_review', null, null,
+ཡུལ་ཁམས་______་དཔལ་འབྱོར།
+
+(Choose the correct genitive particle: “the economy of the country”.)', 'The genitive particle is written ཀྱི after བ, ད and ས. “ཡུལ་ཁམས” ends in ས, so: ཡུལ་ཁམས་ཀྱི་དཔལ་འབྱོར། (rule from The Grammar of Dzongkha, Tshering & van Driem 2019, ch. 4).', (select id from public.subjects where slug = 'dzongkha-communication'),
+    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'particles'),
+    'standard', 1, 90, 'ai_generated', 'awaiting_review', null, null,
     '{"verdict": "pass", "issues": [], "checker_notes": "Written by Claude; every answer worked out twice and the calculations re-checked by a script. This is not the in-app independent checker: please review before publishing.", "batch": "pe-batch-6"}'::jsonb, null,
     null, null)
   returning id
 )
 insert into public.question_options (question_id, label, body, is_correct, position)
-select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'Root', false, 1), ('B', 'Fruit', false, 2), ('C', 'Leaf', false, 3), ('D', 'Flower', true, 4)) as v(label, body, ok, pos);
+select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'ཀྱི', true, 1), ('B', 'གི', false, 2), ('C', 'གྱི', false, 3), ('D', 'འི', false, 4)) as v(label, body, ok, pos);
 
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'What does the Dzongkha word “ཆར་པ” mean?
+  values ('PE', 'mcq', 'སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
 
-(“ཆར་པ” ཟེར་བའི་ཚིག་འདི་གི་ དོན་ ག་ཅི་སྨོ?)', '“ཆར་པ” means rain.', (select id from public.subjects where slug = 'dzongkha-communication'),
-    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'vocabulary'),
-    'foundation', 1, 90, 'ai_generated', 'awaiting_review', null, null,
+རྫོང་བདག་______་ཚོགས་འདུ་ འགོ་འདྲེན་འབད་ཡི།
+
+(Choose the correct ergative particle: “The Dzongdag chaired the meeting.”)', 'The ergative particle follows the same spelling rule as the genitive: གིས after ག and ང. “རྫོང་བདག” ends in ག, so: རྫོང་བདག་གིས་ཚོགས་འདུ་ འགོ་འདྲེན་འབད་ཡི། (The Grammar of Dzongkha, ch. 5).', (select id from public.subjects where slug = 'dzongkha-communication'),
+    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'particles'),
+    'standard', 1, 90, 'ai_generated', 'awaiting_review', null, null,
     '{"verdict": "pass", "issues": [], "checker_notes": "Written by Claude; every answer worked out twice and the calculations re-checked by a script. This is not the in-app independent checker: please review before publishing.", "batch": "pe-batch-6"}'::jsonb, null,
     null, null)
   returning id
 )
 insert into public.question_options (question_id, label, body, is_correct, position)
-select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'Rain', true, 1), ('B', 'Sunshine', false, 2), ('C', 'Snow', false, 3), ('D', 'Wind', false, 4)) as v(label, body, ok, pos);
+select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'གྱིས', false, 1), ('B', 'ཀྱིས', false, 2), ('C', 'ཡིས', false, 3), ('D', 'གིས', true, 4)) as v(label, body, ok, pos);
 
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'What does the Dzongkha word “ཁ་བ” mean?
+  values ('PE', 'mcq', 'སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
 
-(“ཁ་བ” ཟེར་བའི་ཚིག་འདི་གི་ དོན་ ག་ཅི་སྨོ?)', '“ཁ་བ” means snow.', (select id from public.subjects where slug = 'dzongkha-communication'),
-    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'vocabulary'),
-    'foundation', 1, 90, 'ai_generated', 'awaiting_review', null, null,
+ཁྲིམས་འདུན་______་ཐག་བཅད་ཡི།
+
+(Choose the correct ergative particle: “The court gave its decision.”)', 'The ergative particle follows the same spelling rule as the genitive: གྱིས after ན, ར, ལ and མ. “ཁྲིམས་འདུན” ends in ན, so: ཁྲིམས་འདུན་གྱིས་ཐག་བཅད་ཡི། (The Grammar of Dzongkha, ch. 5).', (select id from public.subjects where slug = 'dzongkha-communication'),
+    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'particles'),
+    'standard', 1, 90, 'ai_generated', 'awaiting_review', null, null,
     '{"verdict": "pass", "issues": [], "checker_notes": "Written by Claude; every answer worked out twice and the calculations re-checked by a script. This is not the in-app independent checker: please review before publishing.", "batch": "pe-batch-6"}'::jsonb, null,
     null, null)
   returning id
 )
 insert into public.question_options (question_id, label, body, is_correct, position)
-select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'Rain', false, 1), ('B', 'Ice', false, 2), ('C', 'Cloud', false, 3), ('D', 'Snow', true, 4)) as v(label, body, ok, pos);
+select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'ཡིས', false, 1), ('B', 'གྱིས', true, 2), ('C', 'གིས', false, 3), ('D', 'ཀྱིས', false, 4)) as v(label, body, ok, pos);
 
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'What does the Dzongkha word “དེབ” mean?
+  values ('PE', 'mcq', 'སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
 
-(“དེབ” ཟེར་བའི་ཚིག་འདི་གི་ དོན་ ག་ཅི་སྨོ?)', '“དེབ” means book.', (select id from public.subjects where slug = 'dzongkha-communication'),
-    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'vocabulary'),
-    'foundation', 1, 90, 'ai_generated', 'awaiting_review', null, null,
+ཡབ་______་ལམ་སྟོན་ གནང་ཡི།
+
+(Choose the correct ergative particle: “Father gave guidance.”)', 'The ergative particle follows the same spelling rule as the genitive: ཀྱིས after བ, ད and ས. “ཡབ” ends in བ, so: ཡབ་ཀྱིས་ལམ་སྟོན་ གནང་ཡི། (The Grammar of Dzongkha, ch. 5).', (select id from public.subjects where slug = 'dzongkha-communication'),
+    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'particles'),
+    'standard', 1, 90, 'ai_generated', 'awaiting_review', null, null,
     '{"verdict": "pass", "issues": [], "checker_notes": "Written by Claude; every answer worked out twice and the calculations re-checked by a script. This is not the in-app independent checker: please review before publishing.", "batch": "pe-batch-6"}'::jsonb, null,
     null, null)
   returning id
 )
 insert into public.question_options (question_id, label, body, is_correct, position)
-select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'Pen', false, 1), ('B', 'Paper', false, 2), ('C', 'Table', false, 3), ('D', 'Book', true, 4)) as v(label, body, ok, pos);
+select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'ཡིས', false, 1), ('B', 'གིས', false, 2), ('C', 'ཀྱིས', true, 3), ('D', 'གྱིས', false, 4)) as v(label, body, ok, pos);
 
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'What does the Dzongkha word “ཟམ” mean?
+  values ('PE', 'mcq', 'སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
 
-(“ཟམ” ཟེར་བའི་ཚིག་འདི་གི་ དོན་ ག་ཅི་སྨོ?)', '“ཟམ” means bridge.', (select id from public.subjects where slug = 'dzongkha-communication'),
-    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'vocabulary'),
-    'foundation', 1, 90, 'ai_generated', 'awaiting_review', null, null,
+ཨམ་______་ཇ་ བཙོས་ཡི།
+
+(Choose the correct ergative particle: “Mother made tea.”)', 'The ergative particle follows the same spelling rule as the genitive: གྱིས after ན, ར, ལ and མ. “ཨམ” ends in མ, so: ཨམ་གྱིས་ཇ་ བཙོས་ཡི། (The Grammar of Dzongkha, ch. 5).', (select id from public.subjects where slug = 'dzongkha-communication'),
+    (select t.id from public.topics t join public.subjects s on s.id = t.subject_id where s.slug = 'dzongkha-communication' and t.slug = 'particles'),
+    'standard', 1, 90, 'ai_generated', 'awaiting_review', null, null,
     '{"verdict": "pass", "issues": [], "checker_notes": "Written by Claude; every answer worked out twice and the calculations re-checked by a script. This is not the in-app independent checker: please review before publishing.", "batch": "pe-batch-6"}'::jsonb, null,
     null, null)
   returning id
 )
 insert into public.question_options (question_id, label, body, is_correct, position)
-select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'Wall', false, 1), ('B', 'Road', false, 2), ('C', 'Gate', false, 3), ('D', 'Bridge', true, 4)) as v(label, body, ok, pos);
+select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'ཡིས', false, 1), ('B', 'གྱིས', true, 2), ('C', 'གིས', false, 3), ('D', 'ཀྱིས', false, 4)) as v(label, body, ok, pos);
 
 commit;
