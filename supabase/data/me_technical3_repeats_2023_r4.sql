@@ -1,0 +1,61 @@
+-- BCSE 2023 Technical Paper III, fourth round (sent by the founder, 30 Nov 2026): questions that repeat questions
+-- already loaded are recorded as appearances instead of being loaded twice.
+insert into public.question_appearances (question_id, year, note)
+select q.id, 2023, 'Also asked in BCSE 2023 Technical Paper III: ' || x.note
+from (values ('urban-planning', 'As per the Bhutan Building Regulation 2018, the maximum allowable floor in rural areas is%', 'Urban Planning MCQ 2'),
+            ('urban-planning', 'The agency mandated to formulate policies related to housing and function as a Tenancy Aut%', 'Urban Planning MCQ 3'),
+            ('urban-planning', 'The formula for calculating the Indicative Contribution Ratio (ICR) for land pooling is%', 'Urban Planning MCQ 6'),
+            ('urban-planning', 'Under the Spatial Planning Framework, the tiers of spatial plans in Bhutan as per hierarch%', 'Urban Planning MCQ 7'),
+            ('urban-planning', 'The time horizon for a Structure Plan for implementation and review is%', 'Urban Planning MCQ 8'),
+            ('urban-planning', 'Buffers of water courses, natural drainage and other sensitive areas shall be categorized%', 'Urban Planning MCQ 10'),
+            ('urban-planning', 'The founder of the Garden City Movement is%', 'Urban Planning MCQ 14'),
+            ('urban-planning', 'The formula to calculate FAR is%', 'Urban Planning MCQ 16'),
+            ('urban-planning', 'Traditional Neighborhood Development (TND) means being able to walk somewhere within%', 'Urban Planning MCQ 21'),
+            ('urban-planning', 'For the National Land Use Plan for Bhutan, for an urban area the%', 'Urban Planning MCQ 26'),
+            ('urban-planning', 'The total land area of Bhutan is%', 'Urban Planning MCQ 27'),
+            ('urban-planning', 'The percentage of urban population of Bhutan in 2017 was%', 'Urban Planning MCQ 28'),
+            ('urban-planning', 'In Bhutan, the maximum limit of land pooling usually adopted is%', 'Urban Planning MCQ 29'),
+            ('urban-planning', 'Gentrification is a process of urban development in which%', 'Urban Planning MCQ 30'),
+            ('urban-planning', 'What are the different land mobili%ation techniques adopted in Bhutan for urban development?%', 'Urban Planning short answer 4 a)'),
+            ('animal-science', '“Veal” refers to%', 'Veterinary Science MCQ 22 (same question in Animal Science)'),
+            ('animal-science', 'What is often referred to as the "queen of fodder grass,"%', 'Veterinary Science MCQ 28 (same question in Animal Science)'),
+            ('animal-science', 'Intermediate host of Fasciola parasite is%', 'Veterinary Science MCQ 29 (same question in Animal Science)'),
+            ('animal-science', 'The observable traits of an organism that is influenced by environment and genet%', 'Veterinary Science MCQ 30 (same question in Animal Science)'),
+            ('water-engineering', 'What percentage of the world’s water is potab%', 'Water Engineering MCQ 1'),
+            ('water-engineering', 'The field of hydrology deals with:%', 'Water Engineering MCQ 3'),
+            ('water-engineering', 'Runoff is measured in:%', 'Water Engineering MCQ 4'),
+            ('water-engineering', 'The runoff is affected by:%', 'Water Engineering MCQ 5'),
+            ('water-engineering', 'Pick up the correct equation from the followi%', 'Water Engineering MCQ 6'),
+            ('water-engineering', 'In Bhutan, rainfall is recorded by:%', 'Water Engineering MCQ 7'),
+            ('water-engineering', 'A hyetograph is a graphical representation of%', 'Water Engineering MCQ 8'),
+            ('water-engineering', 'A hydrograph is a graphical representation of%', 'Water Engineering MCQ 9'),
+            ('water-engineering', 'For determination of average annual precipita%', 'Water Engineering MCQ 10'),
+            ('water-engineering', 'The average mean velocity of a stream having %', 'Water Engineering MCQ 11'),
+            ('water-engineering', 'The time required by rainwater to reach the o%', 'Water Engineering MCQ 12'),
+            ('water-engineering', 'The following is NOT a geological factor gove%', 'Water Engineering MCQ 13'),
+            ('water-engineering', 'The quantity of water available from an infil%', 'Water Engineering MCQ 14'),
+            ('water-engineering', 'If the grain size of soil increases,%', 'Water Engineering MCQ 15'),
+            ('water-engineering', 'Sharp crested weirs are generally used for:%', 'Water Engineering MCQ 16'),
+            ('water-engineering', 'Per capita demand of water is calculated in l%', 'Water Engineering MCQ 17'),
+            ('water-engineering', 'Per capita water demand is defined as the lit%', 'Water Engineering MCQ 18'),
+            ('water-engineering', 'Generally, the multiplying (peak) factor that%', 'Water Engineering MCQ 19'),
+            ('water-engineering', 'In Water Supply Engineering “meters water col%', 'Water Engineering MCQ 21'),
+            ('water-engineering', 'The distribution system in a typical urban wa%', 'Water Engineering MCQ 22'),
+            ('water-engineering', 'In a hydraulic system, there are Elevation He%', 'Water Engineering MCQ 23'),
+            ('water-engineering', 'The Hydraulic Grade Line (HGL) is a graph of %', 'Water Engineering MCQ 24'),
+            ('water-engineering', 'The energy loss due to viscosity and friction%', 'Water Engineering MCQ 25'),
+            ('water-engineering', 'As the water flows through valves, bends, and%', 'Water Engineering MCQ 26'),
+            ('water-engineering', 'Pressure pipes are exclusively used for carry%', 'Water Engineering MCQ 27'),
+            ('water-engineering', 'Water hammer pressures can be reduced by usin%', 'Water Engineering MCQ 28'),
+            ('water-engineering', 'Air valves are special kinds of valves that a%', 'Water Engineering MCQ 29'),
+            ('water-engineering', '%various types of aquifers%', 'Water Engineering short answer 1 (= 2025 Section B Q1)'),
+            ('water-engineering', '%leakage in a water distribution system was 20%', 'Water Engineering Section B Q2'),
+            ('water-engineering', '%production capacity%300 000 people%', 'Water Engineering Section B Q3'),
+            ('water-engineering', '%channel shown in the figure%1 in 2000%', 'Water Engineering Section B Q4'),
+            ('water-engineering', '%circular sewer laid at a slope of 1 in 8000%', 'Water Engineering Section B Q5')
+     ) as x(spec, pat, note)
+join public.specialisations sp on sp.code = x.spec
+join public.questions q on q.specialisation_id = sp.id and q.stem like x.pat and q.status <> 'archived'
+  and q.paper_id = (select id from public.exam_papers where code = 'me-technical-3')
+on conflict do nothing
+returning question_id, year;

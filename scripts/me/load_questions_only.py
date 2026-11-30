@@ -7,17 +7,20 @@ programmatically from the parsed PDF (scratchpad t3parse.py output), so nothing 
 Layout = the standard Paper III pattern: Part I 30 MCQ x 1, Part II 4 short answers x 5, Section B choose Case I or
 Case II (50). Each case is one 50-mark question holding the whole case (scenario and all its sub-questions).
 
-Usage: python3 -I scripts/me/load_questions_only.py <parsed.json> <specialisation code> <tag> <Subject name> <out.sql>
+Usage: python3 -I scripts/me/load_questions_only.py <parsed.json> <specialisation code> <tag> <Subject name> <out.sql> [year]
+An older year (not 2025) only adds questions: the latest paper's layout (blueprint) is left as it is.
 """
 import json
 import re
 import sys
 
 src, spec_code, tag, name, out_path = sys.argv[1:6]
+YEAR = int(sys.argv[6]) if len(sys.argv) > 6 else 2025
+LATEST = YEAR == 2025
 d = json.load(open(src))
 CLEAN = re.compile(r"\s*SUBJECT SPECIALISATION PAPER FOR [A-Z &]+\s*$")
-BATCH = f"ME Paper III (Technical, {name}): BCSE 2025 - questions only, expert to add answers"
-SOURCE = {"title": f"BCSE 2025 Main Examination, Technical Paper III, {name}", "year": 2025, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
+BATCH = f"ME Paper III (Technical, {name}): BCSE {YEAR} - questions only, expert to add answers"
+SOURCE = {"title": f"BCSE {YEAR} Main Examination, Technical Paper III, {name}", "year": YEAR, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
 RUBRIC = [
     ("Content", "Correct facts, terms, working and reasoning; answers exactly what is asked.", 12),
     ("Application", "Applies the idea to the situation (Bhutan, the case, the data) with examples or steps.", 5),
@@ -78,12 +81,13 @@ subject = "(select id from public.subjects where slug = 'subject-specialisation'
 spec = f"(select id from public.specialisations where code = {q(spec_code)})"
 out = [f'-- {BATCH}: question text only, as DRAFTS; a subject expert adds answers in the admin editor.', 'begin;',
        f"do $$ begin if {spec} is null then raise exception 'unknown specialisation {spec_code}'; end if; end $$;",
-       f"delete from public.questions where specialisation_id = {spec} and paper_id = {paper} and status = 'draft' and ai_review ->> 'batch' = {q(BATCH)};",
-       f"delete from public.paper_blueprint_sections where paper_id = {paper} and subject_group_id is null and specialisation_id = {spec};"]
+       f"delete from public.questions where specialisation_id = {spec} and paper_id = {paper} and status = 'draft' and ai_review ->> 'batch' = {q(BATCH)};"]
+if LATEST:
+    out.append(f"delete from public.paper_blueprint_sections where paper_id = {paper} and subject_group_id is null and specialisation_id = {spec};")
 pattern = [("Section A Part I: Multiple choice questions", 'mcq', 30, 1, None),
            ("Section A Part II: Short answer questions", 'short_answer', 4, 5, None),
            ("Section B: Case study (answer either Case I or Case II)", 'passage', 2, 50, 1)]
-for i, (title, t, n, mk, any_) in enumerate(pattern):
+for i, (title, t, n, mk, any_) in enumerate(pattern if LATEST else []):
     out.append(f"insert into public.paper_blueprint_sections (paper_id, subject_group_id, specialisation_id, topic_slug, sort_order, title, question_type, question_count, marks_each, answer_any, source) "
                f"values ({paper}, null, {spec}, null, {i + 1}, {q(title)}, {q(t)}, {n}, {mk}, {any_ or 'null'}, {q(SOURCE['title'])});")
 review = {'verdict': 'needs_expert', 'issues': ['Answers not written by Soma: a subject expert must add the correct option / model answer and key points before publishing.'],
