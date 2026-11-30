@@ -129,6 +129,14 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **DECISION (founder, 30 Nov 2026): ADD the missing Paper III subjects to Merit Guide.** Subjects RCSC set that are not
+  on the site yet: Pharmacy (2019-2023), Fishery Science (2019, 2020, 2023), Dairy Technology (2023), Renal Technologist
+  (2023), Audiology and Speech Language Pathology (2019-2022), Occupational Therapy (2020-2022; NOT the same as OT =
+  Operation Theatre Technology), Genetics Engineering (2021), Forensic Science (2019). ('Questions for Endo', 2020, is a
+  dental specialist paper - ask the founder.) Plan: add each as a specialisation (with its subject group, like the
+  existing ones - read docs/DATABASE.md first) TOGETHER with its papers, so no student picks a subject with an empty
+  bank; ask the founder for those PDFs (newest year first) after the 2022 round of existing subjects.
+
 - **Technical Paper III 2022, round 1 loaded (30 Nov 2026, drafts awaiting review, 10 papers, 417 parts).** Founder sent
   Environmental Science, Animal Science, GIS, Clinical Counselling, Food Science, Biomedical Engineering, Dentistry
   (= Dental Surgery), Agriculture, Forestry, Chemistry. Modules `scripts/me/me_technical3_{envsci,animalsci,gis,
