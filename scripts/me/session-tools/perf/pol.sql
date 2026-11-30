@@ -1,0 +1,1 @@
+select tablename, policyname, cmd, roles::text, left(qual,220) qual from pg_policies where schemaname='public' and tablename in ('questions','question_options','profiles','exam_attempts','attempt_answers') order by tablename;
