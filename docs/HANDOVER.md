@@ -178,6 +178,16 @@ without the previous chat. Keep it up to date at the end of every working sessio
   vs all live PE stems, parents, answer spread) and `--words w1 w2 ...` to see whether a word is already used;
   verify live with `scripts/me/session-tools/pe/verify_batch.sql` (replace BATCH). **Always grep older chart scripts
   too: batch 19's first pie was identical to batch 8's.**
+- **PE batch 25 LOADED AS DRAFTS (30 Nov; awaiting review) → 24 FRESH MOCKS (target 30):** REAL DI (7): `b25-pop`
+  population 2017 census 727,145, NSB projections 2025 784,043 and 2047 883,866 (NSB; The Bhutanese), 0-14 share
+  26% → 17%; `b25-pop2025` projected 2025 males 407,663 / females 376,380 (NSB Socio-Economic Indicators Q2 2025).
+  Not used: UN 2025 estimates (796,682 / 800,000 - NSB official used), 2023 export commodities (sources disagree).
+  Illustrative: school-captain votes pie, town temperatures table, square pairs, clock figure series. English
+  passage `soma-b25-english` (Hillary and Tenzing, Everest 8,848.86 m). Dzongkha: THANK-YOU LETTER
+  `soma-b25-dzongkha` - **needs a Dzongkha speaker's check**. Founder asked (30 Nov) whether charts are per question:
+  each chart is its own PNG and each question shows one picture (several questions may share one chart, as in RCSC);
+  the stacked previews are only Claude's scratchpad checks. Next Dzongkha text type (b26): a poem or folk tale.
+
 - **PE batch 24 LOADED AS DRAFTS (30 Nov; awaiting review) → 23 FRESH MOCKS (target 30):** REAL DI (7):
   `b24-reserves` external reserves USD 603 m (Jan 2024), 854 m (Jan 2025) (RMA via Business Bhutan) and 1,116 m
   (Dec 2025, RMA via Trading Economics); `b24-power` 2023 electricity sales Nu 25.17 bn = exports 16.9 + domestic
