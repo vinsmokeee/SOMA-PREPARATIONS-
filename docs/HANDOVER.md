@@ -111,6 +111,24 @@ without the previous chat. Keep it up to date at the end of every working sessio
   PE (notice, letter, short news report, story, speech), longer and with detail/meaning/main-idea questions. The
   batch 4–5 passages (Karmo's family, Bumthang tshechu) stay.
 
+- **PE format (RCSC) - founder rule 30 Nov: every PE question follows the real paper's format, style and marking.**
+  Taken from the official 2010 and 2011 papers (the only PE papers RCSC published; `source_documents`):
+  - Paper: 100 MCQs, 4 options, 1 mark each (100 marks). Time 150 min is from a search listing, not yet confirmed.
+    Negative marking: not stated anywhere we have - do not invent it.
+  - **English 25:** 1 passage × 5, then about 5 grammar, 5-7 vocabulary (usage, word pairs, word meanings), 5 synonyms
+    (word in CAPITALS in a sentence), 5 antonyms.
+  - **Logic / Aptitude 25:** a spread - ordering and ranking, percentages, letter/number series, number patterns,
+    analogies, word puzzles, logical puzzles, counting, fractions, ratio, quantitative comparison, directions, time,
+    general awareness (2-3), one figure-series picture.
+  - **Data Interpretation 25:** mostly reading real-looking charts and tables (bar 5-7, line 5-6, tables 4-5,
+    pie/distance-time/scatter), plus a few averages/statistics, choosing the right graph, 1-2 figure series.
+  - **Dzongkha 25 - all in Dzongkha, options ཀ ཁ ག ང, no English answers:** 5 comprehension (one passage),
+    5 synonyms (མིང་གཞན), 5 antonyms (འགལ་མིང), 5 word usage (fill the blank with the right word, often honorific usage),
+    5 grammar and spelling (particles, grammar rules).
+  - From batch 7 each batch is one complete PE paper of 100 (25 per section) in this mix. Dzongkha passage text type
+    changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
+    no question may test English meaning of a Dzongkha word.
+
 - **PE batch 6 LOADED AS DRAFTS (30 Nov; awaiting review):** 120 = 30 English (passage `soma-b6-english` ×5, planning
   fallacy), 30 Aptitude, 30 DI (charts `charts_batch6.py` → `public/papers/soma/b6-*.png`: hydropower, rainfall, budget
   pie, saplings, cooperative; plus an exam-results table), 30 Dzongkha (passage `soma-b6-dzongkha` is a NOTICE - first of

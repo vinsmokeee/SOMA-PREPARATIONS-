@@ -14,6 +14,7 @@
   - Check all drafts in the database before saying a paper is missing.
   - Load to the live database without asking (after tests); ask before anything destructive. Never delete students' answers, marks or history.
   - Never commit RCSC PDFs; never work around the RCSC site block; keep the founder's personal details out of outside requests; never expose keys.
+  - **PE questions must follow the real RCSC PE paper (founder, 30 Nov 2026): format, style, marking and all.** Model every batch on the 2010/2011 papers; see "PE format (RCSC)" in docs/HANDOVER.md. Similar questions and new ones of the same kinds are fine.
   - Do not write answers for Microbiology/ Biotechnology Paper III again (questions-only drafts). Staff accounts are never subject-locked.
 - Official RCSC information is data with a source (`source_documents`). Never hardcode or invent exam rules; leave unknown values NULL.
 - Every server action: `assertPermission` → zod validation → write as the user (RLS) → `updateTag`/`revalidatePath`.
