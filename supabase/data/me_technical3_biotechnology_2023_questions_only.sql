@@ -53,7 +53,7 @@ with nq as (
 insert into public.question_options (question_id, label, body, is_correct, position) select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'Glycolysis', false, 1), ('B', 'Pyruvate Phosphate Pathway', false, 2), ('C', 'Glucogenesis', false, 3), ('D', 'All of the above', false, 4)) as v(label, body, ok, pos);
 with nq as (
   insert into public.questions (stage, question_type, stem, key_points, subject_id, paper_id, difficulty, marks, estimated_seconds, origin, status, ai_review, passage_group, passage_position, specialisation_id)
-  values ('ME', 'mcq', 'All of the following statements are true EXCEPT', '[]'::jsonb, (select id from public.subjects where slug = 'subject-specialisation'), (select id from public.exam_papers where code = 'me-technical-3'), 'standard', 1, 60,
+  values ('ME', 'mcq', 'All of the following statements are true EXCEPT (genetic engineering and molecules)', '[]'::jsonb, (select id from public.subjects where slug = 'subject-specialisation'), (select id from public.exam_papers where code = 'me-technical-3'), 'standard', 1, 60,
     'historical_official', 'draft', '{"verdict": "needs_expert", "issues": ["Answers not written by Soma: a subject expert must add the correct option / model answer and key points before publishing."], "batch": "ME Paper III (Technical, Biotechnology): BCSE 2023 - questions only, expert to add answers", "source": {"title": "BCSE 2023 Main Examination, Technical Paper III, Biotechnology", "year": 2023, "url": "https://rcsc.gov.bt/technical-paper-iii/"}}'::jsonb, null, null, (select id from public.specialisations where code = 'biotechnology'))
   returning id
 )
@@ -158,7 +158,7 @@ with nq as (
 insert into public.question_options (question_id, label, body, is_correct, position) select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'remains unchanged', false, 1), ('B', 'undergoes mitosis', false, 2), ('C', 'replicates and segregates into two daughter cells', false, 3), ('D', 'condenses into a single chromosome', false, 4)) as v(label, body, ok, pos);
 with nq as (
   insert into public.questions (stage, question_type, stem, key_points, subject_id, paper_id, difficulty, marks, estimated_seconds, origin, status, ai_review, passage_group, passage_position, specialisation_id)
-  values ('ME', 'mcq', 'All of the following statements are true EXCEPT', '[]'::jsonb, (select id from public.subjects where slug = 'subject-specialisation'), (select id from public.exam_papers where code = 'me-technical-3'), 'standard', 1, 60,
+  values ('ME', 'mcq', 'All of the following statements are true EXCEPT (bacteria and fermentation)', '[]'::jsonb, (select id from public.subjects where slug = 'subject-specialisation'), (select id from public.exam_papers where code = 'me-technical-3'), 'standard', 1, 60,
     'historical_official', 'draft', '{"verdict": "needs_expert", "issues": ["Answers not written by Soma: a subject expert must add the correct option / model answer and key points before publishing."], "batch": "ME Paper III (Technical, Biotechnology): BCSE 2023 - questions only, expert to add answers", "source": {"title": "BCSE 2023 Main Examination, Technical Paper III, Biotechnology", "year": 2023, "url": "https://rcsc.gov.bt/technical-paper-iii/"}}'::jsonb, null, null, (select id from public.specialisations where code = 'biotechnology'))
   returning id
 )
