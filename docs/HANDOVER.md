@@ -178,6 +178,15 @@ without the previous chat. Keep it up to date at the end of every working sessio
   vs all live PE stems, parents, answer spread) and `--words w1 w2 ...` to see whether a word is already used;
   verify live with `scripts/me/session-tools/pe/verify_batch.sql` (replace BATCH). **Always grep older chart scripts
   too: batch 19's first pie was identical to batch 8's.**
+- **PE batch 22 LOADED AS DRAFTS (30 Nov; awaiting review) → 21 FRESH MOCKS (target 30):** REAL DI (8): `b22-lfs`
+  unemployment all workers / youth: Q4 2024 3.12% / 17.7% (NSB Q4 LFS; The Bhutanese), Q3 2025 3.2% / 17.8% (NSB Q3
+  2025 LFS); `b22-phpa` Punatsangchhu-II capacity online: Dec 2024 340 MW, Mar 2025 510, May 680, Jul 850, Aug 1,020
+  (6 units x 170 MW; Embassy of India Thimphu; BBS). Not used: national installed capacity after PHPA-II ("over 3,500"
+  vs "around 3,600" MW), 2025 GDP growth 8.52% (one news source only). Illustrative: school-day pie, vegetable-price
+  table, tea/coffee Venn diagram, triangle-grid figure series. English passage `soma-b22-english` (bats and
+  echolocation). Dzongkha: WEATHER FORECAST `soma-b22-dzongkha` - **needs a Dzongkha speaker's check**. Next
+  Dzongkha text type (b23): a poem, a folk tale or a telephone conversation.
+
 - **PE batch 21 LOADED AS DRAFTS (30 Nov; awaiting review) → 20 FRESH MOCKS (target 30):** REAL DI (7): `b21-plan`
   13th Five Year Plan outlay Nu 512,283 m = current 267,283 + capital 245,000 (BBS; Business Bhutan; UN DESA; the
   draft-plan split in The Bhutanese differs - final figures used); `b21-gdppc` GDP per person 2023 Nu 323,083 / 2024
