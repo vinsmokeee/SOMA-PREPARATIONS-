@@ -17,7 +17,7 @@ Replaced by new MCQs (marked new): 1 (Young's modulus of steel - 210 GPa and 207
 a simply supported beam with a central load is sqrt(48EI/ml^3) - not among the options), 10 (submerged arc welding -
 "metal electrode" and "bare metal electrode" both true), 23 (spring to absorb shocks - leaf, conical and closed-coil
 springs all argued in textbooks).
-Drawing answers: short answer 2 (optional sketches), Case I question 2 (iii) (block diagram), Case II (block diagrams).
+Drawing answers: Case I question 2 (iii) (block diagram), Case II (block diagrams).
 Answer keys and model answers were written by Claude: please check before publishing.
 """
 import os, runpy
@@ -35,7 +35,308 @@ SOURCE = {"title": "BCSE 2021 Main Examination, Technical Paper III, Mechanical 
 TOPIC = "Mechanical Engineering"
 DRAW = ["Drawing answer: students sketch on paper and upload a photo; the model answer describes what the drawing should show."]
 
-MCQ = r"""__MCQ__"""
+MCQ = r"""[
+{
+"n": 1,
+"stem": "The value of Young’s Modulus for Steel is",
+"opts": [
+"210 GPa",
+"207 GPa",
+"70 GPa",
+"85 GPa"
+]
+},
+{
+"n": 2,
+"stem": "In free convection, heat transfer transition from laminar to turbulent flow is governed by the critical value of",
+"opts": [
+"Reynold’s Number",
+"Grashoff’s Number",
+"Reynold’s Number and Grashoff’s Number",
+"Prandtl Number and Grashoff’s Number"
+]
+},
+{
+"n": 3,
+"stem": "In aqua-ammonia and Lithium-bromide water absorption refrigeration systems, the refrigerants used respectively are",
+"opts": [
+"water and lithium bromide.",
+"lithium bromide and water.",
+"ammonia and water.",
+"ammonia and lithium bromide."
+]
+},
+{
+"n": 4,
+"stem": "The machinability of steel is improved by adding",
+"opts": [
+"nickel and chromium.",
+"manganese and tin.",
+"carbon and copper.",
+"sulphur, lead and phosphorus."
+]
+},
+{
+"n": 5,
+"stem": "In a coupling rod of a locomotive, each of the four pairs is a",
+"opts": [
+"Sliding pair",
+"Rolling pair",
+"Turning pair",
+"Screw pair"
+]
+},
+{
+"n": 6,
+"stem": "A Hartnell governor is a",
+"opts": [
+"Dead weight governor",
+"Pendulum type governor",
+"Spring loaded governor",
+"Inertia governor"
+]
+},
+{
+"n": 7,
+"stem": "The equation of motion of a semi-definite is given by",
+"opts": [
+"b)",
+"",
+"d)",
+""
+]
+},
+{
+"n": 8,
+"stem": "When the mass moves perpendicular to the axis of the shaft, it is said to be undergoing",
+"opts": [
+"Longitudinal vibration",
+"Transverse vibration",
+"Tortional vibration",
+"Transient vibration"
+]
+},
+{
+"n": 9,
+"stem": "The natural frequency of a simply supported beam is determined by",
+"opts": [
+"b)",
+"",
+"d)",
+""
+]
+},
+{
+"n": 10,
+"stem": "In submerged arc welding, an arc is produced between a",
+"opts": [
+"carbon electrode and the work.",
+"metal electrode and the work.",
+"bare metal electrode and the work.",
+"two tungsten electrodes and the work."
+]
+},
+{
+"n": 11,
+"stem": "The dry bulb temperature lines on the psychometric chart are",
+"opts": [
+"Vertical and uniformly spaced",
+"Horizontal and uniformly spaced",
+"Horizontal and non-uniformly spaced",
+"Curved lines"
+]
+},
+{
+"n": 12,
+"stem": "Square butt weld is represented by which one of the following symbol?",
+"opts": [
+"b)",
+"",
+"d)",
+""
+]
+},
+{
+"n": 13,
+"stem": "When a variation in hardness on the surface of a hardened steel is obtained, the defect is called",
+"opts": [
+"Warping",
+"Decarburization",
+"Hard spot",
+"Soft spot"
+]
+},
+{
+"n": 14,
+"stem": "When the cutting edge of the tool is dull, then during machining",
+"opts": [
+"continuous chips are formed.",
+"discontinuous chips are formed.",
+"continuous chips with built-up edge are formed.",
+"no chips are formed."
+]
+},
+{
+"n": 15,
+"stem": "The difference between the time available to do the job and the time required to do the job is known as",
+"opts": [
+"Event",
+"Duration",
+"Constraint",
+"Float"
+]
+},
+{
+"n": 16,
+"stem": "Damper is also known as",
+"opts": [
+"Torsion bar",
+"Shock absorber",
+"Spring",
+"Radius rod"
+]
+},
+{
+"n": 17,
+"stem": "The operation of removing air trapped from the hydraulic braking system is known as",
+"opts": [
+"Trapping",
+"Tapping",
+"Bleeding",
+"Cleaning"
+]
+},
+{
+"n": 18,
+"stem": "Absorptivity of a body will be equal to its emissivity",
+"opts": [
+"at all temperatures.",
+"at one particular temperature.",
+"when system is under thermal equilibrium.",
+"at critical temperature."
+]
+},
+{
+"n": 19,
+"stem": "The rate of energy emission from unit surface area through unit solid angle, along normal to the surface is known as",
+"opts": [
+"Emissivity",
+"Transmissivity",
+"Reflectivity",
+"Intensity of radiation"
+]
+},
+{
+"n": 20,
+"stem": "Change in enthalpy of a system is the heat supplied at",
+"opts": [
+"constant pressure.",
+"constant temperature.",
+"constant volume.",
+"constant entropy."
+]
+},
+{
+"n": 21,
+"stem": "SCARA is an acronym for",
+"opts": [
+"Selective Compliance Assembly Robot Arm",
+"Switch Compliance Assembly Robot Arm",
+"Sensor Compliance Accuracy Robotic Arm",
+"Switch Compliance Accuracy Robotic Arm"
+]
+},
+{
+"n": 22,
+"stem": "Fe 360 indicates",
+"opts": [
+"steel with minimum yield strength of 360 N/mm².",
+"steel with minimum tensile strength of 360 N/mm².",
+"steel with 3.6% Iron.",
+"steel with maximum yield strength of 360 N/mm²."
+]
+},
+{
+"n": 23,
+"stem": "A spring used to absorb shocks and vibrations is",
+"opts": [
+"open-coiled helical spring.",
+"closed-coil helical spring.",
+"leaf spring.",
+"conical spring."
+]
+},
+{
+"n": 24,
+"stem": "The maximum normal stress theory is used for",
+"opts": [
+"plastic materials.",
+"brittle materials.",
+"ductile materials.",
+"non-ferrous materials."
+]
+},
+{
+"n": 25,
+"stem": "In levers, the leverage is the ratio of",
+"opts": [
+"load arm to effort arm.",
+"mechanical advantage to the velocity ratio.",
+"load lifted to the effort applied.",
+"effort arm to load arm."
+]
+},
+{
+"n": 26,
+"stem": "In a turning moment diagram, the variations of energy above and below the mean resisting torque line is called",
+"opts": [
+"Fluctuation of energy",
+"Maximum fluctuation of energy",
+"Coefficient of fluctuation of energy",
+"None of the above"
+]
+},
+{
+"n": 27,
+"stem": "When a nut is tightened by placing a washer below it, the bolt will be subjected to",
+"opts": [
+"shear stress.",
+"compressive stress.",
+"tensile stress.",
+"None of the above"
+]
+},
+{
+"n": 28,
+"stem": "A joint used to connect two non-parallel intersecting shafts is called",
+"opts": [
+"Flange Joint",
+"Hindge Joint",
+"Hooke Joint",
+"Ball Joint"
+]
+},
+{
+"n": 29,
+"stem": "A boot-strap air cooling system has",
+"opts": [
+"one heat exchanger.",
+"two heat exchanger.",
+"three heat exchanger.",
+"four heat exchanger."
+]
+},
+{
+"n": 30,
+"stem": "A machine working on a Carnot cycle operates between 305K and 260K. The COP when it is operated as a refrigerating machine is",
+"opts": [
+"6.78",
+"5.78",
+"0.147",
+"0.247"
+]
+}
+]"""
 
 FIX = {
     7: {"stem": "The natural frequency of a semi-definite system (two masses m₁ and m₂ joined by a spring of stiffness k, free to move) is given by",
@@ -210,6 +511,6 @@ Block diagram (drawn): Physical layer (machines, sensors, actuators, robots) →
 (vi) Policy and regulatory changes: a national Industry 4.0/ digital manufacturing strategy linked to economic plans; data protection, privacy and cybersecurity laws and a national CERT; standards for interoperability, safety of robots and machines; fiscal incentives (tax holidays, duty exemptions on equipment); support for financing and venture capital; education and labour policies for reskilling and social protection of displaced workers; telecom regulation for affordable broadband and spectrum; intellectual property protection; and regulation of e-commerce and cross-border data flows. Policies should be reviewed regularly as the technology changes."""),
 ])
 for x in Q:
-    if x.get("key") in ("S2", "C1Q2", "C2Q1"):
+    if x.get("key") in ("C1Q2", "C2Q1"):
         x["issues"] = DRAW
 PATTERN = STANDARD
