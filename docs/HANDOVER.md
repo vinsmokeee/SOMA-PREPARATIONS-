@@ -129,6 +129,17 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **PE batch 13 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, with real data:** 100 = 25 × 4.
+  REAL DI (10 questions): `b13-ages` 2005 census age groups 0-14 209,959 / 15-64 395,278 / 65+ 29,745 (sum 634,982),
+  urban 30.9% (NSB PHCB 2005 report); SDF table USD 100 adult / USD 50 child 6-<12 / free under 6 / Indian Nu 1,200
+  per night, cut from USD 200 in 2023 (Department of Tourism press release; CNBC; Skift). REAL in Aptitude: the
+  Constitution's 60% minimum forest cover (Article 5). Not used: FY 2025-26 revenue (Nu 70.5 / 73.2 / 74.5 bn in
+  different reports), education totals (only AES 2023 figures found), forest-cover % (69.71 vs ~71-72 in sources).
+  Illustrative: optional-subjects bar chart, bean-plant line graph, number-grid figure. English passage
+  `soma-b13-english` (history of zero: Babylon, Brahmagupta 628 CE, Fibonacci 1202). Aptitude incl. alternating-
+  circles figure series. Dzongkha: DIALOGUE passage `soma-b13-dzongkha` (trip to Taktshang) + synonyms, antonyms,
+  word usage, grammar and spelling - **needs a Dzongkha speaker's check**. PE drafts waiting: batches 6-13 (820).
+
 - **PE batch 12 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, with real data:** 100 = 25 × 4.
   REAL DI (10 questions, source on chart/table + in explanation): `b12-hydro` installed capacity Tala 1,020 /
   Mangdechhu 720 / Chhukha 336 (4 × 84) / Dagachhu 126 / Kurichhu 60 MW (DGPC Corporate Profile 2024; Wikipedia;
