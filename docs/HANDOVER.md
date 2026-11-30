@@ -129,6 +129,33 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **Technical Paper III 2022, round 2 loaded (30 Nov 2026, drafts awaiting review, 9 papers, 429 parts).** Geology,
+  Mining, Horticulture, Nursing, ICT, Mechanical, MLT, Meteorology & Climate, and **Law (FIRST Law Paper III on the
+  site - it sets the Law pattern: 50 MCQ × 1, 4 SAQ × 5, Case I or II × 30; RCSC has not set Law since 2022)**. Modules
+  `scripts/me/me_technical3_{geology,mining,horticulture,nursing,ict,mechanical,mlt,meteorology,law}_2022.py` (5 helper
+  agents; brief in the session scratchpad: same rules as round 1). Figures `public/papers/me/tech3-{geology-2022-fold-
+  symbols, mech-2022-network, met-2022-co2-graph, met-2022-station-model, met-2022-enso-effects}.png`. Repeats file
+  `supabase/data/me_technical3_repeats_2022_r2.sql` (10 appearances). Re-layouts: Mining SAQs +1 new and cases re-marked
+  to 45; MLT Case II Q2-Q3 repeat 2023/2025 so Case II Q1 (IQC calculations) re-marked 20 → 50 (unusual - expert to
+  review); ICT Part II has 3 SAQs (10+5+5) in its 20-mark group. Flagged for experts: Law SAQ 3 (Bhutan abstained on
+  UNGA ES-11/3), Mining law/royalty model answers (illustrative rates, no penalty amounts), Geology MCQ 11 map symbols,
+  Meteorology station-model reading ("7.5" and 4 oktas), Mechanical SAQ 4 (Fanning vs Darcy factor), Nursing MCQ 14.
+  **RCSC 2022 Paper III list (33, founder's screenshot 30 Nov):** Agriculture, Animal Science, Audiology*, Biomedical,
+  Chemistry, Civil, Clinical Counselling, Dentistry, Environmental Science, Food Science, Forestry, GIS, Geology,
+  Horticulture, ICT, Law, MBBS, Mechanical, MLT, Meteorology & Climate, Mining, Nursing, Nutrition and Dietetics,
+  Occupational Therapy*, Optometry, Pharmacy*, Physiotherapy, Public Health, Radiology, Statistics, Traditional Medicine,
+  Veterinary Science, Water Engineering (* not on Merit Guide yet - see decision below). **Still to load for 2022:**
+  MBBS (founder did not send it yet), Nutrition and Dietetics, Optometry, Physiotherapy, Public Health, Radiology,
+  Statistics, Traditional Medicine (questions only), Veterinary Science, Water Engineering.
+
+- **DECISION (founder, 30 Nov 2026): ADD the missing Paper III subjects to Merit Guide.** Subjects RCSC set that are not
+  on the site yet: Pharmacy (2019-2023), Fishery Science (2019, 2020, 2023), Dairy Technology (2023), Renal Technologist
+  (2023), Audiology and Speech Language Pathology (2019-2022), Occupational Therapy (2020-2022; NOT the same as OT =
+  Operation Theatre Technology), Genetics Engineering (2021), Forensic Science (2019). ('Questions for Endo', 2020, a
+  dental specialist paper: founder said NO - skip it.) Plan: add each as a specialisation (with its subject group, like the
+  existing ones - read docs/DATABASE.md first) TOGETHER with its papers, so no student picks a subject with an empty
+  bank; ask the founder for those PDFs (newest year first) after the 2022 round of existing subjects.
+
 - **Technical Paper III 2022, round 1 loaded (30 Nov 2026, drafts awaiting review, 10 papers, 417 parts).** Founder sent
   Environmental Science, Animal Science, GIS, Clinical Counselling, Food Science, Biomedical Engineering, Dentistry
   (= Dental Surgery), Agriculture, Forestry, Chemistry. Modules `scripts/me/me_technical3_{envsci,animalsci,gis,
