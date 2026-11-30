@@ -3,7 +3,7 @@ Re-laid to the 2025 Survey Engineering layout (the latest): 30 MCQs, five short 
 The 2023 paper had four short answers x 5: each is re-marked to 4 and a fifth short answer (marked new) is added.
 Short answer 1 adds the given corrections directly to the 1000 m distance (as the paper intends).
 Fixed: MCQ 15 options printed '00, 900 ...' (degree signs lost) are shown as 0°, 90°, 180°, 360°.
-Repeats (already in the bank; recorded as 2023 appearances): MCQs 13, 21, 25, 28, 29 (replaced by new MCQs 2-6).
+Repeats (already in the bank; recorded as 2023 appearances): MCQs 13, 21, 25, 29, and 28 (in the GIS bank) (replaced by new MCQs 2-6).
 Replaced by a new MCQ (marked new): 30 (offence grade under the Land Act 2007 - could not be confirmed).
 Answer keys and model answers were written by Claude: please check before publishing.
 """
