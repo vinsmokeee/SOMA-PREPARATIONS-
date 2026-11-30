@@ -5,7 +5,7 @@ without the previous chat. Keep it up to date at the end of every working sessio
 
 ## Start here next session (updated 29 Nov 2026, renamed to Merit Guide)
 
-- **Working style (founder, 30 Nov 2026): never ask, just work.** Keep going on your own, post short progress reports, and at the end send ONE merge link plus a plain-words report. Only ask before anything destructive. PR #205 (2022 Paper III round 3) is merged. **Next:** 2021 Paper III round 2 (round 1 done, see below).
+- **Working style (founder, 30 Nov 2026): never ask, just work.** Keep going on your own, post short progress reports, and at the end send ONE merge link plus a plain-words report. Only ask before anything destructive. PR #205 (2022 Paper III round 3) is merged. **Next:** 2021 Paper III round 3 (rounds 1-2 done, see below).
   **RCSC 2021 Paper III list (37, founder's screenshot 30 Nov 2026):** Aeronautics & Avionic, Agricultural Engineering,
   Agriculture, Architecture, Audiology*, Biotechnology (questions only), Civil (already loaded), Clinical Counselling,
   Dentistry, Electrical, ECE, Environmental Science, Food Science, Forestry, Genetics Engineering*, GIS, Geology,
@@ -139,6 +139,23 @@ without the previous chat. Keep it up to date at the end of every working sessio
   - From batch 7 each batch is one complete PE paper of 100 (25 per section) in this mix. Dzongkha passage text type
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
+
+- **Technical Paper III 2021, round 2 loaded (30 Nov 2026, drafts awaiting review, 10 papers, 447 parts).** Food Science,
+  Forestry, GIS, Geology, Horticulture, ICT, Law, MBBS, Mechanical, Meteorology & Climate. Modules
+  `scripts/me/me_technical3_{foodsci,forestry,gis,geology,horticulture,ict,law,mbbs,mechanical,meteorology}_2021.py`
+  (5 helper agents; brief `t3_2021b/BRIEF.md` in the session scratchpad). Figures `public/papers/me/tech3-{gis,horti,ict,
+  mech}-2021-*.png`. Repeats `supabase/data/me_technical3_repeats_2021_r2.sql` (32 appearances): MBBS 13 (5 MCQs, 3 Case I,
+  5 Case II), GIS 6, Forestry 6, Law 3, Mechanical 2, Horticulture 1, ICT 1. Re-layouts: Food Science short answers -> 2025
+  layout 5 x 4 (re-marked + one new SAQ); MBBS Case I and II and Horticulture Case II re-marked to 50 after repeats were
+  dropped (MBBS Case II: 7 remaining questions re-marked, deeper key points). Replaced MCQs (marked new): MBBS 12, Forestry
+  7, Geology 7, Law 6, GIS 5, Horticulture 5, Mechanical 5, Food Science 3, Meteorology 3, ICT 2. Flagged for experts:
+  MBBS drug doses (MgSO4, anti-D, labetalol), Case I diagnosis (no gestational age), SAQ 3a; Law MCQs 13/24/25/50
+  (Bhutan keys); Geology SAQ 2-3 and Case I reserve figures, MCQs 20/22/25; Forestry Case II Q4 (PES pilots), Case I
+  die-back causes, MCQs 5/21; Horticulture MCQs 2/5/9/25 and Bhutan case answers; ICT Part II Q1 (RMA-Ripple),
+  Case II IP plans; Meteorology MCQ 24, Case I Q1 (Cyclone Aila); Mechanical MCQs 12-14, Case II overlaps 2022
+  Industry 4.0; Food Science MCQs 6/29; GIS MCQ 16. **Next 2021 round (12 left):** Microbiology (questions only),
+  Mining, Nursing, Nutrition and Dietetics, Optometry, Physiotherapy, Public Health, Radiodiagnosis, Statistics,
+  Traditional Medicine (questions only), Urban Planning, Veterinary Science.
 
 - **Technical Paper III 2021, round 1 loaded (30 Nov 2026, drafts awaiting review, 10 papers, 428 parts).** Aeronautics &
   Avionic, Agricultural Engineering, Agriculture, Architecture, Biotechnology (QUESTIONS ONLY, 36 drafts via
