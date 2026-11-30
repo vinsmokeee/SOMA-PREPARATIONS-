@@ -129,6 +129,22 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **Technical Paper III 2022, round 1 loaded (30 Nov 2026, drafts awaiting review, 10 papers, 417 parts).** Founder sent
+  Environmental Science, Animal Science, GIS, Clinical Counselling, Food Science, Biomedical Engineering, Dentistry
+  (= Dental Surgery), Agriculture, Forestry, Chemistry. Modules `scripts/me/me_technical3_{envsci,animalsci,gis,
+  counselling,foodsci,biomedical,dental,agriculture,forestry,chemistry}_2022.py` (written by 5 parallel helper agents
+  from the 2023 module of the same subject; ADDS_TO_PAPER, PATTERN = the 2023 module's). Figures:
+  `public/papers/me/tech3-foodsci-2022-lamb-cuts.png` (SAQ 1), `tech3-chem-2022-aromatic.png` (MCQ 8 structures).
+  Repeats file `supabase/data/me_technical3_repeats_2022_r1.sql` (40 patterns → 51 appearances; Dental Cases I and
+  II repeat 2025/2023 in full, so Dental 2022 loads only 24 MCQs + 2 SAQs). Re-layouts: Agriculture 3 SAQs (7/6/7) →
+  4 × 5; Animal Science SAQs 5 → 6 (+2 new) and cases → four 20-mark long answers (+1 new; Case II Q1-4 left out -
+  unconfirmable Bhutan centre mandates); Counselling Section B 15/15/15/5 → five × 10; Food Science SAQs → 4-mark
+  (pattern 5 × 4, one SAQ repeat not padded, +1 new); Biomedical Case I Q2 = 2023 SAQ 4 (repeat) so Q1 and Q5 re-marked
+  5 → 10 to keep 50. Many MCQs replaced by new ones (unconfirmable Bhutan figures, two right options) - listed in each
+  module docstring. Flagged for experts: Biomedical SAQ 2 (wheelchair "not medical equipment" = True as the paper
+  intends), Agriculture Case I Q1 (five agroecosystem properties, Conway), Forestry Case II Q4 (carbon-neutral pledge in
+  NDC), Animal Science MCQ 27 (no AI vaccination in poultry). Next: 2022 round 2 (about 22 more subjects; Civil done).
+
 - **PE batch 16 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, with real data → 15 FRESH MOCKS:**
   REAL DI (9 questions): `b16-tourism` line 2019 315,599 / 2023 103,066 / 2024 145,065 / 2025 209,376 (NSB; The
   Bhutanese; Tashel Melong 2025); `b16-budget` appropriation FY 2025-26 Nu 138.5 bn (The Bhutanese, BBS) and FY
