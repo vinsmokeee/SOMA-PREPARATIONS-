@@ -43,7 +43,318 @@ MIN_WORDS = 0
 SOURCE = {"title": "BCSE 2021 Main Examination, Technical Paper III, Optometry", "year": 2021, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
 TOPIC = "Optometry"
 
-MCQ = r"""__MCQ__"""
+MCQ = r"""[
+{
+"n": 1,
+"stem": "With regard to pin-hole, which one of the following statements is FALSE?",
+"opts": [
+"Too small a pinhole can affect vision through interference.",
+"The vision through the pinhole is usually worse in patients with macular disease.",
+"It may allow presbyopic patients to read comfortably without optical correction.",
+"Failure of the vision to improve to 6/6 with pinhole indicates the presence of macular disease."
+]
+},
+{
+"n": 2,
+"stem": "The contact lens seems loose and rides high while blinking on slit lamp examination. With the diameter constant, altering which of the following parameters would we obtain an optimal fit?",
+"opts": [
+"BOZR decrease",
+"Lens thickness increase",
+"Peripheral optic zone decrease",
+"Oxygen permeability increase"
+]
+},
+{
+"n": 3,
+"stem": "Which of the following drugs acts by inhibiting protein synthesis of micro-organism?",
+"opts": [
+"Ciprofloxacin",
+"Chloramphenicol",
+"Natamycin",
+"Acyclovir"
+]
+},
+{
+"n": 4,
+"stem": "The materials used in making prosthetic eye is",
+"opts": [
+"Plasters of Paris",
+"Hydroxy-appetites",
+"Alginates",
+"Borro-sillicates"
+]
+},
+{
+"n": 5,
+"stem": "The prism used in the slit lamp to make the inverted image erect is",
+"opts": [
+"Internal doubling prism",
+"Porro Abbe prism",
+"Integrated Fresnel Prism",
+"Reflective polyhedral prism"
+]
+},
+{
+"n": 6,
+"stem": "The most important symptom differentiating orbital cellulitis from panophthalmitis is",
+"opts": [
+"Vision",
+"Pain",
+"Redness",
+"Swelling"
+]
+},
+{
+"n": 7,
+"stem": "“Cotton wool spots” as seen in diabetic retinopathy lies in which layer of retina?",
+"opts": [
+"Internal Limiting Membrane",
+"Nerve fiber layer",
+"Outer Plexiform Layer",
+"Pigment Epithelial layer"
+]
+},
+{
+"n": 8,
+"stem": "A 7-year-old boy presents to you with a complaint of intense itching and discomfort. On slit lamp examination, conjunctival congestion and mild chemosis was noted. The most probable diagnosis is",
+"opts": [
+"Adenoviral conjunctivitis",
+"Vernal keratoconjunctivitis",
+"Bacterial conjunctivitis",
+"Chlamydial conjunctivitis"
+]
+},
+{
+"n": 9,
+"stem": "The clinical presentation of BRVO is most often seen in ___________________ retina.",
+"opts": [
+"supero-nasal",
+"infero-nasal",
+"infero-temporal",
+"supero-temporal"
+]
+},
+{
+"n": 10,
+"stem": "The instrument shown below is used to",
+"opts": [
+"measure IPD.",
+"measure HVID.",
+"perform objective refraction.",
+"perform fundoscopy."
+]
+},
+{
+"n": 11,
+"stem": "A one month old baby is diagnosed with a unilateral anterior polar cataract that is approximately 1.5 mm in diameter. The most appropriate initial management is",
+"opts": [
+"Close observation",
+"Lensectomy",
+"Lensectomy with intraocular implant",
+"Lensectomy with aphakic contact lens"
+]
+},
+{
+"n": 12,
+"stem": "The most common type of astigmatism found in patients with oculocutaneous albinism is",
+"opts": [
+"with the rule astigmatism.",
+"against the rule astigmatism.",
+"oblique astigmatism.",
+"mixed astigmatism."
+]
+},
+{
+"n": 13,
+"stem": "The prescription of presbyopia glasses does not depend on",
+"opts": [
+"age of the patient.",
+"occupation of the patient.",
+"educational status of the patient.",
+"ocular refractive state of the patient."
+]
+},
+{
+"n": 14,
+"stem": "Which one of the following is NOT a possible complication of the RGP contact lens?",
+"opts": [
+"Residual refractive error",
+"Dimple veiling",
+"Lens flexure",
+"Ptosis"
+]
+},
+{
+"n": 15,
+"stem": "In Bruckner test, the affected eye",
+"opts": [
+"shines with dull, red reflex.",
+"shines with bright, red reflex.",
+"shines with dim, yellow reflex.",
+"shines with bright, yellow reflex."
+]
+},
+{
+"n": 16,
+"stem": "The new global targets for eye care by 2030 adopted by the 74 th World Health Assembly is to achieve",
+"opts": [
+"30% increase in effective coverage of refractive errors and a 40% increase in effective coverage of cataract surgery.",
+"40 % increase in effective coverage of refractive errors and a 30% increase in effective coverage of cataract surgery.",
+"25% increase for both effective coverage of refractive errors and effective coverage of cataract surgery.",
+"30% increase for both effective coverage of refractive errors and effective coverage of cataract surgery."
+]
+},
+{
+"n": 17,
+"stem": "In GAT, 4D of corneal astigmatism bring about the change in IOP error by",
+"opts": [
+"1 mm of Hg",
+"2 mm of Hg",
+"3 mm of Hg",
+"4 mm of Hg"
+]
+},
+{
+"n": 18,
+"stem": "Intraocular lens power is increased if",
+"opts": [
+"corneal curvature increases and axial length increases.",
+"corneal curvature increases and axial length decreases.",
+"corneal curvature decreases and axial length decreases.",
+"corneal curvature decreases and axial length increases."
+]
+},
+{
+"n": 19,
+"stem": "Due to an acquired retinal disease, a person's visual condition was so worse that he is diagnosed to fall under low vision criteria. He undergoes a sequential psychological process in the order of",
+"opts": [
+"denial, anger, depression, bargaining, acceptance.",
+"denial, bargaining, anger, depression, acceptance.",
+"denial, bargaining, anger, acceptance, finding meaning.",
+"denial, anger, bargaining, acceptance, depression."
+]
+},
+{
+"n": 20,
+"stem": "The prismatic effect when a +5Ds lens is decentered by 10mm is __________ prism dioptre.",
+"opts": [
+"2",
+"5",
+"10",
+"50"
+]
+},
+{
+"n": 21,
+"stem": "A 65-year-old woman presented with a history of pain, tingling of the skin and erythema. This was followed by a vesicular rash in 18 hours later which became pustules over the next 2 days. The pustules dried out over the next 7 days and by day 12 most had crusted. Most of the crusts had fallen by week 3. Which cranial nerve is involved in this presentation?",
+"opts": [
+"Oculomotor nerve",
+"Trigeminal nerve",
+"Facial nerve",
+"Optic nerve"
+]
+},
+{
+"n": 22,
+"stem": "The illuminance of the room while using computer should be",
+"opts": [
+"50-100 lux",
+"100-200 lux",
+"300-500 lux",
+"500-700 lux"
+]
+},
+{
+"n": 23,
+"stem": "Age-related macular degeneration (ARMD) is responsible for which type of visual field defect?",
+"opts": [
+"Central",
+"Peripheral",
+"Bitemporal hemianopia",
+"Binasal hemianopia"
+]
+},
+{
+"n": 24,
+"stem": "For pterygium surgery, fibrin glue could be preferred over vicryl suture for which of following reasons?",
+"opts": [
+"Less chance of recurrence",
+"Less chance of graft dislocation",
+"Less postoperative discomfort to patient",
+"Cheaper than vicryl suture surgery"
+]
+},
+{
+"n": 25,
+"stem": "Direct ophthalmoscopy magnification of the image in comparison to indirect type is _______________ times.",
+"opts": [
+"2",
+"3",
+"5",
+"6"
+]
+},
+{
+"n": 26,
+"stem": "Which of the following combinations of extraocular muscles and its function is correct?",
+"opts": [
+"Superior rectus: adduction",
+"Superior oblique: extortion",
+"Inferior rectus: abduction",
+"Inferior oblique: intortion"
+]
+},
+{
+"n": 27,
+"stem": "With regard to the contact lens, which of the following statements is NOT TRUE?",
+"opts": [
+"Prism ballast is the most common stabilization technique used in soft toric lenses.",
+"Fluorescein stain is useful in assessing the fitting of soft contact lenses.",
+"Piggyback lenses are used to treat keratoconus.",
+"ACT technology is used in Rose K lenses."
+]
+},
+{
+"n": 28,
+"stem": "A low vision child sitting in the front row requires a minimum visual acuity of 6/12 to see the blackboard. The child has a best corrected visual acuity of 6/60. What telescopic magnification is required for the child to be able to read on the blackboard?",
+"opts": [
+"3x",
+"4x",
+"5x",
+"6x"
+]
+},
+{
+"n": 29,
+"stem": "All of the following are risk factors for primary open-angle glaucoma, EXCEPT",
+"opts": [
+"Family history of glaucoma",
+"High myopia",
+"Hypertension",
+"Young age"
+]
+},
+{
+"n": 30,
+"stem": "The most visually disabling type of cataract is",
+"opts": [
+"Cortical cataract",
+"Nuclear cataract",
+"Posterior sub capsular cataract",
+"Anterior capsular cataract"
+]
+},
+{
+"n": 31,
+"stem": "“Pie in the sky defect” in the visual field is seen when a lesion affects",
+"opts": [
+"medullary optic lamina of optic radiation.",
+"visuopsychic peristriate area 18.",
+"dorsolateral aspect of optic tract.",
+"Meyer's loop."
+]
+}
+]"""
 
 KEY = {
     1: ("d", "Failure to improve with a pinhole can also be due to amblyopia, media opacity or optic nerve disease, not only macular disease."),
@@ -133,7 +444,7 @@ def it(q, m, kp, mod): return (q, m, kp, mod)
 Q += case("optom2021", 1, T, C1, items=[
     it("1. What are the probable causes of vision not improving even after refractive correction?", 3,
        [("Amblyopia: meridional (astigmatic) and anisometropic amblyopia in the right eye from uncorrected high astigmatism", 1),
-        ("Corneal causes: keratoconus/ irregular astigmatism (high oblique-free cylinder that spectacles cannot fully correct), corneal scar", 1),
+        ("Corneal causes: keratoconus/ irregular astigmatism (irregular cylinder that spectacles cannot fully correct), corneal scar", 1),
         ("Others: inaccurate refraction (needs cycloplegic/ subjective refinement), media opacity, macular/ optic nerve disease, malingering", 1)],
        "1. Amblyopia - meridional (astigmatic) amblyopia from long-standing uncorrected high astigmatism (-5.50 D) in the right eye, and anisometropic amblyopia because the right eye has much more astigmatism than the left. 2. Corneal causes - keratoconus or other irregular astigmatism, which spectacles cannot fully correct; corneal scarring. 3. Other causes - an inaccurate or incomplete refraction (needs subjective refinement and cycloplegic refraction), media opacity (cataract), macular or optic nerve disease, or non-organic visual loss (malingering)."),
     it("2. What other ophthalmic investigations would you perform for the patient and why?", 5,
