@@ -178,6 +178,15 @@ without the previous chat. Keep it up to date at the end of every working sessio
   vs all live PE stems, parents, answer spread) and `--words w1 w2 ...` to see whether a word is already used;
   verify live with `scripts/me/session-tools/pe/verify_batch.sql` (replace BATCH). **Always grep older chart scripts
   too: batch 19's first pie was identical to batch 8's.**
+- **PE batch 28 LOADED AS DRAFTS (30 Nov; awaiting review) → 27 FRESH MOCKS (target 30):** REAL DI (8): `b28-civil`
+  civil servants 28,406 (31 Dec 2023, 40.03% women) and 30,159 (31 Dec 2025: 17,523 men, 12,636 women; 24,689
+  regular, 5,470 contract) (RCSC Civil Service Statistics 2023, 2025); `b28-mobile` mobile subscribers 762,975
+  (2020-21), 766,882 (2021-22), 868,781 (2024-25) (BICMA annual reports). Not used: 2024 civil-service split (only a
+  secondary source), World Bank-style mobile/internet counts (differ from BICMA). Illustrative: farm land-use pie,
+  bus-seat table, sum squares, pentagon dot figure series. English passage `soma-b28-english` (how a compass works).
+  Dzongkha: TRAVEL ACCOUNT `soma-b28-dzongkha` (Thimphu to Bumthang) - **needs a Dzongkha speaker's check**. Next
+  Dzongkha text type (b29): a poem, a public health notice or a book review.
+
 - **PE batch 27 LOADED AS DRAFTS (30 Nov; awaiting review) → 26 FRESH MOCKS (target 30):** REAL DI (8): `b27-roads`
   road network 2020 18,355.62 km - farm roads 61%, national highways 15%, dzongkhag roads 11%, others 13% (RGoB
   national report to the UN, 2022); `b27-crops` 2023 paddy 40,804 t (NSB IALC 2023; Business Bhutan, down 0.6%) and
