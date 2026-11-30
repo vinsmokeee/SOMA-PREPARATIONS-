@@ -129,6 +129,16 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **PE batch 14 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, with real data:** 100 = 25 × 4.
+  REAL DI (10 questions): `b14-election` 2024 National Assembly general round (9 Jan 2024) PDP 30 / BTP (Bhutan
+  Tendrel Party) 17 of 47 seats, votes 54.98% / 45.02%, turnout 326,775 of 498,135 = 65.6% (ECB results; Al Jazeera;
+  IDEA; Wikipedia); tourism table 2019 315,599 (NSB) / 2024 145,065 (The Bhutanese) / 2025 209,376, India share ~73%
+  (2019) and ~62% (2025) (Tashel Melong 2025), ~65% (2024). Not used: 2019 regional/international split (NSB tables
+  use different definitions). Illustrative: museum bar chart, day-temperature line graph, corner-numbers figure.
+  English passage `soma-b14-english` (Great Wall visible-from-space myth; Yang Liwei 2003). Aptitude incl. clock
+  figure series. Dzongkha: INVITATION passage `soma-b14-dzongkha` (housewarming) + synonyms, antonyms, word usage,
+  grammar and spelling - **needs a Dzongkha speaker's check**. PE drafts waiting: batches 6-14 (920).
+
 - **PE batch 13 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, with real data:** 100 = 25 × 4.
   REAL DI (10 questions): `b13-ages` 2005 census age groups 0-14 209,959 / 15-64 395,278 / 65+ 29,745 (sum 634,982),
   urban 30.9% (NSB PHCB 2005 report); SDF table USD 100 adult / USD 50 child 6-<12 / free under 6 / Indian Nu 1,200
