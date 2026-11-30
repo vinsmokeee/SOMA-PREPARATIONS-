@@ -178,6 +178,16 @@ without the previous chat. Keep it up to date at the end of every working sessio
   vs all live PE stems, parents, answer spread) and `--words w1 w2 ...` to see whether a word is already used;
   verify live with `scripts/me/session-tools/pe/verify_batch.sql` (replace BATCH). **Always grep older chart scripts
   too: batch 19's first pie was identical to batch 8's.**
+- **PE fresh-mock count after batch 30 (30 Nov 2026): 29 of the 30 target** (15 after batch 16, +1 per batch). One more
+  batch (b31) reaches 30. Batches 7-30 are drafts awaiting review (founder publishes after the Dzongkha check); batch
+  6 is already published. Live PE batch questions: 2,760 across 27 batch names.
+- **PE batch 30 LOADED AS DRAFTS (30 Nov; awaiting review) → 29 FRESH MOCKS (target 30; one batch left):** REAL DI (8): `b30-primary` National Assembly primary round 2023 votes PDP 133,217, BTP
+  61,331, DPT 46,694, DNT 41,106, DTT 30,814 (total 313,162) and `b30-shares` published shares 42.53 / 19.58 / 14.91 /
+  13.12 / 9.83%, turnout 63% (ECB declaration, 1 Dec 2023; IDSA reproduces it). Not used: Wikipedia's 65.60%
+  primary turnout (conflicts with ECB's 63%). Illustrative: valley temperature line, canteen sales table, fraction
+  series, L-shaped dots. English passage `soma-b30-english` (history of paper; Bhutanese deh-sho from Daphne bark).
+  Dzongkha: BOOK REVIEW `soma-b30-dzongkha` (fictional book) - **needs a Dzongkha speaker's check**.
+
 - **PE batch 29 LOADED AS DRAFTS (30 Nov; awaiting review) → 28 FRESH MOCKS (target 30):** REAL DI (7): `b29-nc`
   National Council election 2023 turnout 54.64% (ECB declaration of results; highest NC turnout) plus NC = 20 elected
   + 5 eminent members (Constitution, Art. 11); `b29-sdf` Sustainable Development Fee revenue Q3 2024 USD 4.70 m and
