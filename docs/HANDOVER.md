@@ -178,6 +178,15 @@ without the previous chat. Keep it up to date at the end of every working sessio
   vs all live PE stems, parents, answer spread) and `--words w1 w2 ...` to see whether a word is already used;
   verify live with `scripts/me/session-tools/pe/verify_batch.sql` (replace BATCH). **Always grep older chart scripts
   too: batch 19's first pie was identical to batch 8's.**
+- **PE batch 27 LOADED AS DRAFTS (30 Nov; awaiting review) → 26 FRESH MOCKS (target 30):** REAL DI (8): `b27-roads`
+  road network 2020 18,355.62 km - farm roads 61%, national highways 15%, dzongkhag roads 11%, others 13% (RGoB
+  national report to the UN, 2022); `b27-crops` 2023 paddy 40,804 t (NSB IALC 2023; Business Bhutan, down 0.6%) and
+  potato 37,749 t (Business Bhutan, up 21%; FAO). Not used: 2024 school/teacher totals (NSB, Wikipedia and MoESD
+  differ), maize tonnage (not found). Illustrative: library-borrowing line, water-bill slab table, opposite-sum wheel,
+  doubling-dots figure series. English passage `soma-b27-english` (why we sleep). Dzongkha: MEETING MINUTES
+  `soma-b27-dzongkha` (gewog meeting) - **needs a Dzongkha speaker's check**. Next Dzongkha text type (b28): a poem,
+  a public notice about health, or a travel account.
+
 - **PE batch 26 LOADED AS DRAFTS (30 Nov; awaiting review) → 25 FRESH MOCKS (target 30):** REAL DI (7):
   `b26-poverty` 2022 poverty rate 12.4%, poverty line Nu 6,204 per person a month (NSB Poverty Analysis Report 2022;
   BBS), about 97,000 poor (World Bank), richest 20% consume about 4x the poorest 20% (The Bhutanese, from PAR 2022);
