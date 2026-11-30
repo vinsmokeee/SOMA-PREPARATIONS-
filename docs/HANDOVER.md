@@ -129,6 +129,15 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **PE batch 8 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, 100 = 25 × 4:** English passage
+  `soma-b8-english` (tragedy of the commons, Hardin 1968 / Ostrom Nobel 2009) ×5 + grammar, vocabulary, synonyms,
+  antonyms 5 each. Aptitude 25 incl. shapes figure series (`b8-shapes`). DI 25: rice/maize bar chart, internet-users
+  line graph, family-income pie, Thimphu–Phuentsholing bus timetable table, mean/median, choosing graphs, squares
+  figure series (`b8-squares`). Dzongkha 25 all in Dzongkha: NEWS REPORT passage `soma-b8-dzongkha` (forest fire) ×5,
+  synonyms 5, antonyms 5 (2 in sentences), word usage 5 (honorific/humble verbs), grammar and spelling 5 - **needs a
+  Dzongkha speaker's check**. 55 twins, all parents resolve. Script `new_pe_batch8.py`, charts `charts_batch8.py`.
+  Founder: MERGE first (pictures), then publish. Next: batch 9 (Dzongkha passage: a short story).
+
 - **PE batch 7 LOADED AS DRAFTS (30 Nov; awaiting review) - first batch in the full RCSC layout:** one complete PE
   paper of 100 (25 per section, 1 mark each). English: passage `soma-b7-english` (serial position effect) ×5, grammar 5,
   vocabulary 5, synonyms 5 (CAPITALS), antonyms 5. Aptitude 25 incl. one figure-series picture (`b7-arrows`). DI 25:
