@@ -172,6 +172,17 @@ without the previous chat. Keep it up to date at the end of every working sessio
   intends), Agriculture Case I Q1 (five agroecosystem properties, Conway), Forestry Case II Q4 (carbon-neutral pledge in
   NDC), Animal Science MCQ 27 (no AI vaccination in poultry). Next: 2022 round 2 (about 22 more subjects; Civil done).
 
+- **PE batch 18 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, with real data → 17 FRESH MOCKS:**
+  REAL DI (8 questions): `b18-gnh` GNH Index 2010 0.743 / 2015 0.756 / 2022 0.781 and `b18-happy` share of people
+  counted as happy 2010 40.9% / 2022 48.1% (Centre for Bhutan & GNH Studies, 2022 GNH results press release; OPHI).
+  Not used: 2024 student/teacher totals (NSB quarterly 155,159/10,158 vs news 156,272/10,096 - sources differ).
+  Illustrative: library visitors bar chart, six-month rainfall table, number pyramid, staircase figure series.
+  English passage `soma-b18-english` (glacial lakes and GLOFs; Lunana 1994). Aptitude incl. GNH has 9 domains.
+  Dzongkha: PROVERB-BASED passage `soma-b18-dzongkha` (ཆུ་ཐིགས་ རེ་རེ་ བསགས་པས་ རྒྱ་མཚོ་ ཆགས) + synonyms,
+  antonyms, word usage, grammar and spelling - **needs a Dzongkha speaker's check**. 17 items were reworded because
+  they matched live PE stems (older batches). After publishing b7-b18: about 1,977 PE questions; 17 passages per
+  language → **17 fresh full mocks**. Next Dzongkha text type (b19 if wanted): a short poem or a report.
+
 - **PE batch 17 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, with real data → 16 FRESH MOCKS:**
   REAL DI (9 questions): `b17-turnout` National Council/ general-round voter turnout 2013 66.13% / 2018 71.46% /
   2024 65.6% (ECB; BBS; Business Bhutan) and a registered voters/ votes cast table 2018 438,663 / 313,473 and 2024
