@@ -8,7 +8,8 @@ from (values ('physiotherapy', 'A cystic swelling of the dura and arachnoid, tha
             ('mining', 'Minimum metal percentage, at which mining is profitable, is known as%', 'Mining MCQ 21'),
             ('mining', 'Ultimate Pit slope is the angle made by the imaginary line joining the%', 'Mining MCQ 22'),
             ('mining', 'Coal formation takes place in the following order%', 'Mining MCQ 23'),
-            ('mining', 'What are Contours in a topographic map?%', 'Mining MCQ 26')
+            ('mining', 'What are Contours in a topographic map?%', 'Mining MCQ 26'),
+            ('public-health', 'Identify a pair of cancers with a risk factors linked to infectious agents%', 'Public Health MCQ 13')
      ) as x(spec, pat, note)
 join public.specialisations sp on sp.code = x.spec
 join public.questions q on q.specialisation_id = sp.id and q.stem like x.pat and q.status <> 'archived'
