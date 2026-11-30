@@ -129,6 +129,13 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **PE fresh-mock count (30 Nov, after batch 15):** a premium PE mock = 100 MCQs, 25 per section; English and Dzongkha
+  each take exactly ONE whole passage (5) + 20 single questions (`create_mock_test`). Counting published + waiting:
+  English 420 (352 single, 14 passages), Aptitude 425, DI 403, Dzongkha 429 (359 single, 14 passages) = 1,677, plus
+  213 current-affairs practice (not a mock section) = 1,890. Fresh full mocks: now (published only) 4 (Dzongkha has 4
+  passages); after publishing everything 14 - limited by the 14 English/Dzongkha passages (Aptitude 17, DI 16, singles
+  17). One more batch (batch 16) gives the 15th passage in each language → 15 fresh mocks.
+
 - **PE batch 15 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, with real data:** 100 = 25 × 4.
   REAL DI (10 questions): `b15-elections` National Assembly seats 2013 PDP 32 / DPT 15, 2018 DNT 30 / DPT 17,
   2024 PDP 30 / BTP 17 (Wikipedia; Al Jazeera; IFES ElectionGuide; ECB) - 2008 left out (45/2 vs 44/3 in sources);
