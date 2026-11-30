@@ -5,7 +5,7 @@ without the previous chat. Keep it up to date at the end of every working sessio
 
 ## Start here next session (updated 29 Nov 2026, renamed to Merit Guide)
 
-- **Working style (founder, 30 Nov 2026): never ask, just work.** Keep going on your own, post short progress reports, and at the end send ONE merge link plus a plain-words report. Only ask before anything destructive. PR #205 (2022 Paper III round 3) is merged. **Next:** 2021 Paper III.
+- **Working style (founder, 30 Nov 2026): never ask, just work.** Keep going on your own, post short progress reports, and at the end send ONE merge link plus a plain-words report. Only ask before anything destructive. PR #205 (2022 Paper III round 3) is merged. **Next:** 2021 Paper III round 2 (round 1 done, see below).
   **RCSC 2021 Paper III list (37, founder's screenshot 30 Nov 2026):** Aeronautics & Avionic, Agricultural Engineering,
   Agriculture, Architecture, Audiology*, Biotechnology (questions only), Civil (already loaded), Clinical Counselling,
   Dentistry, Electrical, ECE, Environmental Science, Food Science, Forestry, Genetics Engineering*, GIS, Geology,
@@ -139,6 +139,27 @@ without the previous chat. Keep it up to date at the end of every working sessio
   - From batch 7 each batch is one complete PE paper of 100 (25 per section) in this mix. Dzongkha passage text type
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
+
+- **Technical Paper III 2021, round 1 loaded (30 Nov 2026, drafts awaiting review, 10 papers, 428 parts).** Aeronautics &
+  Avionic, Agricultural Engineering, Agriculture, Architecture, Biotechnology (QUESTIONS ONLY, 36 drafts via
+  `scripts/me/load_questions_only.py ... 2021`, input `scripts/me/session-tools/archive/biotech2021_questions.json`),
+  Clinical Counselling, Dentistry, Electrical, ECE, Environmental Science. Modules
+  `scripts/me/me_technical3_{aeronautical,agriengg,agriculture,architecture,counselling,dental,electrical,ece,envsci}_2021.py`
+  (5 helper agents; brief in the session scratchpad `t3_2021a/BRIEF.md`). Figures `public/papers/me/tech3-{aero,arch,
+  dent,ece,elec}-2021-*.png`. Repeats `supabase/data/me_technical3_repeats_2021_r1.sql` (33 patterns, 42 appearances):
+  Dental 2021 mostly repeats 2022/2023 (10 MCQs, SAQs 1 and 4, BOTH cases) so only 23 parts loaded; Agricultural
+  Engineering 8; Environmental Science 3; Aero, Agriculture, Counselling, Electrical 1 each. Re-layouts: Counselling
+  Section B (Case I or II x 50) -> 2025 five-compulsory x 10 layout as seven 10-mark questions; Electrical and ECE cases'
+  many small questions grouped into themed parts (printed marks kept); Env Sci and AgriEngg Case I re-marked after a
+  repeat was dropped. Replaced MCQs (marked new): AgriEngg 11, Dental 9, Architecture 6, ECE 5, Counselling 4,
+  Env Sci 4, Agriculture 4, Aero 3, Electrical 2. Flagged for experts: Env Sci Case II model answers (Bhutan Acts/
+  policies with years, as of 2021); AgriEngg Case II Q1 costing and SAQ 3 friction factor; Electrical Case I part 5 (two
+  readings accepted), Case II 415 V and meter-test time, MCQs 4/6/13/25/28/29; ECE MCQs 10/18/19; Aero MCQs 11/28;
+  Architecture MCQ 1 (Thagzo), SAQ 1 kachen part names; Dental SAQ 3 tongue photo; Counselling MCQs 3/16/27.
+  **Next 2021 rounds (22 left):** Food Science, Forestry, GIS, Geology, Horticulture, ICT, Law, MBBS, Mechanical,
+  Meteorology & Climate, Microbiology (questions only), Mining, Nursing, Nutrition and Dietetics, Optometry,
+  Physiotherapy, Public Health, Radiodiagnosis, Statistics, Traditional Medicine (questions only), Urban Planning,
+  Veterinary Science.
 
 - **Technical Paper III 2022, round 3 loaded (30 Nov 2026, drafts awaiting review, 10 papers, 452 parts) - 2022 Paper III
   is now COMPLETE for every subject on Merit Guide.** Statistics, Nutrition and Dietetics, Water Engineering, Public Health,
