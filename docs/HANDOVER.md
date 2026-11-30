@@ -129,6 +129,20 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **PE batch 15 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, with real data:** 100 = 25 × 4.
+  REAL DI (10 questions): `b15-elections` National Assembly seats 2013 PDP 32 / DPT 15, 2018 DNT 30 / DPT 17,
+  2024 PDP 30 / BTP 17 (Wikipedia; Al Jazeera; IFES ElectionGuide; ECB) - 2008 left out (45/2 vs 44/3 in sources);
+  hydropower commissioning table Chhukha 336 MW 1988, Kurichhu 60 MW 2002, Tala 1,020 MW 2007, Dagachhu 126 MW 2015,
+  Mangdechhu 720 MW 2019 (DGPC; Embassy of India). REAL in Aptitude: 20 dzongkhags, 205 gewogs; Parliament: National
+  Council 25 (20 elected + 5 eminent), National Assembly 47. Illustrative: school-captain pie, savings line graph,
+  product-triangle figure. English passage `soma-b15-english` (why the sky is blue). Aptitude incl. hexagon figure
+  series. Dzongkha: ESSAY on GNH `soma-b15-dzongkha` (Fourth King; four pillars) - same topic as the real 2011 passage
+  - + synonyms, antonyms, word usage, grammar and spelling - **needs a Dzongkha speaker's check**.
+  **PE target reached (with drafts):** founder published batch 6 (live PE published: English 191, Aptitude 196, DI 175,
+  Dzongkha 156); waiting drafts English 229, Aptitude 229, DI 228, Dzongkha 273 → after publishing ≈ 420 / 425 / 403 /
+  429, all above the 375 target (15 mocks × 25). Next: founder publishes batches 7-15; then ask whether to keep
+  writing PE (bigger pool) or switch to ME 2022 papers.
+
 - **PE batch 14 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, with real data:** 100 = 25 × 4.
   REAL DI (10 questions): `b14-election` 2024 National Assembly general round (9 Jan 2024) PDP 30 / BTP (Bhutan
   Tendrel Party) 17 of 47 seats, votes 54.98% / 45.02%, turnout 326,775 of 498,135 = 65.6% (ECB results; Al Jazeera;
