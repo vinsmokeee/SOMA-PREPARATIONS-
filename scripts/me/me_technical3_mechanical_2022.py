@@ -1,8 +1,10 @@
 """ME Technical Paper III (Subject Specialisation Paper), Mechanical Engineering, BCSE 2022 - real paper (PDF sent by the founder, 30 Nov 2026).
 Standard pattern, same as the 2025 Mechanical Engineering paper (the latest), so it is ADDED to the pattern. The 2022 paper
 already has this layout (30 MCQs, 4 short answers x 5, Case I 5/5/10/5/5/5/15 and Case II 10/10/10/10/5/5 = 50): no re-layout.
-Formulas printed as pictures were retyped: MCQs 4, 5, 9, 20 (and 1, 11, 28, which are replaced or simple).
+Formulas printed as pictures were retyped: MCQs 4, 9, 20 (and 1, 11, 28, which are replaced or simple).
 Figure from the paper: MCQ 24 (activity network) - public/papers/me/tech3-mech-2022-network.png.
+Repeat (already in the bank, not loaded again; recorded as a 2022 appearance): MCQ 5 (time of flight of a projectile on
+an upward inclined plane = Mechanical 2025 MCQ 21). So this paper loads 29 MCQs.
 Fixes: MCQ 23 "20 mm drill" printed with a diameter sign (Ø20 mm). Short answer 4 a) "300 metre diameter" read as
 300 millimetre (part b) is 300 mm square). Short answer 4 gives no air density: the model answer assumes 1.2 kg/m³ and
 treats 0.005 as the Fanning friction factor (Δp = 4fLρV²/2D, the usual textbook form) - check.
@@ -29,9 +31,309 @@ SOURCE = {"title": "BCSE 2022 Main Examination, Technical Paper III, Mechanical 
 TOPIC = "Mechanical Engineering"
 DRAW = ["Drawing answer: students sketch on paper and upload a photo; the model answer describes what the drawing should show."]
 
-MCQ = r"""__MCQ__"""
+MCQ = r"""[
+{
+"n": 1,
+"stem": "Two balls of equal mass and of perfectly elastic material are lying on the floor. One of the balls with velocity “v” is made to struck the second ball. Both the balls after impact will move with a velocity:",
+"opts": [
+"v",
+"c) d)",
+"",
+""
+]
+},
+{
+"n": 2,
+"stem": "The velocity ratio in case of an inclined plane inclined at an angle θ to the horizontal and weight being pulled up the inclined plane by vertical effort is:",
+"opts": [
+"sin θ",
+"cos θ",
+"tan θ",
+"cosec θ"
+]
+},
+{
+"n": 3,
+"stem": "If the resultant of two equal forces has the same magnitude as either of the forces, then the angle between the two forces is:",
+"opts": [
+"30°",
+"60°",
+"90°",
+"120°"
+]
+},
+{
+"n": 4,
+"stem": "Moment of inertia of a circular section about an axis perpendicular to the section is:",
+"opts": [
+"",
+"",
+"",
+""
+]
+},
+{
+"n": 5,
+"stem": "The time of flight (t) of a projectile on an upward inclined plane is (where u = Velocity of projection, α = Angle of projection, and β = Inclination of the plane with the horizontal):",
+"opts": [
+"",
+"",
+"",
+""
+]
+},
+{
+"n": 6,
+"stem": "The unit of angular acceleration is:",
+"opts": [
+"N-m",
+"m/s",
+"m/s2",
+"rad/s2"
+]
+},
+{
+"n": 7,
+"stem": "________________ is determined based on the value of bulk modulus of a fluid.",
+"opts": [
+"Reynold's number",
+"Froude's number",
+"Mach number",
+"Euler's number"
+]
+},
+{
+"n": 8,
+"stem": "Kinematic viscosity is the",
+"opts": [
+"ratio of absolute viscosity to the density of the liquid.",
+"ratio of density of the liquid to the absolute viscosity.",
+"product of absolute viscosity and density of the liquid.",
+"product of absolute viscosity and mass of the liquid."
+]
+},
+{
+"n": 9,
+"stem": "The diameter of the nozzle (d) for maximum transmission of power is given by (where D = Diameter of pipe, f = Darcy 's coefficient of friction for pipe, and l = Length of pipe):",
+"opts": [
+"",
+"",
+"",
+""
+]
+},
+{
+"n": 10,
+"stem": "Coefficient of contraction is the ratio of",
+"opts": [
+"actual velocity of jet at vena contracta to the theoretical velocity.",
+"loss of head in the orifice to the head of water available at the exit of the orifice.",
+"actual discharge through an orifice to the theoretical discharge.",
+"area of jet at vena contracta to the area of orifice."
+]
+},
+{
+"n": 11,
+"stem": "The loss of head due to friction in a pipe of uniform diameter in which a viscous flow is taking place, is (where RN = Reynold number):",
+"opts": [
+"b)",
+"",
+"d)",
+""
+]
+},
+{
+"n": 12,
+"stem": "A cycle consisting of two isothermal and two isentropic processes, is known as:",
+"opts": [
+"Carnot cycle",
+"Stirling cycle",
+"Ericsson cycle",
+"Joule cycle"
+]
+},
+{
+"n": 13,
+"stem": "The amount of heat required to raise the temperature of __________ of water through one degree is called kilojoule.",
+"opts": [
+"1 g",
+"10 g",
+"100 g",
+"1000 g"
+]
+},
+{
+"n": 14,
+"stem": "A turbine is said to have an axial discharge when the steam leaves the blade tip at __________ to the direction of the blade motion.",
+"opts": [
+"60°",
+"90°",
+"180°",
+"270°"
+]
+},
+{
+"n": 15,
+"stem": "In a four stroke cycle, the minimum temperature inside the engine cylinder occurs at",
+"opts": [
+"the beginning of suction stroke.",
+"the end of suction stroke.",
+"the beginning of exhaust stroke.",
+"the end of exhaust stroke."
+]
+},
+{
+"n": 16,
+"stem": "In summer air-conditioning, the air is",
+"opts": [
+"cooled and humidified.",
+"cooled and dehumidified.",
+"heated and humidified.",
+"heated and dehumidified."
+]
+},
+{
+"n": 17,
+"stem": "In a four stroke cycle petrol engine, the charge is ignited at",
+"opts": [
+"30° before top dead centre.",
+"30° after top dead centre.",
+"30° before bottom dead centre.",
+"30° after bottom dead centre."
+]
+},
+{
+"n": 18,
+"stem": "Moderator in nuclear power plants, is a medium introduced into the fuel mass in order to",
+"opts": [
+"slow down the speed of fast-moving neutrons.",
+"control the reaction.",
+"reduce the temperature.",
+"extract heat from nuclear reaction."
+]
+},
+{
+"n": 19,
+"stem": "_______________ of rotary compressor is used in aeroplanes.",
+"opts": [
+"Centrifugal type",
+"Axial flow type",
+"Radial flow type",
+"Centripetal type"
+]
+},
+{
+"n": 20,
+"stem": "If T1 is the temperature at which the working substance receives heat, T2 is the temperature of cooling water and T3 is the evaporator temperature, the C.O.P of an absorption type refrigerator is given by:",
+"opts": [
+"",
+"",
+"",
+""
+]
+},
+{
+"n": 21,
+"stem": "__________________________states that the heat transfer from a hot body to a cold body is directly proportional to the surface area and difference of temperatures between the two bodies.",
+"opts": [
+"First law of thermodynamics",
+"Newton's law of cooling",
+"Newton's law of heating",
+"Stefan's law"
+]
+},
+{
+"n": 22,
+"stem": "Segmental chips are formed during machining of____________.",
+"opts": [
+"mild steel",
+"cast iron",
+"high speed steel",
+"high carbon steel"
+]
+},
+{
+"n": 23,
+"stem": "To drill a through-hole in a mild steel plate of 20 mm thick using 20 mm drill bit rotating at 500 RPM with a feed of 0.2 mm/revolution, the depth of cut required is:",
+"opts": [
+"0.2 mm",
+"10 mm",
+"20 mm",
+"100 mm"
+]
+},
+{
+"n": 24,
+"stem": "In the following network diagram, critical path is along ________________________.",
+"opts": [
+"1-2-3-4-8-9",
+"1-2-3-5-6-7-8-9",
+"1-2-3-4-7-8-9",
+"1-2-5-6-7-8-9"
+]
+},
+{
+"n": 25,
+"stem": "____________________ is mainly used with locomotive and marine boilers.",
+"opts": [
+"Lever safety valve",
+"Dead weight safety valve",
+"High steam and low water safety valve",
+"Spring loaded safety valve"
+]
+},
+{
+"n": 26,
+"stem": "A flywheel",
+"opts": [
+"converts reciprocating motion of the piston into rotary motion.",
+"converts rotary motion of the crankshaft into to and fro motion of the valve rod.",
+"prevents fluctuation of speed.",
+"maintains engine speed uniform at all load conditions."
+]
+},
+{
+"n": 27,
+"stem": "Ball bearings are usually made from",
+"opts": [
+"low carbon steel.",
+"high carbon steel.",
+"medium carbon steel.",
+"high speed steel."
+]
+},
+{
+"n": 28,
+"stem": "When a body moves with simple harmonic motion, the product of its periodic time and frequency is equal to:",
+"opts": [
+"zero",
+"one",
+"d) π",
+""
+]
+},
+{
+"n": 29,
+"stem": "__________________ is used to check the accuracy of micrometers, calipers and dial indicators.",
+"opts": [
+"Feeler gauge",
+"Slip gauge",
+"Ring gauge",
+"Plug gauge"
+]
+},
+{
+"n": 30,
+"stem": "In summer air-conditioning, the air is",
+"opts": [
+"cooled and humidified.",
+"cooled and dehumidified.",
+"heated and humidified.",
+"heated and dehumidified."
+]
+}
+]"""
 FIX = {4: {"opts": ["πd³/16", "πd³/32", "πd⁴/32", "πd⁴/64"]},
-       5: {"opts": ["t = g cos β / [2u sin(α - β)]", "t = 2u sin(α - β) / (g cos β)", "t = g cos β / [2u sin(α + β)]", "t = 2u sin(α + β) / (g cos β)"]},
        6: {"opts": ["N-m", "m/s", "m/s²", "rad/s²"]},
        9: {"opts": ["d = (D⁵/8fl)^(1/2)", "d = (D⁵/8fl)^(1/3)", "d = (D⁵/8fl)^(1/4)", "d = (D⁵/8fl)^(1/5)"]},
        20: {"stem": "If T₁ is the temperature at which the working substance receives heat, T₂ is the temperature of cooling water and T₃ is the evaporator temperature, the C.O.P of an absorption type refrigerator is given by:",
@@ -42,7 +344,7 @@ FIX = {4: {"opts": ["πd³/16", "πd³/32", "πd⁴/32", "πd⁴/64"]},
 KEY = {
     2: ("d", "Effort moves the string length l while the load rises h = l sin θ: VR = l/h = cosec θ."),
     3: ("d", "R² = 2P²(1 + cos θ) = P² gives cos θ = -1/2, θ = 120°."), 4: ("c", "Polar moment of inertia J = πd⁴/32 (twice πd⁴/64)."),
-    5: ("b", "Time of flight up an inclined plane t = 2u sin(α - β)/(g cos β)."), 6: ("d", "Angular acceleration is in rad/s²."),
+    6: ("d", "Angular acceleration is in rad/s²."),
     7: ("c", "Mach number = V/c, and the sound speed c = √(K/ρ) depends on the bulk modulus K."), 8: ("a", "ν = μ/ρ."),
     9: ("c", "Maximum power through a nozzle when h_f = H/3, giving d = (D⁵/8fl)^(1/4)."), 10: ("d", "Cc = area of jet at vena contracta / area of orifice."),
     12: ("a", "Carnot: two isothermal and two isentropic (reversible adiabatic) processes."), 14: ("b", "Axial discharge: steam leaves at 90° to the blade motion (no whirl)."),
