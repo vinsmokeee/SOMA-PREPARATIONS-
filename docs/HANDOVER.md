@@ -172,6 +172,20 @@ without the previous chat. Keep it up to date at the end of every working sessio
   intends), Agriculture Case I Q1 (five agroecosystem properties, Conway), Forestry Case II Q4 (carbon-neutral pledge in
   NDC), Animal Science MCQ 27 (no AI vaccination in poultry). Next: 2022 round 2 (about 22 more subjects; Civil done).
 
+- **PE TARGET RAISED TO 30 FRESH MOCKS (founder, 30 Nov 2026).** One batch (100 Qs, one passage per language) = one
+  more fresh mock, so batches 19-30 are needed. Same rules every batch (RCSC layout, 2-3 real-data DI charts, Dzongkha
+  text type changes each batch). Checks: `python3 scripts/me/session-tools/pe/pe_clash.py <N>` (exact/last-line clashes
+  vs all live PE stems, parents, answer spread) and `--words w1 w2 ...` to see whether a word is already used;
+  verify live with `scripts/me/session-tools/pe/verify_batch.sql` (replace BATCH). **Always grep older chart scripts
+  too: batch 19's first pie was identical to batch 8's.**
+- **PE batch 19 LOADED AS DRAFTS (30 Nov; awaiting review) → 18 FRESH MOCKS:** REAL DI (8): `b19-sex` 2017 census
+  males 380,453 / females 346,692 (NSB PHCB 2017), `b19-urban` urban share 30.9% (2005) / 37.8% (2017) (NSB census;
+  NSB rural-urban brief; World Bank), population density 727,145 ÷ 38,394 km² ≈ 19/km². Not used: labour-force
+  youth unemployment (2022 vs 2023 series not comparable). Illustrative: school-grant pie, temperature line,
+  multiplication grid, polygon figure series. English passage `soma-b19-english` (phases of the Moon). Dzongkha:
+  REPORT `soma-b19-dzongkha` (school river clean-up) - **needs a Dzongkha speaker's check**. Next Dzongkha text type
+  (b20): a poem or an advertisement/ announcement.
+
 - **PE batch 18 LOADED AS DRAFTS (30 Nov; awaiting review) - full RCSC layout, with real data → 17 FRESH MOCKS:**
   REAL DI (8 questions): `b18-gnh` GNH Index 2010 0.743 / 2015 0.756 / 2022 0.781 and `b18-happy` share of people
   counted as happy 2010 40.9% / 2022 48.1% (Centre for Bhutan & GNH Studies, 2022 GNH results press release; OPHI).
