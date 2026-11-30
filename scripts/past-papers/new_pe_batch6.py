@@ -244,18 +244,34 @@ for w, o, wrong, en in [
 ]:
     add(DZ, "Opposites (འགལ་མིང)", "foundation", f"“{w}” ཟེར་བའི་ཚིག་འདི་གི་ འགལ་མིང་ ག་ཅི་སྨོ?\n\n(Which word is the opposite of “{w}”?)", [o] + wrong, 0,
         f"“{w}” and “{o}” are opposites ({en}).")
-for w, en, wrong in [
-    ("སློབ་གྲྭ", "School", ["Hospital", "Temple", "Market"]),
-    ("ཞིང་ཁ", "Field", ["Forest", "River", "Road"]),
-    ("བྱ", "Bird", ["Fish", "Snake", "Horse"]),
-    ("རྟ", "Horse", ["Cow", "Dog", "Goat"]),
-    ("མེ་ཏོག", "Flower", ["Leaf", "Fruit", "Root"]),
-    ("ཆར་པ", "Rain", ["Snow", "Wind", "Sunshine"]),
-    ("ཁ་བ", "Snow", ["Rain", "Ice", "Cloud"]),
-    ("དེབ", "Book", ["Pen", "Paper", "Table"]),
-    ("ཟམ", "Bridge", ["Road", "Gate", "Wall"]),
+# Particles (ཚིག་ཕྲད) in the real-paper style (Dzongkha answers), replacing 9 easy word-meaning items (founder, 30 Nov).
+RULE_G = {"གྱི": "after ན, ར, ལ and མ", "གི": "after ག and ང", "ཀྱི": "after བ, ད and ས"}
+for a, b, ans, en in [
+    ("སྨན་ཁང་", "སྨན་པ།", "གི", "the doctor of the hospital"),
+    ("ཁྲིམས་", "དོན་ཚན།", "ཀྱི", "the articles of the law"),
+    ("གནམ་", "གནས་སྟངས།", "གྱི", "the state of the weather"),
+    ("རྫོང་ཁག་", "འགོ་དཔོན།", "གི", "the officials of the dzongkhag"),
+    ("ཡུལ་ཁམས་", "དཔལ་འབྱོར།", "ཀྱི", "the economy of the country"),
 ]:
-    add(DZ, "Vocabulary", "foundation", f"What does the Dzongkha word “{w}” mean?\n\n(“{w}” ཟེར་བའི་ཚིག་འདི་གི་ དོན་ ག་ཅི་སྨོ?)", [en] + wrong, 0, f"“{w}” means {en.lower()}.")
+    opts, last = ["གི", "གྱི", "ཀྱི", "འི"], a.rstrip("་")[-1]
+    add(DZ, "Particles (ཚིག་ཕྲད)", "standard",
+        f"སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\n{a}______་{b}\n\n(Choose the correct genitive particle: “{en}”.)",
+        opts, opts.index(ans),
+        f"The genitive particle is written {ans} {RULE_G[ans]}. “{a.rstrip('་')}” ends in {last}, so: {a}{ans}་{b} "
+        "(rule from The Grammar of Dzongkha, Tshering & van Driem 2019, ch. 4).")
+RULE_E = {"གྱིས": "after ན, ར, ལ and མ", "གིས": "after ག and ང", "ཀྱིས": "after བ, ད and ས"}
+for a, b, ans, en in [
+    ("རྫོང་བདག་", "ཚོགས་འདུ་ འགོ་འདྲེན་འབད་ཡི།", "གིས", "The Dzongdag chaired the meeting."),
+    ("ཁྲིམས་འདུན་", "ཐག་བཅད་ཡི།", "གྱིས", "The court gave its decision."),
+    ("ཡབ་", "ལམ་སྟོན་ གནང་ཡི།", "ཀྱིས", "Father gave guidance."),
+    ("ཨམ་", "ཇ་ བཙོས་ཡི།", "གྱིས", "Mother made tea."),
+]:
+    opts, last = ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], a.rstrip("་")[-1]
+    add(DZ, "Particles (ཚིག་ཕྲད)", "standard",
+        f"སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\n{a}______་{b}\n\n(Choose the correct ergative particle: “{en}”)",
+        opts, opts.index(ans),
+        f"The ergative particle follows the same spelling rule as the genitive: {ans} {RULE_E[ans]}. "
+        f"“{a.rstrip('་')}” ends in {last}, so: {a}{ans}་{b} (The Grammar of Dzongkha, ch. 5).")
 
 
 # ---- correct answer at a random place in each question (seeded; no A-B-C-D pattern)
