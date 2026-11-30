@@ -9,7 +9,13 @@ from (values ('physiotherapy', 'A cystic swelling of the dura and arachnoid, tha
             ('mining', 'Ultimate Pit slope is the angle made by the imaginary line joining the%', 'Mining MCQ 22'),
             ('mining', 'Coal formation takes place in the following order%', 'Mining MCQ 23'),
             ('mining', 'What are Contours in a topographic map?%', 'Mining MCQ 26'),
-            ('public-health', 'Identify a pair of cancers with a risk factors linked to infectious agents%', 'Public Health MCQ 13')
+            ('public-health', 'Identify a pair of cancers with a risk factors linked to infectious agents%', 'Public Health MCQ 13'),
+            ('survey-engineering', 'Datum transformation require transformation parameters that define the mathematical relati%', 'Survey MCQ 13'),
+            ('survey-engineering', 'In GPS, which Dilution of Precision (DOP) represents the geometric quality of the satellit%', 'Survey MCQ 21'),
+            ('survey-engineering', 'What is the process of aligning geographic data to a known coordinate system called?%', 'Survey MCQ 25'),
+            ('survey-engineering', 'Which of the following characteristic of a satellite imagery is most relevant fo%', 'Survey MCQ 28'),
+            ('survey-engineering', 'The unique identifier or primary key that is used to link cadastral data to Thram data is%', 'Survey MCQ 29'),
+            ('nutrition-dietetics', 'Which of the following macronutrients provides the most energy per gram?%', 'Nutrition MCQ 26')
      ) as x(spec, pat, note)
 join public.specialisations sp on sp.code = x.spec
 join public.questions q on q.specialisation_id = sp.id and q.stem like x.pat and q.status <> 'archived'
