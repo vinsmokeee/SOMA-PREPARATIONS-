@@ -5,6 +5,7 @@ the PDF text (pdftotext -layout) and the expert adds the correct options, model 
 Layout read from the paper itself:
   Section A: question 1 = multiple choice (options ཀ ཁ ག ང); questions 2.. = short answers with their printed marks.
   Section B (after the line containing 'སྡེ་ཚན་ཁ་པ'): long questions with their printed marks, all compulsory.
+  2022: Section B has two 50-mark case studies (ཞིབ་འཇུག་དང་པ / གཉིས་པ), choose one - stored as two case groups.
 Mock layout: the latest paper's (set by load_tradmed_2025_images.py); see the founder rule below.
 
 Usage: python3 -I scripts/me/load_drungtsho_questions.py <paper.txt> <year> <out.sql>
@@ -39,7 +40,46 @@ def marks_of(text):
 
 t = open(src).read()
 IMAGE = {}  # item index -> image path (figures cropped from the paper)
-if 'དྲི་བ་དང་པ།' in t:  # 2024/2025 layout
+CASES = None  # 2022 layout: [(group, [(stem, marks, image)])] - two 50-mark cases, choose one (as the 2025 layout)
+MARK = r'\(\s*(?:སྐུགས་?\s*)?([༠-༩0-9]+)\s*\)'
+if 'ཞིབ་འཇུག' in t and '༼དྲི་བ་གཉིས་པ།༽' in t:  # 2022 layout: 30 MCQ ༡༽.., 4 short answers x 5, Case I / Case II x 50
+    t = re.sub(r'\n\s*\d+\s*\n', '\n', t.replace('\x0c', ''))  # page numbers and page breaks
+    q2s = t.index('༼དྲི་བ་གཉིས་པ།༽')
+    mcq_block = t[t.index('(ཀ) སྦེ་བཀོད་གནང་།'):q2s]
+    mcq_block = mcq_block[mcq_block.index('\n'):]
+    mcqs = []
+    for m in re.finditer(r'\n\s*([༠-༩]+)༽\s*(.*?)(?=\n\s*[༠-༩]+༽|\Z)', mcq_block, re.S):
+        body = clean(m.group(2))
+        parts = re.split(r'\n(?=[ཀཁགང][་༌]?\s)', '\n' + body)
+        mcqs.append(dict(n=int(m.group(1).translate(TIB)), stem=parts[0].strip(), opts=[re.sub(r'^[ཀཁགང][་༌]?\s+', '', x).strip() for x in parts[1:]]))
+    assert [x['n'] for x in mcqs] == list(range(1, 31)) and all(len(x['opts']) == 4 for x in mcqs), [(x['n'], len(x['opts'])) for x in mcqs]
+    secb = t.index('༼སྡེ་ཚན་ཁ་པ།༽')
+    saqs = []
+    for m in re.finditer(r'\n\s*([༠-༩]+)༽\s*(.*?)(?=\n\s*[༠-༩]+༽|\Z)', t[q2s:secb], re.S):
+        body = clean(m.group(2))
+        saqs.append((body, int(re.findall(r'སྐུགས་?\s*([༠-༩0-9]+)', body)[-1].translate(TIB))))
+    b = t[secb:t.index('བཀྲིས་བདེ་ལེགས')]
+    c2 = re.search(r'ཞིབ་འཇུག་*གཉིས་པ།', b)
+    c1 = re.search(r'ཞིབ་འཇུག་*དང་པ།', b)
+    case1, case2 = b[c1.end():c2.start()], b[c2.end():]
+    CASES = []
+    for k, (txt, lead, split) in enumerate([(case1, 'བཀོད་བརྒྱ', r'\n\s*(?=[༠-༩]+༽)'), (case2, 'གོང་གི་གནད་དོན་ཐོག་ལུ', r'\n(?=[༠-༩]+༽)')], 1):
+        intro = clean(txt[:txt.index(lead)]).replace('༉', '').strip()
+        qs = [p for p in re.split(split, txt[txt.index(lead):]) if re.match(r'\s*[༠-༩]+༽', p)]
+        name = 'དང་པ' if k == 1 else 'གཉིས་པ'
+        head = f"ཞིབ་འཇུག་{name}། (Case {'I' * k} - choose Case I or Case II)\n\n{intro}\n\n"
+        items_k = []
+        for p in qs:
+            body = clean(p)
+            nums = [int(x.translate(TIB)) for x in re.findall(MARK, body)]
+            mk = sum(nums) if re.search(r'[༠-༩]\.[༠-༩]༽', body) else nums[-1]
+            img = '/papers/me/tech3-drungtsho-2022-form.png' if (k == 2 and body.startswith('༡༽')) else None
+            items_k.append((head + body, mk, img))
+        assert sum(m for _, m, _ in items_k) == 50, (k, [m for _, m, _ in items_k])
+        CASES.append((f'me-technical-3-tradmed{year}-case{k}', items_k))
+    longs = []
+    print(f'2022 layout: {len(mcqs)} MCQ, short answers {[m for _, m in saqs]}, cases {[[m for _, m, _ in c] for _, c in CASES]}')
+elif 'དྲི་བ་དང་པ།' in t:  # 2024/2025 layout
     start = t.index('དྲི་བ་དང་པ།')                       # Section A, question 1 (MCQ)
     sec_b = re.search(r'སྡེ་ཚན་ཁ་པ', t[start:]).start() + start
     a, b = t[start:sec_b], t[sec_b:]
@@ -119,7 +159,10 @@ def remark(s, old, new):
     return s if old == new else s + NOTE.format(new=new, old=old, year=year)
 B_EACH = round(50 / len(longs), 2) if longs else 0
 items += [dict(type='short_answer', marks=5, stem=remark(s, m, 5)) for s, m in saqs]
-if sum(m for _, m in longs) == 50:  # printed marks already make the 50-mark set: keep them
+if CASES:  # two 50-mark cases, as printed (choose one)
+    for grp, its in CASES:
+        items += [dict(type='passage', marks=m, stem=st, group=grp, pos=i + 1, image=img) for i, (st, m, img) in enumerate(its)]
+elif sum(m for _, m in longs) == 50:  # printed marks already make the 50-mark set: keep them
     items += [dict(type='passage', marks=m, stem=s, group=f'me-technical-3-tradmed{year}-sectionb', pos=i + 1,
                    image=IMAGE.get(f'long{i + 1}')) for i, (s, m) in enumerate(longs)]
 else:

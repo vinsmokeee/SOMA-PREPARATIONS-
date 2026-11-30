@@ -1,0 +1,68 @@
+-- BCSE 2022 Technical Paper III, third round (sent by the founder, 30 Nov 2026): questions that repeat questions
+-- already loaded (2023-2025) are recorded as appearances instead of being loaded twice.
+insert into public.question_appearances (question_id, year, note)
+select q.id, 2022, 'Also asked in BCSE 2022 Technical Paper III: ' || x.note
+from (values
+            ('water-engineering', 'What percentage of the world’s water is potable?%', 'Water Engineering MCQ 1'),
+            ('water-engineering', 'Which goal out of the 17 Sustainable Development Goals (SDGs) mentions%', 'Water Engineering MCQ 3'),
+            ('water-engineering', 'Pick up the correct equation from the following:%', 'Water Engineering MCQ 4'),
+            ('water-engineering', 'Runoff is measured in:%', 'Water Engineering MCQ 5'),
+            ('water-engineering', 'For determination of average annual precipitation in a catchment basin%', 'Water Engineering MCQ 6'),
+            ('water-engineering', 'In Bhutan, rainfall is recorded by:%', 'Water Engineering MCQ 7'),
+            ('water-engineering', 'A hyetograph is a graphical representation of:%', 'Water Engineering MCQ 8'),
+            ('water-engineering', 'The time required by rainwater to reach the outlet of the drainage basin%', 'Water Engineering MCQ 9'),
+            ('water-engineering', 'The following is NOT a geological factor governing the occurrence of%', 'Water Engineering MCQ 11'),
+            ('water-engineering', 'The quantity of water available from an infiltration gallery depends%', 'Water Engineering MCQ 12'),
+            ('water-engineering', 'Sharp crested weirs are generally used for:%', 'Water Engineering MCQ 13'),
+            ('water-engineering', 'Per capita demand of water is calculated in liters:%', 'Water Engineering MCQ 15'),
+            ('water-engineering', 'Per capita water demand is defined as the liters of water consumed daily%', 'Water Engineering MCQ 16'),
+            ('water-engineering', 'As per the Bhutan Drinking Water Quality Standard 2016, water is micro%', 'Water Engineering MCQ 17'),
+            ('water-engineering', 'In Water Supply Engineering “meters water column” is frequently used%', 'Water Engineering MCQ 21'),
+            ('water-engineering', 'In a hydraulic system, there are Elevation Head, Pressure Head, and Vel%', 'Water Engineering MCQ 22'),
+            ('water-engineering', 'The Hydraulic Grade Line (HGL) is a graph of the pressure head%', 'Water Engineering MCQ 23'),
+            ('water-engineering', 'The energy loss due to viscosity and friction along the straight length%', 'Water Engineering MCQ 24'),
+            ('water-engineering', 'As the water flows through valves, bends, and other tube fittings, there%', 'Water Engineering MCQ 25'),
+            ('water-engineering', 'Which of the following system/type is used in a water distribution net%', 'Water Engineering MCQ 26'),
+            ('water-engineering', 'Pressure pipes are exclusively used for carrying water supplies because:%', 'Water Engineering MCQ 27'),
+            ('water-engineering', 'The formula which is most appropriate to the design of pressure pipes is:%', 'Water Engineering MCQ 28'),
+            ('water-engineering', 'Water hammer pressures can be reduced by using:%', 'Water Engineering MCQ 29'),
+            ('water-engineering', 'Air valves are special kinds of valves that are generally placed at the%', 'Water Engineering MCQ 30'),
+            ('water-engineering', '%leakage in a water distribution system was 20%', 'Water Engineering short answer 4 (= 2025 Section B Q2 (iii))'),
+            ('water-engineering', '%A town of 100 000 people has a total per capita%', 'Water Engineering Section B Q2'),
+            ('water-engineering', 'Water flows at 2 m/s in a 200 mm diameter pipe. The pipe narrows to 100%', 'Water Engineering Section B Q5'),
+            ('public-health', 'Virulence is an agent characteristic which refers to%', 'Public Health MCQ 20'),
+            ('radiology', 'Which of the following X-ray beam possess the highest quality?%', 'Radiology MCQ 14'),
+            ('radiology', '%Radio-Technologist on duty.%4. How will you perform CT pulmonary angiography?%', 'Radiology Case I Q3'),
+            ('mbbs-medicine', 'In a vaccine vial monitor (VVM) the active ingredient is in the%', 'MBBS MCQ 11'),
+            ('mbbs-medicine', 'In Bhutan, birth dose of hepatitis B vaccine is given%', 'MBBS MCQ 12'),
+            ('mbbs-medicine', 'Losartan belongs to%', 'MBBS MCQ 13'),
+            ('mbbs-medicine', 'The commonest cause of postpartum hemorrhage is%', 'MBBS MCQ 19'),
+            ('mbbs-medicine', 'CASE II%Mr. X, 42-year-old male%5. Mention the complications of the disease.%', 'MBBS Case I Q6'),
+            ('mbbs-medicine', 'Case II: Presumptive tuberculosis%vi. Mention three basic principles of TB treatment.%', 'MBBS Case II Q7'),
+            ('nutrition-dietetics', 'Which of the following best defines food fortification?%', 'Nutrition and Dietetics MCQ 1'),
+            ('nutrition-dietetics', 'Which mineral is critical in preventing neural tube defects in newborns?%', 'Nutrition and Dietetics MCQ 9'),
+            ('nutrition-dietetics', 'Which food helps improve iron absorption?%', 'Nutrition and Dietetics MCQ 23'),
+            ('nutrition-dietetics', 'Part II, question 6. Describe the process and significance of using the Nutrition Care%', 'Nutrition and Dietetics short answer 1'),
+            ('veterinary-science', 'Which is the appropriate site for blood collection in chicken?%', 'Veterinary Science MCQ 5'),
+            ('veterinary-science', 'Which one of the following is the most effective anthelmintic for treatment of Fascioliasis%', 'Veterinary Science MCQ 6'),
+            ('veterinary-science', 'Red Blood Cells are nucleated in:%', 'Veterinary Science MCQ 18'),
+            ('veterinary-science', 'Which of the following is not a serotype of FMD virus?%', 'Veterinary Science MCQ 20'),
+            ('veterinary-science', 'The first antibiotic, Penicillin, was discovered by:%', 'Veterinary Science MCQ 28'),
+            ('veterinary-science', 'What is antimicrobial resistance (AMR)? List five key drivers of AMR%', 'Veterinary Science short answer 3 a)'),
+            ('veterinary-science', 'Question 3: Caesarean section in a cow (procedure)%You are attending a case of dystocia%', 'Veterinary Science Case I Q3 b)'),
+            ('veterinary-science', 'Question 4: Caesarean section in a cow (indications, considerations, benefits%', 'Veterinary Science Case I Q3 c)'),
+            ('optometry', 'CASE II%(vi) Draw a labeled diagram to show the potential changes visible in the fundus%', 'Optometry short answer 1 (= 2023 Case II (vi))'),
+            ('optometry', 'CASE I%(vi) List three causes of dull reflex during retinoscopy%', 'Optometry Case II Q5 (Part B; = 2023 Case I (vi))'),
+            ('optometry', 'CASE II%(iv) With the help of a diagram explain the working principle of a retinoscope%', 'Optometry Case II Q6 (Part B; = 2023 Case II (iv))'),
+            ('optometry', 'Case I: Myopia in an 8-year-old girl%working principle of retinoscopy%', 'Optometry Case II Q6 (Part B; = 2025 Case I Q12)'),
+            ('physiotherapy', 'A 40-year-old female patient receiving treatment in the therapy gym begins to have%', 'Physiotherapy MCQ 16'),
+            ('physiotherapy', 'A 17-year-old male athlete is being evaluated by a physiotherapist.%', 'Physiotherapy MCQ 25 (2022 says 12-year-old)'),
+            ('physiotherapy', 'A physiotherapist chooses to use therapeutic ultrasound for deep heating of the%', 'Physiotherapy MCQ 26'),
+            ('physiotherapy', 'Explain biopsychosocial model of pain. (5 marks)%', 'Physiotherapy short answer 4'),
+            ('physiotherapy', 'Case II: COPD after pneumonia%10. Explain the Active Cycle of Breathing Techniques%', 'Physiotherapy Case I Q3 (= 2024 Case II Q10)')
+     ) as x(spec, pat, note)
+join public.specialisations sp on sp.code = x.spec
+join public.questions q on q.specialisation_id = sp.id and q.stem like x.pat and q.status <> 'archived'
+  and q.paper_id = (select id from public.exam_papers where code = 'me-technical-3')
+on conflict do nothing
+returning question_id, year;
