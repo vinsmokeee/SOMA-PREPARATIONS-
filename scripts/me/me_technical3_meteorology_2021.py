@@ -6,7 +6,7 @@ Fixed: MCQ 1 "below 2" (°C added), MCQ 12 grammar, MCQs 20 and 23 superscripts/
 deviation formula (a picture) was retyped: SD = √[(1/N) Σ (xᵢ - x̄)²].
 Replaced by new MCQs (marked new): 6 ("most significant impact of climate change to Bhutan" - opinion; floods/ extreme
 weather and forest degradation both arguable), 17 (true/false with two options on a Bhutan-India satellite launch date -
-the planned "end of 2021" date was not met and the fact is not confirmable from the paper), 28 (report to alert pilots
+a time-bound Bhutan fact that cannot be confirmed here), 28 (report to alert pilots
 to rapidly changing weather - SPECI is the intended key, but AIRMET/ SIGMET also alert pilots).
 Figures: none needed.
 Repeats: none (checked against the live Meteorology bank). Similar topics kept: MCQ 16 (3.7 km/h in knots) and 2024
@@ -29,7 +29,308 @@ MIN_WORDS = 0
 SOURCE = {"title": "BCSE 2021 Main Examination, Technical Paper III, Meteorology and Climate Studies", "year": 2021, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
 TOPIC = "Meteorology and Climate Studies"
 
-MCQ = r"""__MCQ__"""
+MCQ = r"""[
+{
+"n": 1,
+"stem": "Which treaty/convention agreed to limit global warming to well below 2, preferably to 1.5 degrees Celsius, compared to pre-industrial levels?",
+"opts": [
+"Paris Agreement",
+"Kyoto Protocol",
+"Montreal Protocol on Substances that Deplete Ozone Layer",
+"United Nations Convention to Combat Desertification"
+]
+},
+{
+"n": 2,
+"stem": "A qualitative or quantitative representation of the climate system based on the physical, chemical and biological properties of its components, their interactions and feedback processes and accounting for some of its known properties – is a general description of",
+"opts": [
+"Climate change",
+"Climate model",
+"Feedback loop",
+"Meteorology"
+]
+},
+{
+"n": 3,
+"stem": "The branch of mathematics that studies continuous change is",
+"opts": [
+"Algebra",
+"Geometry",
+"Calculus",
+"Trigonometry"
+]
+},
+{
+"n": 4,
+"stem": "What does it mean to be carbon neutral?",
+"opts": [
+"There is no emission of carbon.",
+"The amount of carbon sequestration is more than the carbon emission.",
+"The amount of carbon sequestration and carbon emission are equal.",
+"Exploring solar energy."
+]
+},
+{
+"n": 5,
+"stem": "Deflection taken by objects as they travel long distances around the earth occurs due to",
+"opts": [
+"Speed of the object",
+"Air pressure",
+"Coriolis effect",
+"El Nino"
+]
+},
+{
+"n": 6,
+"stem": "What is the most significant impact of climate change to Bhutan?",
+"opts": [
+"Sea level rise",
+"Degradation of forest",
+"Decrease in rainfall",
+"The risk of floods and extreme weather"
+]
+},
+{
+"n": 7,
+"stem": "Weather forecasting is",
+"opts": [
+"Initial value problem",
+"Boundary value problem",
+"Random prediction",
+"Similar to astrology"
+]
+},
+{
+"n": 8,
+"stem": "What is a climate projection?",
+"opts": [
+"A response of the climate system to a scenario of future emissions or concentrations of greenhouse gases (GHGs) and aerosols and changes in land use.",
+"A change in the state of the climate.",
+"Information to enhance users' knowledge and understanding about the impacts of climate change to aid decision-making.",
+"An increase in global mean surface temperature."
+]
+},
+{
+"n": 9,
+"stem": "Which among the following is NOT a Global Climate Model (GCM)?",
+"opts": [
+"CanESM2",
+"WMO",
+"MRI-CGCM3",
+"IPSL-CM5A-LR"
+]
+},
+{
+"n": 10,
+"stem": "Which of the following has the highest albedo and more reflected solar radiation?",
+"opts": [
+"Fresh snow",
+"Forest",
+"Water",
+"Black surface"
+]
+},
+{
+"n": 11,
+"stem": "Most weather events occur in",
+"opts": [
+"Stratosphere",
+"Troposphere",
+"Mesosphere",
+"Ground"
+]
+},
+{
+"n": 12,
+"stem": "Seasons like spring, summer autumn and winter occurs due to",
+"opts": [
+"tilt of earth’s axis from the vertical.",
+"shape of the earth.",
+"movement of sun.",
+"rotation of the earth."
+]
+},
+{
+"n": 13,
+"stem": "Inaccuracy of weather forecasts usually occurs due to",
+"opts": [
+"prediction of the future is difficult.",
+"climate change.",
+"science is not sufficiently evolved.",
+"chaotic nature of the atmosphere."
+]
+},
+{
+"n": 14,
+"stem": "Monsoon refers to",
+"opts": [
+"weather disturbance.",
+"heavy rain.",
+"season in some parts of the earth.",
+"seasonal reversal in wind direction and pressure distribution."
+]
+},
+{
+"n": 15,
+"stem": "What is vorticity?",
+"opts": [
+"Cyclonic or anti-cyclonic rotation which can be used to assess upper level divergence.",
+"Vertical velocity",
+"Horizontal velocity",
+"Air pressure"
+]
+},
+{
+"n": 16,
+"stem": "If the wind speed is reported to be 3.7 km/hr, what is the speed in knots?",
+"opts": [
+"1 knot",
+"2 knots",
+"3 knots",
+"7.4 knots"
+]
+},
+{
+"n": 17,
+"stem": "Bhutan and India agreed to jointly develop a small satellite for Bhutan to be launched at the end of 2021.",
+"opts": [
+"False",
+"True",
+"",
+""
+]
+},
+{
+"n": 18,
+"stem": "Which of the following is true about a geo-stationary satellite?",
+"opts": [
+"It’s fixed on the ground.",
+"Has same relative position with respect to the sun.",
+"The location changes around the Earth.",
+"Stays over the same location on Earth."
+]
+},
+{
+"n": 19,
+"stem": "Which statement is true about an intertropical convergence zone (ITCZ)?",
+"opts": [
+"It’s a low pressure belt near the equator.",
+"It’s a high pressure belt in the tropics.",
+"It is a jet stream.",
+"None of the above."
+]
+},
+{
+"n": 20,
+"stem": "For a right angled triangle with sides a, b and hypotenuse c, which formula describes the Pythagoras theorem?",
+"opts": [
+"a2 + b2 = 0",
+"a2 + b2 + c2 = 0",
+"a2 + b2 = c2",
+"a2 + b2 + c2 = 1"
+]
+},
+{
+"n": 21,
+"stem": "A company wanting to measure employee satisfaction – selects 3 departments at random and conducts interview with all the employees in the 3 departments. What is the type of survey design?",
+"opts": [
+"Stratified",
+"Systematic",
+"Cluster",
+"Random"
+]
+},
+{
+"n": 22,
+"stem": "At what height above the ground can you expect jet streams?",
+"opts": [
+"8 to 15 km",
+"3 to 5 km",
+"500 millibar",
+"Sea level"
+]
+},
+{
+"n": 23,
+"stem": "Which among the following is NOT a greenhouse gas?",
+"opts": [
+"Carbon dioxide CO2",
+"Nitrogen N",
+"Methane CH4",
+"Nitrous oxide N2O"
+]
+},
+{
+"n": 24,
+"stem": "Which El Niño Southern Oscillation (ENSO) pattern is associated with low air pressure and a cooling phase?",
+"opts": [
+"Orographic effect",
+"El Niño",
+"La Niña",
+"Coriolis effect"
+]
+},
+{
+"n": 25,
+"stem": "Southern Oscillation Index (SOI) is based on",
+"opts": [
+"temperature difference between Darwin and Tahiti.",
+"air pressure difference between Darwin and Tahiti.",
+"movement of warm water in the South.",
+"physics equation."
+]
+},
+{
+"n": 26,
+"stem": "What are the general effects of ENSO on the Indian monsoon?",
+"opts": [
+"El Niño supresses the monsoon rainfall and La Niña increases it.",
+"El Niño increases the monsoon rainfall and La Niña decreases it.",
+"Both increases the monsoon rainfall.",
+"Both decreases the monsoon rainfall."
+]
+},
+{
+"n": 27,
+"stem": "What is nationally determined contributions (NDC)?",
+"opts": [
+"Carbon credit contributions made by each country.",
+"Trust fund.",
+"Voluntary contributions to climate research.",
+"Efforts by countries to reduce national emissions."
+]
+},
+{
+"n": 28,
+"stem": "What report is used to alert pilots on rapidly changing weather conditions?",
+"opts": [
+"Terminal Aerodrome Forecast (TAF)",
+"Special weather report (SPECI)",
+"Airman’s Meteorological Information (AIRMET)",
+"Meteorological Aerodrome Reports (METAR)"
+]
+},
+{
+"n": 29,
+"stem": "Parametrization in numerical weather prediction is done to",
+"opts": [
+"introduce new parameters in the model.",
+"make the models more complex.",
+"reduce the run time of the model.",
+"replacing small scale or complex processes in a model."
+]
+},
+{
+"n": 30,
+"stem": "Indian ocean dipole (IOD) is",
+"opts": [
+"effect of Indian ocean on the weather.",
+"movement of warm water.",
+"air pressure difference in the Indian ocean.",
+"oscillation of sea surface temperature in the Indian ocean."
+]
+}
+]"""
 
 FIX = {
     1: {"stem": "Which treaty/convention agreed to limit global warming to well below 2 °C, preferably to 1.5 °C, compared to pre-industrial levels?"},
@@ -173,7 +474,7 @@ Q += case("met2021", 2, T, C2, items=[
         ("Bhutan: glacier retreat and GLOF risk; erratic monsoon, more intense rain - floods, flash floods, landslides; dry spells - drying springs, water shortages; forest fires", 4),
         ("Bhutan sectors: agriculture (crop loss, pests, shifting zones), hydropower (changing river flows, sediment), forests and biodiversity, health (vector-borne diseases at higher altitudes), infrastructure (roads, bridges), rural livelihoods", 4)],
        """Global impacts: rising average temperatures and more frequent and intense heat waves; melting of glaciers, ice sheets and Arctic sea ice; sea level rise threatening coastal cities and small islands; changes in rainfall patterns - more intense heavy rain and floods in some places and longer droughts in others; possibly stronger tropical cyclones; ocean warming and acidification damaging coral reefs and fisheries. These affect food and water security, biodiversity (species moving poleward and upslope, extinctions), human health (heat stress, spread of vector-borne diseases such as malaria and dengue), migration and conflict, and cause large economic losses and damage to infrastructure.
-Main impacts in Bhutan: (1) Glaciers are retreating and glacial lakes growing, raising the risk of glacial lake outburst floods (GLOFs) in valleys such as Punakha-Wangdue and Chamkhar. (2) Rainfall is becoming more erratic, with intense downpours causing floods, flash floods and landslides that damage roads, bridges, houses and farmland, and longer dry spells. (3) Water: drying springs and streams and drinking and irrigation water shortages in many communities. (4) Agriculture: crop losses from drought, untimely rain, hail and new pests and diseases; shifting crop zones; threat to food security and rural livelihoods. (5) Hydropower, the backbone of the economy: changes in river flow (less in the dry season in the long term), more sediment and flood damage to plants. (6) Forests and biodiversity: more forest fires, pests, invasive species and species moving to higher altitudes. (7) Health: vector-borne diseases spreading to higher altitudes, heat stress, water-borne diseases after floods. (8) Infrastructure and the economy: repeated damage to roads and settlements, higher maintenance costs."""),
+Main impacts in Bhutan: (1) Glaciers are retreating and glacial lakes growing, raising the risk of glacial lake outburst floods (GLOFs) in valleys such as Punakha-Wangdue (Pho Chhu and Mo Chhu basins). (2) Rainfall is becoming more erratic, with intense downpours causing floods, flash floods and landslides that damage roads, bridges, houses and farmland, and longer dry spells. (3) Water: drying springs and streams and drinking and irrigation water shortages in many communities. (4) Agriculture: crop losses from drought, untimely rain, hail and new pests and diseases; shifting crop zones; threat to food security and rural livelihoods. (5) Hydropower, the backbone of the economy: changes in river flow (less in the dry season in the long term), more sediment and flood damage to plants. (6) Forests and biodiversity: more forest fires, pests, invasive species and species moving to higher altitudes. (7) Health: vector-borne diseases spreading to higher altitudes, heat stress, water-borne diseases after floods. (8) Infrastructure and the economy: repeated damage to roads and settlements, higher maintenance costs."""),
     it("4. What are the benefits of conservation of the environment to Bhutan?", 10,
        [("Climate: forests absorb more carbon than the country emits - carbon neutral/ negative commitment; climate regulation", 2),
         ("Water and hydropower: forested watersheds regulate flow, reduce sediment and erosion - reliable water and hydropower, the main export earner", 2.5),
