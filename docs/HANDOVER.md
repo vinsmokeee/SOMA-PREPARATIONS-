@@ -178,6 +178,15 @@ without the previous chat. Keep it up to date at the end of every working sessio
   vs all live PE stems, parents, answer spread) and `--words w1 w2 ...` to see whether a word is already used;
   verify live with `scripts/me/session-tools/pe/verify_batch.sql` (replace BATCH). **Always grep older chart scripts
   too: batch 19's first pie was identical to batch 8's.**
+- **PE batch 21 LOADED AS DRAFTS (30 Nov; awaiting review) → 20 FRESH MOCKS (target 30):** REAL DI (7): `b21-plan`
+  13th Five Year Plan outlay Nu 512,283 m = current 267,283 + capital 245,000 (BBS; Business Bhutan; UN DESA; the
+  draft-plan split in The Bhutanese differs - final figures used); `b21-gdppc` GDP per person 2023 Nu 323,083 / 2024
+  Nu 360,267 and 2024 GDP about Nu 280 bn (NSB National Accounts Statistics 2025). Not used: 2023 GDP growth (4.60 vs
+  4.63 by source). Illustrative: rice-sales bar chart, bus schedule table, corner-product triangles, dot-square
+  figure series. English passage `soma-b21-english` (Fleming and penicillin). Dzongkha: INSTRUCTIONS
+  `soma-b21-dzongkha` (how to make suja) - **needs a Dzongkha speaker's check**. Next Dzongkha text type (b22): a
+  poem or a weather forecast. Local-load note: re-running a batch SQL locally fails on content_hash (already loaded).
+
 - **PE batch 20 LOADED AS DRAFTS (30 Nov; awaiting review) → 19 FRESH MOCKS (target 30):** REAL DI (9):
   `b20-inflation` annual CPI inflation 2021 7.35% / 2022 5.64% / 2023 4.23% / 2024 2.82% (NSB; NSB 2024 figure via
   ANN/Kuensel; World Bank shows 2.76% for 2024 - official NSB used); `b20-trade` 2023 goods exports Nu 52.9 bn /
