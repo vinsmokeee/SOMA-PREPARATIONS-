@@ -129,6 +129,16 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **PE batch 7 LOADED AS DRAFTS (30 Nov; awaiting review) - first batch in the full RCSC layout:** one complete PE
+  paper of 100 (25 per section, 1 mark each). English: passage `soma-b7-english` (serial position effect) ×5, grammar 5,
+  vocabulary 5, synonyms 5 (CAPITALS), antonyms 5. Aptitude 25 incl. one figure-series picture (`b7-arrows`). DI 25:
+  hotel bar chart, taxi distance-time graph, travel pie, electricity table, median/means, choosing graphs, dot
+  figure series (`b7-dots`). Dzongkha 25 all in Dzongkha: letter passage `soma-b7-dzongkha` ×5, synonyms (མིང་གཞན) 5,
+  antonyms 5 (2 in sentences, as in 2011), word usage 5 (honorific verbs), grammar and spelling 5 - **needs a
+  Dzongkha speaker's check**. 60 twins, all parents resolve live. Script `new_pe_batch7.py`, charts
+  `charts_batch7.py` → `public/papers/soma/b7-*.png`. Founder: MERGE first (pictures), then publish with the batch
+  card. Next: batch 8 in the same layout (Dzongkha passage: a short news report).
+
 - **PE batch 6 LOADED AS DRAFTS (30 Nov; awaiting review):** 120 = 30 English (passage `soma-b6-english` ×5, planning
   fallacy), 30 Aptitude, 30 DI (charts `charts_batch6.py` → `public/papers/soma/b6-*.png`: hydropower, rainfall, budget
   pie, saplings, cooperative; plus an exam-results table), 30 Dzongkha (passage `soma-b6-dzongkha` is a NOTICE - first of
