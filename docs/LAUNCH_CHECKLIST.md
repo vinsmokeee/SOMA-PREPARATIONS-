@@ -20,6 +20,18 @@ Status on 1 Dec 2026: the site is private (access code), database 316 MB of 500 
       exam, then lower again (billed by the hour). After any change, Claude re-runs the load test
       (`docs/LOAD_TEST_REPORT.md`).
 
+### 1b. Yearly cost plan (founder's decision, 1 Dec 2026: the exam is once a year; students pay and study before it)
+- **Supabase Pro all year** (~$25/month, ~$300/year): it holds all questions and student data, the database is near
+  the free 500 MB limit, the free plan pauses after a week without visitors and has no backups.
+- **Supabase compute: small most of the year;** raise it 3-4 weeks before each exam and lower it right after
+  (hourly billing, ~$100-200/year).
+- **Vercel Pro only while selling** (~3-4 months around the exam season, ~$80/year): switch to Pro when sales open,
+  back to the free plan after the exam **and close sales** (Admin → Packages) so the site is non-commercial
+  off-season. Small risk: paying all year (~$240) removes any doubt about Vercel's non-commercial rule.
+- **Package access periods match the season** (e.g. valid until the exam date).
+- Rough total: **~$500 a year.** Claude reminds the founder before each season: open sales → Vercel Pro → raise
+  compute; after the exam: lower compute → close sales → Vercel free plan.
+
 ### 2. E-mail (sign-up and password reset)
 - [ ] **Own e-mail sender (custom SMTP)** in Supabase, e.g. Brevo or Resend. The built-in sender allows only a few
       e-mails per hour, so many students would not get their sign-up or password e-mail. Claude can set the Merit
