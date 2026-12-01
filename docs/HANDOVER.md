@@ -7,6 +7,13 @@ without the previous chat. Keep it up to date at the end of every working sessio
 
 - **Staying fast over time (1 Dec 2026):** test `supabase/tests/99_perf_guard.sql` (RLS must use `(select ...)`; every FK of a student-growth table needs an index), migration 20261231003000 (15 indexes, live), `scripts/me/session-tools/perf/health.sql` (limits + baselines), weekly scheduled check (Mondays 03:17 UTC, push notification; replaces the size-only check) and "Keep it fast" rules in CLAUDE.md. See `docs/PERFORMANCE_AUDIT.md` section 9. Query statistics were reset on 1 Dec 2026 (old top-query history saved in `scripts/me/session-tools/loadtest/results/`).
 
+- **REMINDER FOR THE FOUNDER - "editor dashboard" (founder asked, 1 Dec 2026).** Whenever the founder talks about the
+  editor dashboard (or editors/ experts reviewing questions), remind them that some drafts still need people to add
+  questions and answers, because Claude did not write them: Microbiology and Biotechnology Paper III (all years -
+  questions only, no answers), Traditional Medicine/ Drungtsho Paper III (all years - questions only; 2025 picture
+  questions; 2020 MCQ 6 is a blank item to write), and the blank placeholder items (Biotechnology 2025 MCQ 19). Also
+  Dzongkha Paper III poetics answers (a lopen must check). Find them in /admin/questions, filter Draft.
+
 - **REMIND THE FOUNDER TO UPGRADE SUPABASE TO PRO AT 400 MB (founder asked, 1 Dec 2026).** Free plan limit is 500 MB; the DB was
   255 MB on 1 Dec 2026 (audit_logs 148 MB of it, mostly before/after copies of questions from the paper loads). A weekly
   scheduled check (Mondays 03:17 UTC, push notification) measures it; ALSO check the size at the start of every session
