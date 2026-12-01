@@ -4,8 +4,8 @@ titled "Agricultural Engineering"; exam held 13 October 2019). Same Section A la
 Repeats (recorded as 2019 appearances, not loaded and not padded; much of this paper was asked again in 2021 or 2025): MCQ 2 (longest
 chain line), 3 (cut-fill ratio), 9 (quenching), 10 (brake horse power), 11 (inlet valve size), 13 (steep-slope design criterion),
 16 (safe storage factor), 19 (alternator), 20 (combine harvester), 21 (peripheral velocity of the shaft), 24 (milk cooling
-temperature), 25 (liquid nitrogen), 29 (oil extraction method); short answer 1 (annealing, tempering = 2021; the normal method is
-the part c of the 2021 question) whole question; short answer 2 parts a, b, c, e (paddy thresher, brown rice, flour mill = 2021;
+temperature), 25 (liquid nitrogen), 29 (oil extraction method); short answer 1 whole question (annealing and tempering = 2021;
+part c, the blacksmith's patang method, was replaced in 2021 by normalising, so nothing is left); short answer 2 parts a, b, c, e (paddy thresher, brown rice, flour mill = 2021;
 transplanter = 2025); short answer 4 part (mouldboard plough = 2021); Case I Q3 (oil expelling methods = 2021 Case I Q2), Case I Q4
 (grain storage = 2021/2025); Case II Q2 (psychrometric chart = 2021 Case II Q2). Part I therefore loads 17 MCQs and Part II 3
 short answers.

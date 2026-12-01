@@ -3,17 +3,17 @@ Re-laid to the 2025 Animal Science layout (the latest): 30 MCQs, Part II any 5 o
 long answers x 20. The 2019 paper had four short answers x 5 and two 50-mark cases (nine components in Case I; eight economics
 parts and two health parts in Case II).
 Repeats (same question already live for Animal Science, recorded as 2019 appearances, NOT loaded and not padded):
-MCQ 1 (order of the ruminant stomachs), 2 (luteal cyst: hormone), 7 (improved temperate pasture mixture), 8 (HTST pasteurisation),
-15 (poultry vaccination not official in Bhutan), 20 (full form of FCR), 23 (common predator of bees), 25 (fish reared in
+MCQ 1 (order of the ruminant stomachs), 2 (luteal cyst: hormone), 5 (genetic gain in the F1 generation: hybrid vigour; identical stem), 7 (improved temperate pasture mixture), 8 (HTST pasteurisation),
+11 (removal of the uterus from a dog: same question as live 'uterus along with ovary'), 15 (poultry vaccination not official in Bhutan), 20 (full form of FCR), 23 (common predator of bees), 24 (common viral disease of goats: identical stem), 25 (fish reared in
 the cold-water fishery in Haa), 26 (yogurt starter organism); short answer 2e (what is mastitis) was dropped from its question.
-So Part I has 21 MCQs here.
+So Part I has 18 MCQs here.
 Replaced by new MCQs of the same kind (marked new): 3 (tuber fodder for winter feeding in Bhutan: key not certain), 4 (agency
 under the former Ministry of Agriculture and Forests: out of date after the 2022 restructuring), 10 (what Bhutan is self-sufficient
 in: changes by year), 13 (percentage of pork produced in Bhutan: figure could not be confirmed), 16 (month of the 2019 HPAI report:
 could not be confirmed), 28 (centre producing pork sausage, ham and bacon: agency names changed).
 Kept although similar to a live item: MCQ 19 (year penicillin was discovered; the live item asks who discovered it) and MCQ 21 (gid
 and Taenia multiceps; the live item asks the larval stage from the tapeworm side).
-Fixes: MCQ 18 'Praziquintal' -> 'Praziquantel'; MCQ 24 'Peste des petit ruminants' -> 'Peste des petits ruminants'.
+Fixes: MCQ 18 'Praziquintal' -> 'Praziquantel'.
 Short answers (re-marked 5 -> 6): 1 vaccination programme (a-e, 1.2 each; the FMD vaccine serotypes, the Bhutan poultry and pig
 vaccines are FLAGGED for an expert); 2 dairy husbandry (a-d, 1.5 each; part d clarified as dry-matter intake as a % of body weight,
 part e dropped as a repeat); 3 veterinary surgery (a 2.4, b-d 1.2 each). 4 (animal welfare) is a NEW question: the real parts on the
@@ -342,13 +342,10 @@ MCQ = r"""[
 ]
 }
 ]"""
-FIX = {18: {"opts": ["Mebendazole", "Praziquantel", "Ivermectin", "Piperazine"]},
-       24: {"opts": ["Newcastle disease", "Peste des petits ruminants", "Distemper", "Herpes"]}}
+FIX = {18: {"opts": ["Mebendazole", "Praziquantel", "Ivermectin", "Piperazine"]}}
 KEY = {
-    5: ("c", "Hybrid vigour (heterosis): the F1 crossbreds perform better than the average of their parents."),
     6: ("a", "Cattle, being ruminants, do well on high-roughage (fibrous) feed; fish, birds and pigs need low-fibre concentrate feeds."),
     9: ("c", "Orchitis = inflammation of the testes (testicles)."),
-    11: ("c", "Removal of the uterus is hysterectomy (in dogs, spaying normally removes ovaries and uterus: ovariohysterectomy)."),
     12: ("d", "There is no vaccine for African swine fever, so it is not part of the vaccination programme; FMD, fowl pox and Marek's disease are vaccinated against."),
     14: ("d", "Progesterone maintains pregnancy; it is given when abortion is due to low progesterone."),
     17: ("b", "World Rabies Day is observed every year on 28 September (death anniversary of Louis Pasteur)."),
@@ -356,7 +353,6 @@ KEY = {
     19: ("b", "Alexander Fleming discovered penicillin in 1928."),
     21: ("b", "Gid (coenurosis) is caused by the larva (Coenurus cerebralis) of Taenia multiceps, the dog tapeworm."),
     22: ("c", "Layers normally start laying at about 18-20 weeks of age (point of lay about 20 weeks)."),
-    24: ("b", "PPR (goat plague) is a common, serious viral disease of goats and sheep; Newcastle disease is of poultry and distemper of dogs."),
     27: ("a", "Stunning (making the animal insensible before bleeding) is recommended for humane slaughter."),
     29: ("d", "Nymphomania (bull-like behaviour, mounting, frequent heat) is typical of cows with follicular (cystic) ovarian disease."),
     30: ("c", "Milk fever (parturient paresis) is caused by a sudden fall in blood calcium after calving."),
