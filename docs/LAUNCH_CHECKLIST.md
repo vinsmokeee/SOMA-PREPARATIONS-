@@ -12,9 +12,7 @@ Status on 1 Dec 2026: the site is private (access code), database 316 MB of 500 
 ## Part A: before launch (in this order)
 
 ### 1. Paid plans (so the site does not stop or slow down)
-- [ ] **Vercel Pro** (about $20/month) - recommended for launch, not needed for building features. The free plan has a
-      build limit per day: on 1 Dec 2026 it paused builds for a few hours after many saves (now reduced by `vercel.json`). Until then, if the site looks out of date:
-      Vercel → project → Deployments → newest → **Redeploy**.
+- [ ] **Vercel Pro** (about $20/month). **Founder's decision (1 Dec 2026): upgrade on launch day, before the first payment** (the free Hobby plan is for non-commercial sites only).
 - [ ] **Supabase Pro** (about $25/month). The free plan has a 500 MB limit (now 316 MB), **no daily backups**, and
       pauses when nobody uses it. Pro gives daily backups. Do this before launch, and at the latest at 400 MB.
 - [ ] **Supabase compute size for launch:** Micro (now) handles about 300 students active at the same time.
