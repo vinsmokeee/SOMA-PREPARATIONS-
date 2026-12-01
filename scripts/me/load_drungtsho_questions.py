@@ -9,7 +9,7 @@ Layout read from the paper itself:
 Mock layout: the latest paper's (set by load_tradmed_2025_images.py); see the founder rule below.
 
 Usage: python3 -I scripts/me/load_drungtsho_questions.py <paper.txt> <year> <out.sql> [repeat MCQ numbers, e.g. 4,8,9]
-  2021: same layout as 2022 (one 50-mark case or the other).
+  2021 and 2020: same layout as 2022 (one 50-mark case or the other); 2020 has a pulse figure for MCQs 16-17.
 """
 import json
 import re
@@ -46,19 +46,40 @@ MARK = r'\(\s*(?:སྐུགས་*\s*)?([༠-༩0-9]+)\s*\)'
 if 'ཞིབ་འཇུག' in t and '༼དྲི་བ་གཉིས་པ།༽' in t:  # 2022 (and 2021) layout: 30 MCQ ༡༽.., 4 short answers x 5, Case I / Case II x 50
     t = re.sub(r'\n\s*\d+\s*\n', '\n', t.replace('\x0c', ''))  # page numbers and page breaks
     q2s = t.index('༼དྲི་བ་གཉིས་པ།༽')
-    mcq_block = t[t.index('(ཀ) སྦེ་བཀོད་གནང་།'):q2s]
+    # the answer-sheet example is '(ཀ)' (2021/2022) or '(ཁ)' split over two lines (2020)
+    mcq_block = t[re.search(r'\(\s*[ཀཁ]\s*\)\s*སྦེ་བཀོད་གནང་།', t).start():q2s]
+    mcq_block = mcq_block[mcq_block.index('།'):]
     mcq_block = mcq_block[mcq_block.index('\n'):]
+    # 2020: an instruction line for a figure sits between MCQs ('བཀོད་རྒྱ། འོག་གི་དཔེ་རིས་ ... དྲི་བ་ ༡༦ དང་ ༡༧ ...'):
+    # take it out of the option text and put it, with the cropped figure, on the questions it names
+    FIGURE_NOTE = {}
+    for fm in re.finditer(r'\n\s*(བཀོད་རྒྱ།[^\n]*དཔེ་རིས[^\n]*)', mcq_block):
+        for n in re.findall(r'([༠-༩]+)', fm.group(1)):
+            FIGURE_NOTE[int(n.translate(TIB))] = fm.group(1).strip()
+    mcq_block = re.sub(r'\n\s*བཀོད་རྒྱ།[^\n]*དཔེ་རིས[^\n]*', '\n', mcq_block)
     mcqs = []
     for m in re.finditer(r'\n\s*([༠-༩]+)༽\s*(.*?)(?=\n\s*[༠-༩]+༽|\Z)', mcq_block, re.S):
         body = clean(m.group(2))
+        n_ = int(m.group(1).translate(TIB))
+        if n_ in FIGURE_NOTE:
+            body = FIGURE_NOTE[n_] + '\n' + body
         parts = re.split(r'\n(?=[ཀཁགང][་༌]?\s)', '\n' + body)
         mcqs.append(dict(n=int(m.group(1).translate(TIB)), stem=parts[0].strip(), opts=[re.sub(r'^[ཀཁགང][་༌]?\s+', '', x).strip() for x in parts[1:]]))
+    # A number the paper skips (2020 goes ༥༽ -> ༧༽: there is no question 6) becomes a blank MCQ for the Drungtsho to write,
+    # so the paper keeps its 30 marks (same as Biotechnology 2025, load_questions_only.py).
+    for n_ in sorted(set(range(1, 31)) - {x['n'] for x in mcqs}):
+        print(f'question {n_} is missing from the RCSC paper: blank MCQ added for the Drungtsho to write')
+        mcqs.append(dict(n=n_, stem=f'[Question {n_} is missing from the RCSC paper. Drungtsho: write a new multiple choice question here.]',
+                         opts=['Option A', 'Option B', 'Option C', 'Option D']))
+    mcqs.sort(key=lambda x: x['n'])
     assert [x['n'] for x in mcqs] == list(range(1, 31)) and all(len(x['opts']) == 4 for x in mcqs), [(x['n'], len(x['opts'])) for x in mcqs]
     secb = t.index('༼སྡེ་ཚན་ཁ་པ།༽')
     saqs = []
     for m in re.finditer(r'\n\s*([༠-༩]+)༽\s*(.*?)(?=\n\s*[༠-༩]+༽|\Z)', t[q2s:secb], re.S):
         body = clean(m.group(2))
-        saqs.append((body, int(re.findall(r'སྐུགས་?\s*([༠-༩0-9]+)', body)[-1].translate(TIB))))
+        # the question's own marks: the first '(སྐུགས་ N)'; 2020 also prints the marks of each part ཀ༽..ཅ༽ after it
+        own = re.findall(r'\(\s*སྐུགས་?\s*([༠-༩0-9]+)\s*\)', body)
+        saqs.append((body, int((own[0] if year == 2020 else re.findall(r'སྐུགས་?\s*([༠-༩0-9]+)', body)[-1]).translate(TIB))))
     b = t[secb:t.index('བཀྲིས་བདེ་ལེགས')]
     c2 = re.search(r'ཞིབ་འཇུག་*གཉིས་པ།', b)
     c1 = re.search(r'ཞིབ་འཇུག་*དང་པ།', b)
@@ -66,9 +87,11 @@ if 'ཞིབ་འཇུག' in t and '༼དྲི་བ་གཉིས་པ�
     CASES = []
     for k, (txt, lead, split) in enumerate([(case1, 'བཀོད་བརྒྱ', r'\n\s*(?=[༠-༩]+༽)'), (case2, 'གོང་གི་གནད་དོན་ཐོག་ལུ', r'\n(?=[༠-༩]+༽)')], 1):
         if lead not in txt:  # 2021: both cases lead into their questions with 'གོང་གི་གནད་དོན་(ཐོག་)ལུ ...'
-            lead = next(x for x in ('གོང་གི་གནད་དོན་ཐོག་ལུ', 'གོང་གི་གནད་དོན་ལུ') if x in txt)
-        intro = clean(txt[:txt.index(lead)]).replace('༉', '').strip()
-        qs = [p for p in re.split(split, txt[txt.index(lead):]) if re.match(r'\s*[༠-༩]+༽', p)]
+            lead = next((x for x in ('གོང་གི་གནད་དོན་ཐོག་ལུ', 'གོང་གི་གནད་དོན་ལུ') if x in txt), None)
+        # 2020: no lead line - the case text (instruction + story) runs straight into question ༡༽
+        cut = txt.index(lead) if lead else re.search(r'\n\s*༡༽', txt).start()
+        intro = clean(txt[:cut]).replace('༉', '').strip()
+        qs = [p for p in re.split(split, txt[cut:]) if re.match(r'\s*[༠-༩]+༽', p)]
         name = 'དང་པ' if k == 1 else 'གཉིས་པ'
         head = f"ཞིབ་འཇུག་{name}། (Case {'I' * k} - choose Case I or Case II)\n\n{intro}\n\n"
         items_k = []
@@ -156,7 +179,8 @@ def rubric(marks):
 SKIP = {int(x) for x in sys.argv[4].split(',')} if len(sys.argv) > 4 and sys.argv[4] else set()
 if SKIP:
     print('skipped repeat MCQs:', sorted(SKIP))
-items = [dict(type='mcq', marks=1, stem=x['stem'], opts=x['opts']) for x in mcqs if x['n'] not in SKIP]
+MCQ_IMAGE = {16: '/papers/me/tech3-drungtsho-2020-pulse.png', 17: '/papers/me/tech3-drungtsho-2020-pulse.png'} if year == 2020 else {}
+items = [dict(type='mcq', marks=1, stem=x['stem'], opts=x['opts'], image=MCQ_IMAGE.get(x['n'])) for x in mcqs if x['n'] not in SKIP]
 # Founder rule (21 Nov 2026): older-year questions follow the LATEST paper's layout and marks (2025: short answers
 # 5 marks each, picked singly; Section B = choose 1 of 2 sets worth 50). So each Section A short answer becomes a
 # single 5-mark question, and Section B's long questions become one 50-mark set (passage group, 5 marks per question)
