@@ -29,8 +29,9 @@ Students buy a **45-day package (PE or ME) whenever they want**, so the site sel
 - **Supabase compute: small by default, raised only when the weekly health check shows it is needed** (usually the
   weeks before the PE and ME exams, when most students study), then lowered again (hourly billing, ~$100-200/year).
 - Rough total: **~$650 a year.**
-- [ ] **PE + ME Premium has no access period set** (PE Premium and ME Premium are 45 days): decide its period
-      before sales open (Admin → Packages).
+- [x] **All packages: 45 days from the purchase date, then locked** (founder, 1 Dec 2026; PE + ME Premium set to 45
+      days by migration 20261231003300). Access starts when the payment is approved; a renewal adds 45 days to the
+      current end date.
 
 ### 2. E-mail (sign-up and password reset)
 - [ ] **Own e-mail sender (custom SMTP)** in Supabase, e.g. Brevo or Resend. The built-in sender allows only a few
