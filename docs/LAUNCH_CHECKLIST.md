@@ -72,8 +72,8 @@ Editors verify; **only you publish**. Published questions go to their own subjec
 - [ ] Add the editors by e-mail (Admin → Editors, or tell Claude "name@x.com Dzongkha editor").
 - [ ] **Dzongkha desk:** a fluent Dzongkha teacher checks wording, answers and model answers (Claude's Dzongkha
       check on 1 Dec 2026 fixed 169 questions; open words are listed in `docs/DZONGKHA_REFERENCE.md`).
-- [ ] **Drungtsho desk:** a Drungtsho adds the missing answers (Traditional Medicine papers were loaded as questions
-      only) and writes the missing 2020 question 6.
+- [ ] **Drungtsho desk:** a Drungtsho checks every answer Claude wrote (1 Dec 2026; all flagged, most are best guesses),
+      gives the keys for the 44 MCQs Claude could not answer, and writes the missing 2020 question 6.
 - [ ] **Microbiology and Biotechnology desks:** the expert checks the answers Claude wrote (1 Dec 2026; 93 flagged) and
       writes the 6 questions that have no answer (5 flawed Microbiology MCQs; Biotechnology question 19 is a blank).
 - [ ] **Buddhist Studies (Dzongkha Paper III):** a lopen checks the model answers, especially poetics.
