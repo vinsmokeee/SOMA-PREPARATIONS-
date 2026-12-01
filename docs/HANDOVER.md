@@ -921,7 +921,7 @@ See `docs/ROADMAP.md` for detail.
 3. **Phase 2 (old papers):** waiting for PDFs (PE, Technical, General, Dzongkha ME samples).
    Then Dzongkha–English dictionary/reference books.
 4. **Content:** only a handful of published questions; plans are short until papers/variations are added.
-5. **Before launch:** real email service (Brevo or Resend), email check before payment,
+5. **Before launch: see docs/LAUNCH_CHECKLIST.md (the full list, kept up to date).** Short version: real email service (Brevo or Resend), email check before payment,
    one real QR test payment, Vercel Pro + Supabase Pro (~$45/month), domain, policy blanks
    and legal check, confirm RCSC facts (paper marks/durations, PE exemptions, Paper II groups),
    final launch checks (Phase 6), logo.
