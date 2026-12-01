@@ -1,4 +1,5 @@
-"""Write answers (written by Claude, 1 Dec 2026) into existing questions-only drafts: Microbiology / Biotechnology Paper III.
+"""Write answers (written by Claude, 1 Dec 2026) into questions that have none (Microbiology, Biotechnology, Traditional
+Medicine, PE Dzongkha picture questions). The export may carry an "expert" field (who must check the answer).
 
 usage: apply_answers.py <all.json export> <out_*.json files...> -o <out.sql> [--note "..."]
 
@@ -22,10 +23,10 @@ for it in items:
     if not q:
         problems.append((it['id'], 'unknown id')); continue
     issues = [i for i in (q['issues'] or []) if 'Answers not written by Soma' not in i]
-    expert = 'Microbiology' if q['spec'] == 'microbiology' else 'Biotechnology'
+    expert = q.get('expert') or ('Microbiology' if q['spec'] == 'microbiology' else 'Biotechnology')
     src = it.get('src') or []
     srctxt = ' Sources: ' + '; '.join(str(s) for s in src) if src else ''
-    flag = it.get('conf', 'low') != 'high' or bool(it.get('flaw')) or it.get('ans', 0) is None
+    flag = it.get('conf', 'low') != 'high' or bool(it.get('flaw')) or it.get('ans', 0) is None or expert == 'Drungtsho'  # all Sowa Rigpa answers flagged
     note = f"Answer written by Claude (1 Dec 2026, facts checked on the web where noted): the {expert} expert must check it before publishing.{srctxt}"
     if it.get('flaw'):
         note += f" Question problem: {it['flaw']}"
