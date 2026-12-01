@@ -403,10 +403,7 @@ b) Hardness is determined by complexometric titration with standard EDTA (disodi
     saq(3, T, """Answer the following:
 a) What is the difference between enantiomers and diastereomers? Give structural examples of each. (2.5 marks)
 b) What is an invert sugar? (1 mark)
-c) How many lattice points are there in a unit cell in each of the following lattices? (1.5 marks)
-I. Face centered cubic
-II. Face centered tetragonal
-III. Body centered""",
+c) How many lattice points are there in a unit cell in each of the following lattices: I. Face centered cubic, II. Face centered tetragonal, III. Body centered? (1.5 marks)""",
         [("a) Enantiomers: stereoisomers that are non-superimposable mirror images, same physical properties except rotation of plane-polarised light (equal and opposite), e.g. (R)- and (S)-lactic acid/ alanine; diastereomers: stereoisomers that are not mirror images, different physical properties, e.g. cis- and trans-but-2-ene, D-erythrose and D-threose; structures drawn", 2.5),
          ("b) Equimolar mixture of glucose and fructose from hydrolysis of sucrose (acid or invertase); rotation changes (inverts) from dextro (+66.5°) to laevo (about -20°)", 1),
          ("c) I. 4 (8 x 1/8 + 6 x 1/2); II. 4; III. 2 (8 x 1/8 + 1) - 0.5 each", 1.5)],
