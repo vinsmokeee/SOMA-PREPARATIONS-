@@ -10,6 +10,7 @@
 - **Founder's standing rules (short list; details in docs/HANDOVER.md - follow them without being reminded):**
   - Founder is non-technical, on an iPhone: plain words, short replies, one PR link to merge per change.
   - **Do not ask the founder questions (founder, 30 Nov 2026: "you don't have to ask me again and again").** Use the rules here and in docs/HANDOVER.md, keep working, post short progress reports, and send the merge link with a final report at the end. Ask only before something destructive.
+  - **ME target (founder, 1 Dec 2026): after all paper PDFs are loaded, every ME paper and every subject must have 15 fresh mocks** (a fresh mock repeats no question the student has seen). Measure with `scripts/me/session-tools/mock_gap.sql`; new questions are written (marked new, flagged for editors) until the gap is closed. Details and size of the job in docs/HANDOVER.md.
   - Accuracy first. Loading papers: the founder sends PDFs subject by subject (~5 per round); Claude says which papers it needs. Target: at least 15 mocks per paper (founder, 28 Nov 2026; was 10).
   - Every older paper follows the LATEST year's layout and marks (scale marks, key points, stem marks, rubric); run the audit after every load.
   - Keep diagram questions with the figure cropped from the paper. Repeats are recorded as appearances, never loaded twice. Uncertain questions are replaced by new ones of the same kind (marked new).
