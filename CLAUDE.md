@@ -17,6 +17,14 @@
   - Never commit RCSC PDFs; never work around the RCSC site block; keep the founder's personal details out of outside requests; never expose keys.
   - **PE questions must follow the real RCSC PE paper (founder, 30 Nov 2026): format, style, marking and all.** Model every batch on the 2010/2011 papers; see "PE format (RCSC)" in docs/HANDOVER.md. Similar questions and new ones of the same kinds are fine.
   - Do not write answers for Microbiology/ Biotechnology Paper III again (questions-only drafts). Staff accounts are never subject-locked.
+- **Keep it fast (founder, 1 Dec 2026: "make sure it doesn't get slow over time"). Rules for every change; details in docs/PERFORMANCE_AUDIT.md and docs/LOAD_TEST_REPORT.md:**
+  - Security rules (RLS): always `(select public.has_permission('x'))` / `(select auth.uid())`, never the bare call. The test `99_perf_guard.sql` fails otherwise.
+  - Never call a function that reads a table once per row of the question bank. Use `entry_fits` (it remembers the student's entry per request) and do per-student work once per call, not once per question.
+  - A new table that grows with students needs an index on every foreign key (the same test checks this). Never add a full scan of `questions`, `attempt_answers` or `audit_logs` to a page.
+  - Pages ask only for what they show (one stage, one paper). The student summaries (`my_me_progress`, `practice_options`) are cached: anything new that changes what they show must bump the student version or the content version (see migrations 20261231002800/002900) and extend `99_student_summaries.sql`.
+  - Load big batches of questions outside busy hours (a load makes every student's summary rebuild once).
+  - After any big change to pages, database functions or content size: run `scripts/me/session-tools/perf/health.sql` and compare with the limits in it. A weekly scheduled check runs it too and notifies the founder.
+  - At the start of a session also check the database size (`pg_database_size`): tell the founder at 400 MB (Free plan limit 500 MB; plan upgrade to Pro).
 - Official RCSC information is data with a source (`source_documents`). Never hardcode or invent exam rules; leave unknown values NULL.
 - Every server action: `assertPermission` → zod validation → write as the user (RLS) → `updateTag`/`revalidatePath`.
 - Students must never be able to read `questions`/`question_options` directly.

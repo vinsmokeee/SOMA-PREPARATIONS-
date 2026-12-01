@@ -184,3 +184,22 @@ same time, not 5,000. For 5,000 simultaneous students:
 - **(b)** Next code step: keep each student's heavy summaries (training plan, ME progress) ready and refresh them only
   when the student answers, so page views do almost no database work.
 - **(c)** Run a load test with test accounts (not real students) before launch, to confirm the numbers.
+
+## 9. Staying fast over time (1 Dec 2026, founder: "make sure it doesn't get slow over time")
+
+What can make the site slower later, and what now stops it:
+
+| Risk | Protection |
+|---|---|
+| New security rules written the old way (checked once per row) | Test `99_perf_guard.sql` fails the build; rule in CLAUDE.md |
+| New student tables without indexes on their foreign keys | Same test; 15 missing indexes added now (migration `20261231003000`), e.g. `daily_plan_items(attempt_id)`, which every submitted attempt updates |
+| New database functions that check every question one by one | Rule in CLAUDE.md; `entry_fits` remembers the student's entry |
+| Student answers growing into the millions | Indexes above; student summaries reused; weekly check reports the answer count against a 2,000,000 limit |
+| Question bank growing | Weekly check times the subject check over all questions (limit 800 ms, now 145 ms) and the question count (limit 60,000, now 16,908) |
+| Audit log growing (148 MB of 255 MB) | Weekly check reports its size (limit 250 MB); trimming is possible but only on the founder's say-so |
+| Database full on the Free plan | Reminder at 400 MB (limit 500 MB); upgrade to Pro |
+| Something slow nobody has noticed | Weekly scheduled check (Mondays 03:17 UTC) times each heavy page query, reports the slowest real query of the week and restarts the statistics; notifies the founder's phone; takes the best of three runs because the shared CPU hiccups |
+
+Measured limits and baselines are in `scripts/me/session-tools/perf/health.sql`. One finding: on the shared CPU of the current
+plan a single measurement sometimes comes out 5-15 times slower for a few seconds (seen once on 1 Dec 2026). Dedicated CPU (Large and up)
+removes this; it is one more reason to upgrade at launch.
