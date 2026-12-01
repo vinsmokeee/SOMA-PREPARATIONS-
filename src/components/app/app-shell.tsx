@@ -16,6 +16,7 @@ export function AppShell({
   stage = "PE",
   unread = 0,
   countdown,
+  home,
 }: {
   sections: NavSection[];
   user: { name: string; email: string | null; roleLabel: string };
@@ -26,12 +27,15 @@ export function AppShell({
   unread?: number;
   /** Student area: the exam-day countdown shown at the top right. */
   countdown?: ReactNode;
+  /** Where the logo leads (default: /admin or /dashboard by area). */
+  home?: string;
 }) {
+  const homeHref = home ?? (area === "admin" ? "/admin" : "/dashboard");
   return (
     <Root area={area} stage={stage}>
       <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-muted/50 lg:flex">
         <div className="flex h-16 items-center border-b border-border px-5">
-          <Logo href={area === "admin" ? "/admin" : "/dashboard"} />
+          <Logo href={homeHref} />
         </div>
         <div className="flex-1 overflow-y-auto px-3 py-4">
           <AppNav sections={sections} />
@@ -50,7 +54,7 @@ export function AppShell({
           </header>
         ) : (
           <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur lg:hidden">
-            <Logo href="/admin" />
+            <Logo href={homeHref} />
             <MobileAppNav sections={sections} user={user} />
           </header>
         )}

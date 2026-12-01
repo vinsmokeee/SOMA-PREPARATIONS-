@@ -34,6 +34,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
         ...item("/admin/ai/variations", "AI variations", "ai.run"),
         ...item("/admin/ai/review", "Review AI drafts", "questions.review"),
         ...item("/admin/current-affairs", "Current affairs", "ca.manage"),
+        ...(user.isSuperAdmin ? [{ href: "/editor", label: "Editor desks" }] : []),
       ],
     },
     {
@@ -42,6 +43,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
         ...item("/admin/packages", "Packages & pricing", "packages.manage"),
         ...item("/admin/commerce", "Orders & payments", "payments.verify"),
         ...item("/admin/users", "Users & roles", "users.manage"),
+        ...item("/admin/editors", "Editors", "users.manage"),
         ...item("/admin/security", "Account security", "users.manage"),
         ...item("/admin/messages", "Support messages", "support.manage"),
         ...item("/admin/audit", "Audit log", "audit.read"),
