@@ -17,7 +17,7 @@ The founder sent two copies of the grammar (one with the eScholarship cover page
 - **Private copy (stored 1 Dec 2026): GitHub `vinsmokeee/soma-reference` (private), folder `dzongkha/`**:
   `dictionary.pdf`, `grammar.pdf`, `grammar-with-cover.pdf`. To use them in a session: `add_repo` vinsmokeee/soma-reference,
   `git clone --depth 1 https://github.com/vinsmokeee/soma-reference /home/user/soma-reference`, then
-  `mkdir -p <scratchpad>/dzref && cp /home/user/soma-reference/dzongkha/{dictionary,grammar}.pdf <scratchpad>/dzref/`.
+  `mkdir -p <scratchpad>/dzref && cp /home/user/soma-reference/dzongkha/{dictionary.pdf,grammar.pdf,dictionary.clean.txt,dictionary.tagged.txt,grammar.txt,relations.json} <scratchpad>/dzref/`.
   Keep that repository private.
 - **The grammar can always be downloaded again** from the eScholarship link above.
 - If no copy can be found, ask the founder to send them again. Do not work from memory.
@@ -32,10 +32,12 @@ python3 scripts/me/session-tools/dzref.py gram <term>                       # gr
 python3 scripts/me/session-tools/dzref.py page dict|gram <pdf page>          # page image (PNG) to look at
 ```
 
-- **The dictionary's PDF text is not reliable for spelling.** Like the RCSC papers, it drops some stacked letters (it
-  gives རོང་ཁ for རྫོང་ཁ), and it loses the small boxes that mark **HON** (honorific), **also:** (other spelling),
-  opposite and synonym. Always confirm the word and these marks on the page image before using them. The grammar's
-  text is clean.
+- **Use `dictionary.tagged.txt`, not the PDF's own text.** The PDF's font maps 16 stacked glyphs wrongly (it gives
+  རོང་ཁ for རྫོང་ཁ, drops འི, སླ, སྤྱ, རྩ ...). Each glyph was checked by eye on rendered sheets and in word contexts
+  (1 Dec 2026) and repaired by `scripts/me/session-tools/dz/clean_dict.py` (glyph ids in `FIX`). The marks are
+  written out: [HON] honorific of the word, [HONFORM] the word itself is honorific, [OPP] opposite, [SYN] synonym,
+  [ALSO] other spelling, [SHORT] short form. Rare glyphs (used 1-2 times) were not repaired. Two-column pages can
+  mix neighbouring entries, so read a match in context or on the page image. The grammar's text is clean.
 - Cite the printed page in explanations, e.g. "Source: DDC Dzongkha-English Dictionary, p. 22."
 - A fluent Dzongkha speaker still checks Dzongkha items before they are published (founder's rule).
 
@@ -58,3 +60,27 @@ python3 scripts/me/session-tools/dzref.py page dict|gram <pdf page>          # p
 
 PE Dzongkha batch 1 (18 Nov 2026, `scripts/past-papers/new_dz_batch1.py`) was written from these two books:
 honorifics, opposites and meanings with dictionary pages, and the genitive and ergative particle rules.
+
+## Bank check (1 Dec 2026, founder: "go through all questions in Dzongkha and correct the mistakes")
+
+Tools in `scripts/me/session-tools/dz/`: `check_bank.py` (syllables found in neither book, letters dropped or added
+by the RCSC fonts, genitive/ergative spelling rule, tsheg before shad), `apply_fixes.py` (the corrections, each judged
+in context), plus the glyph tools used to repair the dictionary (`glyphs.py`, `sheets.py`, `zoom.py`, `ctx*.py`,
+`seq.py`, `clean_dict.py`).
+
+- Checked: all 1,815 questions with Dzongkha text (PE and ME, all statuses): stems, options, explanations, model
+  answers and key points.
+- **Corrected live: 169 questions** (7 published). SQL with every change: `supabase/data/dz_corrections_2026_12_01_a.sql`
+  and `_b.sql`; undo files `_undo_a.sql`, `_undo_b.sql` restore the old text if ever needed. Main groups: RCSC font
+  damage in Traditional Medicine papers (ལྕྨེ→ལྕེ, འགྲྲོ→འགྲོ, བཟྱི→བཟི, ཐྱིག→ཐིག, འཐྱིབས→འཐིབས ...), dropped letters
+  (ཉིན་བསར→ཉིན་བསྟར, འཕལ→འཕྲལ, དབངས→དབྱངས, བརམས→བརྩམས, བོ་གྲོས→བློ་གྲོས, གད་རྙིགས→གད་སྙིགས ...), missing tsheg
+  (རྡོརྗེ→རྡོ་རྗེ, ཧཡེ→ཧ་ཡེ ...), 13 genitive/ergative endings, tsheg before shad, Claude's notes ལོ་པོན→སློབ་དཔོན, and
+  five practice answers (honorific tea གསོལ་ཇ, enter འཛུལ, page ཤོག་ལེབ, hero དཔའ་རྩལ་པ, garbage ཕྱགས་སྙིགས).
+- Verified and fine: the 71 fill-in-the-particle answers follow the grammar rule; ~300 honorific/opposite/synonym
+  answers have no pair that the dictionary contradicts.
+- Left as they are on purpose: wrong options and stems of language questions (they show wrong forms on purpose), names
+  and foreign words (ཌི་ཇི་ཊཱལ, ཀོ་ཝིཌ ...), classical/Buddhist and Traditional Medicine terms not in a pocket dictionary,
+  Sowa Rigpa disease codes (ཅཀ༠༣, ཇཚ ༠༠ ...), and dotted blanks (་་་་་་).
+- **For a Dzongkha reader (not confirmable in the books):** བཅིན used as 'because' in 8 practice answers; ཕམ་གིས
+  (Dzongkha 'parents'); TM wording མྱོག, ཕོ་རྩ་བོང་རྨེད, ཐེས་པོ / ཐེང་པོ, འཕོད་ཆུང, བརྒྱ་དཔྱའ (percent); the two
+  ambiguous double tsheg in ག་ནི་་བ and རུང་བ་་ངོས་འཛིན.

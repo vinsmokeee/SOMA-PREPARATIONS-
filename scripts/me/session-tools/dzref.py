@@ -10,9 +10,9 @@ The books are NOT in this public repository. Put the three PDFs in one folder (d
   python3 scripts/me/session-tools/dzref.py page dict|gram <pdf page>   # render that page to PNG to look at it
 
 Text is extracted once (pdftotext -raw) into <folder>/*.raw.txt. Cite the PRINTED page (shown as 'p.').
-WARNING (dictionary): its PDF text drops some stacked letters (e.g. it gives རོང་ཁ for རྫོང་ཁ) and loses the small
-honorific / opposite / synonym icons. Always confirm spelling and these marks on the page image ('page' mode).
-The grammar's text is clean.
+If dictionary.tagged.txt (from the private repository) is in the folder it is used: its damaged letters are repaired
+and the marks are written out ([HON], [HONFORM], [OPP], [SYN], [ALSO], [SHORT]). Without it, the raw PDF text drops
+stacked letters (རོང་ཁ for རྫོང་ཁ) and loses the marks: confirm on the page image ('page' mode).
 """
 import os, re, subprocess, sys
 
@@ -23,6 +23,9 @@ OFFSET = {'dictionary': 13, 'grammar': 10}  # printed page = pdf page - offset
 
 def pages(name):
     pdf, txt = os.path.join(D, name + '.pdf'), os.path.join(D, name + '.raw.txt')
+    for better in (('dictionary.tagged.txt', 'dictionary.clean.txt') if name == 'dictionary' else ('grammar.txt',)):
+        if os.path.exists(os.path.join(D, better)):
+            return open(os.path.join(D, better), encoding='utf-8').read().split('\f')
     if not os.path.exists(txt):
         if not os.path.exists(pdf):
             sys.exit(f'{pdf} not found: get the books from the private reference repository (docs/DZONGKHA_REFERENCE.md) '
