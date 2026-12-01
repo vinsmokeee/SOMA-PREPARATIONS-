@@ -14,9 +14,11 @@ The founder sent two copies of the grammar (one with the eScholarship cover page
 ## Where the PDFs are kept
 
 - **Not in this repository:** it is public, so the books must never be committed here (or under `public/`).
-- **Private copy:** the founder was asked (1 Dec 2026) to create a private GitHub repository for them (suggested name
-  `soma-reference`). Once it exists, store the three PDFs there under `dzongkha/` and note its name in this file.
-  A session then adds it with `add_repo` and copies the files to its scratchpad.
+- **Private copy (stored 1 Dec 2026): GitHub `vinsmokeee/soma-reference` (private), folder `dzongkha/`**:
+  `dictionary.pdf`, `grammar.pdf`, `grammar-with-cover.pdf`. To use them in a session: `add_repo` vinsmokeee/soma-reference,
+  `git clone --depth 1 https://github.com/vinsmokeee/soma-reference /home/user/soma-reference`, then
+  `mkdir -p <scratchpad>/dzref && cp /home/user/soma-reference/dzongkha/{dictionary,grammar}.pdf <scratchpad>/dzref/`.
+  Keep that repository private.
 - **The grammar can always be downloaded again** from the eScholarship link above.
 - If no copy can be found, ask the founder to send them again. Do not work from memory.
 
