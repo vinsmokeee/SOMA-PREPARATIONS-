@@ -1,0 +1,298 @@
+{
+"mcq": [
+{
+"n": 1,
+"stem": "For the examination of microbial cells, we require the use of",
+"opts": [
+"high-power microscope.",
+"low-power microscope.",
+"high-power microscope at a magnification of about 1,000 diameters.",
+"low-power microscope at a magnification of about 1,000 diameters."
+]
+},
+{
+"n": 2,
+"stem": "Lipopolysaccharide in cell walls is a characteristic of",
+"opts": [
+"Gram-positive bacteria",
+"Gram-negative bacteria",
+"Fungi",
+"Algae"
+]
+},
+{
+"n": 3,
+"stem": "Which microorganism(s) among the following perform photosynthesis by utilizing light?",
+"opts": [
+"Cyanobacteria",
+"Fungi",
+"Viruses",
+"Cyanobacteria, Fungi and Viruses"
+]
+},
+{
+"n": 4,
+"stem": "Growth of microbes in a solid media is identified by the formation of",
+"opts": [
+"Pellicle at the top of media",
+"Colonies",
+"Sediment at the bottom",
+"Turbidity"
+]
+},
+{
+"n": 6,
+"stem": "The DNA molecule of microorganisms is made up of base pairs of",
+"opts": [
+"Guanine-cytosine",
+"Adenine-thymine",
+"Adenine-cytosine",
+"Guanine-cytosine and adenine-thymine"
+]
+},
+{
+"n": 7,
+"stem": "Who is the Father of microbiology?",
+"opts": [
+"Louis Pasteur",
+"Joseph Lister",
+"A.V. Leeuwenhock",
+"Robert Koch"
+]
+},
+{
+"n": 8,
+"stem": "Which among the following are the most important agents for carbon dioxide fixation?",
+"opts": [
+"Bacteria",
+"Fungi",
+"Algae",
+"protozoa"
+]
+},
+{
+"n": 9,
+"stem": "Cellulose is degraded to cellobiose by which of the following enzymes?",
+"opts": [
+"Cellulose",
+"beta-glucosidase",
+"hexokinase",
+"cellulose dehydrogenase"
+]
+},
+{
+"n": 10,
+"stem": "Fresh air contains approximately ________ percent of carbon dioxide by volume.",
+"opts": [
+"0.01",
+"2",
+"5",
+"0.03"
+]
+},
+{
+"n": 11,
+"stem": "In carbon cycle, the flow of energy is",
+"opts": [
+"Bidirectional",
+"Linear",
+"Cyclic",
+"Irreversible"
+]
+},
+{
+"n": 12,
+"stem": "Cysteine breaks down in presence of cysteine desulfurase to give",
+"opts": [
+"Oxaloacetic acid",
+"Sulphuric acid",
+"Pyruvic acid",
+"Glyoxalate"
+]
+},
+{
+"n": 13,
+"stem": "Which one of the following processes is performed by Thiobacillus thiooxidans?",
+"opts": [
+"Converting sulphur to sulphates",
+"Converting sulphur to sulphides",
+"Converting sulphur to sulphites",
+"Converting organic sulphur to inorganic sulphur"
+]
+},
+{
+"n": 14,
+"stem": "Sulphates are reduced to hydrogen sulphide by",
+"opts": [
+"Desulfotomaculum sp.",
+"Thiobacillus thiooxidans",
+"Photosynthetic sulfur bacteria",
+"Rhodospirillum"
+]
+},
+{
+"n": 15,
+"stem": "The reduction of sulphates and sulphites to hydrogen sulphide is done by which of the following group of bacteria?",
+"opts": [
+"aerobic sulfate-reducing bacteria",
+"photosynthetic sulphur bacteria",
+"anaerobic sulphate-reducing bacteria",
+"heterotrophic bacteria"
+]
+},
+{
+"n": 16,
+"stem": "Purple and green sulfur bacteria use _________ as the electron donor to reduce carbon dioxide.",
+"opts": [
+"S2-",
+"SO42-",
+"H2S",
+"Organic acids"
+]
+},
+{
+"n": 17,
+"stem": "Which one the following is non-sulfur purple bacteria?",
+"opts": [
+"Rhodomicrobium",
+"Thiobacillus",
+"Chromatium",
+"Chlorobium"
+]
+},
+{
+"n": 18,
+"stem": "Which of the following techniques is used for identification and enumeration of algae, bacteria, protozoa?",
+"opts": [
+"Microscopic examination",
+"Submerged-slide technique",
+"Membrane-filter technique",
+"Enrichment-culture technique"
+]
+},
+{
+"n": 19,
+"stem": "Which one of the following techniques can be used to separate different-size fractions of the aquatic microbial community?",
+"opts": [
+"Submerged-slide technique",
+"Fluorescent antibody technique",
+"Membrane-filter technique",
+"By measuring biochemical activity"
+]
+},
+{
+"n": 20,
+"stem": "The portion of the growth curve in which the rapid growth of bacteria is observed is known as",
+"opts": [
+"Lag phase",
+"Logarithmic phase",
+"Stationary phase",
+"Decline phase"
+]
+},
+{
+"n": 21,
+"stem": "In the growth equation n = 3.3 (log10 N – log10 No), n stands for",
+"opts": [
+"Total population",
+"Initial population",
+"Number of generations",
+"Growth constant"
+]
+},
+{
+"n": 22,
+"stem": "Lag phase is also known as",
+"opts": [
+"period of initial adjustment.",
+"transitional period.",
+"generation time.",
+"period of rapid growth."
+]
+},
+{
+"n": 23,
+"stem": "The coliform group of bacteria includes all the ____________________ bacilli.",
+"opts": [
+"aerobic",
+"anaerobic",
+"aerobic, non-sporulating",
+"aerobic, gram-negative, non-sporulating"
+]
+},
+{
+"n": 24,
+"stem": "The image obtained in a compound microscope is",
+"opts": [
+"Real",
+"Virtual",
+"Real inverted",
+"Virtual inverted"
+]
+},
+{
+"n": 25,
+"stem": "Methane is formed due to the reduction of",
+"opts": [
+"Nitrates",
+"Sulfates",
+"Carbon dioxide",
+"Organic acids"
+]
+},
+{
+"n": 26,
+"stem": "Which one of the following is formed from the anaerobic oxidation of organic matter?",
+"opts": [
+"NO3",
+"SO4",
+"H2S",
+"NH2"
+]
+},
+{
+"n": 27,
+"stem": "Most bacteria require vitamins as the",
+"opts": [
+"Growth factors",
+"Sources of energy",
+"Sources of carbon",
+"Sources of electron donars"
+]
+},
+{
+"n": 28,
+"stem": "At the temperature 160oC for one hour, complete sterilization occurs in",
+"opts": [
+"Autoclave",
+"Hot air oven",
+"Laminar flow",
+"Incubator"
+]
+},
+{
+"n": 29,
+"stem": "Yeast extract is an excellent source of",
+"opts": [
+"Vitamin A",
+"Proteins",
+"Vitamin B",
+"Carbohydrates"
+]
+},
+{
+"n": 30,
+"stem": "Which one of the following is an example of anaerobic medium?",
+"opts": [
+"Wilson blair medium",
+"Mac conkey broth",
+"Robertson’s cooked meat medium",
+"EMB agar"
+]
+}
+],
+"rest": "\n\n                           PART II – Short Answer Questions [20 marks]\n\nThis part has 4 Short Answer Questions. Answer ALL the questions. Each question carries 5\nmarks.\n\n 1. What are the different types of classification of microorganisms based on their requirement for\n    gaseous oxygen and explain briefly.\n\n 2. Why bacteria require staining before microscopic examination?\n\n 3. Why is gram stain one of the most important and widely used stains in bacteriology?\n\n 4. Why is 70% ethanol used as disinfectant?\n\n\n\n                               SECTION B: CASE STUDY [50 marks]\n\nChoose either Case I or Case II from this section. Each case study carries 50 marks. Mark for\neach sub-question is indicated in the brackets.\n\nCASE I\nThe use of chemical pesticides and fertilisers in agriculture has seen a sharp increase in recent years in\nthe neighboring Indian towns at an alarming level. The heavy use of these chemicals has already caused\ngrave damage to health, ecosystems and ground water. It is therefore increasingly urgent that\nenvironmentally friendly methods of improving soil fertility and pests and disease control are used. The\npotential of biopesticides and biofertilisers for promoting sustainable agriculture has been known for\nmany years.\n\n 1) Explain what is biopesticide, different types of biopesticides, and advantages and disadvantages\n    of biopesticides? (20 marks)\n\n 2) The growth in agricultural production during the last three decades has been accompanied by a\n    sharp increase in the use of chemical fertilisers, causing serious concern. Foremost among these\n    concerns is the effect of excessive fertilizer (especially nitrogenous fertilisers) on the quality of\n    soil and ground water. Explain what is biofertilizer, different types of biofertilizers, its\n    importance, and component of biofertilizers used? (20 marks)\n\n 3) Explain biological control or biocontrol and different types of microorganisms used. (10 marks)\n\nCASE II\nMicroorganisms are everywhere, and some are good for us while others are harmful. Bacteria, viruses,\nand other microorganisms that cause disease are called pathogens. To protect yourself and everyone\nfrom harmful bacteria and other pathogens during routine microbiological analysis, the use of aseptic\ntechnique is imperative.\n\n 1) Explain aseptic technique, what it is used for and cite examples. (20 marks)\n\n 2) You have followed laboratory standard operating procedure to analyze total microbial load in a\n    sample. But after close examination of petri plates, there are contaminations. Explain the steps\n    you would take to mitigate such problems in your laboratory. (20 marks)\n\n 3) Apart from general techniques, explain quality assurance and how it would be used to generate\n    accurate and precise test results. (10 marks)\n\n\n\n\n                                          TASHI DELEK\n\n\n\n\n\f",
+"repeats": [
+5
+]
+}
