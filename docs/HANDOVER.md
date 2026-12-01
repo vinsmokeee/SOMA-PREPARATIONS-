@@ -181,6 +181,17 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **RCSC 2020 Paper III list (37, founder's screenshot 1 Dec 2026):** Animal Science, Architecture, Audiology*, Biomedical,
+  Chemistry, Civil (ALREADY LOADED), Clinical Counselling, Dental Surgery, Electrical, ECE, Environmental Science,
+  Fishery*, Forestry, GIS, Geology, Horticulture, ICT, Law, MBBS, Mechanical, MLT, Microbiology (questions only), Mining,
+  Nursing, Occupational Therapy*, Optometry, Pharmacy*, Physiotherapy, Public Health, Radiology, Statistics, Traditional
+  Medicine (questions only), Urban Planning, Veterinary Science, 'Questions for Endo' (founder: skip), Aeronautical,
+  Agriculture. (* not on Merit Guide yet.) 31 to load. Round 1 asked for (1 Dec): Animal Science, Architecture,
+  Biomedical, Chemistry, Clinical Counselling, Dental Surgery, Electrical, ECE, Environmental Science, Forestry.
+  Round 2: GIS, Geology, Horticulture, ICT, Law, MBBS, Mechanical, MLT, Microbiology, Mining. Round 3: Nursing,
+  Optometry, Physiotherapy, Public Health, Radiology, Statistics, Traditional Medicine, Urban Planning, Veterinary
+  Science, Aeronautical. Round 4: Agriculture.
+
 - **Technical Paper III 2021 COMPLETE - round 4 loaded (1 Dec 2026, drafts awaiting review, 2 papers, 90 parts).** Urban
   Planning (40 parts: 11 real + 14 new MCQs - most replaced items asked Bhutan rules/standards that could not be confirmed;
   figures `public/papers/me/tech3-urban-2021-{land-use-model,thimphu-map,lhuentse-map}.png`) and Veterinary Science
