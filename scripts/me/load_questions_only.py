@@ -59,12 +59,15 @@ mcqs = d['mcq']
 assert all(all(o for o in m['opts']) for m in mcqs), 'every MCQ needs 4 options'
 # A number the RCSC paper skips (Biotechnology 2025 has no question 19) becomes a blank MCQ for the expert to write,
 # so the paper keeps its 30 marks.
-have = {m['n'] for m in mcqs}
+# Numbers listed in 'repeats' were dropped because they repeat a question already in the bank (recorded as an
+# appearance): they are not padded.
+repeats = set(d.get('repeats', []))
+have = {m['n'] for m in mcqs} | repeats
 for n in sorted(set(range(1, 31)) - have):
     mcqs.append({'n': n, 'stem': f"[Question {n} is missing from the RCSC paper. Expert: write a new multiple choice question here.]",
                  'opts': ['Option A', 'Option B', 'Option C', 'Option D']})
 mcqs.sort(key=lambda m: m['n'])
-assert len(mcqs) == 30, len(mcqs)
+assert len(mcqs) + len(repeats) == 30, len(mcqs)
 assert len(saqs) == 4, ('expected 4 short answers', len(saqs))
 assert all(len(c) > 200 for c in cases), 'case text too short'
 
