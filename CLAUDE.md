@@ -2,6 +2,7 @@
 
 # Soma Preparations — working notes
 
+- **Before launch: docs/LAUNCH_CHECKLIST.md** (founder, 1 Dec 2026: "whatever we have to do should be done before launch"). Check it every session, remind the founder of open items when relevant, tick items off as they are done, and follow its Part B rules after launch.
 - **New session? Read docs/HANDOVER.md first** (founder preferences, accounts, what is live, open items).
 - **ALWAYS SAVE EVERYTHING (founder, 25 Nov 2026: "no matter what").** After every finished piece of work: commit and push to the session branch and open/update the PR; update docs/HANDOVER.md (where we stopped, what is next); copy any helper script that lives only in the scratchpad into `scripts/me/session-tools/`. Never leave work only in the scratchpad or uncommitted. Do git add, commit and push as separate commands.
 
