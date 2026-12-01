@@ -5,6 +5,15 @@ without the previous chat. Keep it up to date at the end of every working sessio
 
 ## Start here next session (updated 29 Nov 2026, renamed to Merit Guide)
 
+- **Load test done (1 Dec 2026) - see `docs/LOAD_TEST_REPORT.md`.** Micro handles ~20 page views/s (~300 active
+  students); breaking point between 250 and 500; more connections make it collapse (CPU + 1 GB memory). 200 test
+  accounts were used and fully removed (before/after counts and checksums identical). Precomputed student summaries
+  LIVE (migrations 20261231002800 + 002900: my_me_progress / practice_options cached with user + content version
+  stamps; test 99_student_summaries.sql; undo script scripts/me/session-tools/perf/undo_student_summaries.sql).
+  Founder decides the compute size (recommendation: Large/XL before launch, 4XL-8XL for 5,000 simultaneous; re-test
+  after any upgrade with scripts/me/session-tools/loadtest/). Next code step: make my_training cheaper (28% of DB time).
+  The founder said: do not resume 2021 papers until this report is reviewed.
+
 - **Performance fixes LIVE (1 Dec 2026; founder: "Do what's best ... 5000 students"):** see `docs/PERFORMANCE_AUDIT.md`
   sections 7-8. Migrations 20261231002300-002700 applied live (entry_fits memo + reset trigger, 105 RLS rules evaluated
   once per query, practice_options single pass, admin review index, my_me_progress(_paper)). Verified on live data for
