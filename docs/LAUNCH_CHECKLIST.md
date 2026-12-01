@@ -74,8 +74,8 @@ Editors verify; **only you publish**. Published questions go to their own subjec
       check on 1 Dec 2026 fixed 169 questions; open words are listed in `docs/DZONGKHA_REFERENCE.md`).
 - [ ] **Drungtsho desk:** a Drungtsho adds the missing answers (Traditional Medicine papers were loaded as questions
       only) and writes the missing 2020 question 6.
-- [ ] **Microbiology and Biotechnology desks:** an expert adds the answers (questions only; Biotechnology 2025
-      question 19 is a blank to write).
+- [ ] **Microbiology and Biotechnology desks:** the expert checks the answers Claude wrote (1 Dec 2026; 93 flagged) and
+      writes the 6 questions that have no answer (5 flawed Microbiology MCQs; Biotechnology question 19 is a blank).
 - [ ] **Buddhist Studies (Dzongkha Paper III):** a lopen checks the model answers, especially poetics.
 - [ ] **English and PE desks:** review and publish; PE has 2,564 waiting.
 - [ ] Technical Paper III flags: each round's expert notes are in `docs/HANDOVER.md` (e.g. Bhutan-specific
