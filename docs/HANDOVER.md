@@ -181,6 +181,25 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **Technical Paper III 2020 COMPLETE - round 3 loaded (1 Dec 2026, drafts, 11 papers, 518 parts).** Physiotherapy (64),
+  Public Health (63; figure `tech3-ph-2020-covid-tests.png`), Nursing (52; figures `tech3-nursing-2020-{ecg,oxygen}.png`),
+  Optometry (51; figure `tech3-optom-2020-visual-field.png`), Traditional Medicine (47 questions-only drafts; pulse figure
+  `tech3-drungtsho-2020-pulse.png` for MCQs 16-17; the paper has no MCQ 6 -> blank item for the Drungtsho; 7 repeat MCQs
+  skipped), Aeronautical (44; figures `tech3-aero-2020-{switches,logic,symbol}.png`), Statistics (43; figures
+  `tech3-stat-2020-{boxplot,histogram}.png`; 12 MCQs replaced - wrong/missing printed answers), Urban Planning (41; figure
+  `tech3-urban-2020-transect.png`), Agriculture (38), Radiology (38), Veterinary Science (37; 2025 layout, mostly repeats).
+  Modules `scripts/me/me_technical3_*_2020.py`. Repeats `supabase/data/me_technical3_repeats_2020_r3.sql` (57 patterns incl.
+  Traditional Medicine). `load_drungtsho_questions.py` now reads the 2020 layout ('(ཁ)' answer example over two lines,
+  figure instruction between MCQs, part-marked short answers, cases without a lead line, missing question numbers) - 2021
+  and 2022 output checked byte for byte unchanged. 2020 totals: 3 rounds + Civil (loaded earlier), 172 repeat
+  appearances. Flagged for experts: Physio Case I score misprints (Trunk Control 25/25, Fugl-Meyer), Case II stage/
+  modality; Public Health SAQ 1c GeneXpert, Case II contact tracing; Nursing MCQ 22 ECG key, SAQ 4 device labels (low-res);
+  Optometry MCQs 3/8/9/23, Case I lens powers, field read as right eye; Statistics MCQs 10/11 and Case I printed means
+  removed (wrong in the paper); Urban MCQs 6/22; Agriculture MCQs 13/18, SAQ 4c certification; Radiology MCQs 7/18, Case
+  II Q3 possible repeat; Aeronautical Case I Bhutan aircraft/licence examples; Vet ND schedule and anaesthetic doses.
+  **Next:** 2019 Paper III (founder's screenshot of the RCSC 2019 list) and the missing-subjects decision (Pharmacy,
+  Audiology, Occupational Therapy, Genetics, Fishery, Dairy, Renal, Forensic).
+
 - **Technical Paper III 2020, round 2 loaded (1 Dec 2026, drafts awaiting review, 10 papers, 401 parts).** GIS (24; most
   of the paper repeats later years), Geology (36; figure `tech3-geology-2020-contour-beds.png`), Horticulture (43), ICT (48;
   figures `tech3-ict-2020-{routers,uml}.png`), Law (56), MBBS (57), Mechanical (36; figures `tech3-mech-2020-{mitre-gears,

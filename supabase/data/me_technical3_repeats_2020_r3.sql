@@ -1,0 +1,68 @@
+-- BCSE 2020 Technical Paper III round 3 (incl. Traditional Medicine): questions that repeat ones already in the bank, recorded as 2020 appearances (not loaded twice).
+begin;
+insert into public.question_appearances (question_id, year, note)
+select q.id, 2020, 'Also asked in BCSE 2020 Technical Paper III: ' || x.note
+from (values
+('aeronautical-engineering', 'The design aspect ratio for a conventional airplane is a compromise between%', 'Aeronautical Engineering MCQ 11'),
+('aeronautical-engineering', 'Thermodynamic cycle on which the jet engine operates can be%', 'Aeronautical Engineering MCQ 26'),
+('aeronautical-engineering', 'Answer the following questions on forces, engines and high-speed flow:%a) What are the four forces%', 'Aeronautical Engineering short answer 3a'),
+('veterinary-science', 'World rabies day is observed on%', 'Veterinary Science MCQ 1'),
+('veterinary-science', 'Drug of choice in the treatment of mange in dog is%', 'Veterinary Science MCQ 2'),
+('veterinary-science', 'Gid is a parasitic infection in yak.%a) Name the parasite.%', 'Veterinary Science MCQ 3'),
+('veterinary-science', 'What is the primary metabolic disorder that causes milk fever in cattle%', 'Veterinary Science MCQ 7'),
+('veterinary-science', 'The first antibiotic, Penicillin, was discovered by%', 'Veterinary Science MCQ 8'),
+('veterinary-science', 'Which of the following animals serve as a source of Trichinella spp. infection%', 'Veterinary Science MCQ 11'),
+('veterinary-science', 'Which is the gold standard test for laboratory diagnosis of rabies%', 'Veterinary Science MCQ 14'),
+('veterinary-science', 'Migratory water fowls are implicated for the long-distance transmission%', 'Veterinary Science MCQ 17'),
+('veterinary-science', 'Which is the antineoplastic drug of choice in treating early stage of canine%', 'Veterinary Science MCQ 20'),
+('veterinary-science', 'In animal reproduction, a strategy that is commonly applied to bring group of cows%', 'Veterinary Science MCQ 21'),
+('veterinary-science', 'Histopathological samples are preserved in%', 'Veterinary Science MCQ 22'),
+('veterinary-science', 'A young and healthy calf died suddenly with swelling on thigh muscle%', 'Veterinary Science MCQ 23'),
+('veterinary-science', 'Which is the choice of drug for the treatment of tapeworm%', 'Veterinary Science MCQ 29'),
+('veterinary-science', 'A poultry farmer calls you to investigate chicken mortality at his farm%a) What is your tentative diagnosis%', 'Veterinary Science short answer 2'),
+('veterinary-science', 'A 7-year-old Jersey cross cow from a herd grazing on marshy pasture%', 'Veterinary Science short answer 3'),
+('veterinary-science', 'Question 2: Catch, neuter, vaccinate and release (CNVR)%1. Describe the process of performing surgery%', 'Veterinary Science Case II Q3-Q4'),
+('nursing', 'A male baby was delivered spontaneously following a term pregnancy. Apgar scores are 8 and 9%', 'Nursing MCQ 9'),
+('statistics', 'Which of the following is a negatively skewed distribution?%', 'Statistics MCQ 9'),
+('optometry', 'Case I: Myopia in an 8-year-old girl%Briefly describe current evidence-based interventions to slow%', 'Optometry Case I Q8'),
+('optometry', 'CASE II%A 10-year-old male%(ix) What advice would you give to the parents to halt/slow the progression%', 'Optometry Case I Q8'),
+('optometry', 'Case II%Part A%Part A 3. If you were asked to assess the visual acuity of the child%', 'Optometry Case II Q9'),
+('optometry', 'CASE I%A 39-year-old man%(vi) List three causes of dull reflex during retinoscopy%', 'Optometry Case II Q10'),
+('radiology', 'The patient dose is reduced by%', 'Radiology MCQ 9'),
+('radiology', 'The radiation dose limit for a radiation worker within one year is:%', 'Radiology MCQ 11'),
+('radiology', 'An example of stochastic effect of ionizing radiation is%', 'Radiology MCQ 13'),
+('radiology', 'In Magnetic Resonance Imaging ( MRI) Patient’s anatomy is best given in%', 'Radiology MCQ 26'),
+('radiology', 'Compare and contrast deterministic and stochastic effects of ionizing radiation%', 'Radiology short answer 2'),
+('radiology', 'CASE II%A 25-year-old male%5. Give an account of CT urography%', 'Radiology Case I Q4'),
+('radiology', 'CASE I%A 55-years-old lady%5. Compare and contrast between CT & MRI brain of patient%', 'Radiology Case I Q5'),
+('radiology', 'CASE I%A 55-years-old lady%3. Describe the MRI stroke protocol at your center%', 'Radiology Case II Q3'),
+('physiotherapy', 'When suctioning the patient, the following actions by the physiotherapist%', 'Physiotherapy MCQ 16'),
+('physiotherapy', 'Case I: Traumatic brain injury%A 36-year-old man%viii. Define neuroplasticity.%', 'Physiotherapy Case I Q12'),
+('drungtsho', 'ལྷ་པ་བསུབས་ཏེ་ སྣ་ཆུ་ཡང་ལས་ཡང་འཛག་ནི་དང་ དྲིམ%', 'Traditional Medicine MCQ 1'),
+('drungtsho', 'ལུས་ཀྱི་གཞོགས་གཅིག་བེམ་མམ་བེམ་པོ་ལྟར་ཚོར་བ་དང%', 'Traditional Medicine MCQ 4'),
+('drungtsho', 'ནད་རྟགས་ནང་ལུ་ མགུ་ཏོག་ན་ནི་དང་། བརྗེད་ངས་ཆེ་%', 'Traditional Medicine MCQ 13'),
+('drungtsho', 'ནདཔ་གཅིག་སྨན་ཡིག་རྙིངམ་གཅིག་འབག་སྟེ་ ཁྱོད་འབད%', 'Traditional Medicine MCQ 14'),
+('drungtsho', 'ནང་སྨན་ལྟེ་བ་ནང་ལུ་ དྲེག་ནད་ངོས་འཛིན་འབད་བའི་%', 'Traditional Medicine MCQ 28'),
+('drungtsho', 'ཐོག་མར་གློ་བར་ཁྲག་དང་ཆུ་སེར་རྒྱས་ནས་རྨ་འདོན་པ%', 'Traditional Medicine MCQ 29'),
+('drungtsho', 'ཕྱི་པའི་སྨན་ཁང་མེད་སར་ ཁྱོད་ར་རྐྱངམ་ཅིག་སྡོད་%', 'Traditional Medicine MCQ 30'),
+('urban-planning', 'As per Kevin Lynch, which of the following five elements form the image of a city?%', 'Urban Planning MCQ 4'),
+('urban-planning', 'Which is NOT a design element of Clarence Perry%s Neighbourhood Unit?%', 'Urban Planning MCQ 8'),
+('urban-planning', 'What is the actual distance on ground equivalent to 2cm on a map of scale 1:25,000?%', 'Urban Planning MCQ 15'),
+('urban-planning', 'Answer the following on walkability.%a) Define walkability.%', 'Urban Planning short answer 4a'),
+('urban-planning', 'Answer the following on walkability.%b) List down four strategies to improve the walkability%', 'Urban Planning short answer 4c'),
+('agriculture', 'Which one of the following is not a PRA tool?%', 'Agriculture MCQ 2'),
+('agriculture', 'One decimal of land is equal to __________ square meter.%', 'Agriculture MCQ 3'),
+('agriculture', 'Corylus avellana is a scientific name for%', 'Agriculture MCQ 7'),
+('agriculture', 'Moniliform (bead-like) antennae are found in%', 'Agriculture MCQ 20'),
+('agriculture', 'Minimum, optimum and maximum temperature for growth of individual plant is called%', 'Agriculture MCQ 24'),
+('agriculture', 'The response of the plant to the relative length of day and night is called%', 'Agriculture MCQ 27'),
+('agriculture', 'A plant bearing both male and female flower on the same plant is called%', 'Agriculture MCQ 30'),
+('agriculture', 'Briefly describe the following terms.%c) Permanent wilting point%', 'Agriculture short answer 3d'),
+('agriculture', 'Explain the disease triangle. How do you manage disease by manipulating%', 'Agriculture short answer 3e'),
+('agriculture', 'CASE II%Covid-19 pandemic%3. Suggest strategies and the way forward for Bhutan%', 'Agriculture Case II Q2')
+) as x(spec, pat, note)
+join public.specialisations sp on sp.code = x.spec
+join public.questions q on q.specialisation_id = sp.id and q.stem like x.pat and q.status <> 'archived'
+  and q.paper_id = (select id from public.exam_papers where code = 'me-technical-3')
+on conflict do nothing returning question_id, year;
+commit;
