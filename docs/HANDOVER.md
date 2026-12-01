@@ -46,7 +46,7 @@ without the previous chat. Keep it up to date at the end of every working sessio
   zero. Nothing is deleted; switching back shows the old progress. Test `supabase/tests/99_me_progress_subject.sql`.
   (Students are locked to one subject once confirmed, so this mostly affected staff who switch subjects.)
 
-- **Working style (founder, 30 Nov 2026): never ask, just work.** Keep going on your own, post short progress reports, and at the end send ONE merge link plus a plain-words report. Only ask before anything destructive. PR #205 (2022 Paper III round 3) is merged. **Next:** 2021 Paper III: only Urban Planning and Veterinary Science left (rounds 1-3 done, see below).
+- **Working style (founder, 30 Nov 2026): never ask, just work.** Keep going on your own, post short progress reports, and at the end send ONE merge link plus a plain-words report. Only ask before anything destructive. PR #205 (2022 Paper III round 3) is merged. **Next:** 2021 Paper III is complete (rounds 1-4, see below); next is 2020.
   **RCSC 2021 Paper III list (37, founder's screenshot 30 Nov 2026):** Aeronautics & Avionic, Agricultural Engineering,
   Agriculture, Architecture, Audiology*, Biotechnology (questions only), Civil (already loaded), Clinical Counselling,
   Dentistry, Electrical, ECE, Environmental Science, Food Science, Forestry, Genetics Engineering*, GIS, Geology,
@@ -180,6 +180,18 @@ without the previous chat. Keep it up to date at the end of every working sessio
   - From batch 7 each batch is one complete PE paper of 100 (25 per section) in this mix. Dzongkha passage text type
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
+
+- **Technical Paper III 2021 COMPLETE - round 4 loaded (1 Dec 2026, drafts awaiting review, 2 papers, 90 parts).** Urban
+  Planning (40 parts: 11 real + 14 new MCQs - most replaced items asked Bhutan rules/standards that could not be confirmed;
+  figures `public/papers/me/tech3-urban-2021-{land-use-model,thimphu-map,lhuentse-map}.png`) and Veterinary Science
+  (50 parts, 2025 layout: 20 MCQs, 6-mark SAQs with two new (anthrax, babesiosis), 4 long questions x 20 built from the
+  CNVR and microchipping/registration cases). Modules `scripts/me/me_technical3_{urban,veterinary}_2021.py`. Repeats
+  `supabase/data/me_technical3_repeats_2021_r4.sql` (18 appearances: Urban 5, Vet 11 items incl. both parts of the 2022
+  strangles question). 2021 totals: 41 papers' worth across 4 rounds, 137 repeat appearances. Flagged for experts: Urban
+  MCQs 2/16, SAQ 1b/2b, Case II place details, Thimphu map is low resolution; Vet MCQ 10, SAQ 1c (IBD days), SAQ 2a
+  doses, Bhutan CNVR/ear-notch/microchip-site/registration details. **Next:** 2020 Paper III - ask the founder for the
+  RCSC 2020 list screenshot, then ~10 PDFs per round; then the missing subjects decision (Pharmacy, Audiology, OT,
+  Genetics, Fishery, Dairy, Renal, Forensic).
 
 - **Technical Paper III 2021, round 3 loaded (1 Dec 2026, drafts, 10 papers, 466 parts).** Microbiology (QUESTIONS ONLY,
   36 drafts; input `scripts/me/session-tools/archive/microbio2021_questions.json`), Traditional Medicine (QUESTIONS ONLY,
