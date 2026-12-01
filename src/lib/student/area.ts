@@ -30,9 +30,10 @@ export async function loadMePapers(categoryId: string | null): Promise<MePaper[]
 }
 
 /** The caller's ME papers with their progress (`my_me_progress`), in order. */
-export async function loadMeProgress(): Promise<MeProgressPaper[]> {
+export async function loadMeProgress(paperId?: string): Promise<MeProgressPaper[]> {
   const db = await createClient();
-  const { data } = await db.rpc("my_me_progress");
+  // One paper's page asks for that paper only (the database then skips the other two).
+  const { data } = await db.rpc("my_me_progress", paperId ? { _paper: paperId } : {});
   return Array.isArray(data) ? (data as unknown as MeProgressPaper[]) : [];
 }
 
@@ -40,7 +41,7 @@ export async function loadMeProgress(): Promise<MeProgressPaper[]> {
 export async function loadArea(stage: Stage, state: ExamState): Promise<AreaData> {
   const db = await createClient();
   const [learning, training, allowance, papers, paused] = await Promise.all([
-    loadLearningData(),
+    loadLearningData([stage]),
     db.rpc("my_training"),
     stage === "ME" ? db.rpc("my_evaluation_allowance") : Promise.resolve({ data: null }),
     stage === "ME" ? loadMeProgress() : Promise.resolve([] as MeProgressPaper[]),
