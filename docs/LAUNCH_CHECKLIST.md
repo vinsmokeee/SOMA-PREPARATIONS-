@@ -12,7 +12,7 @@ Status on 1 Dec 2026: the site is private (access code), database 316 MB of 500 
 ## Part A: before launch (in this order)
 
 ### 1. Paid plans (so the site does not stop or slow down)
-- [ ] **Vercel Pro** (about $20/month). **Founder's decision (1 Dec 2026): upgrade on launch day, before the first payment** (the free Hobby plan is for non-commercial sites only).
+- [ ] **Vercel Pro** (about $20/month). **Founder's decision (1 Dec 2026): upgrade on launch day, before the first payment, and keep it all year** (the free Hobby plan is for non-commercial sites only).
 - [ ] **Supabase Pro** (about $25/month). The free plan has a 500 MB limit (now 316 MB), **no daily backups**, and
       pauses when nobody uses it. Pro gives daily backups. Do this before launch, and at the latest at 400 MB.
 - [ ] **Supabase compute size for launch:** Micro (now) handles about 300 students active at the same time.
@@ -20,17 +20,17 @@ Status on 1 Dec 2026: the site is private (access code), database 316 MB of 500 
       exam, then lower again (billed by the hour). After any change, Claude re-runs the load test
       (`docs/LOAD_TEST_REPORT.md`).
 
-### 1b. Yearly cost plan (founder's decision, 1 Dec 2026: the exam is once a year; students pay and study before it)
-- **Supabase Pro all year** (~$25/month, ~$300/year): it holds all questions and student data, the database is near
-  the free 500 MB limit, the free plan pauses after a week without visitors and has no backups.
-- **Supabase compute: small most of the year;** raise it 3-4 weeks before each exam and lower it right after
-  (hourly billing, ~$100-200/year).
-- **Vercel Pro only while selling** (~3-4 months around the exam season, ~$80/year): switch to Pro when sales open,
-  back to the free plan after the exam **and close sales** (Admin → Packages) so the site is non-commercial
-  off-season. Small risk: paying all year (~$240) removes any doubt about Vercel's non-commercial rule.
-- **Package access periods match the season** (e.g. valid until the exam date).
-- Rough total: **~$500 a year.** Claude reminds the founder before each season: open sales → Vercel Pro → raise
-  compute; after the exam: lower compute → close sales → Vercel free plan.
+### 1b. Yearly cost plan (founder, 1 Dec 2026)
+Students buy a **45-day package (PE or ME) whenever they want**, so the site sells all year.
+- **Vercel Pro all year** from launch (~$20/month, ~$240/year): selling makes the site commercial, which the free
+  plan does not allow.
+- **Supabase Pro all year** (~$25/month, ~$300/year): all questions and student data, near the free 500 MB limit,
+  the free plan pauses after a week without visitors and has no backups.
+- **Supabase compute: small by default, raised only when the weekly health check shows it is needed** (usually the
+  weeks before the PE and ME exams, when most students study), then lowered again (hourly billing, ~$100-200/year).
+- Rough total: **~$650 a year.**
+- [ ] **PE + ME Premium has no access period set** (PE Premium and ME Premium are 45 days): decide its period
+      before sales open (Admin → Packages).
 
 ### 2. E-mail (sign-up and password reset)
 - [ ] **Own e-mail sender (custom SMTP)** in Supabase, e.g. Brevo or Resend. The built-in sender allows only a few
