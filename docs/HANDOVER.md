@@ -7,7 +7,10 @@ without the previous chat. Keep it up to date at the end of every working sessio
 
 - **Expected users and compute plan (founder, 1 Dec 2026):** ~2,000 students on PE and a few more on ME per year
   (4,000-5,000 graduates a year; Technical students skip PE; ME only after passing PE), logging in at different times,
-  busiest near exam dates. Agreed plan: stay on Micro during the private preview; Large (~$110/month, dedicated CPU)
+  busiest near exam dates. **The Supabase organisation is on the FREE plan (founder's screenshot, 1 Dec 2026)** - free
+  has a 500 MB database limit (DB was 245 MB, audit_logs 148 MB of it), no daily backups and pauses when idle; recommended
+  moving to Pro (~$25/month) before launch. The load test ran on this free instance (~300 active students). Then: stay on
+  the included Micro compute during the private preview; Large (~$110/month, dedicated CPU)
   from public launch; raise to XL (~$210) for the last 3-4 weeks before each PE/ME exam if Supabase CPU stays high,
   then lower again (hourly billing). Re-run the load test after any size change.
 
