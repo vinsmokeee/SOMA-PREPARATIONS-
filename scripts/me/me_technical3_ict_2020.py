@@ -38,7 +38,309 @@ SOURCE = {"title": "BCSE 2020 Main Examination, Technical Paper III, ICT", "year
 TOPIC = "ICT"
 DRAW = ["Drawing answer: students sketch on paper and upload a photo; the model answer describes what the drawing should show."]
 
-MCQ = r"""__MCQ__"""
+MCQ = r"""[
+{
+"n": 1,
+"stem": "Data warehouse architecture is based on",
+"opts": [
+"DBMS",
+"RDBMS",
+"SQL",
+"ORACLE"
+]
+},
+{
+"n": 2,
+"stem": "Which of the following is NOT one of the standard message exchanges between a DHCP client and a DHCP server?",
+"opts": [
+"Acknowledge",
+"Offer",
+"Discover",
+"Sync"
+]
+},
+{
+"n": 3,
+"stem": "What are the attributes of good software?",
+"opts": [
+"Software maintainability and functionality.",
+"Software maintainability and development.",
+"Software functionality and development.",
+"All of the above."
+]
+},
+{
+"n": 4,
+"stem": "In C programming, the output of the following code will be #include <stdio.h> main( ) { int n = 0, m = 0; if ( n > 0) if (m > 0) printf(“True”); else printf(“False”); }",
+"opts": [
+"True",
+"False",
+"No output will be printed",
+"Run Time Error"
+]
+},
+{
+"n": 5,
+"stem": "What is the default size of the Maximum Transmission Unit (MTU) for Ethernet?",
+"opts": [
+"64,000 bytes",
+"1500 bytes",
+"2900 bytes",
+"9000 bytes"
+]
+},
+{
+"n": 6,
+"stem": "Key to represent relationship between tables in database is called",
+"opts": [
+"Primary key",
+"Secondary key",
+"Foreign key",
+"Derived key"
+]
+},
+{
+"n": 7,
+"stem": "In the diagram shown below, L1 is an Ethernet LAN and L2 is a Token-Ring LAN. An IP packet originates from sender S and traverses to R, as shown. The link within each ISP, and across two ISPs, are all point to point optical links. The initial value of TTL is 32. The maximum possible value of TTL field when R receives the datagram is:",
+"opts": [
+"24",
+"25",
+"26",
+"28"
+]
+},
+{
+"n": 8,
+"stem": "What is java bytecode?",
+"opts": [
+"Machine-specific code",
+"Java code",
+"Machine-independent code",
+"None of the above"
+]
+},
+{
+"n": 9,
+"stem": "A digital signature is",
+"opts": [
+"A scanned signature",
+"Signature in binary form",
+"Encrypting information",
+"Signature stored in cloud"
+]
+},
+{
+"n": 10,
+"stem": "Which one of the following statements is FALSE?",
+"opts": [
+"TCP guarantees a minimum communication rate.",
+"TCP ensures in-order delivery.",
+"TCP reacts to congestion by reducing sender window size.",
+"TCP employs retransmission to compensate for packet loss."
+]
+},
+{
+"n": 11,
+"stem": "During a team meeting, a team member suggests an enhancement to the scope of work that is beyond the scope of the project chart. The project manager points out that the team needs to concentrate on completing all the work and only the work requires. This is an example of",
+"opts": [
+"Change management process",
+"Scope management",
+"Quality analysis",
+"Scope decomposition"
+]
+},
+{
+"n": 12,
+"stem": "Assume that source “S” and destination “D” are connected through two intermediate routers labelled R as show in the diagram. Determine how many times each packet has to visit the network layer and the data link layer during a transmission from S to D.",
+"opts": [
+"Network layer – 4 times and Data link layer – 4 times",
+"Network layer – 4 times and Data link layer – 3 times",
+"Network layer – 4 times and Data link layer – 6 times",
+"Network layer – 2 times and Data link layer – 6 times"
+]
+},
+{
+"n": 13,
+"stem": "A network of physical objects or things embedded with electronics or software is",
+"opts": [
+"Artificial Intelligence (AI)",
+"Machine Learning (ML)",
+"Internet-of-Thing (IOT)",
+"Internet"
+]
+},
+{
+"n": 14,
+"stem": "Bit stuffing refers to",
+"opts": [
+"inserting a ‘0’ in flag stream to avoid ambiguity.",
+"appending a nibble to the flag sequence.",
+"inserting a ‘0’ in user stream to differentiate it with a flag.",
+"appending a nibble to the use data stream."
+]
+},
+{
+"n": 15,
+"stem": "____________ represents a particular instance of a class in object-oriented programming (OOP).",
+"opts": [
+"Module",
+"Block",
+"Object",
+"Token"
+]
+},
+{
+"n": 16,
+"stem": "One of the header fields in an IP datagram is the Time to Live (TTL) field. Which of the following statements best explains the need for this field?",
+"opts": [
+"It can be used to prioritize packets.",
+"It can be used to reduce delays.",
+"It can be used to optimize throughput.",
+"It can be used to prevent packet looping."
+]
+},
+{
+"n": 17,
+"stem": "What are the notations for the Use case Diagrams?",
+"opts": [
+"Use case",
+"Actor",
+"Prototype",
+"Use case and Actor"
+]
+},
+{
+"n": 18,
+"stem": "Identify the correct sequence in which the following packets are transmitted on the network by a host when a browser requests a webpage from a remote server, assuming that the host has just been restarted.",
+"opts": [
+"HTTP GET request, DNS query, TCP SYN",
+"DNS query, HTTP GET request, TCP SYN",
+"DNS query, TCP SYN, HTTP GET request",
+"TCP SYN, DNS query, HTTP GET request"
+]
+},
+{
+"n": 19,
+"stem": "What does a simple name in UML Class and objects consist of?",
+"opts": [
+"Letters",
+"Digits",
+"Punctuation Characters",
+"All of the above"
+]
+},
+{
+"n": 20,
+"stem": "The network protocol which is used to get MAC address of a node by providing IP address is",
+"opts": [
+"SMTP",
+"RIP",
+"BOOTP",
+"ARP"
+]
+},
+{
+"n": 21,
+"stem": "Which one of the following is used to define the structure of the relation, deleting relations and relating schemas?",
+"opts": [
+"Data Manipulation Language – DML",
+"Data Definition Language – DDL",
+"Query",
+"Relational Schema"
+]
+},
+{
+"n": 22,
+"stem": "Which protocol will be used to automate the IP configuration mechanism which includes IP address, subnet mask, default gateway, and DNS information?",
+"opts": [
+"SMTP",
+"DHCP",
+"ARP",
+"TCP/IP"
+]
+},
+{
+"n": 23,
+"stem": "Which one of the following is the most complete cloud computing service model?",
+"opts": [
+"PaaS",
+"IaaS",
+"CaaS",
+"SaaS"
+]
+},
+{
+"n": 24,
+"stem": "TCP/IP model does not have ______________ but OSI model have this layer.",
+"opts": [
+"session layer",
+"transport layer",
+"application layer",
+"network layer"
+]
+},
+{
+"n": 25,
+"stem": "Tables in Second Normal Form (2NF)",
+"opts": [
+"eliminate all hidden dependencies.",
+"eliminate the possibility of an insertion anomalies.",
+"have composite key.",
+"have all non-key fields depend on the whole primary key."
+]
+},
+{
+"n": 26,
+"stem": "How many /64 networks can be build from a /48 IPv6 allocation?",
+"opts": [
+"264",
+"28",
+"216",
+"280"
+]
+},
+{
+"n": 27,
+"stem": "Which UML diagram is shown below?",
+"opts": [
+"Use Case Diagram",
+"Collaboration Diagram",
+"Class Diagram",
+"Object Diagram"
+]
+},
+{
+"n": 28,
+"stem": "Which one of the following is not provided as a service in cloud computing?",
+"opts": [
+"Infrastructure as a service",
+"Architecture as a service",
+"Software as a service",
+"Platform as a service"
+]
+},
+{
+"n": 29,
+"stem": "An Internet Service Provider (ISP) has the following chunk of CIDR-based IP addresses available with it: 245.248.128.0/20. The ISP wants to give half of this chunk of addresses to Organisation A, and a quarter to Organisation B, while retaining the remaining with itself. Which of the following is a valid allocation of addresses to A and B?",
+"opts": [
+"245.248.136.0/21 and 245.248.128.0/22",
+"245.248.128.0/21 and 245.248.128.0/22",
+"245.248.132.0/22 and 245.248.132.0/21",
+"245.248.136.0/24 and 245.248.132.0/21"
+]
+},
+{
+"n": 30,
+"stem": "What are the first two hexadecimal characters in an IPv6 Multicast address?",
+"opts": [
+"FE",
+"FF",
+"20",
+"1F"
+]
+}
+]
+"""
 FIX = {4: {"stem": "In C programming, the output of the following code will be\n#include <stdio.h>\nmain( )\n{\n    int n = 0, m = 0;\n    if (n > 0)\n        if (m > 0)\n            printf(\"True\");\n    else\n        printf(\"False\");\n}"},
        12: {"image": "/papers/me/tech3-ict-2020-routers.png"},
        27: {"image": "/papers/me/tech3-ict-2020-uml.png"}}
@@ -222,8 +524,7 @@ Q += case("ict2020", 1, T, C1, items=[
 (ii) Search catalog: To search books by title, author, subject or publication date. (2 marks)
 (iii) Librarian Issue book, and Member or Librarian checkout book. (2 marks)
 (iv) Mention applicable Use case relationships to demonstrate <<include>> and <<extend>>. (2 marks)""", 8,
-     [("Actors identified: Librarian, Member (and System for notifications/ fines; barcode reader optional) inside a system boundary 'Library Management System' (part of each use case below)", 0),
-      ("(i) Librarian associated with Add book, Remove book, Edit book (or one Add/Remove/Edit book use case) (2)", 2),
+     [("(i) Actors identified (Librarian, Member; System for notifications/ fines) with a system boundary; Librarian associated with Add book, Remove book, Edit book (or one Add/Remove/Edit book use case) (2)", 2),
       ("(ii) Search catalog (by title, author, subject, publication date) associated with both Member and Librarian (2)", 2),
       ("(iii) Issue book linked to Librarian; Checkout book linked to Member and Librarian (2)", 2),
       ("(iv) Correct <<include>> (e.g. Checkout book includes Scan barcode/ Verify member; Issue book includes Checkout book) and <<extend>> (e.g. Pay fine extends Return book; Reserve book extends Search catalog/ Checkout when not available; Send notification extends Reserve book), with arrow directions right (2)", 2)],
