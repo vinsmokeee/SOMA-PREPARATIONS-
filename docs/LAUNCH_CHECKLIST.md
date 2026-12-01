@@ -9,6 +9,21 @@ Status on 1 Dec 2026: the site is private (access code), database 316 MB of 500 
 
 ---
 
+## Timeline (founder, 1 Dec 2026: PE and ME start in the middle of 2027, so the complete website must be live before that)
+
+Target: **launch by the end of April 2027**, about 8 weeks before the exams, because students buy 45-day packages
+and will start buying 2-3 months before their exam. If RCSC announces the exam dates, Claude adjusts this plan.
+
+| When | What |
+|---|---|
+| **Dec 2026** | Founder sends the remaining website changes (all together, one build). Claude finishes loading papers (2019 rounds 2 and 3; then older years and the missing subjects the founder decides). Editors are added by e-mail and start reviewing. |
+| **Jan - Feb 2027** | Editors review: Flagged first, then Needs answers, then To review; founder publishes. Specialists: Dzongkha teacher, Drungtsho, lopen, Microbiology and Biotechnology experts. Claude writes extra new MCQs (marked new, flagged) so each subject has more fresh mocks. **Content freeze: end of February** (no new paper loads after this, only fixes). |
+| **Mar 2027** | Set up the slow things first: own e-mail sender (SMTP), domain, logo, terms/privacy approved, RCSC facts confirmed, one real QR payment test, Supabase Pro. |
+| **Apr 2027** | Final checks (full tests, phones, load test on the real compute size), friends' trial, remove test accounts. Vercel Pro on launch day. **Launch by 30 April.** |
+| **May - Jul 2027** | Sales open all year (45-day packages). Watch the weekly health check and database size; raise the database power when it shows busy; support students. |
+
+---
+
 ## Part A: before launch (in this order)
 
 ### 1. Paid plans (so the site does not stop or slow down)
@@ -65,7 +80,11 @@ Editors verify; **only you publish**. Published questions go to their own subjec
 - [ ] **English and PE desks:** review and publish; PE has 2,564 waiting.
 - [ ] Technical Paper III flags: each round's expert notes are in `docs/HANDOVER.md` (e.g. Bhutan-specific
       figures, illustrative prices). They are in the Flagged lists.
-- [ ] Every paper that students can take as a mock has enough published questions (Claude can produce a report).
+- [ ] Every paper that students can take as a mock has enough published questions. **Status 1 Dec 2026:** only
+      published questions are used for mocks. Fresh mocks (no repeated question) per subject are about 1-7 for Paper III,
+      5-9 for General and Technical Paper I, 1-13 for Paper II, once all questions are published. The founder's target
+      is 15; real papers alone give about 6 per subject (30 MCQs a year), so Claude writes extra new MCQs for the
+      most-taken subjects first. After the fresh mocks run out, mocks still work and reuse the least-seen questions.
 - [ ] Publish the sample examinations (Admin → Examinations).
 - [ ] Archive the two old current-affairs questions that say "According to the note…" / "According to The Hindu
       report…".
