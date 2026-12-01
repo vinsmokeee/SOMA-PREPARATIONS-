@@ -51,7 +51,308 @@ MIN_WORDS = 0
 SOURCE = {"title": "BCSE 2020 Main Examination, Technical Paper III, Physiotherapy", "year": 2020, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
 TOPIC = "Physiotherapy"
 
-MCQ = r"""__MCQ__"""
+MCQ = r"""[
+{
+"n": 1,
+"stem": "A patient is scheduled for decompressive lumbar laminectomy due to significant lumbar radiculopathy. After the surgery, the physiotherapist encourages all of the following activities EXCEPT",
+"opts": [
+"Basic mobility activities",
+"Immobilization",
+"Proper body mechanics",
+"Back safety techniques"
+]
+},
+{
+"n": 2,
+"stem": "A physiotherapist is treating an elderly patient admitted in the acute care ward. The patient is maintained on pain medications and diuretics. Before starting an exercise session, the patient complains of fatigue, leg cramps and palpitations. The therapist suspects that these signs and symptoms are indicative of",
+"opts": [
+"Arterial claudication",
+"Hyperglycemia",
+"Hypokalemia",
+"Deep vein thrombosis"
+]
+},
+{
+"n": 3,
+"stem": "A physiotherapist is conducting a respiratory assessment on a patient before starting an exercise session. On auscultation, the therapist notes loud, high-pitched sounds over the sternum. The breadth sound is identified as which of the following?",
+"opts": [
+"Vesicular",
+"Bronchovesicular",
+"Bronchial",
+"Tracheal"
+]
+},
+{
+"n": 4,
+"stem": "On gait assessment and balance evaluation, the patient keeps the knee extended at heel strike and through the stance phase. Knee flexion is reduced. The movement into full knee extension snaps at the affected knee back. This finding indicates that the patient has",
+"opts": [
+"ankle dorsiflexion weakness.",
+"quadriceps weakness.",
+"hip extensor weakness.",
+"knee flexion contracture."
+]
+},
+{
+"n": 5,
+"stem": "A physiotherapist is evaluating a patient with coronary artery disease and stable angina is referred for an exercise program. Which of the following risk factors is noted for coronary artery disease?",
+"opts": [
+"Female gender",
+"BMI of 28",
+"Average blood pressure of 140/90 mm Hg",
+"Diabetes mellitus"
+]
+},
+{
+"n": 6,
+"stem": "A physiotherapist is assessing the respirations of a female patient with neurological deficits. The therapist notes irregular respiratory patterns with pauses at the end of inspiration and expiration. This finding indicates dysfunction in which of the following parts of the brain?",
+"opts": [
+"Cerebral hemisphere",
+"Medulla",
+"Pons",
+"Basal ganglia"
+]
+},
+{
+"n": 7,
+"stem": "A patient with history of head trauma is assessed using the Glasgow Coma Scale. The patient is able to localize painful stimulus, verbally respond in confused conversations, and open eyes in response to sound. The patient’s GCS score is",
+"opts": [
+"10",
+"11",
+"12",
+"13"
+]
+},
+{
+"n": 8,
+"stem": "A physiotherapist is assessing a patient who has had a stroke. A significant part of the evaluation consists of assessment of the ability to perform functional tasks. When assessing mobility, the therapist evaluates for the following EXCEPT",
+"opts": [
+"Ability to ambulate on various surfaces.",
+"Ability to get on and off the floor.",
+"Sitting and standing balance.",
+"Definition of required word assistance."
+]
+},
+{
+"n": 9,
+"stem": "A 50-year-old female evaluated for chronic pain in the lower back, weakness, and numbness in the legs during walking. The symptoms are usually resolved by rest. Bending forward diminishes the pain. On physical examination the patient is noted for wide-based gait, abnormal Romberg test, and thigh pain after 30 seconds of lumbar extension. The patient is positive for the stoop test and negative for straight leg raise test. Based on these assessment findings, the patient is most likely diagnosed with",
+"opts": [
+"lumbar spinal stenosis.",
+"lumbar disc herniation.",
+"arthritis of the spine.",
+"intermittent claudication due to arterial disease."
+]
+},
+{
+"n": 10,
+"stem": "A patient with nerve injury had a surgery that involved direct reconnection of the divided peripheral nerve. The physiotherapist is aware that the signs and symptoms on motor and sensory recovery follow a particular sequence and duration of time. The therapist expects",
+"opts": [
+"motor recovery of the distal muscles before motor recovery of the proximal muscles.",
+"motor recovery before sensory recovery.",
+"return of voluntary control before muscle response to faradic stimulation.",
+"deep cutaneous sensibility as the first sign of sensory recovery."
+]
+},
+{
+"n": 11,
+"stem": "A patient who complains of leg pain while walking is being evaluated. The pain is often relieved by rest and bending forward. The physiotherapist suspects lumbar stenosis. Which of the following tests is most likely initially ordered for the patient?",
+"opts": [
+"Magnetic resonance imaging",
+"Plain radiography",
+"CT scan",
+"Nuclear imaging"
+]
+},
+{
+"n": 12,
+"stem": "A female patient reports brief and paroxysmal facial pain, which is described as severe in intensity and stabbing in quality. The pain typically starts on one side of the cheek and then radiates to the jaw, top lip, teeth and gums, and to the side of the nose. The pain is usually triggered by vibration, light touch, and face washing. The patient is most likely diagnosed with",
+"opts": [
+"facial nerve palsy.",
+"temporomandibular joint disorder.",
+"trigeminal neuralgia.",
+"migraine."
+]
+},
+{
+"n": 13,
+"stem": "A 35-year-old male involved in a motorcycle accident is diagnosed with a complete spinal cord injury involving T5-T6. The patient asks if he can still have erection. Which of the following is informed to the patient?",
+"opts": [
+"An erection is not possible with direct stimulation of the genitalia and cognitive stimulation.",
+"An erection is possible with direct stimulation of the genitalia and cognitive stimulation.",
+"An erection is only possible with direct stimulation of the genitalia.",
+"An erection may occur with metal images, but not with direct stimulation of the genitalia."
+]
+},
+{
+"n": 14,
+"stem": "A patient admitted due to myocardial infarction is referred for cardiac rehabilitation. The program is divided into four stages and the physiotherapist is administering passive range of motion exercises. In which phase of cardiac rehabilitation is the passive range of motion interventions administered to the patient?",
+"opts": [
+"Acute phase",
+"Convalescent phase",
+"Training phase",
+"Maintenance phase"
+]
+},
+{
+"n": 15,
+"stem": "A patient sustained trauma to the chest complains of pain that increase with inspiration. Shallow respirations are noted. A rib fracture is considered. Which of the following interventions is the most appropriate for the patient?",
+"opts": [
+"Instruct the patient to self-splint with hands and arms.",
+"Oxygen administration.",
+"Mechanical ventilation with PEEP.",
+"Encourage coughing."
+]
+},
+{
+"n": 16,
+"stem": "When suctioning the patient, the following actions by the physiotherapist ensure safety and maximal benefit of the therapy EXCEPT",
+"opts": [
+"Use of sterile technique.",
+"Suctioning intermittently for 10 seconds.",
+"Lubricating the catheter with sterile water before suctioning.",
+"Application of suction when inserting the catheter."
+]
+},
+{
+"n": 17,
+"stem": "A physiotherapist is treating a patient who has had a stroke. One assessment, shoulder subluxation and pain in the affected arm are noted. Which of the following interventions is LEAST likely implemented to manage the affected shoulder?",
+"opts": [
+"Active weight bearing exercises",
+"Passive range of motion exercises",
+"Functional electrical stimulation",
+"Reciprocal pulley"
+]
+},
+{
+"n": 18,
+"stem": "A patient who is diagnosed with lumbar disk herniation is referred to the clinic for a therapy program. A review of patient record reveals signs of lumbar radiculopathy. The physiotherapist is correct to include which of the following activities to the program?",
+"opts": [
+"Bed rest for the first 5 days.",
+"Encourage flexion bias.",
+"Limit sports-specific plyometrics.",
+"Maintenance of neutral spine position."
+]
+},
+{
+"n": 19,
+"stem": "An injury involving the medial collateral ligament is suspected. On valgus stress test, a laxity of 7 mm is noted. Which of the following interventions is LEAST likely implemented to the patient?",
+"opts": [
+"Bracing with short-hinged knee orthosis that blocks 20-degrees of terminal extension but allows full flexion.",
+"Initial non-weight bearing on the affected extremity.",
+"Crutches for the first few days.",
+"Closed-chain exercises."
+]
+},
+{
+"n": 20,
+"stem": "Which of the following treatment approaches mainly focuses on the execution of diagonal, spiraled patterned movements to improve muscle strength and enhance neuromuscular control?",
+"opts": [
+"Neurodevelopmental treatment",
+"Proprioceptive neuromuscular facilitation",
+"Brunnstrom’s movement",
+"Muscle re-education approach"
+]
+},
+{
+"n": 21,
+"stem": "Slower the rate of temperature decay is more effective for the application of manual therapies especially to increase the flexibility of tissues. Which of the following modalities has slower rate of temperature decay following its application?",
+"opts": [
+"Ultrasonography",
+"Moist heat packs",
+"Infrared radiation",
+"Pulsed shortwave diathermy"
+]
+},
+{
+"n": 22,
+"stem": "A physiotherapist conducts sensory testing, mainly through light touch and pain sensation, on a patient with motor and sensory deficits. The therapist ensures to include which of the following areas in the test to determine whether or not patient has a motor incomplete injury?",
+"opts": [
+"Medial aspect of the dorsum of the foot",
+"Anal sphincter",
+"Posterior aspect of the thigh",
+"Groin"
+]
+},
+{
+"n": 23,
+"stem": "Pain description is an essential part of the patient’s history. During pain evaluation, the location of pain extension, on-set, frequency, progression, intensity, and aggravating or relieving factors are noted. Which of the following pain measurements uses a number, such as a 0 to 5 or 0 to 10, to reflect the decreasing or increasing degrees of pain?",
+"opts": [
+"The Visual Analog Scale",
+"Verbal Rating Scale",
+"Numerical Rating System",
+"Wong-Baker FACES Pain Rating Scale"
+]
+},
+{
+"n": 24,
+"stem": "A 3-month-old child who tested positive for Ortolani and Barlow tests is referred to the physiotherapist. The physiotherapist reviews the patient’s record, expecting to note which of the following details of information in the patient history?",
+"opts": [
+"The child is delivered in breech position.",
+"The child’s posterior shoulder got caught on its mother’s sacrum during birth.",
+"The therapist is treating a male child.",
+"The child’s mother has record of G3P3."
+]
+},
+{
+"n": 25,
+"stem": "Which of the following statements is TRUE with respect to ‘specificity’ of a test?",
+"opts": [
+"Ability of test to correctly identify patients with a disease.",
+"Ability of a test to correctly identify patients without diseases.",
+"Identify false positive.",
+"Identify false negative."
+]
+},
+{
+"n": 26,
+"stem": "Baclofen is a drug prescribed commonly to treat which of the following conditions?",
+"opts": [
+"Gastric spasm",
+"Muscle strain",
+"Muscle spasticity",
+"Chronic pain"
+]
+},
+{
+"n": 27,
+"stem": "Taylor brace is a spinal orthosis donned by the patient to protect the spine. A compression fracture at which of the following level will the Taylor brace be most appropriate?",
+"opts": [
+"C1-C7",
+"T1-T6",
+"T7-L2",
+"L3-S1"
+]
+},
+{
+"n": 28,
+"stem": "Aspirin fall into which class of antithrombics?",
+"opts": [
+"Thrombolytics",
+"Platelet aggregator inhibitors",
+"Anticoagulants",
+"Fibrinolytics"
+]
+},
+{
+"n": 29,
+"stem": "A female patient with low back pain comes to physiotherapy clinic. She also complains of having a rise in her body temperature. Her blood investigation shows a total white count of 15000 per microliter with raised neutrophils. Her urine report shows numerous white blood cells. From these reports, you suspect that the patient is most likely to have",
+"opts": [
+"low back pain.",
+"acute low back pain.",
+"probable urinary tract infection.",
+"pelvic girdle pain."
+]
+},
+{
+"n": 30,
+"stem": "Which of the following arterial blood gas values is MOST indicative of respiratory alkalosis?",
+"opts": [
+"PaO2 80 mmHg",
+"PaO2 100 mmHg",
+"PaCO2 25 mmHg",
+"PaCO2 45 mmHg"
+]
+}
+]"""
 
 KEY = {
     1: ("b", "After decompressive laminectomy early mobility, body mechanics and back safety are taught; immobilisation is avoided."),
