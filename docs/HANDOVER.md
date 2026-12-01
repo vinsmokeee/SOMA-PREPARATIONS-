@@ -5,6 +5,23 @@ without the previous chat. Keep it up to date at the end of every working sessio
 
 ## Start here next session (updated 29 Nov 2026, renamed to Merit Guide)
 
+- **Staying fast over time (1 Dec 2026):** test `supabase/tests/99_perf_guard.sql` (RLS must use `(select ...)`; every FK of a student-growth table needs an index), migration 20261231003000 (15 indexes, live), `scripts/me/session-tools/perf/health.sql` (limits + baselines), weekly scheduled check (Mondays 03:17 UTC, push notification; replaces the size-only check) and "Keep it fast" rules in CLAUDE.md. See `docs/PERFORMANCE_AUDIT.md` section 9. Query statistics were reset on 1 Dec 2026 (old top-query history saved in `scripts/me/session-tools/loadtest/results/`).
+
+- **REMIND THE FOUNDER TO UPGRADE SUPABASE TO PRO AT 400 MB (founder asked, 1 Dec 2026).** Free plan limit is 500 MB; the DB was
+  255 MB on 1 Dec 2026 (audit_logs 148 MB of it, mostly before/after copies of questions from the paper loads). A weekly
+  scheduled check (Mondays 03:17 UTC, push notification) measures it; ALSO check the size at the start of every session
+  (`pg_database_size`, via `scripts/me/session-tools/q.sh`) and tell the founder at once if it is 400 MB or more. Trimming
+  the audit log (bulky before/after copies older than 30 days) is possible only if the founder says "trim the logs".
+
+- **Expected users and compute plan (founder, 1 Dec 2026):** ~2,000 students on PE and a few more on ME per year
+  (4,000-5,000 graduates a year; Technical students skip PE; ME only after passing PE), logging in at different times,
+  busiest near exam dates. **The Supabase organisation is on the FREE plan (founder's screenshot, 1 Dec 2026)** - free
+  has a 500 MB database limit (DB was 245 MB, audit_logs 148 MB of it), no daily backups and pauses when idle; recommended
+  moving to Pro (~$25/month) before launch. The load test ran on this free instance (~300 active students). Then: stay on
+  the included Micro compute during the private preview; Large (~$110/month, dedicated CPU)
+  from public launch; raise to XL (~$210) for the last 3-4 weeks before each PE/ME exam if Supabase CPU stays high,
+  then lower again (hourly billing). Re-run the load test after any size change.
+
 - **Load test done (1 Dec 2026) - see `docs/LOAD_TEST_REPORT.md`.** Micro handles ~20 page views/s (~300 active
   students); breaking point between 250 and 500; more connections make it collapse (CPU + 1 GB memory). 200 test
   accounts were used and fully removed (before/after counts and checksums identical). Precomputed student summaries
