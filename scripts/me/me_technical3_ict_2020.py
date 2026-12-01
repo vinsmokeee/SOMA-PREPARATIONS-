@@ -3,7 +3,8 @@ founder, 1 Dec 2026).
 Same layout as the 2025 ICT paper (the latest): Part II short answers totalling 20 marks, kept together as one group
 (as for 2021 and 2022). The 2020 paper has 4 short answers x 5 marks = 20: kept as printed. Section B: Case I printed
 8/8/8/6/4/6/10 and Case II 2/5/2/5/3/5/10/10/5/3 (= 50 each); sub-parts a)-d) written as (i)-(iv).
-Fixes to the PDF: MCQ 4 C code laid out on separate lines with straight quotes; Part II question 1 Java code kept as text.
+Fixes to the PDF: MCQ 10 stem 'Which one of the following statements is FALSE?' -> '... statements about TCP is FALSE?'
+(the bare stem is already in the bank); MCQ 4 C code laid out on separate lines with straight quotes; Part II question 1 Java code kept as text.
 Figures: MCQ 12 S-R-R-D chain (public/papers/me/tech3-ict-2020-routers.png); MCQ 27 use case diagram
 (public/papers/me/tech3-ict-2020-uml.png - low resolution as printed; labels read as User ID, Basic Salary, HRA, Bonus,
 Penalty/Fine, Salary Calculator, actors Accountant and System).
@@ -342,6 +343,7 @@ MCQ = r"""[
 ]
 """
 FIX = {4: {"stem": "In C programming, the output of the following code will be\n#include <stdio.h>\nmain( )\n{\n    int n = 0, m = 0;\n    if (n > 0)\n        if (m > 0)\n            printf(\"True\");\n    else\n        printf(\"False\");\n}"},
+       10: {"stem": "Which one of the following statements about TCP is FALSE?"},
        12: {"image": "/papers/me/tech3-ict-2020-routers.png"},
        27: {"image": "/papers/me/tech3-ict-2020-uml.png"}}
 KEY = {
