@@ -5,6 +5,12 @@ without the previous chat. Keep it up to date at the end of every working sessio
 
 ## Start here next session (updated 29 Nov 2026, renamed to Merit Guide)
 
+- **REMIND THE FOUNDER TO UPGRADE SUPABASE TO PRO AT 400 MB (founder asked, 1 Dec 2026).** Free plan limit is 500 MB; the DB was
+  255 MB on 1 Dec 2026 (audit_logs 148 MB of it, mostly before/after copies of questions from the paper loads). A weekly
+  scheduled check (Mondays 03:17 UTC, push notification) measures it; ALSO check the size at the start of every session
+  (`pg_database_size`, via `scripts/me/session-tools/q.sh`) and tell the founder at once if it is 400 MB or more. Trimming
+  the audit log (bulky before/after copies older than 30 days) is possible only if the founder says "trim the logs".
+
 - **Expected users and compute plan (founder, 1 Dec 2026):** ~2,000 students on PE and a few more on ME per year
   (4,000-5,000 graduates a year; Technical students skip PE; ME only after passing PE), logging in at different times,
   busiest near exam dates. **The Supabase organisation is on the FREE plan (founder's screenshot, 1 Dec 2026)** - free
