@@ -263,3 +263,13 @@ Or paste each migration, in order, into the Supabase SQL editor.
   results can say where a question comes from. `ai_question_overview()` feeds the
   admin pages.
 
+## Editor desks (migration 20261231003100)
+
+`editor_desks` (5 desks), `editor_assignments` (user ↔ desk), `editor_invites` (e-mail ↔ desk, claimed by a trigger on
+`auth.users`). `questions.desks text[]` (GIN index) is computed on write by `set_question_desks()`; `questions.flagged`
+and `flag_note` mark questions to check first. Desk editors are not staff: policies on `questions`, `question_options`,
+`rubric_criteria`, `question_references` and `content_reviews` add `desks && (select public.my_desks())`; the workflow
+trigger and `review_question` let them verify, request revision, reject and edit their desk's questions; publishing
+still needs `questions.publish`. Functions: `my_desks`, `desk_questions`, `desk_counts`, `set_question_flag`,
+`grant_editor_desk`, `revoke_editor_desk`, `list_editors` (the last three need `users.manage`).
+
