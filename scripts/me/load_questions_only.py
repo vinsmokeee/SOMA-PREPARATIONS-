@@ -77,7 +77,7 @@ for m in mcqs:
 for i, s in enumerate(saqs):
     items.append(dict(type='short_answer', marks=5, stem=s))
 for i, c in enumerate(cases):
-    items.append(dict(type='passage', marks=50, stem=f"Case {'I' * (i + 1)}\n{c}", group=f"me-technical-3-{tag}-case{i + 1}", pos=1))
+    items.append(dict(type='passage', marks=50, stem=f"Case {'I' * (i + 1)}\n{c}", group=f"me-technical-3-{tag}{YEAR}-case{i + 1}", pos=1))  # the year keeps different papers' cases apart
 
 paper = "(select id from public.exam_papers where code = 'me-technical-3')"
 subject = "(select id from public.subjects where slug = 'subject-specialisation')"

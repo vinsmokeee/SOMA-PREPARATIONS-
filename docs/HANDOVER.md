@@ -181,6 +181,22 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **Technical Paper III 2020, round 2 loaded (1 Dec 2026, drafts awaiting review, 10 papers, 401 parts).** GIS (24; most
+  of the paper repeats later years), Geology (36; figure `tech3-geology-2020-contour-beds.png`), Horticulture (43), ICT (48;
+  figures `tech3-ict-2020-{routers,uml}.png`), Law (56), MBBS (57), Mechanical (36; figures `tech3-mech-2020-{mitre-gears,
+  stress-cycle}.png`), MLT (35; figure `tech3-mlt-2020-hb-lj-chart.png`), Microbiology (29 questions-only drafts; MCQ 5 is a
+  repeat), Mining (37; figure `tech3-mining-2020-boxcut.png`). Modules `scripts/me/me_technical3_*_2020.py`. Repeats
+  `supabase/data/me_technical3_repeats_2020_r2.sql` (56 patterns). `load_questions_only.py` now (1) skips repeated MCQs listed
+  under "repeats" in the input JSON instead of adding a blank "write a question" item (one such blank draft, created by
+  mistake minutes earlier and never used, was removed), and (2) puts the YEAR in case-group names - Microbiology 2020 and
+  2021 had shared a case group; fixed live by `supabase/data/me_technical3_questions_only_case_groups_fix.sql` (labels only).
+  Flagged for experts: ICT Case II Q7 (172.16.7.0/22 is not a /22 boundary), ICT UML labels (low resolution), MLT LJ chart
+  readings and SARS-CoV-2 tests used in Bhutan, Law Bhutan keys (MCQs 22/23/25/38/44/50) and Case II Art 33 details, MBBS
+  drug doses, Geology SAQ 3 (no reserve figures) and Case I illustrative figures, Mining Case I PFS assumptions, Horticulture
+  Bhutan keys (MCQs 5/14/16), Mechanical SAQ 3a reading. **Next 2020 round 3:** Nursing, Optometry, Physiotherapy, Public
+  Health, Radiology, Statistics, Traditional Medicine (questions only), Urban Planning, Veterinary Science, Aeronautical;
+  then round 4: Agriculture.
+
 - **Technical Paper III 2020, round 1 loaded (1 Dec 2026, drafts awaiting review, 10 papers, 416 parts).** Animal Science
   (2025 layout: 6 SAQ x 6 incl. new bloat/Newcastle/brucellosis, four 20-mark long answers from the broiler and piggery
   cases), Architecture (figures `tech3-arch-2020-{mcq30,site}.png`), Biomedical, Chemistry (8 structure figures

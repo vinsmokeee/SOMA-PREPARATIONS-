@@ -1,0 +1,67 @@
+-- BCSE 2020 Technical Paper III round 2: questions that repeat ones already in the bank, recorded as 2020 appearances (not loaded twice).
+begin;
+insert into public.question_appearances (question_id, year, note)
+select q.id, 2020, 'Also asked in BCSE 2020 Technical Paper III: ' || x.note
+from (values
+('gis', 'The DRUKREF 03, the National Geodetic Reference Datum in Bhutan is equivalent to%', 'GIS MCQ 8'),
+('gis', 'Which one of the following is not a type of image resolution%', 'GIS MCQ 11'),
+('gis', 'To uniquely determine the position of the user using GPS, one needs to receive signals%', 'GIS MCQ 14'),
+('gis', 'Which of the following characteristic of a satellite imagery is most relevant for%', 'GIS MCQ 17'),
+('gis', 'Which of the following is true?%', 'GIS MCQ 19'),
+('gis', 'Key requirements of integration of GIS Datasets produced by different agencies%', 'GIS MCQ 20'),
+('gis', 'The map projection used in DRUKREF03 grid is%', 'GIS MCQ 21'),
+('gis', 'The best approach for storing a large quantity of GIS dataset that need to be constantly%', 'GIS MCQ 23'),
+('gis', 'The process of using known values of a point to estimate the value of unknown points%', 'GIS MCQ 24'),
+('gis', 'It is easy to integrate GIS, Remote Sensing and GPS technologies because these are%', 'GIS MCQ 26'),
+('gis', 'A satellite image with 1m spatial resolution covers an area of 1m2, whereas a pixel%', 'GIS MCQ 27'),
+('gis', 'Resampling of a raster image%', 'GIS MCQ 28'),
+('gis', 'What is the difference between raster and vector data structures? Explain how data%', 'GIS short answer 4'),
+('horticulture', 'The International Society for Horticultural Science (ISHS) is headquartered in%', 'Horticulture MCQ 15'),
+('horticulture', 'What is plant propagation? What are the two primary forms of plant propagation?%', 'Horticulture short answer 1'),
+('horticulture', 'CASE II%Suggest strategies and measures to revive fallow lands in Bhutan%', 'Horticulture Case I Q1'),
+('horticulture', 'CASE II%How will you create employment opportunities for youths in horticulture%', 'Horticulture Case II Q1'),
+('ict', 'Which of the following cloud computing service models provides the most comprehensive%', 'ICT MCQ 23'),
+('ict', 'How many /48 networks can you build from a /32 IPv6 allocation?%', 'ICT MCQ 26'),
+('ict', 'Case II: Employee Management System%(iii) Differentiate between functional and non-functional%', 'ICT Case I Q6'),
+('law', 'The principle of rebus sic stantibus relates to%', 'Law MCQ 9'),
+('law', 'The fundamental principle that ensures that States are bound to fulfill in good faith%', 'Law MCQ 32'),
+('law', 'In refugee law, the principle of Non-Refoulement means%', 'Law MCQ 48'),
+('law', 'Who is entitled to request an advisory opinion of the ICJ%', 'Law MCQ 49'),
+('law', 'Explain different techniques used for peaceful settlement of international disputes%', 'Law short answer 1'),
+('mbbs-medicine', 'Which of the following features are seen in iron-deficiency anemia%', 'MBBS MCQ 2'),
+('mbbs-medicine', 'Angina is characterized by heavy or crushing central chest pain%', 'MBBS MCQ 5'),
+('mbbs-medicine', 'For the treatment of Helicobacter pylori, the dose of amoxicillin is%', 'MBBS MCQ 10'),
+('mbbs-medicine', 'Which one of the following vaccines are given at 14 weeks of age in Bhutan%', 'MBBS MCQ 13'),
+('mbbs-medicine', 'In Bhutan, birth dose of hepatitis B vaccine is given%', 'MBBS MCQ 14'),
+('mbbs-medicine', 'The first-line drug for anaphylaxis in an adult is%', 'MBBS MCQ 20'),
+('mbbs-medicine', 'Neonatal jaundice is physiological if%', 'MBBS MCQ 21'),
+('mbbs-medicine', 'A patient presents to the outpatient department (OPD) with hand tremors, tachycardia%', 'MBBS short answer 3b'),
+('mbbs-medicine', 'CASE I%A 25-year-old married lady%Mention five types of abortions and define them%', 'MBBS short answer 4c'),
+('mbbs-medicine', 'A 45-year-old man presents to the OPD with fever, productive cough%Mention two common%', 'MBBS Case II Q2'),
+('mechanical-engineering', 'In ________, molten metal is forced into a permanent metal mould under pressure.%', 'Mechanical Engineering MCQ 6'),
+('mechanical-engineering', 'Tolerance grade for a hole and a shaft of 8 and 7 respectively is represented as:%', 'Mechanical Engineering MCQ 7'),
+('mechanical-engineering', 'If two shafts are made of same materials and diameter of one shaft is half of the other%', 'Mechanical Engineering MCQ 12'),
+('mechanical-engineering', 'Efficiency of self-locking or overhauling screw is%', 'Mechanical Engineering MCQ 21'),
+('mechanical-engineering', 'Case I%1. Describe the general considerations that are required to be taken into%', 'Mechanical Engineering short answer 2'),
+('medical-laboratory-technology', 'Blood glucose samples are collected in tubes containing sodium fluoride because it%', 'Medical Laboratory Technology MCQ 18'),
+('medical-laboratory-technology', 'Explain the principle of the Leishman staining technique and describe the staining steps.%', 'Medical Laboratory Technology short answer 3'),
+('medical-laboratory-technology', 'Explain the human blood group systems.%', 'Medical Laboratory Technology short answer 4'),
+('medical-laboratory-technology', 'Case II: Internal quality control in clinical chemistry%1. Using the following data, calculate%', 'Medical Laboratory Technology Case II Q1'),
+('medical-laboratory-technology', 'Case II: Internal quality control in clinical chemistry%3. Use the diagram (normal Gaussian%', 'Medical Laboratory Technology Case II Q3'),
+('medical-laboratory-technology', 'Case II: Internal quality control in clinical chemistry%4. Four frequency distributions%', 'Medical Laboratory Technology Case II Q3'),
+('microbiology', 'Drug resistance in bacteria is mainly determined by factor%', 'Microbiology MCQ 5'),
+('mining', 'A horizontal coal deposit of 15 meters thickness with 500 meters strike length%', 'Mining MCQ 8'),
+('mining', 'A proposed mining has a deposit of 1.2 million MT of rocks. The stripping ratio%', 'Mining MCQ 10'),
+('mining', 'Coal seams are usually found in%', 'Mining MCQ 18'),
+('mining', 'When some limestone be called as dolomitic limestone?%', 'Mining MCQ 30'),
+('mining', 'CASE I%Department of Geology & Mines%5. Identify some of the environmental impact%', 'Mining short answer 2'),
+('mining', 'CASE I%Mining Corporation%1. What are the processes you will go through to complete%', 'Mining Case I Q1'),
+('mining', 'CASE I%Mining Corporation%3. Assume a suitable place as dump yard (ideal dump yard)%', 'Mining Case I Q3'),
+('mining', 'CASE II%2. Explain why underground mining is not possible or not done in Bhutan.%', 'Mining Case II Q3'),
+('mining', 'Give some of the reasons why all mines/quarries are operated by the open cast%', 'Mining Case II Q7')
+) as x(spec, pat, note)
+join public.specialisations sp on sp.code = x.spec
+join public.questions q on q.specialisation_id = sp.id and q.stem like x.pat and q.status <> 'archived'
+  and q.paper_id = (select id from public.exam_papers where code = 'me-technical-3')
+on conflict do nothing returning question_id, year;
+commit;
