@@ -12,8 +12,8 @@ south' vs 'south and east': no single defensible answer; the live bank already h
 confirm), 20 (rural setbacks in the Bhutan Building Regulations 2018 - cannot confirm), 24 (which elements the Bhutanese
 Architectural Guidelines call 'secondary' - cannot confirm).
 Fixes: MCQ 5 'In the 1907' -> 'In 1907'; MCQ 14 'Trail pit' -> 'Trial pit'; MCQ 17 'complimentary' -> 'complementary';
-MCQ 23 'luminance' -> 'illuminance'; MCQ 26 Column I/ II (an image in the PDF) retyped into the stem; MCQ 27 names and
-quotes spelt correctly (Frank Lloyd Wright, Mies van der Rohe, 'less is a bore'); MCQ 30 'Renzo Paino' -> 'Renzo Piano',
+MCQ 23 'luminance' -> 'illuminance'; MCQ 26 Column I/ II (an image in the PDF) retyped into the stem; MCQ 27 stem made specific (a bare 'Which of the following is TRUE?' is
+already live in another bank), names and quotes spelt correctly (Frank Lloyd Wright, Mies van der Rohe, 'less is a bore'); MCQ 30 'Renzo Paino' -> 'Renzo Piano',
 'Legorretta' -> 'Legorreta'. Case I Q1 'level all the elements' -> 'label all the elements'.
 Short answer 3 (ii) (matching the Dzongkha names Barthok, Taenthok, Gagona, Yotoka, Wothok to the parts of a farmhouse)
 was replaced by a question on how the floors of a traditional farmhouse are used - Claude cannot confirm two of the five
@@ -40,7 +40,308 @@ MIN_WORDS = 0
 SOURCE = {"title": "BCSE 2020 Main Examination, Technical Paper III, Architecture", "year": 2020, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
 TOPIC = "Architecture"
 
-MCQ = r"""__MCQ__"""
+MCQ = r"""[
+{
+"n": 1,
+"stem": "The minimum thickness of a wall where single Flemish bond can be used is",
+"opts": [
+"Half-brick thick",
+"One-brick thick",
+"One and half-brick thick",
+"Two-brick thick"
+]
+},
+{
+"n": 2,
+"stem": "A Rock-cut style of architecture is presented by __________________ in India.",
+"opts": [
+"Shyama Rama Temple, Bishnupur",
+"Kandariya Mahadeva Temple, Khajuraho",
+"Sanchi Stupa, Sanchi",
+"Kailasa Temple, Ellora"
+]
+},
+{
+"n": 3,
+"stem": "A part of the structure which is in direct contact with the ground to which the loads are transmitted is called",
+"opts": [
+"Wall",
+"Foundation",
+"Slab",
+"Column"
+]
+},
+{
+"n": 4,
+"stem": "Following are the theories of proportions followed by architects over ages EXCEPT",
+"opts": [
+"Romanian Theories",
+"Renaissance Theories",
+"Golden Section",
+"Classical orders"
+]
+},
+{
+"n": 5,
+"stem": "In the 1907, His Majesty Gongsar Ugyen Wangchuck was crowned as the first Monarch of Bhutan marking the establishment of highly revered Wangchuck dynasty. The first court of Wangchuck dynasty was started in",
+"opts": [
+"Kuenga Rabten, Trongsa",
+"Thruepang Palace, Trongsa",
+"Wangduechhoeling Palace, Bumthang",
+"Ugyen Pelri Palace, Paro"
+]
+},
+{
+"n": 6,
+"stem": "As per the Development Control Regulation (DCR) 2016 for Thimphu Thromde, ______________ is the covered area of all floors excluding the area of the walls.",
+"opts": [
+"Built-up area",
+"Carpet area",
+"Covered area",
+"Plinth area"
+]
+},
+{
+"n": 7,
+"stem": "In the year 2001, the World Trade Centre in New York was destroyed by a devastating act of terrorism and it has been concluded that collapse of the structure was due to",
+"opts": [
+"wind load failure.",
+"foundation failure.",
+"thermal performance failure of reinforcement steel in rcc.",
+"thermal performance failure of structural steel."
+]
+},
+{
+"n": 8,
+"stem": "Which of the following relates to the function of shades over opening or roof over hangs for the building?",
+"opts": [
+"To block the direct sunlight.",
+"To protect the building from rain.",
+"To protect building from dust.",
+"To allow winter sun and exclude summer sun."
+]
+},
+{
+"n": 9,
+"stem": "Solar energy is very critical when it comes to sustainable building design and solar energy can be used for lighting a house. Which of the following lamps can be directly connected to solar cell?",
+"opts": [
+"Incandescent lamp",
+"Light Emitting Diode lamp",
+"Compact Fluorescent Lamp",
+"Metal Halide lamp"
+]
+},
+{
+"n": 10,
+"stem": "The Neo-classical movement in the 18th century began a reaction against",
+"opts": [
+"Baroque style",
+"Renaissance style",
+"Gothic style",
+"Romanesque style"
+]
+},
+{
+"n": 11,
+"stem": "The modular proportion system in design was practiced by which famous architect?",
+"opts": [
+"Le Corbusier",
+"Zaha Hadid",
+"Frank O’ Gehry",
+"Renzo Piano"
+]
+},
+{
+"n": 12,
+"stem": "The property of concrete measured by the slump test is",
+"opts": [
+"Hardness",
+"Strength",
+"Workability",
+"Durability"
+]
+},
+{
+"n": 13,
+"stem": "To maximize the sun energy to a building, the larger face of the building should be faced to",
+"opts": [
+"south and east.",
+"north and west.",
+"north and south.",
+"east and west."
+]
+},
+{
+"n": 14,
+"stem": "Following are the methods for soil testing for the foundation EXCEPT",
+"opts": [
+"Trail pit",
+"Non-destructive test",
+"Load test",
+"Bore holes"
+]
+},
+{
+"n": 15,
+"stem": "______________ is the horizontal member of a shutter that subdivides a window.",
+"opts": [
+"Reveal",
+"Purlin",
+"Mullion",
+"Transom"
+]
+},
+{
+"n": 16,
+"stem": "Plumbing and sanitary fittings is noted to be an important aspect of building construction. S-trap for WC is designed for outlet through",
+"opts": [
+"Wall",
+"Floor",
+"Beam",
+"All of the above"
+]
+},
+{
+"n": 17,
+"stem": "A combination of colours forming an equilateral triangle in colour wheel is called",
+"opts": [
+"Triad scheme",
+"Analogue scheme",
+"Split complementary scheme",
+"Double complimentary scheme"
+]
+},
+{
+"n": 18,
+"stem": "Sha-thong and Shari are the Bhutanese architectural terminology used for",
+"opts": [
+"vertical and horizontal members of the rabsey.",
+"components of kachen and zhu.",
+"components of roof structure.",
+"vertical and horizontal members of door frame."
+]
+},
+{
+"n": 19,
+"stem": "According to Development Control Regulation 2016 for Thimphu Thromde, the FAR for medium density and mixed use is",
+"opts": [
+"0.5 - 1.5",
+"1.0 - 2.5",
+"1.0 - 1.5",
+"0.5 - 1.0"
+]
+},
+{
+"n": 20,
+"stem": "The constructions in rural area in Bhutan has to be carried out as per the Bhutan Building Regulations 2018 and as per this regulation the setback required for 2 floors is",
+"opts": [
+"3 meters from 3 sides and 5 meters to accommodate septic tank.",
+"2 meters from 3 sides and 5 meters to accommodate septic tank.",
+"1.5 meters from 3 sides and 4 meters to accommodate septic tank.",
+"2 meters from 3 sides and 4 meters to accommodate septic tank."
+]
+},
+{
+"n": 21,
+"stem": "“Villa Savoye” in Paris is an example of",
+"opts": [
+"Modernism",
+"Post Modernism",
+"Deconstructivism",
+"Eclecticism"
+]
+},
+{
+"n": 22,
+"stem": "The Italian Renaissance architects based their theories and practices on",
+"opts": [
+"Anthropometry",
+"Classical Greek",
+"Classical Gothic",
+"Classical Roman"
+]
+},
+{
+"n": 23,
+"stem": "What will be the number of lamps, each having 400 lumens, required to obtain an average luminance of 100 lux in a 4m × 3m rectangular room?",
+"opts": [
+"6",
+"3",
+"2",
+"4"
+]
+},
+{
+"n": 24,
+"stem": "Which of the following represent the secondary architectural elements by the “Bhutanese Architectural Guidelines”?",
+"opts": [
+"Chim-thok",
+"Rabsey",
+"Pem-choetse",
+"Cham"
+]
+},
+{
+"n": 25,
+"stem": "For a two-way RCC slab, the length to width (L/W) ratio should be",
+"opts": [
+"0.5 ≤ L/W ≤ 2",
+"2.0 ≤ L/W ≤ 3",
+"2.5 ≤ L/W ≤ 4",
+"0.0 ≤ L/W ≤ 0.5"
+]
+},
+{
+"n": 26,
+"stem": "Match the land use in Column I prime activities in Column II",
+"opts": [
+"i - Z, ii – X, iii - W, iv – Y",
+"i – Y, ii – W, iii – X, iv – Z",
+"i – W, ii – Z, iii – Y, iv – X",
+"i – Y, ii – W, iii – Z, iv – X"
+]
+},
+{
+"n": 27,
+"stem": "Which of the following is TRUE?",
+"opts": [
+"Frank Lloyd – house is machine for living.",
+"Meis Van Der Rohe – form follows functions.",
+"Le Corbusier – Organic architecture.",
+"Robert Venturi – less is bore."
+]
+},
+{
+"n": 28,
+"stem": "Solar window is an important consideration taken into account while working on sustainable building design and it is framed within certain time during the day from between June 21 st and December 22nd. What is the time frame considered for solar window?",
+"opts": [
+"10 am to 2 pm",
+"9 am to 3 pm",
+"10 am to 3 pm",
+"11 am to 4 pm"
+]
+},
+{
+"n": 29,
+"stem": "Simply supported, continuous and cantilevered are method used for structural design of",
+"opts": [
+"Beam",
+"Column",
+"Beam and slab",
+"Slab"
+]
+},
+{
+"n": 30,
+"stem": "The structure shown in the below picture is a work of which famous architect?",
+"opts": [
+"Renzo Paino",
+"Zaha Hadid",
+"Ricardo Legorretta",
+"Santiago Calatrava"
+]
+}
+]"""
 FIX = {
     5: {"stem": "In 1907, His Majesty Gongsar Ugyen Wangchuck was crowned as the first Monarch of Bhutan marking the establishment of highly revered Wangchuck dynasty. The first court of Wangchuck dynasty was started in"},
     14: {"opts": ["Trial pit", "Non-destructive test", "Load test", "Bore holes"]},
@@ -49,7 +350,7 @@ FIX = {
     26: {"stem": "Match the land use in Column I with the prime activities in Column II.\n"
                  "Column I: i. Commercial; ii. Public and semi-public; iii. Recreational; iv. Transportation\n"
                  "Column II: W. Crematorium and burial grounds; X. Truck terminals; Y. Hotels; Z. Parks and gardens"},
-    27: {"opts": ["Frank Lloyd Wright – a house is a machine for living.", "Mies van der Rohe – form follows function.", "Le Corbusier – organic architecture.", "Robert Venturi – less is a bore."]},
+    27: {"stem": "Which of the following pairs of an architect and a saying or idea is TRUE?", "opts": ["Frank Lloyd Wright – a house is a machine for living.", "Mies van der Rohe – form follows function.", "Le Corbusier – organic architecture.", "Robert Venturi – less is a bore."]},
     30: {"opts": ["Renzo Piano", "Zaha Hadid", "Ricardo Legorreta", "Santiago Calatrava"], "image": "/papers/me/tech3-arch-2020-mcq30.png"},
 }
 KEY = {
@@ -112,7 +413,7 @@ e) Harmony (1 mark)""",
 b) Symmetry: the balanced distribution of equal forms and spaces about a common line (bilateral symmetry) or a centre point (radial symmetry). It creates order, stability and formality - for example the Taj Mahal.
 c) Rhythm: the regular or harmonious repetition of lines, shapes, forms or colours - such as columns, windows or bays along a facade - which gives a sense of movement and continuity.
 d) Hierarchy: the articulation of the importance of a form or space by its size, unique shape or strategic location, so that it stands out from the rest - for example the main entrance, a dome, or the central tower (utse) of a dzong.
-e) Harmony: the pleasing agreement and consistency of all parts - in form, proportion, scale, materials, texture and colour - so that the building reads as a unified whole and fits its setting.""", issues=DRAW[:0]),
+e) Harmony: the pleasing agreement and consistency of all parts - in form, proportion, scale, materials, texture and colour - so that the building reads as a unified whole and fits its setting."""),
     saq(2, T, "List down five climatic elements affecting the built environment. (5 marks)",
         [("Any five, 1 mark each, with effect: solar radiation (sunshine); air temperature; humidity; wind/ air movement; precipitation (rain, snow, hail); also sky condition/ cloud cover", 5)],
         """(1) Solar radiation - heat gain through roofs, walls and windows, daylight; affects orientation and shading. (2) Air temperature (and its daily and seasonal range) - sets heating and cooling needs, insulation and thermal mass. (3) Humidity - affects comfort, condensation, mould and the need for ventilation. (4) Wind (air movement) - natural ventilation and cooling, but also heat loss and wind loads; affects openings and siting. (5) Precipitation - rain, snow and hail affect roof pitch, overhangs, drainage and waterproofing. Sky condition (cloud cover) also affects daylight and radiation."""),
