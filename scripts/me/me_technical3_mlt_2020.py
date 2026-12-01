@@ -9,7 +9,8 @@ public/papers/me/tech3-mlt-2020-hb-lj-chart.png. Points were read from the chart
 13.0/10.4, ±3SD 13.7/9.7): day 3 above +3SD; days 11-28 all below the mean; days 21-28 below -1SD; day 24 on -2SD;
 days 25-27 between -2SD and -3SD; day 28 below -3SD. An expert should check the readings.
 Spelling/ symbols tidied: MCQ 8 options ("Heparin", "Protein C", "Antithrombin III"), MCQ 29 "Leak agglutinin" read as
-leuco-agglutinin.
+leuco-agglutinin. MCQ 17 stem reworded slightly ("The molality of a solution ...") because the same wording is already
+live in Technical Paper II (Medical Science 2016) and stems must be unique.
 Repeats (already in the bank; recorded as 2020 appearances, NOT loaded and not padded): MCQ 18 (purpose of the fluoride
 tube = MLT 2024 new MCQ 8), short answer 3 (Leishman staining = MLT 2025 short answer 3), short answer 4 (blood group
 systems = MLT 2025 short answer 4), Case II Q1 (the same eleven control results 26-28 IU/L = MLT 2025 Case II Q1;
@@ -350,6 +351,7 @@ MCQ = r"""[
 FIX = {
     8: {"opts": ["Warfarin", "Heparin", "Protein C", "Antithrombin III"]},
     9: {"stem": "One of the factors of the intrinsic pathway in the coagulation cascade is"},
+    17: {"stem": "The molality of a solution is defined as"},
     29: {"opts": ["Allergic", "Anaphylactic", "Leucoagglutinin (febrile non-haemolytic)", "Circulatory overload"]},
 }
 KEY = {
