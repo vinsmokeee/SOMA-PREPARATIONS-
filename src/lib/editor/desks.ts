@@ -7,6 +7,7 @@ export const DESKS = [
   { code: "drungtsho", name: "Drungtsho (Traditional Medicine)", short: "Traditional Medicine Paper II and Paper III." },
   { code: "english", name: "English", short: "All English language questions (PE and ME)." },
   { code: "microbiology", name: "Microbiology", short: "Microbiology Technical Paper III." },
+  { code: "biotechnology", name: "Biotechnology", short: "Biotechnology Technical Paper III." },
   { code: "pe", name: "PE (Preliminary Examination)", short: "All Preliminary Examination questions." },
 ] as const;
 export type DeskCode = (typeof DESKS)[number]["code"];

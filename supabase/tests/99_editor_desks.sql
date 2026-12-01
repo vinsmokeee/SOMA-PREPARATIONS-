@@ -67,7 +67,7 @@ select tests.assert((select status = 'verified' from public.questions where id =
 
 -- the super administrator sees every desk and publishes
 select tests.login(:'a');
-select tests.assert(array_length(public.my_desks(), 1) = 5, 'super admin has all five desks');
+select tests.assert(array_length(public.my_desks(), 1) = 6, 'super admin has all six desks');
 select tests.assert((public.desk_counts('microbiology') ->> 'needs_answers')::int = 1, 'question without an answer is listed under Needs answers');
 select tests.assert(public.review_question('00000000-0000-4000-8000-0000000d0001', 'publish') = 'published', 'super admin publishes');
 
