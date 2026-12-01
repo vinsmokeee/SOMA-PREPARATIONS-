@@ -476,31 +476,19 @@ d) Animal welfare: follow the five freedoms - freedom from hunger and thirst, fr
 e) Excess stock: sell surplus male calves and bulls to farmers for breeding, draught or fattening and the old, unproductive cows to other farmers; plan culling from herd records; and follow the law, animal welfare rules and local sentiments."""),
     (POULTRY + "Give the economics in terms of expenditure, income and net profit for one cycle of production, for both eggs and chicken meat, with 500 birds each:\n"
      "a) Source of DOC, cost of DOC and transportation cost. (3 marks)\nb) Types of feed and cost. (3 marks)\nc) Staff payment. (3 marks)\n"
-     "d) Other miscellaneous costs. (3 marks)\ne) Total product produced and sold. (4 marks)\nf) Income and net profit. (4 marks)",
+     "d) Other miscellaneous costs. (3 marks)\ne) Total product produced and sold, and the income and net profit. (8 marks)",
      [("a) Source: government/ private hatchery or imported from a reliable hatchery; layer DOC (brown hybrid) and broiler DOC prices and transport cost per chick; illustrative layer Nu 30,000 + Nu 5,000; broiler Nu 27,500 + Nu 3,000", 3),
       ("b) Types: layer chick/ grower and layer mash, broiler starter and finisher; amounts per bird and price; illustrative layer feed about 23,750 kg x Nu 38; broiler about 1,750 kg x Nu 40", 3),
       ("c) Staff: number of workers, months of work and monthly salary for each cycle; illustrative layer Nu 204,000 (17 months), broiler Nu 18,000 (1.5 months)", 3),
       ("d) Miscellaneous: vaccines and medicines, electricity and water, litter, egg trays, dressing and packing, transport and marketing, licences; illustrative layer about Nu 115,000, broiler about Nu 16,750", 3),
       ("e) Output: layers - about 460 hens (8% mortality) x 270 eggs = about 124,200 eggs, about 120,000 sold, spent hens sold; broilers - 475 birds (5% mortality) of about 2 kg live, about 1.4 kg dressed = 665 kg", 4),
-      ("f) Income: eggs and spent hens; dressed chicken; net profit = income - total cost, for each; illustrative layer about Nu 81,400, broiler about Nu 51,000 per cycle", 4)],
-     """Illustrative figures (to be adjusted to current local prices).
-LAYERS (500 birds, one cycle from day-old chick to 72 weeks of age, about 17 months):
-a) DOC: 500 hybrid brown layer chicks from a reliable hatchery (government or private, or imported) at Nu 60 = Nu 30,000; transport Nu 5,000.
-b) Feed: chick and grower mash to 20 weeks (about 7.5 kg per bird) and layer mash for 52 weeks (about 40 kg per bird): about 47.5 kg x 500 = 23,750 kg at Nu 38 = Nu 902,500.
-c) Staff: one worker for 17 months at Nu 12,000 = Nu 204,000.
-d) Miscellaneous: vaccines and medicines 15,000; electricity and water 34,000; egg trays (about 4,140 trays x Nu 8) 33,120; litter 8,000; transport and marketing 25,000 = Nu 115,120.
-Total cost = 35,000 + 902,500 + 204,000 + 115,120 = Nu 1,256,620.
-e) Product: 8% mortality leaves 460 hens; at 270 eggs per hen = 124,200 eggs; about 120,000 sold after breakage, and 460 spent hens (about 1.5 kg each) sold at the end.
-f) Income: 120,000 eggs x Nu 10 = 1,200,000; spent hens 460 x 1.5 kg x Nu 200 = 138,000. Total Nu 1,338,000. Net profit = 1,338,000 - 1,256,620 = about Nu 81,400.
-BROILERS (500 birds, one cycle of about 6 weeks):
-a) DOC 500 x Nu 55 = 27,500; transport 3,000.
-b) Feed: starter then finisher, about 3.5 kg per bird sold = 1,750 kg x Nu 40 = 70,000.
-c) Staff: one worker for 1.5 months x Nu 12,000 = 18,000.
-d) Miscellaneous: vaccines and medicines 3,000; litter 2,000; electricity and brooding 3,000; dressing and packing (475 x Nu 10) 4,750; transport and marketing 4,000 = Nu 16,750.
-Total cost = 30,500 + 70,000 + 18,000 + 16,750 = Nu 135,250.
-e) Product: 5% mortality leaves 475 birds of about 2 kg; dressed weight about 1.4 kg each = 665 kg.
-f) Income: 665 kg x Nu 280 = Nu 186,200. Net profit = 186,200 - 135,250 = about Nu 50,950.
-Both enterprises together give about Nu 132,000 per cycle (housing depreciation not included)."""),
+      ("e) Income: eggs and spent hens; dressed chicken; net profit = income - total cost, for each; illustrative layer about Nu 81,400, broiler about Nu 51,000 per cycle", 4)],
+     """Illustrative figures (to be adjusted to current local prices; layers: 500 birds, one cycle from day-old chick to 72 weeks, about 17 months; broilers: 500 birds, one cycle of about 6 weeks).
+a) DOC. Layers: 500 hybrid brown layer chicks from a reliable hatchery (government or private, or imported) at Nu 60 = Nu 30,000; transport Nu 5,000. Broilers: DOC 500 x Nu 55 = Nu 27,500; transport Nu 3,000.
+b) Feed. Layers: chick and grower mash to 20 weeks (about 7.5 kg per bird) and layer mash for 52 weeks (about 40 kg per bird): about 47.5 kg x 500 = 23,750 kg at Nu 38 = Nu 902,500. Broilers: starter then finisher, about 3.5 kg per bird sold = 1,750 kg x Nu 40 = Nu 70,000.
+c) Staff. Layers: one worker for 17 months at Nu 12,000 = Nu 204,000. Broilers: one worker for 1.5 months x Nu 12,000 = Nu 18,000.
+d) Miscellaneous. Layers: vaccines and medicines 15,000; electricity and water 34,000; egg trays (about 4,140 trays x Nu 8) 33,120; litter 8,000; transport and marketing 25,000 = Nu 115,120. Broilers: vaccines and medicines 3,000; litter 2,000; electricity and brooding 3,000; dressing and packing (475 x Nu 10) 4,750; transport and marketing 4,000 = Nu 16,750. Total cost: layers 35,000 + 902,500 + 204,000 + 115,120 = Nu 1,256,620; broilers 30,500 + 70,000 + 18,000 + 16,750 = Nu 135,250.
+e) Product, income and net profit. Layers: 8% mortality leaves 460 hens; at 270 eggs per hen = 124,200 eggs, about 120,000 sold after breakage, and 460 spent hens (about 1.5 kg each) sold at the end. Income: 120,000 eggs x Nu 10 = 1,200,000; spent hens 460 x 1.5 kg x Nu 200 = 138,000; total Nu 1,338,000; net profit = 1,338,000 - 1,256,620 = about Nu 81,400. Broilers: 5% mortality leaves 475 birds of about 2 kg; dressed weight about 1.4 kg each = 665 kg; income 665 kg x Nu 280 = Nu 186,200; net profit = 186,200 - 135,250 = about Nu 50,950. Both enterprises together give about Nu 132,000 per cycle (housing depreciation not included)."""),
     (POULTRY + "For the same farm, describe the following:\n"
      "a) Poultry waste management. (5 marks)\nb) Anticipated constraints in your business operation. (5 marks)\n"
      "c) Farm biosecurity. (5 marks)\nd) Vaccination against major poultry diseases. (5 marks)",
