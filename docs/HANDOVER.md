@@ -5,6 +5,12 @@ without the previous chat. Keep it up to date at the end of every working sessio
 
 ## Start here next session (updated 29 Nov 2026, renamed to Merit Guide)
 
+- **Expected users and compute plan (founder, 1 Dec 2026):** ~2,000 students on PE and a few more on ME per year
+  (4,000-5,000 graduates a year; Technical students skip PE; ME only after passing PE), logging in at different times,
+  busiest near exam dates. Agreed plan: stay on Micro during the private preview; Large (~$110/month, dedicated CPU)
+  from public launch; raise to XL (~$210) for the last 3-4 weeks before each PE/ME exam if Supabase CPU stays high,
+  then lower again (hourly billing). Re-run the load test after any size change.
+
 - **Load test done (1 Dec 2026) - see `docs/LOAD_TEST_REPORT.md`.** Micro handles ~20 page views/s (~300 active
   students); breaking point between 250 and 500; more connections make it collapse (CPU + 1 GB memory). 200 test
   accounts were used and fully removed (before/after counts and checksums identical). Precomputed student summaries
