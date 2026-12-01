@@ -18,6 +18,8 @@ Bhutan for narcotic drugs - not confirmable), 27 (Covishield efficacy '62-90%' w
 of date), 28 (improved sanitation coverage, 2019 household survey - Bhutan figure not confirmable).
 MCQ 2 keeps key c (the standard spelling 'dichloro-diphenyl-trichloroethane'; option d is a misspelling with 'Dichlor').
 MCQ tidy-up: 30 data lines put on separate lines.
+Case II text: 'COVID-19 - a severe acute respiratory syndrome (SARS) caused by a novel coronavirus' -> '... caused by a novel
+coronavirus (SARS-CoV-2)' (COVID-19 is not SARS); Q8 wording lightly tidied (meaning unchanged).
 Short answer 1 and Case I use the Bhutan figures printed in the paper (TB cases 2019 and 2020, NCD share of deaths, STEPS
 2019 alcohol, tobacco and salt figures) as given; no other Bhutan statistics were added. Short answer 1 c): the model
 answer gives Xpert MTB/RIF (GeneXpert) as the initial test for presumptive MDR-TB, as in WHO guidance - expert to confirm
