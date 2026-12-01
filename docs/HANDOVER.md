@@ -7,6 +7,8 @@ without the previous chat. Keep it up to date at the end of every working sessio
 
 - **Staying fast over time (1 Dec 2026):** test `supabase/tests/99_perf_guard.sql` (RLS must use `(select ...)`; every FK of a student-growth table needs an index), migration 20261231003000 (15 indexes, live), `scripts/me/session-tools/perf/health.sql` (limits + baselines), weekly scheduled check (Mondays 03:17 UTC, push notification; replaces the size-only check) and "Keep it fast" rules in CLAUDE.md. See `docs/PERFORMANCE_AUDIT.md` section 9. Query statistics were reset on 1 Dec 2026 (old top-query history saved in `scripts/me/session-tools/loadtest/results/`).
 
+- **NEXT: Technical Paper III 2019 (plan agreed 1 Dec 2026).** RCSC 2019 list = 36 papers (founder screenshots). Only Civil is loaded. Skip Audiology, Fishery, Forensic, Pharmacy (not on site). 'Occupational Technology' (#29) goes under OT Technology as in 2025 (flag for founder). Rounds: R1 Aeronautical, Agricultural Eng, Agriculture, Animal Science, Architecture, Biomedical, Clinical Counselling, Dental, Electrical, Electronics; R2 Environmental, Food Technology (= Food Science), Forestry, GIS, Geology, Horticulture, ICT, Law, MBBS, Mechanical; R3 Med Lab, Mining, Nursing, Nutrition, Occupational Technology, Physiotherapy, Public Health, Radiology, Statistics, Traditional Medicine (questions only), Urban Planning. Work without asking; one merge link per round.
+
 - **REMINDER FOR THE FOUNDER - "editor dashboard" (founder asked, 1 Dec 2026).** Whenever the founder talks about the
   editor dashboard (or editors/ experts reviewing questions), remind them that some drafts still need people to add
   questions and answers, because Claude did not write them: Microbiology and Biotechnology Paper III (all years -
