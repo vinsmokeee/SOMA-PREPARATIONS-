@@ -181,6 +181,31 @@ without the previous chat. Keep it up to date at the end of every working sessio
     changes each batch (batch 6 notice; next a letter). English glosses in brackets may stay to help reviewers, but
     no question may test English meaning of a Dzongkha word.
 
+- **Technical Paper III 2020, round 1 loaded (1 Dec 2026, drafts awaiting review, 10 papers, 416 parts).** Animal Science
+  (2025 layout: 6 SAQ x 6 incl. new bloat/Newcastle/brucellosis, four 20-mark long answers from the broiler and piggery
+  cases), Architecture (figures `tech3-arch-2020-{mcq30,site}.png`), Biomedical, Chemistry (8 structure figures
+  `tech3-chem-2020-*.png`), Clinical Counselling (Section B re-laid to eight 10-mark questions), Dental Surgery (mostly
+  repeats: 22 parts), Electrical, ECE (figures `tech3-ece-2020-{comparator,diodes}.png`), Environmental Science, Forestry.
+  Modules `scripts/me/me_technical3_{animalsci,architecture,biomedical,chemistry,counselling,dental,electrical,ece,envsci,
+  forestry}_2020.py`. Repeats `supabase/data/me_technical3_repeats_2020_r1.sql` (59 appearances; Dental 2020 Case II = the
+  2023/2025 lip-blister case, 7 parts). Flagged for experts: Animal Science illustrative costs, MCQs 1/4/28; Architecture
+  Case I Dzongkha names, Case II UV-2 reading, MCQs 5/28; Biomedical SAQ 1, MCQs 8/12/26; Chemistry SAQ 4b (0.5 N from
+  0.1 N impossible), Case I Q5 stock assumed 1000 ppm, MCQ 23; Counselling B8 suicide-intervention steps, MCQs 6/7;
+  Dental Case I NYHA-vs-AHA prophylaxis wording, MCQ 25; Electrical MCQs 5/13/22/25, Case I design assumptions; ECE MCQs
+  5/8/10; Env Sci park zones, MCQs 5/6/30; Forestry Case I altitude band misprint, MCQs 17/20. **Next 2020 round 2:** GIS,
+  Geology, Horticulture, ICT, Law, MBBS, Mechanical, MLT, Microbiology (questions only), Mining.
+
+- **RCSC 2020 Paper III list (37, founder's screenshot 1 Dec 2026):** Animal Science, Architecture, Audiology*, Biomedical,
+  Chemistry, Civil (ALREADY LOADED), Clinical Counselling, Dental Surgery, Electrical, ECE, Environmental Science,
+  Fishery*, Forestry, GIS, Geology, Horticulture, ICT, Law, MBBS, Mechanical, MLT, Microbiology (questions only), Mining,
+  Nursing, Occupational Therapy*, Optometry, Pharmacy*, Physiotherapy, Public Health, Radiology, Statistics, Traditional
+  Medicine (questions only), Urban Planning, Veterinary Science, 'Questions for Endo' (founder: skip), Aeronautical,
+  Agriculture. (* not on Merit Guide yet.) 31 to load. Round 1 asked for (1 Dec): Animal Science, Architecture,
+  Biomedical, Chemistry, Clinical Counselling, Dental Surgery, Electrical, ECE, Environmental Science, Forestry.
+  Round 2: GIS, Geology, Horticulture, ICT, Law, MBBS, Mechanical, MLT, Microbiology, Mining. Round 3: Nursing,
+  Optometry, Physiotherapy, Public Health, Radiology, Statistics, Traditional Medicine, Urban Planning, Veterinary
+  Science, Aeronautical. Round 4: Agriculture.
+
 - **Technical Paper III 2021 COMPLETE - round 4 loaded (1 Dec 2026, drafts awaiting review, 2 papers, 90 parts).** Urban
   Planning (40 parts: 11 real + 14 new MCQs - most replaced items asked Bhutan rules/standards that could not be confirmed;
   figures `public/papers/me/tech3-urban-2021-{land-use-model,thimphu-map,lhuentse-map}.png`) and Veterinary Science
