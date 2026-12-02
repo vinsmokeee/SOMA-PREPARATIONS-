@@ -1,0 +1,72 @@
+-- BCSE 2018 Technical Paper III round 2: questions that repeat ones already in the bank, recorded as 2018 appearances (not loaded twice). Three patterns cover every part of a repeated case / multi-part question (MLT Case I, Vet short answer 4 and Case II Q2: 3 rows each).
+begin;
+insert into public.question_appearances (question_id, year, note)
+select q.id, 2018, 'Also asked in BCSE 2018 Technical Paper III: ' || x.note
+from (values
+('mechanical-engineering', 'Stoichiometric ratio is%', 'Mechanical MCQ 2'),
+('mechanical-engineering', 'Efficiency of self-locking or overhauling screw is%', 'Mechanical MCQ 3'),
+('mechanical-engineering', 'Centrifugal force acting on the rim causes%flywheel arms%', 'Mechanical MCQ 7'),
+('mechanical-engineering', 'If two shafts are made of same materials and diameter of one shaft is half of the other%', 'Mechanical MCQ 9'),
+('mechanical-engineering', 'The product of diametral pitch and circular pitch in spur gear is equal to%', 'Mechanical MCQ 11'),
+('mechanical-engineering', 'If a shaft revolves at 120rpm, its angular velocity is%', 'Mechanical MCQ 15'),
+('mechanical-engineering', 'The modulus of elasticity for mild steel is approximately%', 'Mechanical MCQ 19'),
+('mechanical-engineering', 'The force of gravitation between two bodies will be inversely proportional to the square%', 'Mechanical MCQ 21'),
+('mechanical-engineering', 'Case I%Design of machines and machine elements%1. Describe the general considerations%', 'Mechanical Case I Q3'),
+('medical-laboratory-technology', 'The molality of a solution is defined as%', 'Medical Laboratory Technology MCQ 4'),
+('medical-laboratory-technology', 'Blood glucose samples are collected in tubes containing sodium fluoride%', 'Medical Laboratory Technology MCQ 5'),
+('medical-laboratory-technology', 'Choose any of the following parameters which can be used to calculate coefficient%', 'Medical Laboratory Technology MCQ 7'),
+('medical-laboratory-technology', 'Which of the following is the most appropriate characteristic of lyophilized serum%', 'Medical Laboratory Technology MCQ 10'),
+('medical-laboratory-technology', 'Which of the following does not kill endospores?%', 'Medical Laboratory Technology MCQ 18'),
+('medical-laboratory-technology', 'Case II: Internal quality control for glucose%12 consecutive days: day 1: 98%', 'Medical Laboratory Technology Case I'),
+('veterinary-science', 'Giardiasis is the parasite of%', 'Veterinary Science MCQ 2'),
+('veterinary-science', 'Lodgement site of renal calculi:%', 'Veterinary Science MCQ 3'),
+('veterinary-science', 'Which is the gold standard test for laboratory diagnosis of rabies?%', 'Veterinary Science MCQ 4'),
+('veterinary-science', 'Which one of the following is the most effective anthelmintic for treatment of Fascioliasis%', 'Veterinary Science MCQ 6'),
+('veterinary-science', 'Which is the antineoplastic drug of choice in treating early stage of canine transmissible%', 'Veterinary Science MCQ 7'),
+('veterinary-science', 'Which one of following was withdrawn from veterinary practice due to adverse health impact%', 'Veterinary Science MCQ 8'),
+('veterinary-science', 'Migratory water fowls are implicated for the long-distance transmission or spread%', 'Veterinary Science MCQ 11'),
+('veterinary-science', 'A high producing cow with the history of recent calving is reported to be in recumbent%', 'Veterinary Science MCQ 13'),
+('veterinary-science', 'Drug of choice in the treatment of mange in dog is:%', 'Veterinary Science MCQ 14'),
+('veterinary-science', 'The causative agent of hydatidious is:%', 'Veterinary Science MCQ 16'),
+('veterinary-science', 'Histopathological samples are preserved in%', 'Veterinary Science MCQ 17'),
+('veterinary-science', 'The antidote of choice for organophosphate poisoning in cattle is%', 'Veterinary Science MCQ 18'),
+('veterinary-science', 'Which is the causative agent for Glanders in horse?%', 'Veterinary Science MCQ 19'),
+('veterinary-science', 'Oedematous bursa of Fabricius in chicken is the typical post-mortem lesion seen in:%', 'Veterinary Science MCQ 21'),
+('veterinary-science', 'What is the total percentage of Jersey blood in a progeny born out of a cow with 75%', 'Veterinary Science MCQ 24'),
+('veterinary-science', 'A young and healthy calf died suddenly with swelling on thigh muscle.%', 'Veterinary Science MCQ 28'),
+('veterinary-science', 'The major fungal toxin found in poorly manufactured and stored animal feed is%', 'Veterinary Science MCQ 30'),
+('veterinary-science', 'Question 3: Foot and mouth disease (serotypes%1. Comment on the types of serotypes of FMD%', 'Veterinary Science short answer 1'),
+('veterinary-science', 'Penicillin class of antibiotics are commonly used to treat infection with gram positive%', 'Veterinary Science short answer 4'),
+('veterinary-science', 'Question 1: Catch, neuter%3. List and describe the process before the dog is prepared%', 'Veterinary Science Case I Q1'),
+('veterinary-science', 'Question 2: Catch, neuter%1. Describe the process of performing surgery (ovariohys%', 'Veterinary Science Case I Q3 and Q5'),
+('veterinary-science', 'Haemorrhagic septicaemia (HS) is an acute disease of cattle and buffaloes.%', 'Veterinary Science Case II Q2'),
+('mining', 'What is the chemical formula for Gypsum?%', 'Mining MCQ 5'),
+('mining', 'Which one of the following is high grade coal?%', 'Mining MCQ 16'),
+('mining', 'What is a crimper?%', 'Mining MCQ 17'),
+('mining', 'Which one of the following is softest mineral?%', 'Mining MCQ 25'),
+('mining', 'The conversion factor of land area from hectare to acre is:%', 'Mining MCQ 28'),
+('mining', 'The explosives inside a detonator are%', 'Mining MCQ 30'),
+('mining', 'What are some of the major parameters you need to consider while preparing a Final Mine%', 'Mining Case I Q1'),
+('mining', 'CASE II%working for a private mining company%8. What precautionary method%', 'Mining Case II Q6'),
+('nursing', 'The nurse plays a key role by serving as change agent within the healthcare system%', 'Nursing MCQ 2'),
+('nursing', 'Nursing process consists of%', 'Nursing MCQ 6'),
+('nursing', 'The “Glasgow Coma Scale”, which is used to assess the level of consciousness%', 'Nursing MCQ 7'),
+('nursing', 'According to WHO, the whole procedure of handwashing with soap and water%', 'Nursing MCQ 14'),
+('nursing', 'CASE II%Deki, a 38-years-old%6. What are the risk factors of preeclampsia?%', 'Nursing Case II Q2'),
+('nursing', 'CASE II%Deki, a 38-years-old%7. What are the complications of preeclampsia?%', 'Nursing Case II Q4'),
+('law', 'The Judges of the International Court of Justice (ICJ) who are elected by the Un%', 'Law MCQ 5'),
+('law', 'In the maritime law, every State has the right to establish the breadth of its t%', 'Law MCQ 18'),
+('law', 'Bhutan became a member of the United Nations in:%', 'Law MCQ 19'),
+('law', 'World Intellectual Property Organisation (WIPO) replaced%', 'Law MCQ 22'),
+('law', 'The International Court of Justice is located at:%', 'Law MCQ 26'),
+('law', 'The World Trade Organization was established on 1 January 1995 by the:%', 'Law MCQ 31'),
+('law', 'Under Article 23 of the UN Charter (as amended), the Security Council consists o%', 'Law MCQ 47'),
+('law', 'Under Article 57 of the UN Convention on the Law of the Sea (1982), the exclusiv%', 'Law MCQ 49'),
+('law', 'The International Criminal Court is established by _____________ on July 17, 199%', 'Law MCQ 50')
+
+) as x(spec, pat, note)
+join public.specialisations sp on sp.code = x.spec
+join public.questions q on q.specialisation_id = sp.id and q.stem like x.pat and q.status <> 'archived'
+  and q.paper_id = (select id from public.exam_papers where code = 'me-technical-3')
+on conflict do nothing returning question_id, year;
+commit;
