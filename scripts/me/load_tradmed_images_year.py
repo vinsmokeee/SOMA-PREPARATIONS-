@@ -14,9 +14,12 @@ Positions: the question numbers' y (PDF points, from `pdftotext -bbox-layout` an
 the font maps no ༢ - numbers like ༢༢ do not extract) are listed per year in LAYOUT and were checked on the page images.
 
 2016 (exam 2 October 2016; US Letter pages 612 x 792): already in the latest layout - Section A Part I 30 MCQ x 1 (pages
-2-8), Part II 4 short answers x 5 (page 9), Section B choose Case I (an essay on Arura, the king of medicines, pages 9-11,
-5 x 10) or Case II (the story of the 'Seven Sisters' medicinal sisters / Bhutan's Sowa Rigpa history, pages 11-14,
-5 x 10). Nothing re-marked. No figures in the paper.
+2-8), Part II 4 short answers x 5 (page 9), Section B choose Case I (a reading on Arura, the king of medicines - its
+history and benefits, pages 9-11, 5 x 10) or Case II (a reading: the legend of the seven medicinal sisters, the
+'zil pa' medicines (title as printed: སྤོའི་བུ་མོ་སྨན་བདུན་གྱི་རྟོག་བརྗོད), pages 11-14, 5 x 10). Nothing re-marked. No
+figures in the paper.
+  2016 run: ... TradMed.pdf 2016 out.sql 12  (MCQ 12 - the bile-disturbance signs verse - repeats the live 2020/2021
+  MCQ 'ཆུ་གི་མདོག་དམར་སེར་དྲི་དུགས་...': not loaded, recorded as a 2016 appearance; 29 MCQ + 4 short answers + both cases).
 
 Usage: python3 -I scripts/me/load_tradmed_images_year.py <paper.pdf> <year> <out.sql> [repeat MCQ numbers, e.g. 4,8]
          [repeat short answers / whole cases, e.g. saq1,case2]
@@ -54,7 +57,7 @@ LAYOUT = {
              22: (7, 165.0), 23: (7, 277.0), 24: (7, 389.0), 25: (7, 529.0), 26: (8, 53.0), 27: (8, 165.0), 28: (8, 277.0),
              29: (8, 389.0), 30: (8, 529.0)},
         saq={1: (9, 94.0), 2: (9, 162.0), 3: (9, 203.5), 4: (9, 300.5)},
-        saq_end=(9, 388.0),
+        saq_end=(9, 378.0),
         # each case: picture segments (page, y0, y1) joined top to bottom; the numbers of its five questions
         cases={1: dict(segments=[(9, 451.0, 716.0), (10, 52.0, 716.0), (11, 52.0, 392.0)], qs=[1, 2, 3, 4, 5]),
                2: dict(segments=[(11, 398.0, 716.0), (12, 52.0, 716.0), (13, 52.0, 676.0), (14, 50.0, 300.0)], qs=[1, 2, 3, 4, 5])},
@@ -120,7 +123,7 @@ for n in sorted(saq):
     end = end_of(saq, n, L['saq_end'][1])
     img = save(cut(p, y - 2, end), f'saq{n}')
     items.append(dict(type='short_answer', marks=5, n=n, image=img,
-                      stem=f'BCSE {YEAR}, Section A, short answer question {n} (5 marks): read the question in the picture and write your answer.'))
+                      stem=f'BCSE {YEAR}, short answer question {n} (Section A, 5 marks): read the question in the picture and write your answer.'))
 for c, cs in L['cases'].items():
     if f'case{c}' in SKIP_PARTS:
         continue
@@ -133,7 +136,7 @@ for c, cs in L['cases'].items():
     img = save(tall, f'case{c}')
     for j, n in enumerate(cs['qs']):
         items.append(dict(type='passage', marks=10, group=f'me-technical-3-tradmed{YEAR}-case{c}', pos=j + 1, image=img,
-                          stem=f'BCSE {YEAR}, Case {"I" * c} (choose Case I or Case II), question {n} (10 marks): read the case and question {n} in the picture and write your answer.'))
+                          stem=f'BCSE {YEAR}, Case {"I" * c}, question {n} (choose Case I or Case II; 10 marks): read the case and question {n} in the picture and write your answer.'))
 
 
 def rubric(marks):
