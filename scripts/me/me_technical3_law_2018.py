@@ -7,8 +7,8 @@ the live 2022 MCQ asks the number of judges and their term, answer 15 for 9 year
 sea, 12 nautical miles - live 2022 MCQ); MCQ 19 (when Bhutan was admitted to the UN - live 2021 new MCQ N1, 1971 /
 21 September 1971); MCQ 22 (WIPO replaced BIRPI - live 2019 MCQ); MCQ 26 (seat of the ICJ, Peace Palace - live 2022
 MCQ); MCQ 31 (WTO established by the Marrakesh Agreement - live 2019 new MCQ N2); MCQ 47 (10 non-permanent members of the
-Security Council - live 2019 new MCQ N3); MCQ 49 (EEZ 200 nautical miles - live 2025-pattern MCQ on UNCLOS Article 57);
-MCQ 50 (ICC established by the Rome Statute - live 2020 MCQ). So Part I has 41 MCQs.
+Security Council - live 2019 new MCQ N3); MCQ 49 (EEZ 200 nautical miles - live 2020 new MCQ N6, UNCLOS Article 57);
+MCQ 50 (ICC established by the Rome Statute - live 2019 MCQ). So Part I has 41 MCQs.
 Similar topic kept (not the same question): MCQ 15 (CRC definition of a child - the live 2022 MCQ gives the definition
 and asks which Convention), MCQ 30 (date the WTO was set up - the live new MCQ asks the agreement), MCQ 41 (who chaired
 the Commission that drafted the UDHR - the live new MCQ asks what it drafted), MCQ 27 (ICJ replaced the PCIJ - the live
@@ -78,7 +78,508 @@ MIN_WORDS = 0
 SOURCE = {"title": "BCSE 2018 Main Examination, Technical Paper III, Law", "year": 2018, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
 TOPIC = "Law"
 
-MCQ = r"""__MCQ__"""
+MCQ = r"""[
+{
+"n": 1,
+"stem": "Which of the following intellectual property right is automatically protected even without registration?",
+"opts": [
+"Patent",
+"Copyright",
+"Design",
+"Trademark"
+]
+},
+{
+"n": 2,
+"stem": "The World Intellectual Property Organization is established under and governed by an international instrument commonly known as",
+"opts": [
+"Geneva Convention",
+"Vienna Convention",
+"Berne Convention",
+"Rio Convention"
+]
+},
+{
+"n": 3,
+"stem": "The Kyoto Protocol on the United Nations Framework Convention on Climate Change came into force in",
+"opts": [
+"1998",
+"2001",
+"2005",
+"2007"
+]
+},
+{
+"n": 4,
+"stem": "The United Nations Framework Convention on Climate Change, the United Nations Convention on Combatting Desertification and the Convention of Biological Diversity are commonly known as",
+"opts": [
+"Rio Conventions",
+"Paris Conventions",
+"Kyoto Conventions",
+"Vienna Conventions"
+]
+},
+{
+"n": 5,
+"stem": "The General Assembly of the United Nations elects the 15 judges of the International Court of Justice for a term of",
+"opts": [
+"3 years",
+"5 years",
+"7 years",
+"9 years"
+]
+},
+{
+"n": 6,
+"stem": "The United Nations has 193 member states at present. How many member states did it have while it was established on 24th October 1995?",
+"opts": [
+"51",
+"47",
+"43",
+"37"
+]
+},
+{
+"n": 7,
+"stem": "Which of the following country is a permanent member of the Security Council of the United Nations?",
+"opts": [
+"Germany",
+"Japan",
+"Australia",
+"France"
+]
+},
+{
+"n": 8,
+"stem": "In 2001, the United Nations was awarded the",
+"opts": [
+"Nobel Peace Price",
+"Global Climate Change Initiative Award",
+"International Space Award",
+"World Bank Award for Poverty Reduction"
+]
+},
+{
+"n": 9,
+"stem": "Norwegian Foreign Minister, Trygye Lie was the",
+"opts": [
+"presiding judge in the Nuremberg War Crimes Trials after World War II.",
+"first presiding judge of the International Court of Justice.",
+"author of the Universal Declaration of Human Rights.",
+"first Secretary General of the United Nations."
+]
+},
+{
+"n": 10,
+"stem": "The United Nations General Assembly approved a resolution to partition Palestine, approving the creation of the state of Israel in",
+"opts": [
+"1945",
+"1946",
+"1947",
+"1948"
+]
+},
+{
+"n": 11,
+"stem": "Kofi Annan was the Secretary General of the United Nation during",
+"opts": [
+"1997-2006",
+"2001-2011",
+"1992-1997",
+"2011-2016"
+]
+},
+{
+"n": 12,
+"stem": "Which one of the following is the principal organs of the United nations?",
+"opts": [
+"World Intellectual Property Organization.",
+"International Criminal Court.",
+"Economic and Social Council.",
+"World Trade Organization."
+]
+},
+{
+"n": 13,
+"stem": "The loose coalition of developing nations at the United Nations, designed to promote its members’ collective economic interests and create an enhanced joint negotiating capacity in the United Nations is called",
+"opts": [
+"The Group of 5",
+"The Group of 7",
+"The Group of 20",
+"The Group of 67"
+]
+},
+{
+"n": 14,
+"stem": "The Universal Declaration of Human Rights was adopted in",
+"opts": [
+"1946",
+"1948",
+"1950",
+"1952"
+]
+},
+{
+"n": 15,
+"stem": "Under the Convention on the Rights of the Child, a child is",
+"opts": [
+"a person below the age of 12 years.",
+"a person between the age of 12 and 16 years.",
+"a person between the age of 12 and 18 years.",
+"a person below the age of 18 years."
+]
+},
+{
+"n": 16,
+"stem": "The acronym UNEP stands for",
+"opts": [
+"United Nations Education Program.",
+"United Nations Environment Program.",
+"United Nations Economic Program.",
+"United Nations for Eradication of Poverty."
+]
+},
+{
+"n": 17,
+"stem": "The four broad thematic areas of discrimination under international law are",
+"opts": [
+"Age, Race, Gender and Disability.",
+"Age, Race, Gender and Religion.",
+"Age, Race, Gender and Political.",
+"Age, Race, Gender and Nationality."
+]
+},
+{
+"n": 18,
+"stem": "Under the UN Convention on the Law of the Sea, territorial water or sea extends up to",
+"opts": [
+"8 nautical miles.",
+"12 nautical miles.",
+"22.2 nautical miles.",
+"200 nautical miles."
+]
+},
+{
+"n": 19,
+"stem": "Bhutan was admitted as a member of the United Nations on",
+"opts": [
+"21st July 1971.",
+"21st August 1971.",
+"21st September 1971.",
+"21st October 1971."
+]
+},
+{
+"n": 20,
+"stem": "Bhutan has diplomatic relations with",
+"opts": [
+"21 states and the EU.",
+"28 states and the EU.",
+"44 states and the EU.",
+"52 states and the EU."
+]
+},
+{
+"n": 21,
+"stem": "The members of the United Nations Human Rights Council (UNHCR) are selected by the UN General Assembly for a staggered three year terms on a regional group basis. It has;",
+"opts": [
+"47 members",
+"53 members",
+"57 members",
+"63 members"
+]
+},
+{
+"n": 22,
+"stem": "In 1967, the World Intellectual Property Organization was established in place of",
+"opts": [
+"United International Bureau for the Protection of Intellectual Property.",
+"International Bureau for the Protection of Intellectual Property.",
+"United Nations Organization for Protection of Intellectual Property.",
+"International Organization for the Protection of Intellectual Property."
+]
+},
+{
+"n": 23,
+"stem": "The incumbent Director General of WIPO is",
+"opts": [
+"Georg Bodenhausen of the Netherlands.",
+"Arpad Bogsch of the USA.",
+"Kamil Eltayeb Idris of Sudan.",
+"Francis Gurry of Australia."
+]
+},
+{
+"n": 24,
+"stem": "WIPO has its Headquarters at",
+"opts": [
+"The Hague",
+"Geneva",
+"Vienna",
+"New York"
+]
+},
+{
+"n": 25,
+"stem": "The total number of International Agreements administered by WIPO at present is",
+"opts": [
+"18",
+"26",
+"32",
+"34"
+]
+},
+{
+"n": 26,
+"stem": "The International Court of Justice is seated at",
+"opts": [
+"World Trade Center, New York.",
+"Versailles Palace, Paris",
+"Peace Palace, The Hague",
+"Westminster, London"
+]
+},
+{
+"n": 27,
+"stem": "The International Court of Justice was established in place of",
+"opts": [
+"The International Criminal Court",
+"Permanent Court of International Justice",
+"International Court of War Crimes",
+"The International War Crimes Tribunal"
+]
+},
+{
+"n": 28,
+"stem": "The rulings of the ICJ are enforced under Chapter XIV of the UN Charter by",
+"opts": [
+"UN Security Council",
+"UN Legal Council",
+"UN Justice Council",
+"UN Judgment Enforcement Council"
+]
+},
+{
+"n": 29,
+"stem": "Under Article 9 of the Statute of International Court of Justice, the membership of the court is supposed to have",
+"opts": [
+"equitable representation of the developed, developing and underdeveloped member states.",
+"balanced regional representation of member states.",
+"representation on the basis of main forms of civilization and of the principal legal systems of the world.",
+"representation on the basis of principal political, economic, cultural and social systems of the world."
+]
+},
+{
+"n": 30,
+"stem": "The World Trade Organization was established on",
+"opts": [
+"1st January 1988",
+"1st January 1990",
+"1st January 1992",
+"1st January 1995"
+]
+},
+{
+"n": 31,
+"stem": "The World Trade Organization was established under the",
+"opts": [
+"Marrakesh Agreement",
+"Global Agreement on Tariffs and Trade",
+"World Trade Agreement",
+"United Nations Agreement on Trade and Tariffs"
+]
+},
+{
+"n": 32,
+"stem": "The present Director General of the WTO is",
+"opts": [
+"Roberto Azevedo.",
+"John Kerry.",
+"Boris Johnson.",
+"Scott Morrison."
+]
+},
+{
+"n": 33,
+"stem": "Which one of the following is not a principle of the trading system under the WTO?",
+"opts": [
+"Non-discrimination",
+"Reciprocity",
+"Favourable Balance of Payment",
+"Binding and enforceable commitments"
+]
+},
+{
+"n": 34,
+"stem": "The Magna Carta was one of the earliest documents that recognized",
+"opts": [
+"the fair wages in relation to the labour rendered.",
+"the fair compensation for land acquired by the government.",
+"the right to self-government.",
+"the taxation right of the government."
+]
+},
+{
+"n": 35,
+"stem": "Which one of the following is not a major thematic area under human rights in international law?",
+"opts": [
+"Political rights.",
+"Cultural rights.",
+"Privacy rights.",
+"Economic rights."
+]
+},
+{
+"n": 36,
+"stem": "Because of historical reasons, which country considers the “Dignity of Life” as more important than “Right to Life” itself?",
+"opts": [
+"Japan",
+"Germany",
+"Russia",
+"China"
+]
+},
+{
+"n": 37,
+"stem": "Which one of the following is non-justiciable?",
+"opts": [
+"Fundamental rights",
+"Fundamental duties",
+"Directive Principles of State Policy",
+"Fair trial"
+]
+},
+{
+"n": 38,
+"stem": "Which one of the following is not a Due Process Right?",
+"opts": [
+"Right to legal counsel.",
+"Right to cross examine a witness.",
+"Right for adequate time to prepare defense.",
+"Right to be imposed lowest penalty."
+]
+},
+{
+"n": 39,
+"stem": "Civil and political rights are categorized under",
+"opts": [
+"First Generation Rights",
+"Second Generation Rights",
+"Third Generation Rights",
+"Fourth Generation Rights"
+]
+},
+{
+"n": 40,
+"stem": "Which one of the following is the correct sequence in which the UN adopted the important Human Rights instruments?",
+"opts": [
+"UDHR, ICCPR, ICESCR, CEDAW",
+"ICCPR, ICESCR, CEDAW, UDHR",
+"ICESCR, CEDAW, UDHR, ICCPR",
+"UDHR, CEDAW, ICESCR, ICCPR"
+]
+},
+{
+"n": 41,
+"stem": "The UDHR was framed by the Human Rights Commission under the Chairmanship of",
+"opts": [
+"Teddy Roosevelt.",
+"Eleanor Roosevelt.",
+"John Humphrey.",
+"Rene Cassin."
+]
+},
+{
+"n": 42,
+"stem": "Which one of the following is Bhutan not a member of?",
+"opts": [
+"SAARC",
+"BIMSTEC",
+"NATO",
+"NAM"
+]
+},
+{
+"n": 43,
+"stem": "PETA is",
+"opts": [
+"an animal rights organization.",
+"a human rights organization.",
+"a climate change organization.",
+"a trade organization."
+]
+},
+{
+"n": 44,
+"stem": "A treaty may come into force for a state in the following ways EXCEPT:",
+"opts": [
+"Ratification.",
+"Accession.",
+"Exchange of Notes.",
+"Proclamation."
+]
+},
+{
+"n": 45,
+"stem": "The sustainable development goals adopted by the UN General Assembly has",
+"opts": [
+"15 development goals.",
+"17 development goals.",
+"19 development goals.",
+"21 development goals."
+]
+},
+{
+"n": 46,
+"stem": "The following are the main sources of international laws EXCEPT:",
+"opts": [
+"Treaty law",
+"Customary international law",
+"General principles of laws recognized civilized nations",
+"Roman, Greek and American laws"
+]
+},
+{
+"n": 47,
+"stem": "Besides the 5 permanent members, the UN Security Council has",
+"opts": [
+"5 non-permanent members",
+"8 non-permanent members",
+"10 non-permanent members",
+"12 non-permanent members"
+]
+},
+{
+"n": 48,
+"stem": "Which one of the following is not a principle under international law?",
+"opts": [
+"Jus cogens",
+"Erga omnes",
+"Pacta sunt servenda",
+"Nemo iudex in causa sua"
+]
+},
+{
+"n": 49,
+"stem": "The Exclusive Economic Zone of a country under the Law of the Sea extends up to",
+"opts": [
+"100 nautical miles",
+"200 nautical miles",
+"300 nautical miles",
+"400 nautical miles"
+]
+},
+{
+"n": 50,
+"stem": "The International Criminal Court was established under the",
+"opts": [
+"Rome Statute",
+"Paris Statute",
+"London Statute",
+"Berlin Statute"
+]
+}
+]"""
 
 KEY = {
     1: ("b", "Copyright arises automatically when an original work is created and fixed (Berne Convention: no formalities); patents, designs and trademarks need registration."),
