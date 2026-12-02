@@ -7,20 +7,16 @@ Repeats (already in the bank; recorded as 2016 appearances, NOT loaded and NOT p
   material, quartzite), MCQ 28 (epicentre), short answer 1 (large- vs small-scale mapping = 2022 short answer 3,
   regional to deposit-scale mapping) and the whole of Case 1 (report on the geological setting and mineral resources
   of Bhutan = the live Case II 'Bhutan, much like the rest of the Indian subcontinent...', same tasks).
-  So this paper loads 22 real MCQs + 1 new, 3 short answers and Case 2 only.
+  So this paper loads 21 real MCQs + 2 new, 3 short answers and Case 2 only.
 Replaced by a new MCQ (marked new): 11 (metamorphic grade in Bhutan 'increases from south to north': the Tethyan
   rocks in the north and in the central klippen are low grade, so option d is also defensible - ambiguous).
 Kept although similar to live items (different question/answer): MCQ 5 (retrograde; the live one asks prograde),
   MCQ 25 (ductile; the live 2018 one asks brittle), MCQ 27 (trace elements; the live one asks major elements),
   MCQ 7 (type of plate boundary; the live one asks which plates), MCQ 19 (dip direction vs slope; the 2021 one asks
   slope vs dip amount), short answer 4 (ore, gangue, tenor and reserve types; the live 2023 one asks only resource vs reserve).
-Figure: MCQ 18's options are map symbols, cropped from the paper: public/papers/me/tech3-geology-2016-joint-symbols.png
-  (all four drawn on a NE-SW strike line marked 45: a - short tick on the NW side; b - small filled triangle on the NW
-  side; c - small filled rectangle/ bar on the NW side; d - double-headed arrow across the line). Key c by the usual
-  convention (tick = bedding, filled triangle = foliation, bar/ rectangle = joint); a web check of the USGS FGDC
-  symbol standard (https://ngmdb.usgs.gov/fgdc_gds/geolsymstd/) could not open the joint section, so an expert should
-  confirm the symbol reading and key.
-Small fixes: MCQ 10 'Tethyn' -> 'Tethyan'; MCQ 18 stem points to the figure.
+MCQ 18 (joint map symbol N45°E/45°NW; options are drawn symbols) is also replaced by a new MCQ (marked new): the
+  symbol key (bar/ rectangle = joint) could not be confirmed against a published symbol standard. No figure is used.
+Small fixes: MCQ 10 'Tethyn' -> 'Tethyan'.
 Case 2 (Bagala-Idi limestone, Zhemgang, three exploration stages) is printed as one 50-mark report; it is laid out as
   five report sections 6/6/12/14/12 = 50 (introduction, geological setting, Stage I, Stage II, Stage III with references).
 Answer keys and model answers were written by Claude: please check before publishing.
@@ -345,8 +341,6 @@ MCQ = r"""[
 """
 FIX = {
     10: {"opts": ["Greater Himalayan Section (GHS)", "Lesser Himalayan Section (LHS)", "Sub-Himalayan Zone", "Tethyan Himalayan Zone"]},
-    18: {"stem": "Which one of the geological map symbols (see the figure) is the symbol of a joint with attitude N45°E/45°NW?",
-         "image": "/papers/me/tech3-geology-2016-joint-symbols.png"},
 }
 KEY = {
     1: ("b", "Radiometric dating of meteorites and the oldest lunar rocks gives the Earth an age of about 4.54-4.6 billion years (Ga)."),
@@ -362,7 +356,6 @@ KEY = {
     14: ("c", "Dip direction 300°, dip 35°: strike is 300 - 90 = 210°/ 030°, i.e. N30°E, and the bed dips 35° towards the NW."),
     15: ("b", "Traverses across (perpendicular to) the strike cross the most units, showing their order and thickness; along-strike traverses stay in one unit."),
     16: ("b", "Leucogranites are light-coloured granites made mostly of felsic minerals (quartz, K-feldspar, sodic plagioclase) with little biotite or other mafic minerals."),
-    18: ("c", "On the usual symbol sets a strike line with a tick is bedding, with a filled triangle is foliation, and with a small filled bar/ rectangle on the dip side is a joint; here it is on the NW side with dip 45."),
     19: ("b", "Where bedding or foliation dips in the same direction as the slope (dip slope), planes of weakness run out of the slope and sliding is much more frequent."),
     21: ("a", "The chalcopyrite came with the quartz vein, and the calcite vein cuts across it; by cross-cutting relationships the chalcopyrite mineralisation is older than the calcite vein."),
     23: ("d", "Porous, permeable sandstone stores and transmits water readily, so it is a typical aquifer; clay and shale are aquitards/ aquicludes."),
@@ -377,6 +370,9 @@ Q = mcqs(MCQ, KEY, T, fix=FIX) + [
     new_mcq(1, T, "In many parts of the Himalaya, including Bhutan, the metamorphic grade increases structurally UPWARD through the Lesser Himalayan rocks towards the Main Central Thrust. This is known as",
             ["inverted metamorphism", "contact metamorphism", "burial metamorphism", "retrograde metamorphism"], "a",
             "Higher-grade rocks lying above lower-grade rocks, with grade rising upward towards the MCT, is called inverted metamorphism - a classic Himalayan feature linked to thrusting."),
+    new_mcq(2, T, "In a folded sequence, a set of joints that runs perpendicular to the fold axis (parallel to the direction of shortening) is called",
+            ["strike joints", "cross (ac) joints", "bedding joints", "columnar joints"], "b",
+            "Cross or ac joints cut across the fold axis at right angles; strike joints run parallel to the fold axis/ strike, bedding joints follow the layering and columnar joints form by cooling in lavas."),
     saq(2, T, "Answer the following on geological cross-sections.\na) What key elements are required for constructing a geological cross-section? (1 mark)\nb) Describe the procedure, in sequence, for its construction. (2 marks)\nc) Why is a geological cross-section important? Give one example where a cross-section is used. (2 marks)",
         [("a) Geological map with contacts and strike/ dip (attitude) data, topographic contours, scale, a chosen section line, structural symbols (faults, folds), and borehole/ thickness data where available", 1),
          ("b) Choose section line (perpendicular to strike); draw topographic profile from contours with the same vertical and horizontal scale", 1),
