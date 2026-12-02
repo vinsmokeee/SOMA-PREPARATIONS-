@@ -1,0 +1,172 @@
+"""Traditional Medicine Technical Paper III of an OLDER year (Dzongkha) as extra DRAFT questions shown as pictures
+(same method as load_tradmed_2025_images.py, which stays the only script that writes the layout/blueprint).
+
+Why pictures: the RCSC PDF's Dzongkha fonts (DDC Uchen / Wangdi29 / Tsuig_04, CID without a Unicode map) extract as
+digits and punctuation only, so the text cannot be copied, and retyping 14 pages of Uchen risks spelling errors.
+Each question is cut out of the page as a picture and shown above a short stem; MCQ options are the letters ཀ ཁ ག ང.
+Each case is one tall picture (case heading, story and its five questions, joined across pages) shared by its five
+parts, as in 2025.
+
+This script ONLY adds the year's questions (with a question_appearances row for the year) under its own BATCH; it never
+deletes or writes paper_blueprint_sections, and never touches the 2025 batch or public/papers/me/tm2025/.
+
+Positions: the question numbers' y (PDF points, from `pdftotext -bbox-layout` and an ink scan of the left margin, because
+the font maps no ༢ - numbers like ༢༢ do not extract) are listed per year in LAYOUT and were checked on the page images.
+
+2016 (exam 2 October 2016; US Letter pages 612 x 792): already in the latest layout - Section A Part I 30 MCQ x 1 (pages
+2-8), Part II 4 short answers x 5 (page 9), Section B choose Case I (an essay on Arura, the king of medicines, pages 9-11,
+5 x 10) or Case II (the story of the 'Seven Sisters' medicinal sisters / Bhutan's Sowa Rigpa history, pages 11-14,
+5 x 10). Nothing re-marked. No figures in the paper.
+
+Usage: python3 -I scripts/me/load_tradmed_images_year.py <paper.pdf> <year> <out.sql> [repeat MCQ numbers, e.g. 4,8]
+         [repeat short answers / whole cases, e.g. saq1,case2]
+  writes webp files under public/papers/me/tm<year>/ (repeats left out are not cut).
+Answers are written separately (Claude, flagged for a Drungtsho) and applied after loading.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+from PIL import Image
+
+pdf, YEAR, out_path = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+SKIP = {int(x) for x in sys.argv[4].split(',')} if len(sys.argv) > 4 and sys.argv[4] else set()
+SKIP_PARTS = {x.strip() for x in sys.argv[5].split(',')} if len(sys.argv) > 5 and sys.argv[5] else set()
+assert all(re.fullmatch(r'saq\d+|case[12]', x) for x in SKIP_PARTS), SKIP_PARTS
+DPI = 150
+OUT_DIR = f'public/papers/me/tm{YEAR}'
+BATCH = f"ME Paper III (Technical, Traditional Medicine): BCSE {YEAR} - questions as pictures"
+SOURCE = {"title": f"BCSE {YEAR} Main Examination, Technical Paper III, Traditional Medicine", "year": YEAR, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
+RUBRIC = [("Content", "Correct facts, terms and reasoning from Sowa Rigpa; answers exactly what is asked.", 12),
+          ("Application", "Applies the idea to the case or question with examples or steps.", 5),
+          ("Expression", "Clear, organised answer in good Dzongkha.", 3)]
+
+LAYOUT = {
+    2016: dict(
+        left=62, right=560, bottom=716,
+        # MCQ n -> (page, y of the question number)
+        mcq={1: (2, 199.5), 2: (2, 423.0), 3: (2, 563.0), 4: (3, 53.0), 5: (3, 193.0), 6: (3, 333.0), 7: (3, 473.0),
+             8: (4, 53.0), 9: (4, 193.0), 10: (4, 361.0), 11: (4, 501.0), 12: (5, 53.0), 13: (5, 221.0), 14: (5, 333.0),
+             15: (5, 445.0), 16: (5, 585.0), 17: (6, 53.0), 18: (6, 249.0), 19: (6, 417.0), 20: (6, 529.0), 21: (7, 53.0),
+             22: (7, 165.0), 23: (7, 277.0), 24: (7, 389.0), 25: (7, 529.0), 26: (8, 53.0), 27: (8, 165.0), 28: (8, 277.0),
+             29: (8, 389.0), 30: (8, 529.0)},
+        saq={1: (9, 94.0), 2: (9, 162.0), 3: (9, 203.5), 4: (9, 300.5)},
+        saq_end=(9, 388.0),
+        # each case: picture segments (page, y0, y1) joined top to bottom; the numbers of its five questions
+        cases={1: dict(segments=[(9, 451.0, 716.0), (10, 52.0, 716.0), (11, 52.0, 392.0)], qs=[1, 2, 3, 4, 5]),
+               2: dict(segments=[(11, 398.0, 716.0), (12, 52.0, 716.0), (13, 52.0, 676.0), (14, 50.0, 300.0)], qs=[1, 2, 3, 4, 5])},
+    ),
+}
+L = LAYOUT[YEAR]
+LEFT, RIGHT, BOTTOM = L['left'], L['right'], L['bottom']
+
+
+def q(s):
+    return 'null' if s is None else "'" + str(s).replace("'", "''") + "'"
+
+
+tmp = tempfile.mkdtemp()
+pages = {}
+
+
+def page_img(p):
+    if p not in pages:
+        subprocess.run(['pdftoppm', '-f', str(p), '-l', str(p), '-r', str(DPI), '-png', '-singlefile', pdf, f'{tmp}/p{p}'], check=True)
+        pages[p] = Image.open(f'{tmp}/p{p}.png').convert('L')
+    return pages[p]
+
+
+def cut(p, y0, y1):
+    k = DPI / 72
+    im = page_img(p).crop((int(LEFT * k), int(y0 * k), int(RIGHT * k), int(y1 * k)))
+    # trim blank rows at the bottom (no empty space or page footer)
+    px = im.load()
+    bottom = im.height
+    while bottom > 10 and all(px[x, bottom - 1] > 235 for x in range(0, im.width, 2)):
+        bottom -= 1
+    return im.crop((0, 0, im.width, min(im.height, bottom + 12)))
+
+
+def save(im, name):
+    os.makedirs(OUT_DIR, exist_ok=True)
+    path = f'{OUT_DIR}/{name}.webp'
+    im.save(path, 'WEBP', quality=80)
+    return '/' + path.removeprefix('public/')
+
+
+def end_of(lst, n, page_end):
+    p, y = lst[n]
+    nxt = lst.get(n + 1)
+    return nxt[1] - 6 if nxt and nxt[0] == p else page_end
+
+
+items = []
+mcq, saq = L['mcq'], L['saq']
+assert sorted(mcq) == list(range(1, 31)) and sorted(saq) == [1, 2, 3, 4]
+for n in sorted(mcq):
+    if n in SKIP:
+        continue
+    p, y = mcq[n]
+    img = save(cut(p, y - 2, end_of(mcq, n, BOTTOM)), f'mcq{n:02d}')
+    items.append(dict(type='mcq', marks=1, n=n, image=img, opts=['ཀ', 'ཁ', 'ག', 'ང'],
+                      stem=f'BCSE {YEAR}, དྲི་བ་ {n} - Read the question and its options in the picture, then choose ཀ, ཁ, ག or ང.'))
+for n in sorted(saq):
+    if f'saq{n}' in SKIP_PARTS:
+        continue
+    p, y = saq[n]
+    end = end_of(saq, n, L['saq_end'][1])
+    img = save(cut(p, y - 2, end), f'saq{n}')
+    items.append(dict(type='short_answer', marks=5, n=n, image=img,
+                      stem=f'BCSE {YEAR}, Section A, short answer question {n} (5 marks): read the question in the picture and write your answer.'))
+for c, cs in L['cases'].items():
+    if f'case{c}' in SKIP_PARTS:
+        continue
+    parts = [cut(p, y0, y1) for p, y0, y1 in cs['segments']]
+    tall = Image.new('L', (parts[0].width, sum(x.height for x in parts)), 255)
+    y = 0
+    for x in parts:
+        tall.paste(x, (0, y))
+        y += x.height
+    img = save(tall, f'case{c}')
+    for j, n in enumerate(cs['qs']):
+        items.append(dict(type='passage', marks=10, group=f'me-technical-3-tradmed{YEAR}-case{c}', pos=j + 1, image=img,
+                          stem=f'BCSE {YEAR}, Case {"I" * c} (choose Case I or Case II), question {n} (10 marks): read the case and question {n} in the picture and write your answer.'))
+
+
+def rubric(marks):
+    rows = [(l, d, round(mx * marks / 20 * 2) / 2) for l, d, mx in RUBRIC]
+    rows = [r for r in rows if r[2] > 0]
+    rows[0] = (rows[0][0], rows[0][1], rows[0][2] + marks - sum(r[2] for r in rows))
+    return rows
+
+
+paper = "(select id from public.exam_papers where code = 'me-technical-3')"
+subject = "(select id from public.subjects where slug = 'subject-specialisation')"
+spec = "(select id from public.specialisations where code = 'drungtsho')"
+out = [f'-- {BATCH}', 'begin;',
+       # Re-running deletes this batch's drafts: do NOT re-run once answers have been applied or edited.
+       f"delete from public.questions where specialisation_id = {spec} and paper_id = {paper} and status = 'draft' and ai_review ->> 'batch' = {q(BATCH)};"]
+# No paper_blueprint_sections here: the layout is the latest paper's (load_tradmed_2025_images.py).
+review = {'verdict': 'needs_expert', 'issues': ['Question shown as a picture of the RCSC paper (the PDF font cannot be copied as text). A Drungtsho must check the answer before publishing.'],
+          'batch': BATCH, 'source': SOURCE}
+for x in items:
+    out.append(f"""with nq as (
+  insert into public.questions (stage, question_type, stem, key_points, subject_id, paper_id, difficulty, marks, estimated_seconds, origin, status, ai_review, passage_group, passage_position, specialisation_id, image_url)
+  values ('ME', {q(x['type'])}, {q(x['stem'])}, '[]'::jsonb, {subject}, {paper}, 'standard', {x['marks']}, {60 if x['type'] == 'mcq' else x['marks'] * 108},
+    'historical_official', 'draft', {q(json.dumps(review, ensure_ascii=False))}::jsonb, {q(x.get('group'))}, {x.get('pos') or 'null'}, {spec}, {q(x['image'])})
+  returning id
+), yr as (insert into public.question_appearances (question_id, year) select id, {YEAR} from nq)""")
+    if x['type'] == 'mcq':
+        vals = ', '.join(f"({q('ABCD'[i])}, {q(o)}, false, {i + 1})" for i, o in enumerate(x['opts']))
+        out.append(f"insert into public.question_options (question_id, label, body, is_correct, position) select nq.id, v.label, v.body, v.ok, v.pos from nq, (values {vals}) as v(label, body, ok, pos);")
+    else:
+        vals = ', '.join(f"({q(l)}, {q(d)}, {mx}, {i + 1})" for i, (l, d, mx) in enumerate(rubric(x['marks'])))
+        out.append(f"insert into public.rubric_criteria (question_id, label, description, max_marks, position) select nq.id, v.l, v.d, v.m, v.p from nq, (values {vals}) as v(l, d, m, p);")
+out.append('commit;')
+open(out_path, 'w').write('\n'.join(out) + '\n')
+n_mcq = sum(x['type'] == 'mcq' for x in items)
+n_saq = sum(x['type'] == 'short_answer' for x in items)
+print(f'{len(items)} questions ({n_mcq} MCQ, {n_saq} short answers, {len(items) - n_mcq - n_saq} case parts; skipped MCQs {sorted(SKIP)}, parts {sorted(SKIP_PARTS)}) ->', out_path)
