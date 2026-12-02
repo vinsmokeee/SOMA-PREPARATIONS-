@@ -1,4 +1,8 @@
-"""ME Technical Paper III (Subject Specialisation Paper), Occupational Technology, BCSE 2019 - real paper (exam held
+"""NOT LOADED (2 Dec 2026): the paper is Occupational THERAPY, not OT Technology (Operation Theatre); loading it under
+ottech would put therapy questions in operation-theatre mocks. Load it only if the founder adds an Occupational
+Therapy specialisation (then change SPECIALISATION and the pattern; the paper has 30 MCQs, not 50).
+
+ME Technical Paper III (Subject Specialisation Paper), Occupational Technology, BCSE 2019 - real paper (exam held
 13 October 2019; PDF sent by the founder). NOTE: RCSC lists it as 'Occupational Technology' but the paper itself is
 headed 'Subject Specialisation Paper for OCCUPATIONAL THERAPY' and every question is occupational therapy (paediatric
 sensory processing, hand therapy, splinting, stroke and TBI rehabilitation, CBR) - NOT operation theatre. It is built

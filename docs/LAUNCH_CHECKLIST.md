@@ -16,7 +16,7 @@ and will start buying 2-3 months before their exam. If RCSC announces the exam d
 
 | When | What |
 |---|---|
-| **Dec 2026** | Founder sends the remaining website changes (all together, one build). Claude finishes loading papers (2019 rounds 2 and 3; then older years and the missing subjects the founder decides). Editors are added by e-mail and start reviewing. |
+| **Dec 2026** | Founder sends the remaining website changes (all together, one build). Claude finishes loading papers (2019 done 2 Dec 2026; then older years and the missing subjects the founder decides). Editors are added by e-mail and start reviewing. |
 | **Jan - Feb 2027** | Editors review: Flagged first, then Needs answers, then To review; founder publishes. Specialists: Dzongkha teacher, Drungtsho, lopen, Microbiology and Biotechnology experts. Claude writes extra new MCQs (marked new, flagged) so each subject has more fresh mocks. **Content freeze: end of February** (no new paper loads after this, only fixes). |
 | **Mar 2027** | Set up the slow things first: own e-mail sender (SMTP), domain, logo, terms/privacy approved, RCSC facts confirmed, one real QR payment test, Supabase Pro. |
 | **Apr 2027** | Final checks (full tests, phones, load test on the real compute size), friends' trial, remove test accounts. Vercel Pro on launch day. **Launch by 30 April.** |
@@ -73,7 +73,7 @@ Editors verify; **only you publish**. Published questions go to their own subjec
 - [ ] **Dzongkha desk:** a fluent Dzongkha teacher checks wording, answers and model answers (Claude's Dzongkha
       check on 1 Dec 2026 fixed 169 questions; open words are listed in `docs/DZONGKHA_REFERENCE.md`).
 - [ ] **Drungtsho desk:** a Drungtsho checks every answer Claude wrote (1 Dec 2026; all flagged, most are best guesses),
-      gives the keys for the 44 MCQs Claude could not answer, and writes the missing 2020 question 6.
+      gives the keys for the 49 MCQs Claude could not answer (44 older + 5 from 2019), and writes the missing 2020 question 6.
 - [ ] **Microbiology and Biotechnology desks:** the expert checks the answers Claude wrote (1 Dec 2026; 93 flagged) and
       writes the 6 questions that have no answer (5 flawed Microbiology MCQs; Biotechnology question 19 is a blank).
 - [ ] **Buddhist Studies (Dzongkha Paper III):** a lopen checks the model answers, especially poetics.
