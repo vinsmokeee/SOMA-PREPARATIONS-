@@ -1,0 +1,72 @@
+-- BCSE 2016 Technical Paper III round 2: questions that repeat ones already in the bank, recorded as 2016 appearances (not loaded twice). MLT Case II covers the 5 questions of the 2025 case; Physiotherapy short answer 3 covers 2 parts.
+begin;
+insert into public.question_appearances (question_id, year, note)
+select q.id, 2016, 'Also asked in BCSE 2016 Technical Paper III: ' || x.note
+from (values
+('law', 'The International Court of Justice is located at:%', 'Law MCQ 3'),
+('law', 'Which one of the following is NOT a principal organ of UN?%', 'Law MCQ 6'),
+('law', 'The Judges of the International Court of Justice (ICJ) who are elected by the United%', 'Law MCQ 8'),
+('law', 'Under the Convention on the Rights of the Child, a child is%', 'Law MCQ 14'),
+('nutrition-dietetics', 'What percentage of calories should come from fat?%', 'Nutrition and Dietetics MCQ 25'),
+('occupational-therapy-technology', 'The size of an endotracheal tube is measured by its:%', 'OT Technologist MCQ 3'),
+('occupational-therapy-technology', 'If a vaporizer accidentally gets knocked over and then used, would the%', 'OT Technologist MCQ 22'),
+('occupational-therapy-technology', 'You are scheduled to work at your hospital’s ambulatory surgery center on Monday morning%', 'OT Technologist MCQ 29'),
+('mechanical-engineering', 'The specific weight of one litre of a liquid weighing 7 Newton is%', 'Mechanical Engineering MCQ 1'),
+('mechanical-engineering', 'The force of gravitation between two bodies will be inversely proportional%', 'Mechanical Engineering MCQ 5'),
+('mechanical-engineering', 'In maintenance engineering, MTTR stands for%', 'Mechanical Engineering MCQ 13'),
+('mechanical-engineering', 'A supersaturated solid solution of carbon in ferrite and the hardest%', 'Mechanical Engineering MCQ 29'),
+('mechanical-engineering', 'Case I%Machine design deals with creation of new%2. Different phases of design%', 'Mechanical Engineering Case II Q1'),
+('nursing', 'Which theory relates to “coping with pain”?%', 'Nursing MCQ 5'),
+('nursing', 'Loss is part of the experience of dying%a) What are the stages of grief?%', 'Nursing short answer 2'),
+('physiotherapy', 'A 59-year-old male patient is being evaluated for left shoulder pain.%', 'Physiotherapy MCQ 6'),
+('physiotherapy', 'A physiotherapist is evaluating a patient with pain that radiates throughout his%', 'Physiotherapy MCQ 9'),
+('physiotherapy', 'A physiotherapist is performing a treadmill exercise stress test using the Bruce%', 'Physiotherapy MCQ 11'),
+('physiotherapy', 'A patient is receiving cardiac rehab and has a heart rate of 110 during%', 'Physiotherapy MCQ 12'),
+('physiotherapy', 'A 17-year-old male athlete is being evaluated by a physiotherapist.%', 'Physiotherapy MCQ 13'),
+('physiotherapy', 'After sustaining a traumatic brain injury%amygdala, hippocampus, and thalamic%', 'Physiotherapy MCQ 15'),
+('physiotherapy', 'According to the American Red Cross, what is the appropriate ratio of chest%', 'Physiotherapy MCQ 16'),
+('physiotherapy', 'In the daily SOAP note documentation of a physical therapy treatment session%', 'Physiotherapy MCQ 18'),
+('physiotherapy', 'A physiotherapist chooses to use therapeutic ultrasound for deep heating of the quad%', 'Physiotherapy MCQ 19'),
+('physiotherapy', 'Which of the following is the BEST reason for pregnant women to avoid high%', 'Physiotherapy MCQ 26'),
+('physiotherapy', 'A female patient is having difficulty with stress urinary incontinence%', 'Physiotherapy MCQ 28'),
+('physiotherapy', 'Mention five cardiovascular and five respiratory responses to aerobic exercise.%', 'Physiotherapy short answer 3'),
+('radiology', 'The number of cycles per second is called%', 'Radiology MCQ 8'),
+('radiology', 'The principal reason that the contrast media will increase contrast resolution%', 'Radiology MCQ 12'),
+('radiology', 'Inversion recovery (IR) sequences are helpful to%', 'Radiology MCQ 20'),
+('radiology', 'All of the following are true for a T2-weighted image, EXCEPT%', 'Radiology MCQ 21'),
+('radiology', 'Partial Volume artifacts in CT are rectified by%', 'Radiology MCQ 22'),
+('radiology', 'Motion artifact in CT image normally appears as%', 'Radiology MCQ 23'),
+('radiology', 'List the factors that affect the density on a radiograph. Explain what%', 'Radiology short answer 2'),
+('radiology', 'What are the advantages and disadvantages of ultrasonography?%', 'Radiology short answer 4'),
+('radiology', 'CASE II%A 65-year-old lady%5. Write a short note on hazards of radiation%', 'Radiology Case I Qb'),
+('radiology', 'Case II%Radio-Technologist at JDWNRH%3. What will be the requirements of room size%', 'Radiology Case I Qe'),
+('radiology', 'CASE I%A 55-years-old lady%3. Describe the MRI stroke protocol at your center.%', 'Radiology Case II Qa'),
+('mbbs-medicine', 'Beriberi is caused by deficiency of%', 'MBBS MCQ 9'),
+('mbbs-medicine', 'Case I%A 40-year-old man developed abdominal pain%Where is McBurney%', 'MBBS MCQ 18'),
+('mbbs-medicine', 'Which of the following radiological investigations is the most harmful%', 'MBBS MCQ 30'),
+('mbbs-medicine', 'Which of the following routine blood test are done during Antenatal care%', 'MBBS Case I Qd'),
+('mbbs-medicine', 'Case I: Weight loss, thirst and polyuria%Name the emergency conditions%', 'MBBS Case II Qj'),
+('medical-laboratory-technology', 'Kinetic method of measurement involves%', 'Medical Laboratory Technology MCQ 2'),
+('medical-laboratory-technology', 'Molarity of the solution is defined as%', 'Medical Laboratory Technology MCQ 4'),
+('medical-laboratory-technology', 'Choose any of the following parameters which can be used to calculate coefficient%', 'Medical Laboratory Technology MCQ 5'),
+('medical-laboratory-technology', 'The ''word'' which refers to the ''closeness of a result on repeated analysis%', 'Medical Laboratory Technology MCQ 7'),
+('medical-laboratory-technology', 'The normal reference range of Hemoglobin in adult women is%', 'Medical Laboratory Technology MCQ 9'),
+('medical-laboratory-technology', 'Which of the following statements is considered a major incompatibility%', 'Medical Laboratory Technology MCQ 21'),
+('medical-laboratory-technology', 'All the following are correct description of exofoliative cytology, EXCEPT%', 'Medical Laboratory Technology MCQ 25'),
+('medical-laboratory-technology', 'Tissue processing in histopathology involves at least six important steps%', 'Medical Laboratory Technology MCQ 28'),
+('medical-laboratory-technology', 'Define coagulation and draw a flow diagram of the coagulation cascade%', 'Medical Laboratory Technology short answer 1'),
+('medical-laboratory-technology', 'Following are the categories of biochemistry tests performed routinely at Jigme%', 'Medical Laboratory Technology short answer 2'),
+('medical-laboratory-technology', 'Name and describe the principle, procedures and interpretation of the staining%', 'Medical Laboratory Technology short answer 3'),
+('medical-laboratory-technology', 'Describe application, principle, procedure and interpretation of the direct Coomb%', 'Medical Laboratory Technology short answer 4'),
+('medical-laboratory-technology', 'CASE I%55-year-old woman with type 1 diabetes%1. List down all the abnormal tests%', 'Medical Laboratory Technology Case I Q1'),
+('medical-laboratory-technology', 'CASE I%55-year-old woman with type 1 diabetes%2. State the reason and clinical%', 'Medical Laboratory Technology Case I Q2'),
+('medical-laboratory-technology', 'CASE I%55-year-old woman with type 1 diabetes%4. Does the patient need blood transfusion%', 'Medical Laboratory Technology Case I Q6'),
+('medical-laboratory-technology', 'CASE I%55-year-old woman with type 1 diabetes%3. What is the diagnosis for her fresh%', 'Medical Laboratory Technology Case I Q9'),
+('medical-laboratory-technology', 'Case II: Internal quality control in clinical chemistry%', 'Medical Laboratory Technology Case II (Q1-Q5)')
+
+) as x(spec, pat, note)
+join public.specialisations sp on sp.code = x.spec
+join public.questions q on q.specialisation_id = sp.id and q.stem like x.pat and q.status <> 'archived'
+  and q.paper_id = (select id from public.exam_papers where code = 'me-technical-3')
+on conflict do nothing returning question_id, year;
+commit;
