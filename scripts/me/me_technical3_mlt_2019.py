@@ -8,7 +8,7 @@ Repeats (already in the bank; recorded as 2019 appearances, NOT loaded and not p
   options), 17 (definition of calibration = MLT 2023 MCQ 4 asked the other way round, same wording), 18 (kinetic method =
   MLT 2025 MCQ 27).
 - Short answer 1 (principle, procedure and interpretation of Ziehl-Neelsen staining = MLT 2025 short answer 2).
-  So Part I has 22 MCQs (13 real + 9 new) and Part II 3 short answers.
+  So Part I has 21 MCQs (12 real + 9 new) and Part II 3 short answers.
 Similar topics kept (not the same question): MCQ 12 (sensitivity; MLT 2020 asked specificity), MCQ 29 (fixation EXCEPT -
 other options and answer than MLT 2025 MCQ 12), short answer 2 (reference ranges: glucose, creatinine, urea, AST, ALT,
 ALP, bilirubin, total protein - another live question asks ranges of a different list with indications), short answer 3
@@ -20,7 +20,8 @@ WHO band of 8.0-10.9 g/dL), 13 (dispersion from the mean: standard deviation and
 commensalism and mutualism both given in textbooks), 20 (Koch's postulates: all four statements are correct), 21
 (heat-labile solutions: filtration, the right answer, is not offered), 24 (blood and urine are both normally sterile),
 25 (risk group 2: Class I and Class II cabinets are both acceptable).
-Tidy-ups: MCQ 11 "Transferin" -> "Transferrin". Short answer 2 lists its eight tests in one line (the builder would read
+Tidy-ups: MCQ 11 "Transferin" -> "Transferrin". MCQ 2 and 11 stems reworded slightly (word order) because the same
+wording is already live in another paper (Technical Paper II) and stems must be unique. Short answer 2 lists its eight tests in one line (the builder would read
 a)-h) as separate parts). Case I table heading "Xi (g/dl)" corrected to IU/L (AST, as on the chart).
 Re-layout: neither case printed marks. Case I marked 20 + 10 + 10 + 10 = 50 (Q1 parts a-f shown as (i)-(vi));
 Case II marked 25 + 15 + 10 = 50 (Q1 points a-e shown as (i)-(v)).
@@ -354,7 +355,8 @@ MCQ = r"""[
 }
 ]"""
 
-FIX = {11: {"opts": ["Hemosiderin", "Ferritin", "Transferrin", "Haemoglobin"]}}
+FIX = {2: {"stem": "Which of these functions of proteins is the least important?"},
+       11: {"stem": "Which is the major metabolically available storage form of iron in the body?", "opts": ["Hemosiderin", "Ferritin", "Transferrin", "Haemoglobin"]}}
 KEY = {
     2: ("c", "Proteins are mainly structural, enzymes and plasma (osmotic) proteins; they are used for energy only when carbohydrate and fat are short."),
     9: ("d", "Megaloblastic anaemia (vitamin B12/ folate deficiency) is macrocytic; iron deficiency, thalassaemia and (often) chronic disease are microcytic hypochromic."),
@@ -373,7 +375,7 @@ T = TOPIC
 Q = mcqs(MCQ, KEY, T, fix=FIX) + [
     new_mcq(1, T, "Which ion combines with calcium to form hydroxyapatite, the main mineral of bone matrix?", ["Phosphate", "Sodium", "Chloride", "Iron"], "a",
             "Bone mineral is hydroxyapatite, a calcium phosphate, Ca10(PO4)6(OH)2."),
-    new_mcq(2, T, "Bilirubin is formed mainly from the breakdown of", ["Haemoglobin from old red blood cells", "Nuclei of white blood cells", "Bile salts in the intestine", "Plasma albumin"], "a",
+    new_mcq(2, T, "Most of the bilirubin in the body comes from the breakdown of", ["Haemoglobin from old red blood cells", "Nuclei of white blood cells", "Bile salts in the intestine", "Plasma albumin"], "a",
             "About 80% of bilirubin comes from haem of senescent red cells broken down in the reticulo-endothelial system (spleen); the liver conjugates and excretes it."),
     new_mcq(3, T, "According to the WHO, anaemia in an adult man is classed as moderate when the haemoglobin concentration is", ["8.0-10.9 g/dL", "11.0-12.9 g/dL", "Below 8.0 g/dL", "13.0-17.0 g/dL"], "a",
             "WHO bands for men: mild 11.0-12.9, moderate 8.0-10.9, severe below 8.0 g/dL (non-pregnant women: mild 11.0-11.9)."),

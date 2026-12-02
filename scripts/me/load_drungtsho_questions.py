@@ -15,6 +15,8 @@ Usage: python3 -I scripts/me/load_drungtsho_questions.py <paper.txt> <year> <out
   range ('དྲི་བ་ ༡༢ ལས་ ༡༩ ཚུན') - body-points figure for MCQs 12-19, pulse chart for 21-23; each case's question 1
   has sub-parts '(༡.༡)'..'(༡.༦)' whose marks are added (30); both cases use the attached prescription form (same form
   as 2022, so the 2022 picture is reused). FIX_2019 repairs RCSC font damage checked on the page images.
+  2019 run: ... TradMed.txt 2019 out.sql 3,5,6,10,20,24,27,29,30 saq1,saq2,saq3,saq4,case2 (9 MCQs, all four short
+  answers and Case II = 2022 Case II repeat live questions: 21 MCQ + Case I loaded).
 """
 import json
 import re
