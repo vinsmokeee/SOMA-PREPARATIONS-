@@ -17,6 +17,14 @@ Usage: python3 -I scripts/me/load_drungtsho_questions.py <paper.txt> <year> <out
   as 2022, so the 2022 picture is reused). FIX_2019 repairs RCSC font damage checked on the page images.
   2019 run: ... TradMed.txt 2019 out.sql 3,5,6,10,20,24,27,29,30 saq1,saq2,saq3,saq4,case2 (9 MCQs, all four short
   answers and Case II = 2022 Case II repeat live questions: 21 MCQ + Case I loaded).
+  2018: same layout, but marks in Tibetan brackets ('༼སྐུགས ༣༽'), no closing 'བཀྲིས་བདེ་ལེགས' (the attached form ends
+  Section B), questions at the margin with indented parts (short answer 2's ༡༽..༥༽, Case II Q5's ༡༽..༦༽). Short answers
+  print 5, 10, 3, 2 marks: each re-marked to 5 with the note (latest layout 4 x 5). Cases total 50 as printed (Case I
+  13 questions, Case II 6 with a 33-mark prescription form = the 2022 form, picture reused). Short answers 1-4 use
+  figures cropped from the paper (tech3-drungtsho-2018-{chest,spine,skull}.png; the printed figure instruction is put
+  above the question). FIX_2018 repairs font damage checked on the page images; dotted lines become '......'.
+  2018 run: ... TradMed.txt 2018 out.sql 5,6,7,8,9,11,13,14,15,17,18,20,21,23,24,25,26,27,29 saq4 (19 MCQs and short
+  answer 4 repeat live questions - mostly reused in 2021: 11 MCQ + 3 short answers + both cases loaded).
 """
 import json
 import re
