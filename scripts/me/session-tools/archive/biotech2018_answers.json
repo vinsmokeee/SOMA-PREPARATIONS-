@@ -1,0 +1,255 @@
+[
+ {
+  "key": "mcq-1",
+  "stem_start": "Molecular Chaperone is",
+  "ans": 2,
+  "exp": "A molecular chaperone is a protein that helps other proteins fold or assemble correctly but is not part of the final structure (e.g. Hsp70, GroEL/GroES). Option a describes an organelle, b a heterokaryon (dikaryon), d a haploid cell.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-2",
+  "stem_start": "In protein structure, the α-helix and β-pleated sheets are e",
+  "ans": 1,
+  "exp": "The alpha-helix and beta-pleated sheet are local folding patterns of the polypeptide backbone held by hydrogen bonds between backbone C=O and N-H groups: this is secondary structure. Primary is the amino acid sequence; tertiary is the 3-D fold of one chain; quaternary is the arrangement of several chains.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-3",
+  "stem_start": "The shortest of mitotic phase is",
+  "ans": 3,
+  "exp": "Anaphase, when sister chromatids separate and move to the poles, is the shortest phase of mitosis (a few minutes). Interphase is not a phase of mitosis and is the longest part of the cell cycle.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-4",
+  "stem_start": "Reverse transcriptase is",
+  "ans": 3,
+  "exp": "Reverse transcriptase (from retroviruses such as HIV) uses an RNA template to make DNA (cDNA), so it is an RNA-dependent DNA polymerase.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-5",
+  "stem_start": "Successive nucleotides are covalently linked through",
+  "ans": 1,
+  "exp": "Successive nucleotides in a nucleic acid strand are joined by 3'-5' phosphodiester bonds between the sugar of one nucleotide and the phosphate of the next. Glycosidic bonds join base to sugar; hydrogen bonds join the two strands.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-6",
+  "stem_start": "Protein helping in opening of DNA double helix in front of r",
+  "ans": 0,
+  "exp": "The enzyme that actually separates the strands at the fork is helicase, which is not offered. Of the options, DNA gyrase (bacterial topoisomerase II) acts just ahead of the fork, removing the positive supercoils that build up as the helix unwinds, so it is the intended key. Polymerase I and ligase act behind the fork.",
+  "conf": "low",
+  "src": [
+   "RCSB PDB-101, Molecule of the Month: DNA Helicase - https://pdb101.rcsb.org/motm/168",
+   "Pierce, Genetics Essentials ch. 9 (replication, gyrase) - https://digfir-published.macmillanusa.com/pierceessentials3e/pierceessentials3e_ch9_10.html"
+  ],
+  "flaw": "Helicase, the protein that opens the helix, is not among the options; DNA gyrase is itself a type II topoisomerase, so options a and d overlap. Key a (gyrase) is the setter's likely intention; expert may prefer to reword the options (e.g. replace d with 'DNA helicase')."
+ },
+ {
+  "key": "mcq-7",
+  "stem_start": "The major classes of lipids, which are commonly present in P",
+  "ans": 1,
+  "exp": "Membrane lipids fall into three main classes: phospholipids, glycolipids and sterols (cholesterol). Sialic acid is a nine-carbon acidic sugar found at the ends of glycoprotein and ganglioside sugar chains; it is not a class of lipid.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-8",
+  "stem_start": "In callus culture, roots can be induced by the supply of",
+  "ans": 1,
+  "exp": "In plant tissue culture (Skoog and Miller), a high auxin to cytokinin ratio favours root formation, a high cytokinin to auxin ratio favours shoots, and roughly balanced levels give callus.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-9",
+  "stem_start": "In double helix of DNA, the two DNA strands are",
+  "ans": 0,
+  "exp": "Watson and Crick described two right-handed helical polynucleotide chains, each coiled round the same (common) axis and running antiparallel. Option b is a loose description of the same thing, but the standard textbook wording is 'coiled around a common axis'.",
+  "conf": "medium",
+  "src": [],
+  "flaw": "Options a and b both describe the double helix in everyday terms; a is the textbook phrase."
+ },
+ {
+  "key": "mcq-10",
+  "stem_start": "In tissue/bacterial culture glassware and nutrients are ster",
+  "ans": 3,
+  "exp": "Culture media and glassware are sterilised by moist heat in an autoclave (121 degrees C, 15 psi, about 15-20 minutes), which kills spores. Boiling at 100 degrees C does not kill spores; dry heat for glassware needs about 160-180 degrees C.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-11",
+  "stem_start": "When F1 plants are crossed with the homozygous recessive pla",
+  "ans": 0,
+  "exp": "Crossing an F1 (or any dominant-phenotype individual) with the homozygous recessive parent is a test cross: it reveals whether the individual is homozygous or heterozygous (1:1 ratio for a monohybrid heterozygote).",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-12",
+  "stem_start": "Nucleosides are",
+  "ans": 3,
+  "exp": "A nucleoside is a nitrogenous base (purine or pyrimidine) joined to a pentose sugar by a glycosidic bond, e.g. adenosine. Adding one or more phosphate groups makes a nucleotide (option b).",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-13",
+  "stem_start": "How many base pairs are present in one turn of DNA helix?",
+  "ans": 2,
+  "exp": "In the Watson-Crick B-DNA model one complete turn (pitch 34 angstrom) contains about 10 base pairs (more exactly about 10.5 in solution).",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-14",
+  "stem_start": "Plasmids are vectors for gene cloning because they",
+  "ans": 0,
+  "exp": "Plasmids carry their own origin of replication, so they replicate independently inside the bacterial host and are copied with the inserted gene; this makes them useful cloning vectors. They cannot replicate outside a cell.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-15",
+  "stem_start": "Distance between two successive nitrogenous bases or base pa",
+  "ans": 1,
+  "exp": "In B-DNA adjacent base pairs are stacked 3.4 angstrom (0.34 nm) apart; one turn of about 10 bp is 34 angstrom.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-16",
+  "stem_start": "DNA sequence is ATG. What would be the sequence of bases in ",
+  "ans": 2,
+  "exp": "Taking ATG as the coding (sense) strand, the mRNA codon is AUG; the tRNA anticodon pairs antiparallel with it, so it is UAC (written 3'-UAC-5').",
+  "conf": "medium",
+  "src": [
+   "CIET/NCERT e-content, Molecular Basis of Inheritance (transcription unit, cistron) - https://ciet.nic.in/moocspdf/Biology 03/lebo_10603_eContent.pdf"
+  ],
+  "flaw": "The stem does not say whether ATG is the coding or the template strand; if it were the template strand the codon would be UAC and the anticodon AUG (option b). The usual textbook convention (coding strand) gives UAC."
+ },
+ {
+  "key": "mcq-17",
+  "stem_start": "Functional unit of gene that specifies synthesis of one poly",
+  "ans": 1,
+  "exp": "Benzer's cistron is the segment of DNA coding for one polypeptide (one gene - one polypeptide). The recon is the smallest unit of recombination, the muton the smallest unit of mutation, and the codon a triplet coding for one amino acid.",
+  "conf": "high",
+  "src": [
+   "CIET/NCERT e-content, Molecular Basis of Inheritance (transcription unit, cistron) - https://ciet.nic.in/moocspdf/Biology 03/lebo_10603_eContent.pdf"
+  ]
+ },
+ {
+  "key": "mcq-18",
+  "stem_start": "Haploid plant cultures are obtained from",
+  "ans": 2,
+  "exp": "Haploid plants are produced by anther or pollen (microspore) culture, because pollen grains carry the gametic (haploid) chromosome number; leaves, root tips and buds are diploid somatic tissue.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-19",
+  "stem_start": "A totipotent cell means",
+  "ans": 0,
+  "exp": "Totipotency is the ability of a single cell to divide and differentiate into a complete organism (in plants, a whole plant), as shown by regeneration from callus or single cells. The other options describe more limited potential.",
+  "conf": "medium",
+  "src": [],
+  "flaw": "Option c (complete embryo) is close; a whole plant is the standard definition."
+ },
+ {
+  "key": "mcq-20",
+  "stem_start": "Bacterial plasmid contains",
+  "ans": 2,
+  "exp": "Bacterial plasmids are small, usually circular, double-stranded DNA molecules that replicate independently of the chromosome.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-21",
+  "stem_start": "A technique of using very small metal particles coated with ",
+  "ans": 3,
+  "exp": "Biolistics (particle bombardment, gene gun) fires microscopic gold or tungsten particles coated with DNA into cells. Electroporation uses electric pulses, microinjection a fine needle, and liposomes lipid vesicles.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-22",
+  "stem_start": "Hybridoma Technology is used in the production of",
+  "ans": 2,
+  "exp": "Hybridoma technology (Kohler and Milstein, 1975) fuses an antibody-producing B lymphocyte with a myeloma cell; the immortal hybrid clone secretes a single kind of antibody, a monoclonal antibody.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-23",
+  "stem_start": "A set standards used to regulate own or community activity i",
+  "ans": 3,
+  "exp": "Bioethics is the set of moral standards used to judge and regulate human activities that affect living things (e.g. GM organisms, cloning, use of animals). Biopiracy is unauthorised use of biological resources or traditional knowledge; bioterrorism is the use of biological agents to cause harm.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-24",
+  "stem_start": "Extranuclear genetic material is found in",
+  "ans": 1,
+  "exp": "Outside the nucleus, DNA is found in mitochondria and in plastids (chloroplasts) of eukaryotic cells; this is the basis of cytoplasmic (maternal) inheritance.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-25",
+  "stem_start": "The molecular formulae of deoxyribose sugar and ribose sugar",
+  "ans": 1,
+  "exp": "Ribose is C5H10O5; deoxyribose lacks the oxygen at C-2 and is C5H10O4. So deoxyribose and ribose are C5H10O4 and C5H10O5.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-26",
+  "stem_start": "During DNA replication, the reunion or recoiling of separate",
+  "ans": 3,
+  "exp": "Single-strand binding (SSB) proteins, also called helix-destabilising proteins, coat the separated strands and stop them re-pairing; both names refer to the same protein, so 'both (a) and (b)'.",
+  "conf": "high",
+  "src": [
+   "RCSB PDB-101, Molecule of the Month: DNA Helicase - https://pdb101.rcsb.org/motm/168"
+  ]
+ },
+ {
+  "key": "mcq-27",
+  "stem_start": "Which of the following is NOT a tool of genetic engineering?",
+  "ans": 3,
+  "exp": "The tools of genetic engineering are enzymes (restriction enzymes, ligase, polymerases), vectors, the foreign (target) DNA and the host. A GMO is the product of genetic engineering, not a tool.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-28",
+  "stem_start": "Glucose is degraded into pyruvate under anaerobic conditions",
+  "ans": 2,
+  "exp": "Glycolysis (EMP pathway) breaks one glucose into two pyruvate molecules in the cytoplasm without needing oxygen. Oxidative decarboxylation turns pyruvate into acetyl-CoA, and the Krebs cycle follows under aerobic conditions.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-29",
+  "stem_start": "Some individuals have a patch of blond hair in a head of bro",
+  "ans": 0,
+  "exp": "A patch of differently coloured hair arises from a mutation in a body (somatic) cell during development; all cells descended from it carry it, giving a mosaic patch. It is not inherited by offspring. A gametic mutation would affect the whole individual of the next generation.",
+  "conf": "high",
+  "src": []
+ },
+ {
+  "key": "mcq-30",
+  "stem_start": "All the following statements is true EXCEPT:",
+  "ans": 1,
+  "exp": "Conjugation is a form of gene transfer (a parasexual process), not asexual reproduction; bacteria reproduce asexually by binary fission. The other statements are true: bacteriophages infect bacteria, animal cells lack plastids, and heterosis is hybrid vigour.",
+  "conf": "high",
+  "src": []
+ }
+]

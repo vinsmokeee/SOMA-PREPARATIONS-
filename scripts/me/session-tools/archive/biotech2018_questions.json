@@ -1,0 +1,305 @@
+{
+ "mcq": [
+  {
+   "n": 1,
+   "stem": "Molecular Chaperone is",
+   "opts": [
+    "a specialized substructure of a cell with a specific structure and function surrounded by a membrane.",
+    "a mycelium or cell having two nuclei of different genotype.",
+    "a protein that is needed for assembly or proper folding of some other protein but which does not itself become a part of the molecule so produced.",
+    "a cell or organism having the gametic chromosome number."
+   ]
+  },
+  {
+   "n": 2,
+   "stem": "In protein structure, the α-helix and β-pleated sheets are examples of",
+   "opts": [
+    "primary structure",
+    "secondary structure",
+    "tertiary structure",
+    "quaternary structure"
+   ]
+  },
+  {
+   "n": 3,
+   "stem": "The shortest of mitotic phase is",
+   "opts": [
+    "Telophase",
+    "Interphase",
+    "Metaphase",
+    "Anaphase"
+   ]
+  },
+  {
+   "n": 4,
+   "stem": "Reverse transcriptase is",
+   "opts": [
+    "RNA dependent RNA polymerase",
+    "DNA dependent RNA polymerase",
+    "DNA dependent DNA polymerase",
+    "RNA dependent DNA polymerase"
+   ]
+  },
+  {
+   "n": 5,
+   "stem": "Successive nucleotides are covalently linked through",
+   "opts": [
+    "Glycosidic bonds",
+    "Phosphodiester bonds",
+    "Hydrogen bonds",
+    "Nitrogen bonds"
+   ]
+  },
+  {
+   "n": 6,
+   "stem": "Protein helping in opening of DNA double helix in front of replication fork is",
+   "opts": [
+    "DNA gyrase",
+    "DNA Polymerase I",
+    "DNA ligase",
+    "DNA topoisomerase"
+   ]
+  },
+  {
+   "n": 7,
+   "stem": "The major classes of lipids, which are commonly present in Plasma membrane and other membranes are the following EXCEPT",
+   "opts": [
+    "Phospholipids",
+    "Sialic Acid",
+    "Sterols",
+    "Glycolipids"
+   ]
+  },
+  {
+   "n": 8,
+   "stem": "In callus culture, roots can be induced by the supply of",
+   "opts": [
+    "auxin and no cytokinin.",
+    "higher concentration of auxin and lower concentration of cytokinin.",
+    "higher concentration of cytokinin and lower concentration of auxin.",
+    "both auxin and cytokinin in equal proportions."
+   ]
+  },
+  {
+   "n": 9,
+   "stem": "In double helix of DNA, the two DNA strands are",
+   "opts": [
+    "coiled around a common axis",
+    "coiled around each other",
+    "coiled differently",
+    "coiled over protein sheath"
+   ]
+  },
+  {
+   "n": 10,
+   "stem": "In tissue/bacterial culture glassware and nutrients are sterilized through",
+   "opts": [
+    "Water bath at 100° C",
+    "Dry air oven at 100° C",
+    "Dehumidifier",
+    "Autoclave"
+   ]
+  },
+  {
+   "n": 11,
+   "stem": "When F1 plants are crossed with the homozygous recessive plants, it is known as",
+   "opts": [
+    "Test Cross",
+    "Recessive Cross",
+    "Criss-Cross",
+    "Para-cross"
+   ]
+  },
+  {
+   "n": 12,
+   "stem": "Nucleosides are",
+   "opts": [
+    "Sugar + Phosphoric acid",
+    "Purine / Pyrimidine + Sugar + Phosphate",
+    "Purine / Pyrimidine + Phosphoric acid",
+    "Purine / Pyrimidine + Sugar"
+   ]
+  },
+  {
+   "n": 13,
+   "stem": "How many base pairs are present in one turn of DNA helix?",
+   "opts": [
+    "4",
+    "8",
+    "10",
+    "9"
+   ]
+  },
+  {
+   "n": 14,
+   "stem": "Plasmids are vectors for gene cloning because they",
+   "opts": [
+    "self replicate in bacterial cells.",
+    "replicate freely outside bacterial cells.",
+    "can be multiplied in culture.",
+    "can be multiplied in laboratories using enzymes."
+   ]
+  },
+  {
+   "n": 15,
+   "stem": "Distance between two successive nitrogenous bases or base pairs of DNA is",
+   "opts": [
+    "34 Å",
+    "3.4 Å",
+    "10 Å",
+    "5 Å"
+   ]
+  },
+  {
+   "n": 16,
+   "stem": "DNA sequence is ATG. What would be the sequence of bases in anticodon of tRNA?",
+   "opts": [
+    "ATG",
+    "AUG",
+    "UAC",
+    "TAC"
+   ]
+  },
+  {
+   "n": 17,
+   "stem": "Functional unit of gene that specifies synthesis of one polypeptide is",
+   "opts": [
+    "Codon",
+    "Cistron",
+    "Recon",
+    "Muton"
+   ]
+  },
+  {
+   "n": 18,
+   "stem": "Haploid plant cultures are obtained from",
+   "opts": [
+    "Leaves",
+    "Root tip",
+    "Pollen grain",
+    "Buds"
+   ]
+  },
+  {
+   "n": 19,
+   "stem": "A totipotent cell means",
+   "opts": [
+    "an undifferentiated cell capable of developing into a system or entire plant.",
+    "an undifferentiated cell capable of developing into an organ.",
+    "an undifferentiated cell capable of developing into complete embryo.",
+    "a cell which lacks the capability to differentiate into an organ or system."
+   ]
+  },
+  {
+   "n": 20,
+   "stem": "Bacterial plasmid contains",
+   "opts": [
+    "RNA",
+    "RNA + protein",
+    "DNA",
+    "Photosynthetic structures"
+   ]
+  },
+  {
+   "n": 21,
+   "stem": "A technique of using very small metal particles coated with desired gene in the gene transfer is called",
+   "opts": [
+    "Electroporation",
+    "Microinjection",
+    "Liposome",
+    "Biolistics"
+   ]
+  },
+  {
+   "n": 22,
+   "stem": "Hybridoma Technology is used in the production of",
+   "opts": [
+    "mRNA",
+    "Monoclonal serum",
+    "Monoclonal antibodies",
+    "Polyclonal antibodies"
+   ]
+  },
+  {
+   "n": 23,
+   "stem": "A set standards used to regulate own or community activity in relation to biological world is",
+   "opts": [
+    "Biopotency",
+    "Biopiracy",
+    "Bioterrorism",
+    "Bioethics"
+   ]
+  },
+  {
+   "n": 24,
+   "stem": "Extranuclear genetic material is found in",
+   "opts": [
+    "Plastid and nucleus",
+    "Mitochondria and plastids",
+    "Nucleus and cytoplasm",
+    "Mitochondria and nucleus"
+   ]
+  },
+  {
+   "n": 25,
+   "stem": "The molecular formulae of deoxyribose sugar and ribose sugar respectively are",
+   "opts": [
+    "C₅H₁₀O₄ and C₅H₁₀O₆",
+    "C₅H₁₀O₄ and C₅H₁₀O₅",
+    "C₅H₁₀O₅ and C₅H₁₀O₄",
+    "C₅H₁₀O₅ and C₆H₁₀O₄"
+   ]
+  },
+  {
+   "n": 26,
+   "stem": "During DNA replication, the reunion or recoiling of separated DNA strand is prevented by",
+   "opts": [
+    "Helix destabilizing protein",
+    "Single strand binding protein",
+    "Rep protein",
+    "Both (a) and (b)"
+   ]
+  },
+  {
+   "n": 27,
+   "stem": "Which of the following is NOT a tool of genetic engineering?",
+   "opts": [
+    "Vectors",
+    "Enzymes",
+    "Foreign DNA",
+    "GMO"
+   ]
+  },
+  {
+   "n": 28,
+   "stem": "Glucose is degraded into pyruvate under anaerobic conditions. This process is called",
+   "opts": [
+    "Oxidative decarboxylation",
+    "Kreb’s cycle",
+    "Glycolysis",
+    "Redox reaction"
+   ]
+  },
+  {
+   "n": 29,
+   "stem": "Some individuals have a patch of blond hair in a head of brown hair. This could be due to",
+   "opts": [
+    "Somatic Mutation",
+    "Point Mutation",
+    "Deletion Mutation",
+    "Gametic Mutation"
+   ]
+  },
+  {
+   "n": 30,
+   "stem": "All the following statements is true EXCEPT:",
+   "opts": [
+    "Viruses that parasitize the bacterial cells are called phages.",
+    "Asexual reproduction in bacteria occur by Conjugation.",
+    "Plastids are absent in animal cell.",
+    "Heterosis is the superiority of a heterozygote over both the concerned homozygotes in respect of one or more characters."
+   ]
+  }
+ ],
+ "rest": "\n\n                         PART II – Short Answer Questions (20 marks)\nThis part has 4 Short Answer Questions. Answer ALL the questions. Each question carries 5\nmarks.\n\n   1. What is a bioreactor? List down four types of bioreactors and one important uses of\n      bioreactor. (2+2+1 marks)\n   2. What is a transcription unit? Is it same as gene, how? Name the enzyme for RNA synthesis?\n      (2+2+1 marks)\n   3. List down the basic steps involved in the recombinant DNA technology. (5 marks)\n   4. What is the role of RNA in DNA Replication? Distinguish the roles of helicases and SSB\n      proteins in DNA replication. (2+3 marks)\n\n\n\n                                            SECTION B\n                                            Case Study\nChoose either Case I OR Case II from this section. Each case study carries 50 marks.\nCase I\nBiotechnology involves the potential use of living organisms including the cells of animals, plants\nand microorganisms. It represents a fusion between biology and technology. Microorganisms play a\nmajor role in this field for millennia, since the discovery of fermentation and will continue to do so\nmore extensively for the foreseeable future. In this context, answer the following questions.\n\n   1. List and explain the reasons for the wide application of microorganisms in biotechnology\n      processes? (6 marks)\n\n   2. Name any 2 microorganisms used in the fermentation of milk to yoghurt (4 marks)\n\n   3. Assume that you have been working on cloning the gene you study into a cloning vector and\n      finally you have it. You increase the production of the recombinant DNA using E. coli as the\n      host. When isolating the gene from your bacteria, what are mechanisms can you use to\n      ensure that the gene you have isolated is what you are expecting? (10 marks )\n\n   4. Define the following terms with example: (5x2 marks)\n         a) Bio-pesticides\n         b) Cloning Vector\n         c) Antibody\n         d) Transgene\n         e) Pathogen\n\n   5. You have fallen sick and after a quick examination, the doctor wants to have you tested for\n      West Nile Virus. West Nile is a RNA virus. What test or technique can be used to confirm\n      whether or not you have West Nile? Explain the steps (10 marks)\n\n   6. Differentiate between EX VIVO and IN VIVO Gene Therapy. Mention the steps involved in\n      EX VIVO Gene Therapy. (5+5 marks)\n\nCase II\nYou work in a renowned company, which deals with multiple applications of Biotechnology. Upon\na special request, you were given the task to address some queries from the audiences consisting of\nagriculturists, students, food importers and government officials who have very little knowledge on\nthe subject. Answer the following questions.\n\n   1. The Agriculturists wanted to know the possible benefits of \"Terminator technology\"? Or is it\n      simply a means to exercise control over farmers’ right to grow their own seed? (5 marks)\n\n   2. Explain what is direct gene transfer? What are the methods of direct gene transfer? (5 marks)\n\n   3. How would you explain the following: (5x2 marks)\n        a) In vitro fertilization\n        b) Law of independent assortment\n        c) Chemical composition of DNA\n        d) Frame shift Mutation\n        e) Gene therapy\n\n   4. How would you explain the difference between (a) auxotrophic mutation, (b) genetic\n      recombination, and (c) recombinant DNA? (10 marks)\n\n   5. Your company had recently developed the Genetically Modified Soy, which has low level of\n      saturated fatty acids and high oleic acid. One of the food importers is very much interested in\n      importing such Soy into Bhutan for human consumption. Advise the importer as per the\n      provisions of the Biosafety Act of Bhutan, 2015 on the import of GM Products? Also,\n      explain on the primary purpose of conducting the safety assessment of GM food and\n      principles on which the safety assessment is conducted. (5+5 marks)\n\n   6. Describe in detail two methods to introduce the foreign DNA into cells. (10 marks)\n\n\n                                         TASHI DELEK\n\n\f"
+}
