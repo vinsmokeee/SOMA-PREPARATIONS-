@@ -1,12 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": [
-    "hnd1"
-  ],
+  "regions": ["hnd1"],
   "git": {
     "deploymentEnabled": {
       "claude/*": false
     }
-  },
-  "ignoreCommand": "bash -c 'git diff --quiet ${VERCEL_GIT_PREVIOUS_SHA:-HEAD^} HEAD -- src public package.json package-lock.json next.config.ts tsconfig.json vercel.json'"
+  }
 }
