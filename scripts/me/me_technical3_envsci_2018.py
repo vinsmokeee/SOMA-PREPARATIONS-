@@ -3,7 +3,9 @@ exam held 7 October 2018).
 Standard pattern, same as the 2025 Environmental Science paper (the latest), so it is ADDED to the pattern. Marks already match
 the latest layout (30 MCQs, 4 short answers x 5, Case I or II x 50; Case I 5 + 10 + 20 + 15, Case II 5 + 25 + 10 + 10, as printed).
 No re-layout needed. Short answers printed no part marks (single 5-mark questions).
-Repeats: __REPEATS__
+Repeats (same question already live for Environmental Science, recorded as 2018 appearances, NOT loaded and not padded):
+MCQ 5 (which is not a greenhouse gas), MCQ 7 (ingredient that makes a plastic biodegradable - cornstarch), MCQ 9 (word atom
+from Greek: indivisible), MCQ 11 (ozone in the upper atmosphere is produced from). So Part I has 26 MCQs here.
 Replaced by new MCQs (marked new): 6 (weight when going down a well - in the real Earth gravity first rises slightly with
 depth in the crust and only then falls, so 'decreases slightly' is not strictly right), 22 (which is NOT a direct pressure on
 biodiversity - climate change and forest fire are both treated as pressures; no single clear answer), 23 (asks for a
@@ -350,12 +352,8 @@ KEY = {
     2: ("a", "A biome is a large set of similar ecosystems, such as tropical rainforest, grassland or tundra."),
     3: ("d", "The biotic environment is all living things: producers, consumers and decomposers."),
     4: ("a", "Global warming (the rise in average temperature) is the best-known part of climate change."),
-    5: ("d", "Carbon dioxide, methane and nitrous oxide are major greenhouse gases; carbon monoxide is a pollutant but not a main greenhouse gas."),
-    7: ("c", "Bioplastics made from cornstarch (starch-based plastics) are biodegradable; petroleum plastics are not."),
     8: ("b", "Ductility is the ability of a metal to be drawn into wires; malleability is the ability to be beaten into sheets."),
-    9: ("b", "Atom comes from the Greek 'atomos', meaning indivisible."),
     10: ("c", "Nitrous oxide (N₂O) is a long-lived greenhouse gas, about 270-300 times stronger than CO₂ per molecule."),
-    11: ("b", "Stratospheric ozone is formed when UV light splits O₂ and the atoms combine with other O₂ molecules (photochemical reactions)."),
     12: ("d", "A good EIA assesses all project phases, lets the public give views, and improves project design: all three are essential."),
     13: ("b", "Warm air expands, so at the same pressure it is less dense than cold air; this is why warm air rises."),
     14: ("c", "Without greenhouse gases the average surface temperature would be about -18 °C instead of about +15 °C, too cold for complex life."),

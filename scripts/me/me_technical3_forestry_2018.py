@@ -7,8 +7,10 @@ give 1997 for Dozam, the printed options do not match them with certainty), 24 (
 wording), 26 (immediate human-wildlife conflict measures: options overlap), 28 (role of GBCL: cannot be confirmed),
 29 (timber felling permit near water sources: the 1995 Act has been replaced by the 2023 Act, so the clause is out of
 date) and 30 (Schedule I of the 1995 Act: current list could not be confirmed).
-Keys flagged for a forester to check: 19 (protected area share 51.44%, a Bhutan figure) and 18 (Westoby coined "social
-forestry"). Repeats: none found against the live bank (see report).
+Key flagged for a forester to check: 18 (Westoby coined "social forestry").
+Repeats already live (NOT loaded and NOT padded, so this paper loads 24 MCQs): MCQ 12 (Ramsar Convention signed in Iran),
+MCQ 14 (EIA is carried out to), MCQ 16 (one-sided symbiosis), MCQ 19 (protected area 51.44%), MCQ 23 (hydrologic budget)
+and MCQ 27 (REDD). The case and short answers have no repeats.
 Web checks: Dozam community forest year - UBC wiki "Community Forest Management in Dozam, Bhutan"
 (https://wiki.ubc.ca/Course:FRST270/Wiki_Projects/Community_Forest_Management_in_Dozam_Bhutan) and The Bhutanese
 (https://thebhutanese.bt/?p=9414); Forest and Nature Conservation Act 1995 replaced by the 2023 Act (FAOLEX / UNEP LEAP).
@@ -23,6 +25,7 @@ GROUP_TAG = "forest2018"
 PAPER = "me-technical-3"
 SUBJECT = "subject-specialisation"
 SPECIALISATION = "forestry"
+ADDS_TO_PAPER = True  # 2024 is the latest Forestry paper: its layout stays
 MIN_WORDS = 0
 SOURCE = {"title": "BCSE 2018 Main Examination, Technical Paper III, Forestry", "year": 2018, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
 TOPIC = "Forestry"
@@ -342,20 +345,14 @@ KEY = {
     9: ("b", "The white-bellied heron is critically endangered because its population is very small and still declining."),
     10: ("d", "The theme of the International Day of Forests 2018 was Forests and Sustainable Cities."),
     11: ("d", "World Ranger Day is celebrated on 31 July."),
-    12: ("a", "The Ramsar Convention was signed in 1971 in Ramsar, Iran."),
-    14: ("d", "EIA improves project design, ensures efficient use of resources and identifies mitigation measures - all of the above."),
     15: ("c", "Payment for environmental services is meant to benefit both the service providers (upstream) and the users (downstream)."),
-    16: ("b", "Commensalism: one partner benefits and the other is neither helped nor harmed - a one-sided relationship."),
     17: ("a", "A watershed is a topographically delineated area drained by a river or river system."),
     18: ("d", "The term social forestry is credited to J. C. Westoby."),
-    19: ("c", "The protected area system covers about 51.44% of Bhutan's land area (NFI 2016 figure)."),
     21: ("d", "Mapping aquifers, detailed EIA and stakeholder consultation all help prevent water sources from drying up."),
     22: ("b", "A hypsometer (e.g. Suunto clinometer, Vertex) is the basic instrument for measuring tree height."),
-    23: ("a", "A hydrologic (water) budget accounts for inflow, storage and outflow of water in a watershed."),
     25: ("c", "Teak (Tectona grandis) is not native to Bhutan; hemlock, larch and sal are native."),
-    27: ("c", "REDD is Reducing Emissions from Deforestation and forest Degradation; option c is the one worded that way."),
 }
-FLAG = {18, 19}
+FLAG = {18}
 T = TOPIC
 Q = mcqs(MCQ, KEY, T)
 for q in Q:
@@ -365,8 +362,8 @@ Q += [
             "Agroforestry combines trees with crops and/or livestock on the same land."),
     new_mcq(2, T, "Which of the following measures most directly helps to recharge springs in a catchment?", ["Building contour trenches and recharge ponds", "Paving the catchment with concrete", "Cutting all trees near the source", "Draining nearby wetlands"], "a",
             "Contour trenches and ponds slow runoff and let water soak into the ground, recharging springs."),
-    new_mcq(3, T, "In Bhutan, a Community Forest is managed by:", ["A group of villagers under an approved management plan", "A private timber company", "The army", "A monastery only"], "a",
-            "A Community Forest is a state forest area handed to a local community group, which manages it under a management plan approved by the forest department."),
+    new_mcq(3, T, "Removing the lower branches of a growing tree to produce clean, knot-free timber is called:", ["Thinning", "Pruning", "Coppicing", "Girdling"], "b",
+            "Pruning is the cutting of side branches to improve stem form and give knot-free wood; thinning removes whole trees."),
     new_mcq(4, T, "Autecology is the study of:", ["A whole ecosystem", "The relationship of a single species with its environment", "The structure of a community", "Energy flow in a food chain"], "b",
             "Autecology deals with one species and its relation to its environment; synecology deals with communities."),
     new_mcq(5, T, "Which of the following is a non-lethal measure used to reduce crop damage by wild animals such as wild pig?", ["Poisoning", "Electric fencing", "Clearing nearby forest completely", "Hunting all animals"], "b",
