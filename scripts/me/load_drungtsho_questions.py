@@ -56,6 +56,17 @@ if year == 2019:
         t = t.replace(a, b)
     # a word wrapped onto a line of its own ('དོན་', 'ལྟར་', 'འཛོལ་', 'སྨན་'): join it to the lines around it
     t = re.sub(r'\n[ \t]*([^\s]{1,10}་)\n[ \t]*', r'\1', t)
+# 2018 only: the same RCSC font damage, each checked on the PDF page images ('འགྲྲོ', 'བཟྱི', 'ཐྱིག'/'མཐྱིལ'/'ཐྱིམ': the
+# PDF prints འགྲོ, བཟི, ཐིག, མཐིལ, ཐིམ; 'གླང་ཐབསཨིན', 'ནདཀྱིརྒྱུ': tsheg missing in the paper itself, added)
+FIX_2018 = [('འགྲྲོ', 'འགྲོ'), ('བཟྱི', 'བཟི'), ('ཐྱི', 'ཐི'), ('གླང་ཐབསཨིན', 'གླང་ཐབས་ཨིན'), ('ནདཀྱིརྒྱུ', 'ནད་ཀྱི་རྒྱུ')]
+if year == 2018:
+    for a, b in FIX_2018:
+        assert a in t, a
+        t = t.replace(a, b)
+    # a word wrapped onto a line of its own ('དང་', 'ག་', 'པ།'): join it to the lines around it (a space after '།')
+    t = re.sub(r'\n[ \t]*([^\s]{1,10}་)\n[ \t]*', r'\1', t)
+    t = re.sub(r'\n[ \t]*([^\s༠-༩]{1,10}།)\n[ \t]*', r'\1 ', t)
+    t = re.sub(r'༼སྐུགས\s*\n([༠-༩]+༽)', r'༼སྐུགས \1', t)  # Case II Q6: '(marks' / '33)' split over two lines
 IMAGE = {}  # item index -> image path (figures cropped from the paper)
 CASES = None  # 2022 layout: [(group, [(stem, marks, image)])] - two 50-mark cases, choose one (as the 2025 layout)
 MARK = r'\(\s*(?:སྐུགས་*\s*)?([༠-༩0-9]+)\s*\)'
@@ -94,17 +105,29 @@ if 'ཞིབ་འཇུག' in t and '༼དྲི་བ་གཉིས་པ�
     assert [x['n'] for x in mcqs] == list(range(1, 31)) and all(len(x['opts']) == 4 for x in mcqs), [(x['n'], len(x['opts'])) for x in mcqs]
     secb = t.index('༼སྡེ་ཚན་ཁ་པ།༽')
     saqs = []
-    for m in re.finditer(r'\n\s*([༠-༩]+)༽\s*(.*?)(?=\n\s*[༠-༩]+༽|\Z)', t[q2s:secb], re.S):
+    if year == 2018:  # questions start at the margin (the parts ༡༽..༥༽ of question 2 are indented); marks '༼སྐུགས་ N༽'
+        # each figure instruction ('བཀོད་རྒྱ། འོག་གི་དཔེ་རིས་ ... ༼སྐུགས N༽') sits above its question(s): taken out here; the
+        # instruction is put back, as printed, on the questions with the cropped figure (SAQ_FIGURE below)
+        blk = re.sub(r'\n[^\n]*བཀོད་རྒྱ།.*?༽', '\n', t[q2s:secb], flags=re.S)
+        for m in re.finditer(r'\n([༠-༩]+)༽\s*(.*?)(?=\n[༠-༩]+༽|\Z)', blk, re.S):
+            body = clean(m.group(2))
+            saqs.append((body, int(re.findall(r'༼\s*སྐུགས[^༽]*?([༠-༩]+)\s*།?\s*༽', body)[-1].translate(TIB))))
+    for m in (re.finditer(r'\n\s*([༠-༩]+)༽\s*(.*?)(?=\n\s*[༠-༩]+༽|\Z)', t[q2s:secb], re.S) if year != 2018 else []):
         body = clean(m.group(2))
         # the question's own marks: the first '(སྐུགས་ N)'; 2020 also prints the marks of each part ཀ༽..ཅ༽ after it
         own = re.findall(r'\(\s*སྐུགས་?\s*([༠-༩0-9]+)\s*\)', body)
         saqs.append((body, int((own[0] if year == 2020 else re.findall(r'སྐུགས་?\s*([༠-༩0-9]+)', body)[-1]).translate(TIB))))
-    b = t[secb:t.index('བཀྲིས་བདེ་ལེགས')]
+    # 2018 has no closing 'བཀྲིས་བདེ་ལེགས': Section B ends where the attached prescription form starts
+    b = t[secb:t.index('བཀྲིས་བདེ་ལེགས')] if year != 2018 else t[secb:t.rindex('རྒྱལ་ཡོངས་ནང་པའི་སྨན་ཁང་ལྟེ་བ།\n')]
     c2 = re.search(r'ཞིབ་འཇུག་*གཉིས་པ།', b)
     c1 = re.search(r'ཞིབ་འཇུག་*དང་པ།', b)
     case1, case2 = b[c1.end():c2.start()], b[c2.end():]
     CASES = []
     for k, (txt, lead, split) in enumerate([(case1, 'བཀོད་བརྒྱ', r'\n\s*(?=[༠-༩]+༽)'), (case2, 'གོང་གི་གནད་དོན་ཐོག་ལུ', r'\n(?=[༠-༩]+༽)')], 1):
+        if year == 2018 and k == 2:  # 2018 Case II: 'བཀོད་རྒྱ། གོང་གི་གནད་དོན་ལུ་གཞི་བཞག་སྟེ་ ...'
+            lead = 'བཀོད་རྒྱ། གོང་གི་གནད་དོན་ལུ'
+        if year == 2018:  # questions start at the margin; Case II Q5's statements ༡༽..༦༽ are indented
+            split = r'\n(?=[༠-༩]+༽)'
         if lead not in txt:  # 2021: both cases lead into their questions with 'གོང་གི་གནད་དོན་(ཐོག་)ལུ ...'
             lead = next((x for x in ('གོང་གི་གནད་དོན་ཐོག་ལུ', 'གོང་གི་གནད་དོན་ལུ') if x in txt), None)
         # 2020: no lead line - the case text (instruction + story) runs straight into question ༡༽
@@ -116,11 +139,14 @@ if 'ཞིབ་འཇུག' in t and '༼དྲི་བ་གཉིས་པ�
         items_k = []
         for p in qs:
             body = clean(p)
-            nums = [int(x.translate(TIB)) for x in re.findall(MARK, body)]
+            # 2018 prints marks as '༼སྐུགས N༽' (Tibetan brackets)
+            nums = [int(x.translate(TIB)) for x in re.findall(MARK if year != 2018 else r'༼\s*སྐུགས[་\s]*([༠-༩]+)\s*།?\s*༽', body)]
             # parts '༡.༡༽' (2022) or '(༡.༡)' (2019) carry their own marks: add them
             mk = sum(nums) if re.search(r'[༠-༩]\.[༠-༩]༽', body) or (year == 2019 and re.search(r'\([༠-༩]\.[༠-༩]\)', body)) else nums[-1]
             # the prescription form attached to the paper (2019 prints the same form as 2022, for both cases)
             img = '/papers/me/tech3-drungtsho-2022-form.png' if (body.startswith('༡༽') and (year, k) in ((2022, 2), (2019, 1), (2019, 2))) else None
+            if year == 2018 and k == 2 and body.startswith('༦༽'):  # 2018 Case II Q6 fills the same form (picture reused)
+                img = '/papers/me/tech3-drungtsho-2022-form.png'
             items_k.append((head + body, mk, img))
         assert sum(m for _, m, _ in items_k) == 50, (k, [m for _, m, _ in items_k])
         CASES.append((f'me-technical-3-tradmed{year}-case{k}', items_k))
@@ -202,10 +228,12 @@ if SKIP:
     print('skipped repeat MCQs:', sorted(SKIP))
 # Short answers ('saqN', N = printed number) and whole cases ('caseK') that repeat items already in the bank (2019: all
 # four short answers and Case II = 2022 Case II): left out, their appearance is recorded in the repeats SQL instead.
+SAQ_NO = list(range(1, len(saqs) + 1))  # printed number of each short answer kept (2018 figures)
 SKIP_PARTS = {x.strip() for x in sys.argv[5].split(',')} if len(sys.argv) > 5 and sys.argv[5] else set()
 assert all(re.fullmatch(r'saq\d+|case[12]', x) for x in SKIP_PARTS), SKIP_PARTS
 if SKIP_PARTS:
     print('skipped repeat short answers / cases:', sorted(SKIP_PARTS))
+    SAQ_NO = [k for k in range(1, len(saqs) + 1) if f'saq{k}' not in SKIP_PARTS]
     saqs = [sm for k, sm in enumerate(saqs, 1) if f'saq{k}' not in SKIP_PARTS]
     if CASES:
         CASES = [c for c in CASES if f"case{c[0][-1]}" not in SKIP_PARTS]
@@ -222,7 +250,19 @@ NOTE = '\n\n(Marks: {new:g} - set to the latest RCSC layout; the {year} paper ga
 def remark(s, old, new):
     return s if old == new else s + NOTE.format(new=new, old=old, year=year)
 B_EACH = round(50 / len(longs), 2) if longs else 0
-items += [dict(type='short_answer', marks=5, stem=remark(s, m, 5)) for s, m in saqs]
+# 2018: short answers 1-4 use figures cropped from the paper; the printed instruction goes above the question
+SAQ_FIGURE = {}
+if year == 2018:
+    SAQ_FIGURE = {1: ('བཀོད་རྒྱ། འོག་གི་དཔེ་རིས་འདི་ དྲི་བ་ཨང་ ༡ གི་དོན་ལུ་ཨིན།', '/papers/me/tech3-drungtsho-2018-chest.png'),
+                  2: ('བཀོད་རྒྱ། འོག་གི་དཔེ་རིས་འདི་ དྲི་བ་ཨང་ ༢ ཀྱི་དོན་ལུ་ལག་ལེན་འཐབ་ནི་ཨིན།', '/papers/me/tech3-drungtsho-2018-spine.png'),
+                  3: ('བཀོད་རྒྱ། འོག་གི་དཔེ་རིས་འདི་ དྲི་བ་ཨང་ ༣ དང་ ༤ གི་དོན་ལུ་ལག་ལེན་འཐབ་ནི་ཨིན།', '/papers/me/tech3-drungtsho-2018-skull.png'),
+                  4: ('བཀོད་རྒྱ། འོག་གི་དཔེ་རིས་འདི་ དྲི་བ་ཨང་ ༣ དང་ ༤ གི་དོན་ལུ་ལག་ལེན་འཐབ་ནི་ཨིན།', '/papers/me/tech3-drungtsho-2018-skull.png')}
+for k, (s, m) in zip(SAQ_NO, saqs):
+    note, img = SAQ_FIGURE.get(k, (None, None))
+    x = dict(type='short_answer', marks=5, stem=remark((note + '\n' + s) if note else s, m, 5))
+    if img:
+        x['image'] = img
+    items.append(x)
 if CASES:  # two 50-mark cases, as printed (choose one)
     for grp, its in CASES:
         items += [dict(type='passage', marks=m, stem=st, group=grp, pos=i + 1, image=img) for i, (st, m, img) in enumerate(its)]
@@ -231,6 +271,14 @@ elif sum(m for _, m in longs) == 50:  # printed marks already make the 50-mark s
                    image=IMAGE.get(f'long{i + 1}')) for i, (s, m) in enumerate(longs)]
 else:
     items += [dict(type='passage', marks=B_EACH, stem=remark(s, m, B_EACH), group=f'me-technical-3-tradmed{year}-sectionb', pos=i + 1) for i, (s, m) in enumerate(longs)]
+
+if year == 2018:  # dotted lines (blanks, or a dotted gap after 'ནད་རྟགས་') come out as runs of tsheg / dashes: one '......'
+    def blank(v):
+        return re.sub(r' +\n', '\n', re.sub(r' {2,}', ' ', re.sub(r'(?<=་)་{2,}|-{3,}', ' ...... ', v))).strip()
+    for x in items:
+        x['stem'] = blank(x['stem'])
+        if x.get('opts'):
+            x['opts'] = [blank(o) for o in x['opts']]
 
 paper = "(select id from public.exam_papers where code = 'me-technical-3')"
 subject = "(select id from public.subjects where slug = 'subject-specialisation')"
