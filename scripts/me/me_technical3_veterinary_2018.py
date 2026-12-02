@@ -52,7 +52,308 @@ MIN_WORDS = 0
 SOURCE = {"title": "BCSE 2018 Main Examination, Technical Paper III, Veterinary Science", "year": 2018, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
 TOPIC = "Veterinary Science"
 
-MCQ = r"""__MCQ_JSON__"""
+MCQ = r"""[
+{
+"n": 1,
+"stem": "In August 2018, which swine disease outbreak reported from China had potential to spread and paralyse pork industry in the region?",
+"opts": [
+"Classical swine fever",
+"African swine fever",
+"Porcine reproductive and respiratory syndrome",
+"Porcine circovirus"
+]
+},
+{
+"n": 2,
+"stem": "Giardia is a parasite of",
+"opts": [
+"Circulatory system",
+"Integumentary system",
+"Gastrointestinal system",
+"Respiratory system"
+]
+},
+{
+"n": 3,
+"stem": "Where do you find renal calculi?",
+"opts": [
+"Intervertebral space",
+"Urinary bladder",
+"Gall bladder",
+"Kidney"
+]
+},
+{
+"n": 4,
+"stem": "Which of these is a gold standard test for laboratory confirmation of rabies?",
+"opts": [
+"Fluorescent Antibody Test (FAT)",
+"Complement fixation test (CFT)",
+"Rapid Diagnosis Test (RDT)",
+"Virus neutralization test (VNT)"
+]
+},
+{
+"n": 5,
+"stem": "One of these diseases is globally eradicated?",
+"opts": [
+"Crimean-Congo hemorrhagic fever",
+"Rinderpest disease",
+"Marburg hemorrhagic fever",
+"Eastern equine encephalitis"
+]
+},
+{
+"n": 6,
+"stem": "Which of the following is the most appropriate drug for treatment of chronic Fascioliasis in cattle?",
+"opts": [
+"Thiabendazole",
+"Mebendazole",
+"Triclabendazole",
+"Albendazole"
+]
+},
+{
+"n": 7,
+"stem": "Which of the following is most effective treatment for early stage canine transmissible venereal tumour (TVT)?",
+"opts": [
+"Streptomycin sulfate",
+"Sucralfate",
+"Vincristine sulfate",
+"Benzyl penicillin"
+]
+},
+{
+"n": 8,
+"stem": "Which one of nonsteroidal anti-inflammatory drug (NSAID) was withdrawn from veterinary practice due to adverse impact on wildlife species, particularly on vultures?",
+"opts": [
+"Meloxicam",
+"Diclofenac sodium",
+"Naproxen sodium",
+"Ibuprofen"
+]
+},
+{
+"n": 9,
+"stem": "Parasitic infection in yak involving nervous system is",
+"opts": [
+"Hypodermosis",
+"Gid",
+"Fascioliasis",
+"Trichinellosis"
+]
+},
+{
+"n": 10,
+"stem": "Besides dogs, many people also keep cat as pet. Cats are known to be infected with disease that can be a potential threat to pregnant women. Which is this disease?",
+"opts": [
+"Feline panleucopenia",
+"Parainfluenza",
+"Toxoplasmosis",
+"Lymes disease"
+]
+},
+{
+"n": 11,
+"stem": "Migratory water birds are known to spread a disease that can be devastating to poultry industry as well as to human population. Choose this disease.",
+"opts": [
+"Infectious bursal disease",
+"Infectious bronchitis",
+"Avian influenza",
+"Newcastle disease"
+]
+},
+{
+"n": 12,
+"stem": "A calf has a skin disease with multiple circular patches. The patches are devoid of hair and can infect humans. What is the disease?",
+"opts": [
+"Scald",
+"Ringworm",
+"Alopecia",
+"Melanoma"
+]
+},
+{
+"n": 13,
+"stem": "A high producing cow with the history of recent calving is reported to be in recumbent position and head resting on flank. What is the probable condition?",
+"opts": [
+"Acidosis",
+"Tetanus",
+"Mastitis",
+"Milk fever"
+]
+},
+{
+"n": 14,
+"stem": "Choose of drug for the treatment of Demodex mange in dog.",
+"opts": [
+"Calamine lotion",
+"Benzoic acid",
+"Deltamethrin",
+"Ivermectin"
+]
+},
+{
+"n": 15,
+"stem": "Which of the following disease is caused by Mycobacterium avium subspecies paratuberculosis?",
+"opts": [
+"Crohn’s disease",
+"Inflammatory bowel disease",
+"Johne’s disease",
+"Gastroenteritis"
+]
+},
+{
+"n": 16,
+"stem": "Which of the following parasite causes hydatid cyst in visceral organs of the intermediate host?",
+"opts": [
+"Echinococcus granulosus",
+"Monezia expansa",
+"Taenia solium",
+"Taenia saginata"
+]
+},
+{
+"n": 17,
+"stem": "Histopathological samples are preserved in",
+"opts": [
+"5% formalin",
+"10% formalin",
+"15% formalin",
+"20% formalin"
+]
+},
+{
+"n": 18,
+"stem": "Antidote for a case of organophosphate poisoning is",
+"opts": [
+"Sodium bicarbonate",
+"Activated charcoal",
+"Atropine sulphate",
+"Alum pure"
+]
+},
+{
+"n": 19,
+"stem": "The causative agent for Glanders in horses is",
+"opts": [
+"Streptococcus equi",
+"Pasteurella caballi",
+"Burkholderia mallei",
+"Fusobacterium necrophorum"
+]
+},
+{
+"n": 20,
+"stem": "What is the drug of choice for treatment of Haemorrhagic Septicaemia (Pasteurellosis) in cattle?",
+"opts": [
+"Streptopenicillin",
+"Gentamycin",
+"33.3% Sulphadimidine",
+"Erythromycin"
+]
+},
+{
+"n": 21,
+"stem": "Oedematous bursa of Fabricius, massive haemorrhage of large muscles (pectoral and thigh) and subcutaneous petechial haemorrhages are the typical signs of which disease in young poultry?",
+"opts": [
+"Newcastle Disease",
+"Brooders Pneumonia",
+"Infectious Bursal Disease",
+"Marek’s Disease"
+]
+},
+{
+"n": 22,
+"stem": "Chicks receive Marek’s disease vaccine at",
+"opts": [
+"0 day age",
+"3 days age",
+"7 days age",
+"14 days age"
+]
+},
+{
+"n": 23,
+"stem": "Hormone responsible for stimulating follicular development and bringing females in heat is",
+"opts": [
+"Progesterone",
+"Oestrogen",
+"Oxytocin",
+"Prolactin"
+]
+},
+{
+"n": 24,
+"stem": "What is the total percentage of Jersey blood in a progeny born out of a cow with 75% Jersey and a bull with 87.5% Jersey?",
+"opts": [
+"62.5%",
+"75%",
+"81.25%",
+"87.5%"
+]
+},
+{
+"n": 25,
+"stem": "What is the temperature and time combination of high temperature and short time (HTST) milk pasteurization?",
+"opts": [
+"63°C for 30 min",
+"72°C for 15 sec",
+"115°C for 20 min",
+"138°C for 2 sec"
+]
+},
+{
+"n": 26,
+"stem": "Breeding practice where two different breeds are bred together to generate hybrid vigour in progeny is called",
+"opts": [
+"Inbreeding",
+"Outbreeding",
+"Cross breeding",
+"Line breeding"
+]
+},
+{
+"n": 27,
+"stem": "Which is the odd animal in the following in terms of digestive system?",
+"opts": [
+"Cow",
+"Sheep",
+"Pig",
+"Goat"
+]
+},
+{
+"n": 28,
+"stem": "A young and healthy calf died suddenly with swelling on thigh muscle. On palpation there in crepitating sound. What is the disease suspected?",
+"opts": [
+"Pasteurellosis",
+"Enterotoxaemia",
+"Blackleg",
+"Tetanus"
+]
+},
+{
+"n": 29,
+"stem": "Which term defines the accumulation of fluid in the abdominal cavity?",
+"opts": [
+"Hydrothorax",
+"Pleuritis",
+"Ascitis",
+"Hepatitis"
+]
+},
+{
+"n": 30,
+"stem": "Major fungal toxin found in poorly manufactured and stored animal feed is",
+"opts": [
+"Neurotoxin",
+"Haemotoxin",
+"Aflatoxin",
+"Hepatotoxin"
+]
+}
+]"""
 
 KEY = {
     1: ("b", "African swine fever was first reported in China (Liaoning) in August 2018 and then spread across Asia, devastating pig production."),
