@@ -1,0 +1,45 @@
+# Runs on every pull request to main, so a change that would break the website is caught BEFORE it is merged
+# (founder, 2 Dec 2026: "make sure we don't face problems like this again"). A red X on the pull request = do not merge.
+name: Checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DB_TEST_URL: postgresql://postgres:postgres@localhost:5432
+      SOMA_PUBLIC_DATA: fixture
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Database tests
+        run: |
+          sudo apt-get install -y -qq postgresql-client >/dev/null
+          npm run test:db
+      - name: Website build (same as Vercel, with fixture data)
+        run: npm run build

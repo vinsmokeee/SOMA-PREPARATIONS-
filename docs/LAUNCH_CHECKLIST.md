@@ -119,7 +119,7 @@ Editors verify; **only you publish**. Published questions go to their own subjec
 4. **Database size:** a weekly check runs on Mondays and notifies you. Upgrade or ask Claude to trim old logs before
    450 MB (on the free plan the site stops at 500 MB).
 5. **Busy exam weeks:** raise the Supabase compute size 3-4 weeks before each exam, lower it afterwards.
-6. **Site out of date after a merge?** Vercel → Deployments → check the newest; Redeploy if it failed.
+6. **Merge only pull requests with a green check** (the "Checks" line on GitHub). Claude watches every build after a merge and tells you if it failed. Site out of date anyway? Vercel → Deployments → newest → Redeploy.
 7. **Never share keys or passwords** (Supabase, Vercel, payment). Claude never needs them in chat.
 8. **Keep `soma-reference` private** (it holds the Dzongkha books) and never delete it.
 9. **One change at a time:** merge one PR, check the site, then the next.
