@@ -18,8 +18,8 @@ anti-hypertensives and their indications) beside the live 2022 Case II Q4 (drugs
 Replaced by new MCQs (marked new):
 - 4 (the 'three essential elements' of nursing critical thinking - wording differs between textbooks; options a and d
   are both defensible, could not be confirmed);
-- 5 (WHO Global Patient Safety Challenges are Clean Care is Safer Care 2005, Safe Surgery Saves Lives 2007 and Medication
-  Without Harm 2017; 'safe childbirth' is a WHO checklist, not a Global Challenge, so the intended key b is not right and
+- 5 (WHO Global Patient Safety Challenges are Clean Care is Safer Care (2005), Safe Surgery Saves Lives (second) and
+  Medication Without Harm (2017); 'safe childbirth' is a WHO checklist, not a Global Challenge, so the intended key b is not right and
   'none of the above' is arguable - flawed);
 - 20 (RDS 'caused by all EXCEPT' - the same flawed item as 2019 MCQ 30: 'formation of surfactant' is intended, but
   'immaturity of the respiratory centre' is not a cause of RDS either - two answers);
@@ -38,8 +38,8 @@ Facts checked on the web / standard sources (founder rule, 1 Dec 2026):
   https://www.who.int/teams/nutrition-and-food-safety/food-and-nutrition-actions-in-health-systems/ten-steps-to-successful-breastfeeding
 Small fixes to the printed wording: MCQ 1 'Relate the theory to' -> 'Which theory relates to'; MCQ 12 'advice' ->
 'advise'; MCQ 17 'what type of surgical is' -> 'what type of surgery is'; MCQ 24 'syntocinon' -> 'Syntocinon (oxytocin)';
-MCQ 27 the multiplication signs lost in the PDF text restored ('Stroke volume × heart rate'); Case I 'Neut/Grain' kept as
-printed (neutrophils/ granulocytes), 'discharge' -> 'discharged'.
+MCQ 27 the multiplication signs lost in the PDF text restored ('Stroke volume × heart rate'); Case I 'Neut/Grain' ->
+'Neut/Gran' (neutrophils/ granulocytes), 'discharge' -> 'discharged'.
 Case I: the scenario has signs of infection (fever, RR 30, pulse 100, raised WBC) and raised liver enzymes/ bilirubin
 (alcohol-related liver disease) - model answers use these; Case II: pre-eclampsia diagnosed at 23 weeks, preterm labour
 at 32 weeks, BP 140/100 - as printed.
@@ -59,7 +59,309 @@ MIN_WORDS = 0
 SOURCE = {"title": "BCSE 2018 Main Examination, Technical Paper III, Nursing", "year": 2018, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
 TOPIC = "Nursing"
 
-MCQ = r"""__MCQ__"""
+MCQ = r"""[
+{
+"n": 1,
+"stem": "Relate the theory to “coping with pain”",
+"opts": [
+"Contingency Theory",
+"Freudian Psychoanalytic Theory",
+"Gate control Theory",
+"Hawthorne Theory"
+]
+},
+{
+"n": 2,
+"stem": "The nurses play a key role by serving as change agent within the healthcare system as mentioned below, Except as",
+"opts": [
+"consumer",
+"educator",
+"researcher",
+"leader"
+]
+},
+{
+"n": 3,
+"stem": "A 2-year-old girl is brought to the clinic by her parents after they noticed blood in her urine. The parents say the patient has had intermittent abdominal pain during the past two months but has been otherwise well. On physical examination, the abdomen is slightly distended and a mass is palpated in the right upper quadrant. Results of urinalysis are positive for blood and protein. Which of the following is the most likely diagnosis?",
+"opts": [
+"Cystic nephroma",
+"Wilm’s tumor",
+"Cystitis",
+"Neuroblastoma"
+]
+},
+{
+"n": 4,
+"stem": "The three essential elements involved in the nursing critical thinking process are",
+"opts": [
+"collection of information, analysis of situation and evaluation of alternatives.",
+"nursing assessment, diagnosis and implementation.",
+"collection of information, diagnosis and evaluation of alternatives.",
+"nursing assessment, analysis of situation and evaluation of alternatives."
+]
+},
+{
+"n": 5,
+"stem": "WHO Patient Safety Challenges includes",
+"opts": [
+"safe Admission of Patient in the Hospital",
+"safe Childbirth",
+"safe Health Education",
+"none of the above"
+]
+},
+{
+"n": 6,
+"stem": "Nursing process constitutes of",
+"opts": [
+"3 steps",
+"4 steps",
+"5 steps",
+"6 steps"
+]
+},
+{
+"n": 7,
+"stem": "The “Glasgow Coma Scale”, used to assess the level of consciousness of the patient evaluate which of the following three areas?",
+"opts": [
+"Eye opening, orientation to time and place, and best motor response.",
+"Eye opening, verbal response, and best motor response.",
+"Verbal response, best motor response, and orientation to time and place.",
+"None of the above"
+]
+},
+{
+"n": 8,
+"stem": "What is the MOST common long-term sequela of bacterial meningitis in a child?",
+"opts": [
+"Seizure disorder",
+"Intellectual disability",
+"Hearing loss",
+"Hemiparesis"
+]
+},
+{
+"n": 9,
+"stem": "The priority diet modification for patient with Heart Failure would be",
+"opts": [
+"a low-sodium diet",
+"a moderate intake of red wine",
+"reduce dietary saturated fat and cholesterol",
+"All of the above"
+]
+},
+{
+"n": 10,
+"stem": "Which is a primary power of labour?",
+"opts": [
+"Pushing of the mother",
+"Abdominal contractions",
+"Uterine contractions",
+"Intrathoracic pressure"
+]
+},
+{
+"n": 11,
+"stem": "The immunization recommended for aging adult to proactively prevent potential severe illnesses are",
+"opts": [
+"BCG and Rubella Vaccines",
+"BCG and Pneumococcal Vaccines",
+"Influenza and Rubella Vaccines",
+"Influenza and Pneumococcal Vaccines"
+]
+},
+{
+"n": 12,
+"stem": "The nurse giving the capsule formulated drug for oral intake should advice the patient not to crush, dissolve or remove the capsule cover because",
+"opts": [
+"the medicine will not be able to keep its steadier levels in the bloodstream.",
+"the medicine will lose its coated vitamins.",
+"the unfavorable taste of the medicine will cause discomfort to patient over long time.",
+"the medicine will react with other drugs."
+]
+},
+{
+"n": 13,
+"stem": "While assessing a newborn with cleft lip, the nurse would be alert that which of the following will most likely be compromised?",
+"opts": [
+"Sucking ability",
+"Respiratory status",
+"Locomotion",
+"GI function"
+]
+},
+{
+"n": 14,
+"stem": "According to WHO, the entire procedure for hand hygiene technique with soap and water should take",
+"opts": [
+"20 to 30 seconds",
+"30 to 40 seconds",
+"40 to 60 seconds",
+"60 to 120 seconds"
+]
+},
+{
+"n": 15,
+"stem": "The intravenous Fluid Flow Rate Determination is used to calculate",
+"opts": [
+"the number of drops of fluid to be infused in the body.",
+"the type of fluids to be infused in the body.",
+"the amount of fluid to be delivered over specific time period.",
+"the type of fluid to be delivered over specific time period."
+]
+},
+{
+"n": 16,
+"stem": "One of the hormones responsible for regulating the sodium level in the extracellular fluid of human being is",
+"opts": [
+"Estrogen",
+"Progesterone",
+"Testosterone",
+"Aldosterone"
+]
+},
+{
+"n": 17,
+"stem": "What is the surgical suffix used for surgical creation of a permanent opening that can help the nurse to understand what type of surgical is to be performed?",
+"opts": [
+"Plasty",
+"Ostomy",
+"Scopy",
+"Otomy"
+]
+},
+{
+"n": 18,
+"stem": "A direct cause of mismanagement of third stage of labour is",
+"opts": [
+"Inversion of the uterus",
+"Cord prolapse",
+"Prolonged labor",
+"All of the above"
+]
+},
+{
+"n": 19,
+"stem": "A patient exhibits a cheerful behaviour as coping mechanism when he was diagnosed with cancer and was told death is inevitable, but he refuses to talk about his illness. According to Freud’s conceptualized personality structure this personality falls under the component of",
+"opts": [
+"Id",
+"Ego",
+"Superego",
+"Self"
+]
+},
+{
+"n": 20,
+"stem": "Respiratory Distress Syndrome is a disease of preterm infant which is caused due to all of the following EXCEPT:",
+"opts": [
+"Atelectasis of alveoli",
+"Immaturity of respiratory center",
+"Formation of surfactant substances",
+"Hypoxia"
+]
+},
+{
+"n": 21,
+"stem": "The nurse during admission categorized patient under high risk for developing pressure ulcer but forgot to hand over patient status during the change of shift, consequently patient developed pressure ulcer. Before the Law, this nurse will be charged under",
+"opts": [
+"malpractice",
+"criminal",
+"negligence",
+"will not be charged because “to err is human”"
+]
+},
+{
+"n": 22,
+"stem": "Which of these implantations of the placenta would most likely cause excessive bleeding?",
+"opts": [
+"Normal implantation and accreta",
+"Acreta and increta",
+"Increta and percreta",
+"None of the above"
+]
+},
+{
+"n": 23,
+"stem": "Refractive errors are common eye problems in Bhutan and are caused by eye’s inability to properly bend light as it passes into the retina, resulting in a blurred image. The most common disorder developed during the adolescent is",
+"opts": [
+"Hyperopia",
+"Astigmatism",
+"Myopia",
+"Presbyopia"
+]
+},
+{
+"n": 24,
+"stem": "The most important intervention the nurse must perform in the labour room to prevent prolonged labour is",
+"opts": [
+"be with the patient",
+"maintain partograph",
+"give syntocinon",
+"assess maternal and fetal well-being"
+]
+},
+{
+"n": 25,
+"stem": "The nurse is to administer an iron injection to an adult. How should this be administered?",
+"opts": [
+"Subcutaneous in the arm",
+"Intradermal in the forearm",
+"Intramuscular in the deltoid",
+"Z track intramuscular in the gluteal"
+]
+},
+{
+"n": 26,
+"stem": "A 72 year old man is being discharged on the diuretic spironolactone. What is the major adverse effect of this type of medication?",
+"opts": [
+"Hyperkalemia",
+"Gastric irritation",
+"Hypokalemia",
+"Hypertension"
+]
+},
+{
+"n": 27,
+"stem": "A nurse is going to assess cardiac output of her patient. Which one of the following equation is correct for the nurse to make this assessment?",
+"opts": [
+"Systemic vascular resistance stroke volume",
+"Stroke volume heart rate",
+"Systolic blood pressure heart rate",
+"Mean arterial pressure stroke volume"
+]
+},
+{
+"n": 28,
+"stem": "The nurse is administering medications to the patient with liver failure resulting from end-stage cirrhosis. The nurse is aware that patient would most likely have problems with which pharmacokinetic phase?",
+"opts": [
+"Absorption",
+"Distribution",
+"Metabolism",
+"Excretion"
+]
+},
+{
+"n": 29,
+"stem": "Which of the following assessment findings would lead the nurse to suspect Down's syndrome in an infant?",
+"opts": [
+"Transverse palmar crease",
+"Small tongue",
+"Large nose",
+"Restricted joint movement"
+]
+},
+{
+"n": 30,
+"stem": "Bluish discoloration of the cervix, vagina, and labia resulting from increased blood flow during pregnancy is known as",
+"opts": [
+"Hegar’s sign",
+"Chadwick’s sign",
+"Osiander’s sign",
+"Jacquemier's sign"
+]
+}
+]
+"""
 FIX = {
     1: {"stem": "Which theory relates to “coping with pain”?"},
     12: {"stem": "The nurse giving the capsule formulated drug for oral intake should advise the patient not to crush, dissolve or remove the capsule cover because"},
@@ -97,7 +399,7 @@ Q = mcqs(MCQ, KEY, T, FIX) + [
             "Evaluation measures whether the expected outcomes have been met and decides whether the plan is continued, changed or ended."),
     new_mcq(2, T, "The first WHO Global Patient Safety Challenge, 'Clean Care is Safer Care' (2005), focused mainly on",
             ["Hand hygiene to reduce health care-associated infection", "Safe surgery checklists", "Reducing medication errors", "Safe blood transfusion only"], "a",
-            "Clean Care is Safer Care promoted hand hygiene to cut health care-associated infections; Safe Surgery Saves Lives (2007) was the second challenge and Medication Without Harm (2017) the third."),
+            "Clean Care is Safer Care promoted hand hygiene to cut health care-associated infections; Safe Surgery Saves Lives was the second challenge and Medication Without Harm (2017) the third."),
     new_mcq(3, T, "A preterm baby loses body heat more easily than a term baby mainly because it has",
             ["A large body surface area with little brown fat and subcutaneous fat", "Too much brown fat", "A thick layer of skin", "A slow breathing rate"], "a",
             "Preterm babies have a large surface area for their weight, thin skin and little brown and subcutaneous fat, so they need warmth (kangaroo care, incubator, drying and covering)."),
