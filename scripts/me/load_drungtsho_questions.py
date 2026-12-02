@@ -9,7 +9,14 @@ Layout read from the paper itself:
 Mock layout: the latest paper's (set by load_tradmed_2025_images.py); see the founder rule below.
 
 Usage: python3 -I scripts/me/load_drungtsho_questions.py <paper.txt> <year> <out.sql> [repeat MCQ numbers, e.g. 4,8,9]
+         [repeat short answers / whole cases, e.g. saq1,saq2,case2]
   2021 and 2020: same layout as 2022 (one 50-mark case or the other); 2020 has a pulse figure for MCQs 16-17.
+  2019: same layout too (30 MCQ, 4 short answers x 5, Case I or II x 50 - no re-marking needed). Figure notes give a
+  range ('དྲི་བ་ ༡༢ ལས་ ༡༩ ཚུན') - body-points figure for MCQs 12-19, pulse chart for 21-23; each case's question 1
+  has sub-parts '(༡.༡)'..'(༡.༦)' whose marks are added (30); both cases use the attached prescription form (same form
+  as 2022, so the 2022 picture is reused). FIX_2019 repairs RCSC font damage checked on the page images.
+  2019 run: ... TradMed.txt 2019 out.sql 3,5,6,10,20,24,27,29,30 saq1,saq2,saq3,saq4,case2 (9 MCQs, all four short
+  answers and Case II = 2022 Case II repeat live questions: 21 MCQ + Case I loaded).
 """
 import json
 import re
@@ -40,6 +47,15 @@ def marks_of(text):
 
 
 t = open(src).read()
+# 2019 only: pdftotext damage from the RCSC font (vowel signs / subscripts doubled), each checked on the PDF page image
+# ('རྩ་འཕར་བའི་གངས་ཁ': the PDF prints གྲངས་ཁ; 'གླང་ཐབསཨིན', 'སྲིནདང', 'ཡུནརིང': tsheg missing in the paper itself, added)
+FIX_2019 = [('མཐྱིལ', 'མཐིལ'), ('གྲྲོ', 'གྲོ'), ('བཟྱི', 'བཟི'), ('ཟ་ཟྱི', 'ཟ་ཟི'), ('བའི་གངས་ཁ', 'བའི་གྲངས་ཁ'), ('གླང་ཐབསཨིན', 'གླང་ཐབས་ཨིན'), ('སྲིནདང', 'སྲིན་དང'), ('ཡུནརིང', 'ཡུན་རིང')]
+if year == 2019:
+    for a, b in FIX_2019:
+        assert a in t, a
+        t = t.replace(a, b)
+    # a word wrapped onto a line of its own ('དོན་', 'ལྟར་', 'འཛོལ་', 'སྨན་'): join it to the lines around it
+    t = re.sub(r'\n[ \t]*([^\s]{1,10}་)\n[ \t]*', r'\1', t)
 IMAGE = {}  # item index -> image path (figures cropped from the paper)
 CASES = None  # 2022 layout: [(group, [(stem, marks, image)])] - two 50-mark cases, choose one (as the 2025 layout)
 MARK = r'\(\s*(?:སྐུགས་*\s*)?([༠-༩0-9]+)\s*\)'
@@ -54,8 +70,11 @@ if 'ཞིབ་འཇུག' in t and '༼དྲི་བ་གཉིས་པ�
     # take it out of the option text and put it, with the cropped figure, on the questions it names
     FIGURE_NOTE = {}
     for fm in re.finditer(r'\n\s*(བཀོད་རྒྱ།[^\n]*དཔེ་རིས[^\n]*)', mcq_block):
-        for n in re.findall(r'([༠-༩]+)', fm.group(1)):
-            FIGURE_NOTE[int(n.translate(TIB))] = fm.group(1).strip()
+        rng = re.search(r'([༠-༩]+)\s*ལས་\s*([༠-༩]+)\s*ཚུན', fm.group(1))  # 2019: 'དྲི་བ་ ༡༢ ལས་ ༡༩ ཚུན་'
+        nums = range(int(rng.group(1).translate(TIB)), int(rng.group(2).translate(TIB)) + 1) if rng else \
+            [int(n.translate(TIB)) for n in re.findall(r'([༠-༩]+)', fm.group(1))]
+        for n in nums:
+            FIGURE_NOTE[n] = fm.group(1).strip()
     mcq_block = re.sub(r'\n\s*བཀོད་རྒྱ།[^\n]*དཔེ་རིས[^\n]*', '\n', mcq_block)
     mcqs = []
     for m in re.finditer(r'\n\s*([༠-༩]+)༽\s*(.*?)(?=\n\s*[༠-༩]+༽|\Z)', mcq_block, re.S):
@@ -98,8 +117,10 @@ if 'ཞིབ་འཇུག' in t and '༼དྲི་བ་གཉིས་པ�
         for p in qs:
             body = clean(p)
             nums = [int(x.translate(TIB)) for x in re.findall(MARK, body)]
-            mk = sum(nums) if re.search(r'[༠-༩]\.[༠-༩]༽', body) else nums[-1]
-            img = '/papers/me/tech3-drungtsho-2022-form.png' if (year == 2022 and k == 2 and body.startswith('༡༽')) else None
+            # parts '༡.༡༽' (2022) or '(༡.༡)' (2019) carry their own marks: add them
+            mk = sum(nums) if re.search(r'[༠-༩]\.[༠-༩]༽', body) or (year == 2019 and re.search(r'\([༠-༩]\.[༠-༩]\)', body)) else nums[-1]
+            # the prescription form attached to the paper (2019 prints the same form as 2022, for both cases)
+            img = '/papers/me/tech3-drungtsho-2022-form.png' if (body.startswith('༡༽') and (year, k) in ((2022, 2), (2019, 1), (2019, 2))) else None
             items_k.append((head + body, mk, img))
         assert sum(m for _, m, _ in items_k) == 50, (k, [m for _, m, _ in items_k])
         CASES.append((f'me-technical-3-tradmed{year}-case{k}', items_k))
@@ -179,7 +200,19 @@ def rubric(marks):
 SKIP = {int(x) for x in sys.argv[4].split(',')} if len(sys.argv) > 4 and sys.argv[4] else set()
 if SKIP:
     print('skipped repeat MCQs:', sorted(SKIP))
+# Short answers ('saqN', N = printed number) and whole cases ('caseK') that repeat items already in the bank (2019: all
+# four short answers and Case II = 2022 Case II): left out, their appearance is recorded in the repeats SQL instead.
+SKIP_PARTS = {x.strip() for x in sys.argv[5].split(',')} if len(sys.argv) > 5 and sys.argv[5] else set()
+assert all(re.fullmatch(r'saq\d+|case[12]', x) for x in SKIP_PARTS), SKIP_PARTS
+if SKIP_PARTS:
+    print('skipped repeat short answers / cases:', sorted(SKIP_PARTS))
+    saqs = [sm for k, sm in enumerate(saqs, 1) if f'saq{k}' not in SKIP_PARTS]
+    if CASES:
+        CASES = [c for c in CASES if f"case{c[0][-1]}" not in SKIP_PARTS]
 MCQ_IMAGE = {16: '/papers/me/tech3-drungtsho-2020-pulse.png', 17: '/papers/me/tech3-drungtsho-2020-pulse.png'} if year == 2020 else {}
+if year == 2019:
+    MCQ_IMAGE = {**{n: '/papers/me/tech3-drungtsho-2019-points.png' for n in range(12, 20)},
+                 **{n: '/papers/me/tech3-drungtsho-2019-pulse.png' for n in range(21, 24)}}
 items = [dict(type='mcq', marks=1, stem=x['stem'], opts=x['opts'], image=MCQ_IMAGE.get(x['n'])) for x in mcqs if x['n'] not in SKIP]
 # Founder rule (21 Nov 2026): older-year questions follow the LATEST paper's layout and marks (2025: short answers
 # 5 marks each, picked singly; Section B = choose 1 of 2 sets worth 50). So each Section A short answer becomes a
