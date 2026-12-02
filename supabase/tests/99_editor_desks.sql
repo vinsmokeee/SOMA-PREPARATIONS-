@@ -39,6 +39,7 @@ do $$ begin
 exception when insufficient_privilege then null;
 end $$;
 select tests.assert((select count(*) = 0 from public.questions where id::text like '00000000-0000-4000-8000-0000000d%'), 'a student sees none of these questions');
+select tests.assert((public.desk_counts('pe') ->> 'all')::int = 0 and (public.desk_counts('dzongkha') ->> 'all')::int = 0, 'a student gets no desk counts');
 
 -- the Dzongkha editor sees only the Dzongkha question and can edit, flag and verify it
 select tests.login(:'e');
