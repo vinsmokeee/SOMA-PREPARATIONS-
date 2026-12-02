@@ -75,7 +75,7 @@ Editors verify; **only you publish**. Published questions go to their own subjec
 - [ ] **Drungtsho desk:** a Drungtsho checks every answer Claude wrote (1 Dec 2026; all flagged, most are best guesses),
       gives the keys for the 50 MCQs Claude could not answer (44 older + 5 from 2019 + 1 from 2018), and writes the missing 2020 question 6.
 - [ ] **Microbiology and Biotechnology desks:** the expert checks the answers Claude wrote (1 Dec 2026; 93 flagged) and
-      writes the 6 questions that have no answer (5 flawed Microbiology MCQs; Biotechnology question 19 is a blank), plus the 4 short answers and 2 case answers of Biotechnology 2018 (the safety check stopped Claude writing them).
+      writes the 6 questions that have no answer (5 flawed Microbiology MCQs; Biotechnology question 19 is a blank), and checks the Biotechnology 2018 answers Claude wrote (2 Dec 2026; the 2 case answers are flagged).
 - [ ] **Buddhist Studies (Dzongkha Paper III):** a lopen checks the model answers, especially poetics.
 - [ ] **English and PE desks:** review and publish; PE has 2,564 waiting.
 - [ ] Technical Paper III flags: each round's expert notes are in `docs/HANDOVER.md` (e.g. Bhutan-specific
