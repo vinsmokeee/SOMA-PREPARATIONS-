@@ -4,7 +4,7 @@ ADDED to the pattern. The 2018 layout already matches it (30 MCQ, 4 short answer
 Re-laid: Case I question 3 and the separate reactor paragraph (printed after question 3) are one question of 13 marks (4+4+5) with parts (i), (ii), (iii);
 Case II question 6 e) keeps its 4 marks. Each case still totals 50 marks. Short answer 3 a) (draw the circuit) is answered by describing the connections.
 Repeats (already live from later papers, recorded as 2018 appearances, not loaded again and not padded with invented questions):
-  MCQ 5 (effect of more rotor resistance on an induction motor = 2020 two-part short answer b), 6 (75 hp, 440 V motor current = same short answer a),
+  MCQ 5 (effect of more rotor resistance on an induction motor: live two-part short answer b)), 6 (75 hp, 440 V motor current = same short answer a),
   10 (power factor of a series resonant circuit), 11 (why transformer cores are laminated = live "Thin laminations are used in a machine in order to reduce"),
   13 (f = 1/T), 29 (transformer maximum efficiency), 30 (over-excited synchronous generator);
   Part II 2 (3-phase, 300 rpm synchronous motor, 4 kV, 50 Hz, 320 A, 2000 kW - live as three MCQs on apparent power, reactive power and number of poles).

@@ -3,14 +3,14 @@ Standard pattern, same as the 2025 Dental Surgery paper (the latest), so it is A
 30 MCQ, 4 short answers x 5, Case I or Case II x 50).
 MOST OF THE PAPER IS ALREADY LIVE FROM LATER PAPERS (2019-2025 repeated the 2018 questions) - recorded as 2018 appearances,
 not loaded again and not padded with invented questions:
-  MCQ 2 (avulsed tooth = 2022), 3 (intrauterine age = 2020), 4 (body of mandible = 2020), 6 (oral candidiasis medicine = 2020/2023),
-  7 (Streptococcus mutans = 2025), 8 (measles, 5-year-old = 2020), 11 (cause of persistent pain/failure after root canal treatment =
-  2021 persistent apical periodontitis), 12 (folic acid = 2023), 13 (trigeminal neuralgia = 2023), 15 (submandibular duct = 2020),
-  16 (denture stomatitis = 2020/2023), 18 (lymph nodes in cancer = 2019), 20 (local anaesthetic action = 2021), 21 (commonest
-  odontogenic cyst = 2020/2023), 22 (pus from a salivary duct = 2022), 24 (cheek biting = 2019), 25 (non-carious loss along the gingival
-  margin = 2020/2021 abfraction), 26 (dentinal sensitivity theory = 2022), 27 (DMFT = 2019/2020), 30 (SJS = 2023);
-  Part II 1 (dental caries: etiology and sequelae = 2022 dental caries short answer), 2 (tooth avulsion = 2022),
-  4 (fluoride: what, role, sources in Bhutan = 2020 and 2025);
+  MCQ 2 (avulsed tooth), 3 (intrauterine age), 4 (body of mandible), 6 (oral candidiasis medicine),
+  7 (Streptococcus mutans), 8 (measles, 5-year-old), 11 (cause of persistent pain/failure after root canal treatment: live
+  persistent apical periodontitis question), 12 (folic acid), 13 (trigeminal neuralgia), 15 (submandibular duct),
+  16 (denture stomatitis), 18 (lymph nodes in cancer), 20 (local anaesthetic action), 21 (commonest
+  odontogenic cyst), 22 (pus from a salivary duct), 24 (cheek biting), 25 (non-carious loss along the gingival
+  margin abfraction), 26 (dentinal sensitivity theory), 27 (DMFT), 30 (SJS);
+  Part II 1 (dental caries: etiology and sequelae dental caries short answer), 2 (tooth avulsion),
+  4 (fluoride: what, role, sources in Bhutan);
   Case I (elderly man with oral and skin blisters: the same five questions as the 2019/2023/2025 Case I);
   Case II (wisdom tooth extraction and fainting: the same eleven questions as the 2025 Case II).
   So only 3 real MCQs (10, 14, 28) and 1 short answer (Part II 3) are loaded, plus 7 new MCQs; no case.
