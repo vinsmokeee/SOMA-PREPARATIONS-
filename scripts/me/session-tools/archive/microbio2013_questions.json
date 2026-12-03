@@ -1,0 +1,298 @@
+{
+ "mcq": [
+  {
+   "n": 1,
+   "stem": "Which of the following does NOT describe one of Koch's Postulates?",
+   "opts": [
+    "Grow the agent in pure culture.",
+    "Isolate the same agent from a new victim",
+    "Isolate the suspected agent from a disease victim",
+    "Characterize the Gram staining characteristic of the isolated agent"
+   ]
+  },
+  {
+   "n": 2,
+   "stem": "The important class of chemicals that limit radical pH changes in the body, medications, food, and also bacterial media are referred to as",
+   "opts": [
+    "Enzymes",
+    "Bases",
+    "Buffers",
+    "Acids"
+   ]
+  },
+  {
+   "n": 3,
+   "stem": "Chromosomes are",
+   "opts": [
+    "Multiple units of genes in linear chains",
+    "A newly discovered very large eukaryote",
+    "A type of virus that attacks only prokaryotic cells",
+    "A type of organelle that secretes material"
+   ]
+  },
+  {
+   "n": 4,
+   "stem": "ATP",
+   "opts": [
+    "Is an important molecule for energy sources",
+    "Contains three phosphate groups",
+    "Is classified with other organic molecules that contain nucleotides",
+    "All of the above"
+   ]
+  },
+  {
+   "n": 5,
+   "stem": "Microorganisms are involved in",
+   "opts": [
+    "Production of medicinal products",
+    "Food production",
+    "Pollution cleanup",
+    "All of the above"
+   ]
+  },
+  {
+   "n": 6,
+   "stem": "A DNA molecule does NOT contain the following",
+   "opts": [
+    "Uracil",
+    "Cytosine",
+    "Adenine",
+    "Thymine"
+   ]
+  },
+  {
+   "n": 7,
+   "stem": "AIDS can best be classed as",
+   "opts": [
+    "Pandemic",
+    "Epidemic",
+    "Endemic",
+    "Opportunistic infection"
+   ]
+  },
+  {
+   "n": 8,
+   "stem": "Which of these descriptions is NOT a characteristic of AGAR?",
+   "opts": [
+    "An excellent food material for many different microbes",
+    "Melts only at 100 °C",
+    "Is a polysaccharide obtained from red algae (seaweeds)",
+    "Solidifies at about 42 °C on cooling"
+   ]
+  },
+  {
+   "n": 9,
+   "stem": "Which of the following is NOT a reason for using microorganisms to study metabolism?",
+   "opts": [
+    "Microorganisms are rather boring and don't do many interesting things except cause diseases",
+    "Microorganisms are generally inexpensive to grow and work with",
+    "Microorganisms are often used to produce commercial products",
+    "Microorganisms have a metabolism that is generally similar to that of higher plants and animals"
+   ]
+  },
+  {
+   "n": 10,
+   "stem": "The most common source(s) of SALMONELLOSIS infections is/are",
+   "opts": [
+    "Fish",
+    "Human, particularly babies",
+    "House hold pets like, cats & dogs",
+    "Domestic animals like chickens, turkeys, & cattle"
+   ]
+  },
+  {
+   "n": 11,
+   "stem": "The oxygen in the air is lethal to",
+   "opts": [
+    "Obligate thermophiles",
+    "Photosynthetic microbes",
+    "Microaerophilic microbes",
+    "Obligate anaerobes"
+   ]
+  },
+  {
+   "n": 12,
+   "stem": "What is the color of Gram-positive bacteria on a Gram staining?",
+   "opts": [
+    "Purple",
+    "Pink",
+    "Colorless",
+    "Green"
+   ]
+  },
+  {
+   "n": 13,
+   "stem": "What are the intrinsic factors for the microbial growth?",
+   "opts": [
+    "pH",
+    "Moisture",
+    "Oxidation-Reduction Potential",
+    "All of these"
+   ]
+  },
+  {
+   "n": 14,
+   "stem": "Which of the following articles can be sterilized in an autoclave?",
+   "opts": [
+    "Gloves",
+    "Culture media",
+    "Dressing material",
+    "All of these"
+   ]
+  },
+  {
+   "n": 15,
+   "stem": "Which of the following is best used for long term storage of microbial samples when carried out properly?",
+   "opts": [
+    "Storage in a freezer at -10°C",
+    "Storage in a freezer at ultra low temperatures (-70°C)",
+    "Storage in a refrigerator on an agar slant",
+    "Storage on a petri plate at room temperature"
+   ]
+  },
+  {
+   "n": 16,
+   "stem": "Which is the most important surface active disinfectants?",
+   "opts": [
+    "Amphoteric compounds",
+    "Cationic compounds",
+    "Non-ionic compounds",
+    "Anionic compounds"
+   ]
+  },
+  {
+   "n": 17,
+   "stem": "Preservation of foods by using salts and sugars works by",
+   "opts": [
+    "Raising pH",
+    "Lowering osmotic pressure",
+    "Creating a hypertonic environment",
+    "Creating a hypotonic environment"
+   ]
+  },
+  {
+   "n": 18,
+   "stem": "If a canning procedure is not properly followed, which type of microbe is most likely to grow in the canned food?",
+   "opts": [
+    "Obligate Aerobe",
+    "Acidophil",
+    "Mesophile",
+    "Obligate Anaerobe"
+   ]
+  },
+  {
+   "n": 19,
+   "stem": "The process of making an object free from living organisms including bacterial and fungal spores and viruses is known as",
+   "opts": [
+    "Pasteurization",
+    "Antisepsis",
+    "Disinfection",
+    "Sterilization"
+   ]
+  },
+  {
+   "n": 20,
+   "stem": "Which of the following was the first widely used antiseptic and disinfectant?",
+   "opts": [
+    "Chlorine",
+    "Phenol",
+    "Iodine",
+    "Alcohol"
+   ]
+  },
+  {
+   "n": 21,
+   "stem": "Microbes can be removed from a liquid solution by the process of",
+   "opts": [
+    "Filtration",
+    "Freeze-drying",
+    "Osmosis",
+    "Desiccation"
+   ]
+  },
+  {
+   "n": 22,
+   "stem": "Which of the following is caused by a member of the genus staphylococcus?",
+   "opts": [
+    "Bubonic plague",
+    "Food poisoning",
+    "Leprosy",
+    "Typhus fever"
+   ]
+  },
+  {
+   "n": 23,
+   "stem": "Evolutionary relationships between groups of organisms are determined using which of the following type of information?",
+   "opts": [
+    "Comparisons of nucleotide sequences",
+    "Comparisons of biochemical pathways",
+    "Comparisons of structural features",
+    "All of the above"
+   ]
+  },
+  {
+   "n": 24,
+   "stem": "Which of the following is considered the most unifying concept in biology?",
+   "opts": [
+    "Taxonomy",
+    "Anatomy",
+    "Genetics",
+    "Evolution"
+   ]
+  },
+  {
+   "n": 25,
+   "stem": "Who was the inventor of the Petri dish?",
+   "opts": [
+    "R.J. Petri, an assistant of R. Koch",
+    "A famous French cook",
+    "Italian glass blower from Petri, Italy",
+    "None of the above"
+   ]
+  },
+  {
+   "n": 26,
+   "stem": "Which one is not studied in microbiology?",
+   "opts": [
+    "Bacteria",
+    "Animal behavior",
+    "Fungi",
+    "Algae"
+   ]
+  },
+  {
+   "n": 28,
+   "stem": "The individual best remembered for bringing microbes to the world is",
+   "opts": [
+    "Robert Hooke",
+    "Antony van Leeuwenhoek",
+    "Robert Koch",
+    "Masaki Ogata"
+   ]
+  },
+  {
+   "n": 29,
+   "stem": "The flow of genetic material in microbial cells usually takes place from",
+   "opts": [
+    "RNA through DNA to proteins",
+    "Proteins through RNA to DNA",
+    "DNA through RNA to proteins",
+    "None of these"
+   ]
+  },
+  {
+   "n": 30,
+   "stem": "The template for PCR is",
+   "opts": [
+    "RNA",
+    "Single stranded DNA",
+    "Double stranded DNA",
+    "None of these"
+   ]
+  }
+ ],
+ "repeats": [
+  27
+ ],
+ "rest": "\nPART II - Short Answer Questions (20 marks)\nAnswer ALL the questions. Each question carries 5 marks.\n\n1. What are the main ecological roles of bacteria?\n\n2. What are the uses of fungi for some industries?\n\n3. A person has antibodies against the measles virus. Identify three ways in which these antibodies could be acquired.\n\n4. Skin has some characteristics that make it a good nonspecific defense mechanism. Name them and tell how each works.\n\nSECTION B\nCase Study\nChoose either Case I or Case II from this section. Each case carries 50 marks. Mark for each sub-question is indicated in the brackets.\nCASE I\nFood safety inspectors from Punakha Dzongkhag report to their central food safety laboratory at Yusipang concerning several individuals with severe gastroenteritis after dining out in a restaurant at Khuruthang. Stool samples of the affected individuals tested positive for E. coli O157:H7. The food safety laboratory at Yusipang launches an investigation into the cause of the illnesses.\nAs a microbiologist with the food safety testing laboratory, it is your job to determine how widespread the outbreak has become, the source of infection, and the means to halt the outbreak. This involves interviewing food-borne illness victims, determining common exposures, determining what potential vehicles (food, individuals, environmental samples, other) should be tested, interpreting laboratory results, helping to determine necessary actions to stop the outbreak, and helping to determine actions necessary to prevent future outbreaks.\nMeanwhile, additional cases of severe gastroenteritis have been reported in the region. More people may become sick if you cannot identify the source quickly and recommend actions necessary to stop the outbreak. The public is counting on you to solve this case.\nQuestion 1 (20 marks)\nAside from talking with individuals who contracted E. coli O157:H7 infection, who else should you interview and what further steps would you take to help determine what could have been the source of the illness versus what did not cause illness?\nQuestion 2 (10 marks)\nOne of the individuals whose stool sample tested positive for E. coli O157:H7 is a food handler in a restaurant. What additional measures should be taken to protect the public? In brief, state some microbiological methods you would employ to reconfirm that the cause of illness is indeed E. coli O157:H7.\nQuestion 3 (10 marks x 2 = 20 marks)\nAfter this outbreak, various groups with a stake in this issue met to discuss appropriate actions for consumer protection with this type of product. Two alternatives were discussed as shown below. Which of these do you favour? State the reason(s) for your opinion.\n(i) Label the product with a warning that it might contain microorganisms that can cause illness.\n(ii) Require treatment to kill pathogenic bacteria prior to distribution to the consumer.\nCASE II\nDoctors in India aren't surprised that the Super Bug probably originated there. Drug control there is poor and common antibiotics have become ineffective in India. Some reasons may be because people can buy powerful antibiotics over the counter, leading to overuse. They also take small doses and discontinue treatment in order to save money. There are no current antibiotics, nor any in development, that can kill the New Delhi Super Bug on their own.\nQuestion 1 (20 marks)\nWhat do you think could allow some of the bacteria to live even in the presence of antibiotics? (Hint: Are all the bacteria in a population the same? How might they differ?)\nQuestion 2 (20 marks)\nWhat are the biological, social, or cultural factors that may have influenced the increased resistance of this strain of bacteria to antibiotics?\nQuestion 3 (10 marks)\nWhat measures could you think of to prevent overuse of antibiotics?\n"
+}
