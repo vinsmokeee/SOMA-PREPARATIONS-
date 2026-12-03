@@ -21,6 +21,14 @@ figures in the paper.
   2016 run: ... TradMed.pdf 2016 out.sql 12  (MCQ 12 - the bile-disturbance signs verse - repeats the live 2020/2021
   MCQ 'ཆུ་གི་མདོག་དམར་སེར་དྲི་དུགས་...': not loaded, recorded as a 2016 appearance; 29 MCQ + 4 short answers + both cases).
 
+2015 (exam 11 October 2015; US Letter pages 612 x 792): already in the latest layout - Section A Part I 30 MCQ x 1 (pages
+2-9; MCQs 12, 19, 23 and 27 run over onto the next page and are joined from two pieces, `mcq_cont`), Part II 4 short
+answers x 5 (page 10), Section B choose Case I (a reading on grum bu - growths/tumours - pages 10-12, five questions x 10
+as printed: 1.1 + 1.2 = 5 + 5, 3.1 + 3.2 = 7 + 3) or Case II (a reading on stomach disorders, pages 13-15, 5 x 10).
+Nothing re-marked. No figures. The PDF text is only partly Unicode (questions 5, 6, 14, 18, 19, 24, 25, 26 and the case
+paragraphs do not extract), so all items are pictures.
+  2015 run: ... TradMed.pdf 2015 out.sql 10  (MCQ 10 - the bile-disturbance signs verse - repeats the live 2020/2021 MCQ).
+
 Usage: python3 -I scripts/me/load_tradmed_images_year.py <paper.pdf> <year> <out.sql> [repeat MCQ numbers, e.g. 4,8]
          [repeat short answers / whole cases, e.g. saq1,case2]
   writes webp files under public/papers/me/tm<year>/ (repeats left out are not cut).
@@ -61,6 +69,20 @@ LAYOUT = {
         # each case: picture segments (page, y0, y1) joined top to bottom; the numbers of its five questions
         cases={1: dict(segments=[(9, 451.0, 716.0), (10, 52.0, 716.0), (11, 52.0, 392.0)], qs=[1, 2, 3, 4, 5]),
                2: dict(segments=[(11, 398.0, 716.0), (12, 52.0, 716.0), (13, 52.0, 676.0), (14, 50.0, 300.0)], qs=[1, 2, 3, 4, 5])},
+    ),
+    2015: dict(
+        left=62, right=560, bottom=695.5,
+        mcq={1: (2, 158.4), 2: (2, 292.8), 3: (2, 446.4), 4: (2, 581.3), 5: (3, 71.5), 6: (3, 228.5), 7: (3, 362.9),
+             8: (3, 519.8), 9: (4, 71.5), 10: (4, 228.5), 11: (4, 408.0), 12: (4, 587.0), 13: (5, 138.7), 14: (5, 295.7),
+             15: (5, 468.5), 16: (6, 71.5), 17: (6, 205.9), 18: (6, 385.9), 19: (6, 603.8), 20: (7, 138.7), 21: (7, 273.1),
+             22: (7, 409.4), 23: (7, 568.3), 24: (8, 228.5), 25: (8, 362.9), 26: (8, 497.3), 27: (8, 625.4), 28: (9, 138.7),
+             29: (9, 295.7), 30: (9, 430.1)},
+        # questions that continue on the next page: MCQ n -> further pieces (page, y0, y1)
+        mcq_cont={12: [(5, 62.0, 125.0)], 19: [(7, 62.0, 125.0)], 23: [(8, 62.0, 222.0)], 27: [(9, 62.0, 125.0)]},
+        saq={1: (10, 116.2), 2: (10, 183.4), 3: (10, 228.5), 4: (10, 295.7)},
+        saq_end=(10, 398.0),
+        cases={1: dict(segments=[(10, 453.0, 695.5), (11, 62.0, 695.5), (12, 62.0, 568.0)], qs=[1, 2, 3, 4, 5]),
+               2: dict(segments=[(13, 62.0, 695.5), (14, 62.0, 568.0), (15, 62.0, 322.0)], qs=[1, 2, 3, 4, 5])},
     ),
 }
 L = LAYOUT[YEAR]
@@ -113,7 +135,15 @@ for n in sorted(mcq):
     if n in SKIP:
         continue
     p, y = mcq[n]
-    img = save(cut(p, y - 2, end_of(mcq, n, BOTTOM)), f'mcq{n:02d}')
+    im = cut(p, y - 2, end_of(mcq, n, BOTTOM))
+    if n in L.get('mcq_cont', {}):  # the question runs over onto the next page: join the pieces
+        pieces = [im] + [cut(cp, y0, y1) for cp, y0, y1 in L['mcq_cont'][n]]
+        im = Image.new('L', (pieces[0].width, sum(x.height for x in pieces)), 255)
+        yy = 0
+        for x in pieces:
+            im.paste(x, (0, yy))
+            yy += x.height
+    img = save(im, f'mcq{n:02d}')
     items.append(dict(type='mcq', marks=1, n=n, image=img, opts=['ཀ', 'ཁ', 'ག', 'ང'],
                       stem=f'BCSE {YEAR}, དྲི་བ་ {n} - Read the question and its options in the picture, then choose ཀ, ཁ, ག or ང.'))
 for n in sorted(saq):
