@@ -43,6 +43,7 @@ PAPER = "me-technical-3"
 SUBJECT = "subject-specialisation"
 SPECIALISATION = "civil-engineering"
 MIN_WORDS = 0
+ADDS_TO_PAPER = True  # 2025 is the latest Civil Engineering paper: its layout stays
 SOURCE = {"title": "BCSE 2013 Main Examination, Technical Paper III, Civil Engineering", "year": 2013, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
 TOPIC = "Civil Engineering"
 
