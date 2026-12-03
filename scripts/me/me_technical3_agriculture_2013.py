@@ -46,7 +46,308 @@ MIN_WORDS = 0
 SOURCE = {"title": "BCSE 2013 Main Examination, Technical Paper III, Agriculture", "year": 2013, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
 TOPIC = "Agriculture"
 
-MCQ = r"""__MCQ__"""
+MCQ = r"""[
+{
+"n": 1,
+"stem": "All the energy in a food chain originates from",
+"opts": [
+"The plant",
+"The sun",
+"The farmer",
+"The sea"
+]
+},
+{
+"n": 2,
+"stem": "Blue sheep are voracious grazers, playing some role in grassland habitat. If their population is reduced greatly through hunting what would happen?",
+"opts": [
+"There will be more grass for yaks",
+"Some important grassland butterfly species would be lost",
+"Grassland will be invaded by trees and shrubs",
+"All of above"
+]
+},
+{
+"n": 3,
+"stem": "Weeds compete with crops for resources. They can be controlled by using",
+"opts": [
+"Herbicide",
+"Insecticide",
+"Rodenticide",
+"Fungicide"
+]
+},
+{
+"n": 4,
+"stem": "If a pesticide got into a lake which organism would have the highest residue level?",
+"opts": [
+"Osprey",
+"Fish",
+"Microscopic animals",
+"Microscopic plants"
+]
+},
+{
+"n": 5,
+"stem": "Fertilisers can get washed into water bodies such as rivers and lakes. This can cause",
+"opts": [
+"Biodegradation",
+"Eutrophication",
+"Bioaccumulation",
+"None of above"
+]
+},
+{
+"n": 6,
+"stem": "UG99 is a disease of the",
+"opts": [
+"Rice",
+"Wheat",
+"Potato",
+"Sugarcane"
+]
+},
+{
+"n": 7,
+"stem": "Crop rotation helps to",
+"opts": [
+"Lessen moisture stress",
+"Increase yield",
+"Produce a greater choice of crop products",
+"Lessen parasites which have selective hosts"
+]
+},
+{
+"n": 8,
+"stem": "All the essential nutrients required by plants are taken up in",
+"opts": [
+"Organic form",
+"Inorganic form",
+"Mixture of organic and inorganic form",
+"All of above"
+]
+},
+{
+"n": 9,
+"stem": "Which of the following ‘essential’ nutrients are not essential for some plant species",
+"opts": [
+"Ca",
+"S",
+"Na",
+"Zn"
+]
+},
+{
+"n": 10,
+"stem": "Normal application rate of sulphur for most crops is",
+"opts": [
+"0-9 kg/ha/yr",
+"10-50 kg/ha/yr",
+"60-100 kg/ha/yr",
+"100-150 kg/ha/yr"
+]
+},
+{
+"n": 11,
+"stem": "Which of the following elements are not essential nutrients for plants, rather can even cause toxicity?",
+"opts": [
+"Iodine",
+"Fluorine",
+"Nickel",
+"All of above"
+]
+},
+{
+"n": 12,
+"stem": "Gypsum is a good source of",
+"opts": [
+"N",
+"Ca",
+"P",
+"K"
+]
+},
+{
+"n": 13,
+"stem": "The chemical formula for urea is",
+"opts": [
+"NH4NO3",
+"CO (NH2)2",
+"(NH4)2SO4",
+"NH3"
+]
+},
+{
+"n": 14,
+"stem": "Swede is a kind of",
+"opts": [
+"Vegetable crop",
+"Fodder crop",
+"Brassica species",
+"All of above"
+]
+},
+{
+"n": 15,
+"stem": "Lucerne, a fodder legume is also known as",
+"opts": [
+"triticale",
+"alfalfa",
+"leek",
+"allium"
+]
+},
+{
+"n": 16,
+"stem": "Hemp (Cannavis sativa) can be grown to produce",
+"opts": [
+"fibre",
+"drugs",
+"pig fodder",
+"all of above"
+]
+},
+{
+"n": 17,
+"stem": "Which of the following is good choice for coppicing",
+"opts": [
+"Blue pine",
+"Willow",
+"Walnut",
+"Poplar"
+]
+},
+{
+"n": 18,
+"stem": "Standard error is the standard deviation of",
+"opts": [
+"The population",
+"The sampling distribution",
+"The sample",
+"None of above"
+]
+},
+{
+"n": 19,
+"stem": "Jatropha is found aplenty in Bhutan’s sub-tropical areas. It is very good for",
+"opts": [
+"Fodder production",
+"Medicinal properties",
+"Biofuel production",
+"Making furniture"
+]
+},
+{
+"n": 20,
+"stem": "A flail is used in the villages for",
+"opts": [
+"Weeding",
+"Drying grains",
+"Sieving flour from coarse grains",
+"Threshing"
+]
+},
+{
+"n": 21,
+"stem": "Chili is a native of",
+"opts": [
+"Europe",
+"North America",
+"Asia",
+"South America"
+]
+},
+{
+"n": 22,
+"stem": "The metabolizable energy content of maize grain is in the range",
+"opts": [
+"2-4 MJ/kg DM",
+"6-8 MJ/kg DM",
+"12-14 MJ/kg DM",
+"18-20 MJ/kg DM"
+]
+},
+{
+"n": 23,
+"stem": "Mushrooms are",
+"opts": [
+"Plants",
+"Fungi",
+"Protozoa",
+"Animals"
+]
+},
+{
+"n": 24,
+"stem": "Legumes prefer",
+"opts": [
+"Neutral soil",
+"Alkaline soil",
+"Acidic soil",
+"All of above"
+]
+},
+{
+"n": 25,
+"stem": "Soil salinity can be caused by",
+"opts": [
+"Overuse of urea fertilizer",
+"Lack of crop rotation",
+"Frequent plowing",
+"Deep irrigation"
+]
+},
+{
+"n": 26,
+"stem": "The wettest place (receiving highest average rainfall) on Earth is",
+"opts": [
+"Mawsynram, India",
+"Cherapunji, India",
+"Emai Shan, China",
+"Tutunendo, Colombia"
+]
+},
+{
+"n": 27,
+"stem": "Which of the following term is used by opponents of GM food?",
+"opts": [
+"Bioengineered food",
+"Genetically modified food",
+"Nanotechnology food",
+"Frankenfood"
+]
+},
+{
+"n": 28,
+"stem": "Which of the following countries has a complete ban on GM food?",
+"opts": [
+"Norway",
+"Sri Lanka",
+"Japan",
+"Egypt"
+]
+},
+{
+"n": 29,
+"stem": "Dolly the sheep was the first cloned animal. In which country did this take place?",
+"opts": [
+"USA",
+"Japan",
+"UK",
+"Germany"
+]
+},
+{
+"n": 30,
+"stem": "Crop harvest index is defined as",
+"opts": [
+"Economic yield ÷ Total biomass",
+"Grain yield per unit area",
+"(Total biomass X grain yield) ÷ harvested area",
+"√Grain yield ÷ (Vegetative yield)2"
+]
+}
+]"""
 KEY = {
     1: ("b", "Green plants capture the sun's energy by photosynthesis; every other level of the food chain gets its energy from them, so all energy originates from the sun."),
     3: ("a", "Herbicides kill weeds; insecticides, rodenticides and fungicides act on insects, rodents and fungi."),
@@ -122,7 +423,7 @@ c) Give an example of a suitable cover crop. (1 mark)""",
         """a) A cover crop is a crop grown mainly to cover the soil - between main crops or under them - in order to protect and improve the soil, rather than to be harvested for sale.
 b) (1) It protects the soil from erosion by rain and wind; (2) it adds organic matter and improves soil structure, and legume cover crops fix nitrogen while others take up leftover nutrients and stop them leaching; (3) it smothers weeds and conserves soil moisture. (Also: breaks pest and disease cycles and supports soil life.)
 c) A legume such as cowpea, horse gram, clover, vetch or sunn hemp (or buckwheat, oats or mustard)."""),
-    {**saq(4, T, """The knowledge of soil is of primary importance to farmers and agriculture development workers. Write True or False against each of the following statements.
+    saq(4, T, """The knowledge of soil is of primary importance to farmers and agriculture development workers. Write True or False against each of the following statements.
 a) Soil texture relates to the organic component of the soil. (1 mark)
 b) Soil texture can be rapidly determined in the field by hand. (1 mark)
 c) Applying lime to soil decreases soil pH. (1 mark)
@@ -138,7 +439,7 @@ b) True. The feel (hand) method - moistening a sample and rubbing it or forming 
 c) False. Lime (calcium carbonate) neutralises soil acidity and raises the pH.
 d) True. Most Bhutanese farm soils are acidic and low in available phosphorus (P is also fixed by iron and aluminium in acid soils), so P is a common limiting nutrient.
 e) False. Sandy soils have large pores and drain quickly, so they hold little water; loamy soils hold the most water available to plants.""",
-        issues=TF)},
+        issues=TF),
 ]
 C1 = """Case 1
 Bhutan is currently on the fence with regard to joining WTO or not. If you were an advisor to the current government of Bhutan, what will be your recommendation, particularly in the context of agricultural goods? Give justifications for your recommendation."""
@@ -201,7 +502,4 @@ Observations: the approach has helped, especially electric fencing, but (1) cove
 7. Institutions and knowledge: joint planning by agriculture, livestock and forestry staff with communities; record losses and hotspots with GIS and apps; research on deterrents; awareness for farmers and schools.
 8. Alternative incomes: support ecotourism, non-timber forest products and off-farm work in high-conflict areas, so that conservation also benefits the people who live with wildlife."""),
 ], issues=HWC)
-for q in Q:
-    if q.get("key") == "S4":
-        q["new"] = False  # real question; only part e) replaced (noted in issues)
 PATTERN = STANDARD
