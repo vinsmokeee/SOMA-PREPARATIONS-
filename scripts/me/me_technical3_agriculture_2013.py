@@ -5,7 +5,9 @@ Case 1 (WTO) is split into its two printed asks - 1. recommendation (20), 2. jus
 conflict) into its three printed questions - 1. reasons (15), 2. observations on the ministry's response (15), 3. own
 suggestions (20). Wording kept.
 Repeats (same question already live for Agriculture, recorded as 2013 appearances, NOT loaded and not padded):
-MCQ 21 (chilli is native to South America; live 2015 'Chilli peppers are native to which continent:'). So Part I has 29 MCQs here.
+MCQ 6 (Ug99 is a disease of wheat; live 2020 'UG-99 is a serious disease of the'), 8 (nutrients taken up in inorganic form; live
+2024 item with the identical stem and options), 21 (chilli is native to South America; live 2015 'Chilli peppers are native to
+which continent:'). So Part I has 27 MCQs here.
 Kept although similar to a live item: short answer 4 a) (soil texture, a True/False statement; the live MCQ 'Soil texture relates to
 its:' asks for the definition); Case 2 (human-wildlife conflict: the live 2024 case is about chain-link fencing and the Nu. 5.1
 billion 13th FYP allocation, different questions).
@@ -353,8 +355,6 @@ KEY = {
     3: ("a", "Herbicides kill weeds; insecticides, rodenticides and fungicides act on insects, rodents and fungi."),
     4: ("a", "Biomagnification: persistent pesticide residues concentrate at each step of the food chain, so the top predator (the fish-eating osprey) has the highest level."),
     5: ("b", "Nitrogen and phosphorus washed into water cause algal blooms and oxygen depletion: eutrophication."),
-    6: ("b", "Ug99 is a virulent race of wheat stem (black) rust, Puccinia graminis f. sp. tritici, first found in Uganda in 1998-1999."),
-    8: ("b", "Plants take up nutrients as inorganic ions from the soil solution (e.g. NO3-, NH4+, H2PO4-, K+); organic forms must first be mineralised."),
     10: ("b", "Typical sulphur applications for most crops are about 10-50 kg S per ha per year (higher only for very demanding crops such as oilseed rape)."),
     12: ("b", "Gypsum is calcium sulphate (CaSO4.2H2O): a source of calcium (and sulphur)."),
     13: ("b", "Urea is CO(NH2)2 (46% N); NH4NO3 is ammonium nitrate, (NH4)2SO4 ammonium sulphate and NH3 ammonia."),
@@ -382,8 +382,8 @@ Q += [
             "Pests, diseases and weeds that depend on one host build up under continuous cropping; changing the crop family starves them out (rotation also improves soil fertility and yield)."),
     new_mcq(3, T, "Which of the following is a 'beneficial element', essential only for some plants (e.g. some C4 and salt-tolerant species), rather than for all plants?", ["Sodium", "Nitrogen", "Potassium", "Magnesium"], "a",
             "Sodium is essential only for some C4 and CAM/ halophytic species; N, K and Mg are essential for all plants."),
-    new_mcq(4, T, "Which of the following is NOT an essential plant nutrient?", ["Molybdenum", "Boron", "Chlorine", "Lead"], "d",
-            "Mo, B and Cl are essential micronutrients; lead has no function in plants and is a toxic heavy metal."),
+    new_mcq(4, T, "Which element was the most recent to be accepted as an essential plant nutrient (in 1987), being needed for the enzyme urease?", ["Nickel", "Iron", "Boron", "Zinc"], "a",
+            "Nickel was shown to be essential in 1987 (Brown, Welch and Cary, barley); it is part of urease, which breaks down urea in plants."),
     new_mcq(5, T, "Coppicing is a tree management system in which", ["Trees are cut near ground level and allowed to regrow shoots from the stump", "Only the side branches are pruned and the main stem is left", "Trees are uprooted and replanted elsewhere", "Seedlings are grown in containers before planting"], "a",
             "In coppicing, broadleaved trees (willow, poplar, alder, many fodder trees) are cut back to a stump that sends up new shoots, harvested in a cycle of a few years."),
     new_mcq(6, T, "Secondary salinisation of irrigated farmland is mainly caused by", ["Irrigation without adequate drainage, which raises the water table so that salts are left at the surface as water evaporates", "Growing legumes", "Adding compost", "Mulching with straw"], "a",

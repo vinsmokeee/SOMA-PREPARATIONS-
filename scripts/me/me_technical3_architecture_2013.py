@@ -30,7 +30,7 @@ https://web.adrc.asia/aboutus/vrdata/finalreport/2014B_BTN_fr.pdf). MCQ 11 - the
 Traditional Architecture Guidelines list jamthog among roof features and gyaltshen and gungdhar among decorative elements
 governed by entitlement (thopthang); the entitlement list itself was not found, hence the replacement
 (https://en.wikipedia.org/wiki/Architecture_of_Bhutan; guideline summary on Scribd 'TRADITIONAL ARCHITECTURE').
-Fixes: MCQ 3 stem prefixed 'Historic architecture:' (the paper's wording equals the live 2016 photo MCQ word for word). MCQ 19 options were arrow drawings (the parse had empty options) - text placeholders only, as the MCQ is replaced.
+Fixes: MCQ 3 stem prefixed 'Historic architecture:' (the paper's wording equals the live 2015 photo MCQ (Parthenon) word for word). MCQ 19 options were arrow drawings (the parse had empty options) - text placeholders only, as the MCQ is replaced.
 Figures: MCQ 3 photo of Westminster Abbey (public/papers/me/tech3-architecture-2013-westminster.png, cropped from the paper).
 The photos of MCQ 6 (zhu) and MCQ 7 (dzong) are not used (questions replaced).
 Answer keys and model answers were written by Claude: please check before publishing.
