@@ -18,7 +18,7 @@ current increase - options A and D are both right), 13 (computer's internal para
 both defensible), 15 (programming used for DSPs: assembly was usual in 2012, C is now the norm - no single answer), 19 (cellular
 technology used in Bhutan: in 2012 the answer was GSM; Bhutan's operators now also run 3G/4G LTE networks, so the 2012 answer
 is out of date). The 5 missing MCQs (26-30) are replaced by new MCQs of the usual kinds (diode circuit, op-amp, transistor
-amplifier, number systems, AM bandwidth), marked new. Part I: 18 real + 9 new = 27.
+amplifier, number systems (hexadecimal), AM bandwidth), marked new. Part I: 18 real + 9 new = 27.
 Short answer 2 ('What is AM and FM? Describe a digital modulation?') gets a lead-in line and parts a) 2 marks / b) 3 marks (by
 Claude). Similar but kept: the live short answer 'What do you understand by the terms AM and FM? Where do we use them?' shares
 the first ask but not the digital-modulation ask; short answer 1 (basic elements of a communication system) - no live match.
@@ -106,8 +106,8 @@ Q = mcqs(MCQ, KEY, T) + [
             "Inverting amplifier gain = −Rf/Rin = −100/10 = −10 (the non-inverting gain would be 1 + Rf/Rin = 11)."),
     new_mcq(7, T, "In a common-emitter BJT amplifier, the output voltage is phase-shifted from the input voltage by", ["180°", "0°", "90°", "45°"], "a",
             "A rise in base voltage raises the collector current, which lowers the collector voltage: the common-emitter stage inverts the signal (180°)."),
-    new_mcq(8, T, "The decimal number 25 in binary is", ["11001", "10101", "11010", "10011"], "a",
-            "25 = 16 + 8 + 1 = 11001₂."),
+    new_mcq(8, T, "The hexadecimal number 2F is equal to the decimal number", ["47", "32", "215", "42"], "a",
+            "2F₁₆ = 2 × 16 + 15 = 47."),
     new_mcq(9, T, "A carrier is amplitude modulated by a single 5 kHz tone. The bandwidth of the AM (double-sideband with carrier) signal is", ["10 kHz", "5 kHz", "2.5 kHz", "20 kHz"], "a",
             "The sidebands are at fc ± 5 kHz, so the bandwidth is 2 × 5 = 10 kHz."),
     saq(1, T, "What are the basic elements of a communication system? Explain with a diagram. (5 marks)",
