@@ -122,7 +122,7 @@ m("B41", DI, PIE + "What percent of total spending is spent on golf?", ["36%", "
 m("B42", DI, PIE + "How much percent more is spent on hockey than on golf?", ["27%", "35%", "37.5%", "75%"], "D", "(63 - 36) / 36 = 27 / 36 = 75%.", image="sports-pie"),
 m("B43", DI, PIE + "If the total amount spent on sports during the year was Nu 18,00,000, the amount spent on basketball exceeds the amount spent on tennis by", ["Nu 25,000", "Nu 36,000", "Nu 37,500", "Nu 41,000"], "A", "(50 - 45) / 360 x 18,00,000 = 5 x 5,000 = Nu 25,000.", image="sports-pie"),
 m("B44", DI, PIE + "How much percent (to the nearest whole number) less is spent on football than on cricket?", ["23%", "27%", "33%", "37%"], "C", "(81 - 54) / 81 = 27 / 81 = 33.3%, about 33%.", image="sports-pie"),
-m("B45", DI, PIE + "If the total amount spent on sports during the year was Nu 20 lakh, the amount spent on cricket and hockey together was", ["Nu 80,000", "Nu 8,00,000", "Nu 12,00,000", "Nu 16,00,000"], "B", "(81 + 63) / 360 = 144 / 360 = 40%; 40% of 20,00,000 = Nu 8,00,000."),
+m("B45", DI, PIE + "If the total amount spent on sports during the year was Nu 20 lakh, the amount spent on cricket and hockey together was", ["Nu 80,000", "Nu 8,00,000", "Nu 12,00,000", "Nu 16,00,000"], "B", "(81 + 63) / 360 = 144 / 360 = 40%; 40% of 20,00,000 = Nu 8,00,000.", image="sports-pie"),
 m("B46", DI, BAT + "What was the approximate percentage increase in the sales of 55AH batteries in 1998 compared to 1992?", ["28%", "31%", "33%", "34%"], "D", "(145 - 108) / 108 = 37 / 108 = 34.3%, about 34%."),
 m("B47", DI, BAT + "For which battery is the total sales of all seven years the maximum?", ["4AH", "7AH", "32AH", "35AH"], "C", "Totals: 4AH 676, 7AH 694, 32AH 901, 35AH 601 (hundreds): 32AH is the largest."),
 m("B48", DI, BAT + "What is the difference in the number of 35AH batteries sold in 1993 and 1997?", ["3,900", "3,500", "2,900", "2,400"], "A", "84 - 45 = 39 hundred = 3,900."),
@@ -178,6 +178,6 @@ m("DN8", GA, "According to Erik Erikson, the first stage of psychosocial develop
 m("DN9", GA, "Lawrence Kohlberg is best known for his theory of", ["multiple intelligences", "stages of moral development", "operant conditioning", "the hierarchy of needs"], "B", "Kohlberg described pre-conventional, conventional and post-conventional levels of moral reasoning.", real=False),
 m("DN10", GA, "Bhutan celebrates its National Day on", ["17 December", "2 June", "11 November", "21 February"], "A", "17 December marks the enthronement of the First Druk Gyalpo, Gongsar Ugyen Wangchuck, in 1907.", real=False),
 m("DN11", GA, "How many dzongkhags (districts) does Bhutan have?", ["18", "19", "20", "22"], "C", "Bhutan has 20 dzongkhags.", real=False),
-m("DN12", GA, "In which year was the Constitution of the Kingdom of Bhutan adopted?", ["2005", "2008", "2011", "2013"], "B", "The Constitution was adopted on 18 July 2008.", real=False),
+m("DN12", GA, "How many Articles does the Constitution of the Kingdom of Bhutan (2008) have?", ["25", "30", "35", "40"], "C", "The Constitution has 35 Articles and four Schedules; it was adopted on 18 July 2008.", real=False),
 m("DN13", GA, "The highest mountain in Bhutan is", ["Jomolhari", "Masang Gang", "Gangkar Puensum", "Kulha Gangri"], "C", "Gangkar Puensum (about 7,570 m), also the highest unclimbed mountain in the world.", real=False),
 ]
