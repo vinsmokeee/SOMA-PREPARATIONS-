@@ -47,7 +47,7 @@ MCQ = r"""[
 {"n": 3, "stem": "Most bones in the human body are found in the", "opts": ["Feet", "Cranium", "Face", "Hands"]},
 {"n": 4, "stem": "Which of the following white blood cell (WBC) counts clearly indicates leucocytosis?", "opts": ["4,500/mm³", "7,000/mm³", "10,000/mm³", "25,000/mm³"]},
 {"n": 5, "stem": "What does the Rule of Nines refer to?", "opts": ["A chart used to assess the total body surface area burned", "An allergy test", "A tool used to assess a person's eyesight", "A test used to work out a person's nutritional status"]},
-{"n": 6, "stem": "Which division of the nervous system initiates the response known as fight or flight?", "opts": ["The sympathetic nervous system", "The parasympathetic nervous system", "The somatic nervous system", "None of the above"]},
+{"n": 6, "stem": "Which division of the nervous system initiates a response known as fight or flight?", "opts": ["The sympathetic nervous system", "The parasympathetic nervous system", "The somatic nervous system", "None of the above"]},
 {"n": 7, "stem": "Thyroid hormone", "opts": ["Increases basal metabolic rate", "Decreases basal metabolic rate", "Has no effect on basal metabolic rate", "Has an unknown effect on basal metabolic rate"]},
 {"n": 8, "stem": "The priority assessment for signs of circulatory impairment in a patient with a fractured femur is to determine whether the patient can", "opts": ["Cough and deep breathe", "Turn himself in bed", "Perform biceps exercises", "Wriggle his toes"]},
 {"n": 9, "stem": "The P wave on the electrocardiogram corresponds to", "opts": ["Atrial depolarisation", "Atrial repolarisation", "Ventricular depolarisation", "Ventricular repolarisation"]},
