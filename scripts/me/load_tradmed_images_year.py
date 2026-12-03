@@ -29,6 +29,15 @@ Nothing re-marked. No figures. The PDF text is only partly Unicode (questions 5,
 paragraphs do not extract), so all items are pictures.
   2015 run: ... TradMed.pdf 2015 out.sql 10  (MCQ 10 - the bile-disturbance signs verse - repeats the live 2020/2021 MCQ).
 
+2013 (exam 14 October 2013; US Letter pages 612 x 792): already in the latest layout - Section A Part I 30 MCQ x 1 (pages
+2-9; MCQs 7, 11 and 20 run over onto the next page and are joined from two pieces, `mcq_cont`), Part II 4 short answers
+x 5 (page 10), Section B choose Case I (a patient's case record on a disease treated with Sowa Rigpa medicine and
+external therapies, with a medicine-treatment and follow-up record, pages 10-14, 5 questions) or Case II (a reading on
+khrag rlung - blood-wind, high blood pressure - pages 15-21, 5 questions). The paper prints no marks per case question,
+only 50 for the case, so each question is 10 (as 2025). Nothing re-marked. No figures. Question numbers with ༦ and ༩ do
+not extract (only ༽), so those positions were taken from the page images.
+  2013 run: ... TradMed.pdf 2013 out.sql <repeats>  (see the repeat check in docs/HANDOVER.md).
+
 Usage: python3 -I scripts/me/load_tradmed_images_year.py <paper.pdf> <year> <out.sql> [repeat MCQ numbers, e.g. 4,8]
          [repeat short answers / whole cases, e.g. saq1,case2]
   writes webp files under public/papers/me/tm<year>/ (repeats left out are not cut).
@@ -83,6 +92,21 @@ LAYOUT = {
         saq_end=(10, 398.0),
         cases={1: dict(segments=[(10, 453.0, 695.5), (11, 62.0, 695.5), (12, 62.0, 568.0)], qs=[1, 2, 3, 4, 5]),
                2: dict(segments=[(13, 62.0, 695.5), (14, 62.0, 568.0), (15, 62.0, 322.0)], qs=[1, 2, 3, 4, 5])},
+    ),
+    2013: dict(
+        left=62, right=560, bottom=720,
+        mcq={1: (2, 153.8), 2: (2, 319.6), 3: (2, 532.7), 4: (3, 75.3), 5: (3, 312.1), 6: (3, 454.2), 7: (3, 596.4),
+             8: (4, 137.8), 9: (4, 266.2), 10: (4, 503.0), 11: (4, 640.8), 12: (5, 146.4), 13: (5, 312.1), 14: (5, 454.2),
+             15: (5, 596.4), 16: (6, 75.3), 17: (6, 217.4), 18: (6, 359.5), 19: (6, 501.5), 20: (6, 643.6), 21: (7, 146.4),
+             22: (7, 406.8), 23: (7, 549.0), 24: (8, 75.3), 25: (8, 241.1), 26: (8, 454.2), 27: (9, 75.3), 28: (9, 217.4),
+             29: (9, 359.5), 30: (9, 525.3)},
+        mcq_cont={7: [(4, 62.0, 125.0)], 11: [(5, 62.0, 130.0)], 20: [(7, 62.0, 125.0)]},
+        saq={1: (10, 112.8), 2: (10, 167.3), 3: (10, 194.5), 4: (10, 221.8)},
+        saq_end=(10, 270.0),
+        cases={1: dict(segments=[(10, 290.0, 720.0), (11, 62.0, 720.0), (12, 62.0, 720.0), (13, 62.0, 720.0), (14, 62.0, 356.0)],
+                       qs=[1, 2, 3, 4, 5]),
+               2: dict(segments=[(15, 62.0, 720.0), (16, 62.0, 720.0), (17, 62.0, 720.0), (18, 62.0, 720.0), (19, 62.0, 720.0),
+                                 (20, 62.0, 720.0), (21, 62.0, 480.0)], qs=[1, 2, 3, 4, 5])},
     ),
 }
 L = LAYOUT[YEAR]

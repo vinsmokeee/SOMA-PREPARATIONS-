@@ -1,0 +1,637 @@
+[
+ {
+  "key": "mcq-1",
+  "ans": 2,
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "In the 8th century, under King Trisong Detsen, the Chinese medical text translated by the Chinese master Hashang Mahayana and the translator Vairocana is the 'Moon King' of medical treatment (སྨན་དཔྱད་ཟླ་བའི་རྒྱལ་པོ). Option ག.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 1 - Read the question "
+ },
+ {
+  "key": "mcq-2",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)"
+  ],
+  "exp": "The stem asks which medicine was the first one compounded, with a consecration ceremony, by the Bhutanese indigenous medicine unit (28th of the 8th month 1988 / 1st of the 5th Bhutanese month). Options: zla shel, zhi ma la(?), Agar 35, Samphel Norbu. A web search on Menjong Sorig history (dispensary 1968, Kawangjangsa 1978, NITM 1988) did not name the first medicine.",
+  "flaw": "Key left empty: Claude could not reason to an answer from the rGyud bzhi or the web. Drungtsho to set it.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 2 - Read the question "
+ },
+ {
+  "key": "mcq-4",
+  "ans": 2,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The verse lists signs that end in 'if these appear, he dies' (no smell of a snuffed lamp, the crown oily after washing, no light seen when the eyes are pressed, no steam from the head after bathing, and so on). These are the certain signs of death (ངེས་པའི་ལྟས), not the distant/near or uncertain ones. Best guess ག.",
+  "flaw": "The Explanatory Tantra chapter on signs of death groups the signs as distant, near, certain and uncertain; the Drungtsho should confirm which group this verse belongs to.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 4 - Read the question "
+ },
+ {
+  "key": "mcq-5",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)"
+  ],
+  "exp": "The stem asks how many diseases are counted in one group of the classification of diseases (options 46, 47, 48, 49). The group name could not be read with certainty and the count could not be confirmed.",
+  "flaw": "Key left empty: Claude could not reason to an answer from the rGyud bzhi or the web. Drungtsho to set it.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 5 - Read the question "
+ },
+ {
+  "key": "mcq-6",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)"
+  ],
+  "exp": "The stem asks the total number of women's diseases in the detailed teaching on women's diseases (options 38, 39, 40, 50). Not confirmed.",
+  "flaw": "Key left empty: Claude could not reason to an answer from the rGyud bzhi or the web. Drungtsho to set it.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 6 - Read the question "
+ },
+ {
+  "key": "mcq-8",
+  "ans": 1,
+  "conf": "high",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The Explanatory Tantra teaches ten times for taking medicine (སྨན་བཟའ་དུས་བཅུ: on an empty stomach, before, during and after meals, between mouthfuls, with every mouthful, frequently, at night, and so on). Option ཁ (10).",
+  "stem_start": "BCSE 2013, དྲི་བ་ 8 - Read the question "
+ },
+ {
+  "key": "mcq-9",
+  "ans": 1,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "Pomegranate (སེ་འབྲུ) compounds are warming: they raise the digestive heat of the stomach, help undigested food, and cure cold kidney and lower-body disorders and cold bad kan. Option ཁ describes this; ཀ and ང add liver/tumour and blood indications that belong to other compounds. Best guess ཁ.",
+  "flaw": "The exact indications of 'se 'bru kun phan bde byed' could not be confirmed; Drungtsho to check the formulary.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 9 - Read the question "
+ },
+ {
+  "key": "mcq-10",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)"
+  ],
+  "exp": "The stem asks how many subtypes a named women's disease has (options 5, 6, 9, 11). The disease name could not be read with certainty and the count is not known to Claude.",
+  "flaw": "Key left empty: Claude could not reason to an answer from the rGyud bzhi or the web. Drungtsho to set it.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 10 - Read the question"
+ },
+ {
+  "key": "mcq-11",
+  "ans": 3,
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed",
+   "DDC Dzongkha-English Dictionary (2013), founder's copy via dzref.py"
+  ],
+  "exp": "Diamond (རྡོ་རྗེ་ཕ་ལམ, DDC p. 461) is 'vajra' in Sanskrit; the option beginning with བཛྲ is its other name. Option ང. (Indranila in ཁ is sapphire.)",
+  "flaw": "The spelling of the Sanskrit name in option ང should be checked on the paper.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 11 - Read the question"
+ },
+ {
+  "key": "mcq-12",
+  "ans": 0,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "Influenza, including H1N1, is treated in Sowa Rigpa as the contagious 'cham pa' (cold/flu, often called cham rims). Option ཀ. Best guess - some teachers class it under contagious fevers (གཉན་རིམས).",
+  "flaw": "Drungtsho to confirm the name the Bhutanese curriculum uses for H1N1 influenza.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 12 - Read the question"
+ },
+ {
+  "key": "mcq-13",
+  "ans": 3,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "Agar 15 is used for rlung mixed with heat (heart and life-channel wind with fever); it combines warm ingredients (eaglewood, nutmeg) with cool ones (bamboo pith, saffron, bezoar), so its potency is balanced (བསིལ་དྲོད་སྙོམས་པ). Best guess ང.",
+  "flaw": "The potency of Agar 15 could not be confirmed (a web search found only Agar 20 listed as 'neutral' in the FTM formulary).",
+  "stem_start": "BCSE 2013, དྲི་བ་ 13 - Read the question"
+ },
+ {
+  "key": "mcq-14",
+  "ans": 2,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Web: search summary of the FTM Formulary, ftm.edu.bt (Agar-15 listed as a 500 mg unit)"
+  ],
+  "exp": "Bhutanese Sowa Rigpa pills and capsules are made to a standard of 500 mg each (the FTM formulary lists Agar-15 as 500 mg). Option ག.",
+  "flaw": "Confirm the standard pill weight in the Menjong Sorig quality standard.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 14 - Read the question"
+ },
+ {
+  "key": "mcq-15",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)"
+  ],
+  "exp": "The stem asks how many ingredients a red medicine compound (name read as 'ཀཀྐོ་ལ? སྨན་དམར', uncertain) contains (options 7, 9, 5, 6). Not determined.",
+  "flaw": "Key left empty: Claude could not reason to an answer from the rGyud bzhi or the web. Drungtsho to set it.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 15 - Read the question"
+ },
+ {
+  "key": "mcq-16",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)"
+  ],
+  "exp": "The stem asks the main ingredient of the 'bdud rtsi gsum sbyor' compound (options ma nu, se 'bru, cong zhi, 'jib rtsi(?)). Not determined.",
+  "flaw": "Key left empty: Claude could not reason to an answer from the rGyud bzhi or the web. Drungtsho to set it.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 16 - Read the question"
+ },
+ {
+  "key": "mcq-17",
+  "ans": 2,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed",
+   "DDC Dzongkha-English Dictionary (2013), founder's copy via dzref.py"
+  ],
+  "exp": "For the urinary disease གཅིན་སྙི (frequent, sweet urine - diabetes-like), the main medicines are those built on emblic (སྐྱུ་རུ, gooseberry) and turmeric, with the kidney/urine compound sug smel 19 and Aru 10. Option ག (skyu ru 5, sug smel 19, a ru 10). Best guess.",
+  "flaw": "The hospital's standard regimen for གཅིན་སྙི could not be confirmed; Drungtsho to check.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 17 - Read the question"
+ },
+ {
+  "key": "mcq-18",
+  "ans": 1,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The decoction is built on costus (རུ་རྟ), which is warm and dry; a two-ingredient costus decoction is moderately warm (དྲོད་འབྲིང). Best guess ཁ.",
+  "flaw": "The first word of the decoction name could not be read with certainty; Drungtsho to confirm the potency.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 18 - Read the question"
+ },
+ {
+  "key": "mcq-20",
+  "ans": 2,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "Bile is strongest at midday and midnight; hot blood-bile diseases are treated with cooling medicine given at those times (ཉིན་དགུང་དང་མཚན་དགུང). Best guess ག.",
+  "flaw": "The rule on the timing of medicine for hot diseases should be confirmed in the Explanatory Tantra.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 20 - Read the question"
+ },
+ {
+  "key": "mcq-23",
+  "ans": 1,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The lung's 'secret' points on the chest are paired (the lungs are left and right): measured up from the black-white junction of the sternum and then out to the right and left, giving two points. Option ཁ. Best guess.",
+  "flaw": "The exact measurements of the lung point must be checked by the Drungtsho.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 23 - Read the question"
+ },
+ {
+  "key": "mcq-24",
+  "ans": 1,
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "Weak stomach heat, brown bad kan (བད་ཀན་སྨུག་པོ) with vomiting of blood, chronic diarrhoea from intestinal disease, tumours and indigestion are the indications of Cong zhi 6 (ཅོང་ཞི་དྲུག་པ). Option ཁ.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 24 - Read the question"
+ },
+ {
+  "key": "mcq-25",
+  "ans": 2,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The quoted Instructional Tantra signs - a lump in the place of bile (the gall bladder region), yellow eyes and skin, yellow urine, pain after food - point to a bile tumour (option ག, as printed 'སྐྱོད?/སྔོད་ མཁྲིས་སྐྲན'). Best guess.",
+  "flaw": "The first syllable of option ག is unclear on the paper; liver blood tumour (ང) is the other candidate.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 25 - Read the question"
+ },
+ {
+  "key": "mcq-26",
+  "ans": 1,
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "Thirst, heavy body, eating much but staying thin, much urine that is sweet and attracts insects, and the other signs quoted are the signs of the urinary sugar disease གཅིན་སྙི (diabetes-like). Option ཁ.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 26 - Read the question"
+ },
+ {
+  "key": "mcq-29",
+  "ans": 2,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Web: thebhutanese.bt / ICIMOD blog - Lingzhi has been the main collection area for high-altitude medicinal plants since 1967"
+  ],
+  "exp": "Zhabdrung Ngawang Namgyal entered Bhutan through the northern Lingzhi route in 1616 and blessed and named many sites there; he is also counted as the founder of written Bhutanese Sowa Rigpa. The herb site in Lingzhi named after his visit is most likely his. Best guess ག.",
+  "flaw": "Could not confirm who named the site; Drungtsho to check the local history.",
+  "stem_start": "BCSE 2013, དྲི་བ་ 29 - Read the question"
+ },
+ {
+  "key": "saq-1",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "The two letters ཨེ and ཝཾ (E-VAM) stand for the union of two principles. ཨེ is the female side: wisdom/emptiness, the mother's red element (blood) and the lunar/cooling side. ཝཾ is the male side: method/compassion and bliss, the father's white element (seed) and the solar/warming side. Together E-VAM means the inseparable union of method and wisdom; in medicine it points to the meeting of father's seed and mother's blood from which the body forms, and the balance of hot and cold on which all treatment rests. Putting E-VAM on the collected instructions shows that the work holds the whole teaching (body, disease and cure) in one.",
+  "kp": [
+   {
+    "point": "ཨེ: female, wisdom/emptiness, mother's blood (red element)",
+    "marks": 2
+   },
+   {
+    "point": "ཝཾ: male, method/bliss, father's seed (white element)",
+    "marks": 2
+   },
+   {
+    "point": "together: union of method and wisdom / body formation / hot-cold balance",
+    "marks": 1
+   }
+  ],
+  "flaw": "The author's own explanation of E-VAM in his title could not be found; this is the standard meaning. Drungtsho to confirm.",
+  "stem_start": "BCSE 2013, short answer question 1 (Sect"
+ },
+ {
+  "key": "saq-2",
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "The Explanatory Tantra chapter on the physician divides physicians into three kinds. (1) The unsurpassed physician (བླ་ན་མེད་པའི་སྨན་པ) - the Buddha, who removes the three poisons, the root cause of all disease. (2) The exalted / special physician (ཁྱད་པར་འཕགས་པའི་སྨན་པ) - gods, sages and great masters of the lineage (e.g. the medicine deities, Jivaka, Yuthog) who heal with special knowledge and blessing. (3) The ordinary physician (ཕལ་པ / འཇིག་རྟེན་པའི་སྨན་པ) - human doctors who learn the texts and treat with medicine, diet, conduct and therapies; among them the genuine doctor (with the six qualities: intelligence, kindness, commitments, skill, diligence, worldly conduct) is distinguished from the false doctor who has only the name.",
+  "kp": [
+   {
+    "point": "three kinds named",
+    "marks": 1
+   },
+   {
+    "point": "unsurpassed physician explained",
+    "marks": 1
+   },
+   {
+    "point": "exalted physician explained",
+    "marks": 1
+   },
+   {
+    "point": "ordinary physician explained",
+    "marks": 1
+   },
+   {
+    "point": "genuine vs false doctor / qualities",
+    "marks": 1
+   }
+  ],
+  "flaw": "Check the names of the three kinds against the Bhutanese textbook wording.",
+  "stem_start": "BCSE 2013, short answer question 2 (Sect"
+ },
+ {
+  "key": "saq-4",
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2013 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "'Jam rtsi (འཇམ་རྩི) is the mild (oily) enema of the five actions. Preparation: a decoction or meat broth suited to the disease is boiled, strained and mixed with sesame oil or ghee, a little rock salt and molasses, and given lukewarm. Procedure: the patient is first oiled and given a warm compress; he lies on the left side with legs drawn up; the oiled nozzle is put into the anus and the enema is pushed in slowly; he then lies on his back, the soles and buttocks are patted and he holds it as long as possible before it comes out with the stool; afterwards light, warm food and rest. Benefits: it clears rlung lodged in the large intestine and lower body, constipation and dry stool, wind and swelling of the abdomen, lower-back and leg pain from rlung, chronic rlung disease, worms; it is gentle enough for the old and weak, and prepares the bowel for the strong enema.",
+  "kp": [
+   {
+    "point": "what it is / ingredients",
+    "marks": 1
+   },
+   {
+    "point": "preparation and administration steps",
+    "marks": 2
+   },
+   {
+    "point": "benefits (rlung of intestine, constipation, lower body, weak patients)",
+    "marks": 2
+   }
+  ],
+  "flaw": "Ingredients and quantities vary by disease; Drungtsho to confirm the textbook recipe.",
+  "stem_start": "BCSE 2013, short answer question 4 (Sect"
+ },
+ {
+  "key": "me-technical-3-tradmed2013-case1-1",
+  "conf": "medium",
+  "src": [
+   "The Case I reading printed in the 2013 paper (a 53-year-old patient with long-standing nose and head disease, treated with medicine, golden needle, moxa and the nasal cleansing of the five actions), read from the page images",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "Treatment of a nose disease follows the usual order of Sowa Rigpa care. (i) Diagnosis: question, look (nose, tongue, urine) and feel the pulse to find which humour is disturbed (rlung, bile, bad kan, blood or serum) and whether it is hot or cold. (ii) Diet and conduct first: avoid cold, damp, dust and smoke, cold wind and sour/raw foods; keep the head warm. (iii) Medicine: pacifying medicines matched to the humour, as in the case (Thangchen 25, Agar 35, Seng-ldeng 25, Zhi-byed 'or-bu 7 thang, etc.), with nasal drops or snuff. (iv) External therapies: golden needle and moxa on the crown and the related points (as in the case), steaming and compresses. (v) If not cured, the evacuative therapy of the five actions - nasal cleansing (སྣ་སྦྱོང) - after preparation with oiling; then rest and follow-up.",
+  "kp": [
+   {
+    "point": "diagnosis of humour / hot-cold",
+    "marks": 2
+   },
+   {
+    "point": "diet and conduct",
+    "marks": 2
+   },
+   {
+    "point": "pacifying medicine",
+    "marks": 2
+   },
+   {
+    "point": "external therapies (golden needle, moxa)",
+    "marks": 2
+   },
+   {
+    "point": "five actions - nasal cleansing, follow-up",
+    "marks": 2
+   }
+  ],
+  "stem_start": "BCSE 2013, Case I, question 1 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2013-case1-2",
+  "conf": "low",
+  "src": [
+   "The Case I reading printed in the 2013 paper (a 53-year-old patient with long-standing nose and head disease, treated with medicine, golden needle, moxa and the nasal cleansing of the five actions), read from the page images",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "These three were given together to settle the cold-and-wind side of the disease and open the head channels: (i) Zhi-byed 'or bu 7 thang (decoction) - a warming decoction for cold disease and rlung, given to ripen and loosen the disease; (ii) Spang rgyan 15 - built on spang rgyan (gentian), it clears heat and infection of the head and throat (the 'rims tshad' found at the first visit) and dries pus/serum; (iii) Li shi 8 - built on clove, it calms life-channel rlung, eases headache and dizziness and warms. So one drug cleared the hidden fever, one calmed rlung and one ripened the cold disease, matching the signs (headache, dizziness, stiff limbs).",
+  "kp": [
+   {
+    "point": "'or bu 7 thang - ripens / warms cold-rlung",
+    "marks": 3
+   },
+   {
+    "point": "spang rgyan 15 - clears infectious heat / pus",
+    "marks": 3
+   },
+   {
+    "point": "li shi 8 - calms rlung, headache, dizziness",
+    "marks": 3
+   },
+   {
+    "point": "link to the patient's signs",
+    "marks": 1
+   }
+  ],
+  "flaw": "The case gives the drugs but not the reasons; indications are from general knowledge and must be checked.",
+  "stem_start": "BCSE 2013, Case I, question 2 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2013-case1-3",
+  "conf": "medium",
+  "src": [
+   "The Case I reading printed in the 2013 paper (a 53-year-old patient with long-standing nose and head disease, treated with medicine, golden needle, moxa and the nasal cleansing of the five actions), read from the page images"
+  ],
+  "model": "From the record: after the three days of nasal cleansing (begun 20/6/2011) the patient slept well at night and said there was much benefit. By 16/7/2011 the headache and dizziness had greatly decreased, the nose was clear and his sense of smell had come back - he could smell what he had not smelt for years - and on 1/9/2011 his nose and breathing were normal, so the nasal cleansing had cured a disease of some 30 years.",
+  "kp": [
+   {
+    "point": "slept well / benefit right after the 3 days",
+    "marks": 2
+   },
+   {
+    "point": "headache and dizziness much reduced",
+    "marks": 3
+   },
+   {
+    "point": "nose cleared, sense of smell returned",
+    "marks": 3
+   },
+   {
+    "point": "lasting result at follow-up",
+    "marks": 2
+   }
+  ],
+  "stem_start": "BCSE 2013, Case I, question 3 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2013-case1-4",
+  "conf": "low",
+  "src": [
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "The Instructional Tantra treats nose diseases in its own chapter. They are divided by humour - rlung, bile, bad kan and combined (འདུས་པ) - and by their special forms: nasal catarrh / cold (ཆམ་པ), blocked nose (སྣ་འགགས), pus from the nose (སྣ་རྣག), nosebleed (སྣ་ཁྲག, DDC p. 516), flesh growth / polyp (སྣ་ཤ / ཤ་འབྲས), nasal ulcer (སྣ་རྨ) and worms. Each is recognised by its signs and treated with diet, medicine, nasal medicine and therapies.",
+  "kp": [
+   {
+    "point": "humoral types (rlung, bile, bad kan, combined)",
+    "marks": 4
+   },
+   {
+    "point": "special types: catarrh, blocked, pus, bleeding, polyp, ulcer, worms",
+    "marks": 5
+   },
+   {
+    "point": "total stated",
+    "marks": 1
+   }
+  ],
+  "flaw": "The exact number and names of the nose-disease types in the rGyud bzhi could not be confirmed; Drungtsho to give the text's list.",
+  "stem_start": "BCSE 2013, Case I, question 4 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2013-case1-5",
+  "conf": "low",
+  "src": [
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "A flesh growth in the nose (polyp) is treated in steps. (i) First treat the disturbed humour behind it: cooling medicines for blood-bile heat, or warm drying medicines for bad kan and serum, with a light diet and no cold, damp or dust. (ii) Medicines that dry serum and shrink growths (e.g. Thangchen 25, Seng-ldeng 25), with nasal drops/snuff of drying, astringent medicine. (iii) Local therapy: medicated nasal cleansing (སྣ་སྦྱོང) to draw out the impurity; if the growth stays, it is cut or cauterised with a hot needle / moxa by a skilled physician, and the wound is healed with medicine. (iv) Follow-up to stop it coming back.",
+  "kp": [
+   {
+    "point": "treat the underlying humour first",
+    "marks": 2
+   },
+   {
+    "point": "internal medicines that dry serum / shrink growth",
+    "marks": 3
+   },
+   {
+    "point": "nasal medicine / nasal cleansing",
+    "marks": 2
+   },
+   {
+    "point": "cutting or cautery if needed, then healing",
+    "marks": 2
+   },
+   {
+    "point": "diet, conduct, follow-up",
+    "marks": 1
+   }
+  ],
+  "flaw": "'ཤ་ལུ་བ' read as a flesh growth (polyp); treatment written from general knowledge.",
+  "stem_start": "BCSE 2013, Case I, question 5 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2013-case2-1",
+  "conf": "medium",
+  "src": [
+   "The Case II reading printed in the 2013 paper (khrag rlung - high blood pressure: classification, causes, signs, medicine, therapies, diet and conduct), read from the page images",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed",
+   "DDC Dzongkha-English Dictionary (2013), founder's copy via dzref.py"
+  ],
+  "model": "From the reading: in the classification of the Instructional Tantra khrag rlung (ཁྲག་རླུང, blood pressure - DDC p. 82) belongs to the heart diseases (སྙིང་ནད), within heart pain (སྙིང་གཟེར); heart pain has two kinds, wind pain (རླུང་གཟེར) and blood pain (ཁྲག་གཟེར). Khrag rlung itself is of two types. (i) Wind-predominant khrag rlung (རླུང་ཤས་ཆེ་བ): rlung drives the blood; signs of rlung - restlessness, dizziness, pain that moves, poor sleep, empty floating pulse; pressure goes up and down with mood. (ii) Blood-predominant khrag rlung (ཁྲག་ཤས་ཆེ་བ): too much and hot blood with bile; red face and eyes, headache, heaviness, full hard pulse; pressure stays high. Normal pressure is about 120/80; 140/90 and above is high.",
+  "kp": [
+   {
+    "point": "heart disease / heart pain category",
+    "marks": 3
+   },
+   {
+    "point": "rlung gzer and khrag gzer",
+    "marks": 1
+   },
+   {
+    "point": "rlung-predominant type explained",
+    "marks": 3
+   },
+   {
+    "point": "blood-predominant type explained",
+    "marks": 3
+   }
+  ],
+  "stem_start": "BCSE 2013, Case II, question 1 (choose C"
+ },
+ {
+  "key": "me-technical-3-tradmed2013-case2-2",
+  "conf": "medium",
+  "src": [
+   "The Case II reading printed in the 2013 paper (khrag rlung - high blood pressure: classification, causes, signs, medicine, therapies, diet and conduct), read from the page images"
+  ],
+  "model": "From the reading. Main causes: long-lasting worry, anger, grief and mental stress; overthinking and too little sleep; these disturb rlung, which drives the blood and raises its pressure. Diet: much salt, fatty and oily food, meat and butter, sweet and heavy food; alcohol and smoking. Conduct: no exercise, sitting too long, overweight; or overwork and strain. Other conditions: old age, family history, kidney disease and other diseases that disturb blood and rlung. Blood and bile heat (red-hot blood) combined with rlung bring the disease.",
+  "kp": [
+   {
+    "point": "mental causes - worry, anger, stress, poor sleep",
+    "marks": 3
+   },
+   {
+    "point": "diet - salt, fat, alcohol, smoking",
+    "marks": 3
+   },
+   {
+    "point": "conduct - no exercise, obesity / overwork",
+    "marks": 2
+   },
+   {
+    "point": "other: age, heredity, kidney disease; rlung + blood link",
+    "marks": 2
+   }
+  ],
+  "stem_start": "BCSE 2013, Case II, question 2 (choose C"
+ },
+ {
+  "key": "me-technical-3-tradmed2013-case2-3",
+  "conf": "medium",
+  "src": [
+   "The Case II reading printed in the 2013 paper (khrag rlung - high blood pressure: classification, causes, signs, medicine, therapies, diet and conduct), read from the page images",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "From the reading. General medicine: Thangchen 25 (ཐང་ཆེན་༢༥), sandalwood/aquilaria decoctions (three-ingredient decoctions), Dutsi 11, Dang-kun 8, Agar 20, chosen to the type. Blood-predominant: medicines that cool and thin the blood (e.g. Skyu-ru 25, Tsandan 18, Gurgum 13, Khrag-sman 11, as the reading lists), and bloodletting from the right vessel when the blood is full and hot. Wind-predominant: rlung medicines (Agar 20, Agar 15, Agar 35, Byur-dmar 25, Samphel Norbu), nutmeg and bone-broth, warm oil massage and Hor-me (Mongolian moxa) on the crown and the rlung points (6th and 7th vertebrae, heart point, sternum). Also golden needle on the crown, mild therapies, and regular checking of the pressure.",
+  "kp": [
+   {
+    "point": "general medicines named",
+    "marks": 2
+   },
+   {
+    "point": "blood-predominant: cooling medicine",
+    "marks": 2
+   },
+   {
+    "point": "blood-predominant: bloodletting",
+    "marks": 2
+   },
+   {
+    "point": "rlung-predominant: rlung medicines",
+    "marks": 2
+   },
+   {
+    "point": "rlung-predominant: moxa / massage / golden needle",
+    "marks": 2
+   }
+  ],
+  "stem_start": "BCSE 2013, Case II, question 3 (choose C"
+ },
+ {
+  "key": "me-technical-3-tradmed2013-case2-4",
+  "conf": "medium",
+  "src": [
+   "The Case II reading printed in the 2013 paper (khrag rlung - high blood pressure: classification, causes, signs, medicine, therapies, diet and conduct), read from the page images"
+  ],
+  "model": "From the reading. Diet: eat little salt; avoid fatty meat, butter and fried oily food, too much sweet, alcohol and cigarettes; eat fresh vegetables, fruit, light and easily digested food at regular times and not too much at once. Conduct: keep the mind calm (avoid anger, worry, grief; meditation, prayer); sleep enough; do regular light exercise such as walking (not heavy strain); lose weight if heavy; avoid cold wind and sudden exertion; check blood pressure and take medicine regularly.",
+  "kp": [
+   {
+    "point": "less salt",
+    "marks": 2
+   },
+   {
+    "point": "avoid fat, alcohol, smoking",
+    "marks": 2
+   },
+   {
+    "point": "fresh vegetables / light regular meals",
+    "marks": 2
+   },
+   {
+    "point": "calm mind, sleep",
+    "marks": 2
+   },
+   {
+    "point": "exercise, weight, regular check-ups",
+    "marks": 2
+   }
+  ],
+  "stem_start": "BCSE 2013, Case II, question 4 (choose C"
+ },
+ {
+  "key": "me-technical-3-tradmed2013-case2-5",
+  "conf": "medium",
+  "src": [
+   "The Case II reading printed in the 2013 paper (khrag rlung - high blood pressure: classification, causes, signs, medicine, therapies, diet and conduct), read from the page images",
+   "DDC Dzongkha-English Dictionary (2013), founder's copy via dzref.py"
+  ],
+  "model": "Foods the reading recommends to lower the pressure: garlic and onion (སྒོག་པ), radish and carrot (ལ་ཕུག, ལ་ཕུག་དམརཔོ), green leafy vegetables and fresh fruit, gooseberry (སྐྱུ་རུ) juice, saffron tea, celery, buckwheat and whole grains, fish and low-fat milk; plenty of water; little salt and oil. These clear the vessels, cool and thin the blood and calm rlung.",
+  "kp": [
+   {
+    "point": "garlic / onion",
+    "marks": 2
+   },
+   {
+    "point": "radish, carrot, green vegetables",
+    "marks": 2
+   },
+   {
+    "point": "fruit, gooseberry juice",
+    "marks": 2
+   },
+   {
+    "point": "saffron / herbal tea, whole grains",
+    "marks": 2
+   },
+   {
+    "point": "little salt and oil; why they help",
+    "marks": 2
+   }
+  ],
+  "flaw": "Some foods are from the reading and some from general advice; the reading's own list (in the 'diet' section) should be compared.",
+  "stem_start": "BCSE 2013, Case II, question 5 (choose C"
+ }
+]
