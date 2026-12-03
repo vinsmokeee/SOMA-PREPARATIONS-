@@ -1,0 +1,702 @@
+[
+ {
+  "key": "mcq-1",
+  "ans": 0,
+  "conf": "high",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The Heart of the Eight Branches (Ashtanga Hridaya Samhita) was composed by the Indian master Vagbhata (Tibetan: slob dpon dpa' bo - bhata means warrior). The Case II reading itself names 'the Indian scholar slob dpon dpa' bo's Yan lag brgyad pa'. Option ཀ.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 1 - Read the question "
+ },
+ {
+  "key": "mcq-2",
+  "ans": 1,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The Root Tantra's opening chapter places the medicinal mountains around the medicine city; the five kinds of pacifying (ཅོང་ཞི) medicines, five of mineral pitch, five medicinal waters and five hot springs are listed with the fragrant mountain, Gandhamadana (སྤོས་ངད་ཅན). Best guess ཁ.",
+  "flaw": "Could not confirm on the web which mountain carries this list (Himalaya = cool medicines, Vindhya = hot medicines, Malaya = sandalwood group are the other options). Drungtsho must confirm.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 2 - Read the question "
+ },
+ {
+  "key": "mcq-3",
+  "ans": 1,
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The vehicle that carries each antidote medicine straight to its disease as a horse carries a rider is the 'medicine horse' (སྨན་རྟ). Option ཁ. (Option ང lists the three specific horses, which is the answer to question 4.)",
+  "stem_start": "BCSE 2015, དྲི་བ་ 3 - Read the question "
+ },
+ {
+  "key": "mcq-4",
+  "ans": 0,
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The vehicles ('horses') that push the medicine inwards and destroy the disease's signs are alcohol (གར་ཆང་, for rlung), cool water (ཆུ་བསིལ, for bile) and boiled water (ཆུ་བསྐོལ, for bad kan). Options ག/ང are decoction formulas, ཁ are ghee-type additives. Option ཀ.",
+  "flaw": "Drungtsho to confirm the three 'horses' and which humour each serves.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 4 - Read the question "
+ },
+ {
+  "key": "mcq-5",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "exp": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 5 - Read the question "
+ },
+ {
+  "key": "mcq-6",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "exp": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 6 - Read the question "
+ },
+ {
+  "key": "mcq-7",
+  "ans": 2,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The stem asks for the section that names a condition as 'disease' when the humours or body constituents rise or fall beyond their own measure and sets out its cause, types and signs one by one - the 'increase and decrease: disease' section (འཕེལ་འགྲིབ་ནད་ཀྱི་གནས), option ག. Best guess.",
+  "flaw": "The other options are sections of the Root Tantra tree (body formation, identifying signs, signs of the humours); the exact printed wording of the section names should be checked by the Drungtsho.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 7 - Read the question "
+ },
+ {
+  "key": "mcq-8",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "exp": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 8 - Read the question "
+ },
+ {
+  "key": "mcq-9",
+  "ans": 0,
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The verse - a bird flies in the sky yet is never parted from its own shadow, so those who live happily but are ignorant can never be parted from disease - is the Root Tantra's illustration of ignorance (མ་རིག་པ), the general (distant) cause of illness. Option ཀ, 'the example of the general cause'.",
+  "flaw": "Check against the options ཁ-ང: 'near cause' and 'particular cause' refer to the secondary causes (conditions), not to ignorance.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 9 - Read the question "
+ },
+ {
+  "key": "mcq-11",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The verse lists unsuitable partners, pregnancy, weakness, the rules for sexual intercourse in winter, autumn/spring and summer, and warns of harm. It belongs to the teaching on conduct (སྤྱོད་ལམ) but whether the book files it under life-prolonging, worldly, four-season or occasional conduct could not be confirmed. Key left empty.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 11 - Read the question"
+ },
+ {
+  "key": "mcq-12",
+  "ans": 3,
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "Dull senses, headache, stiff neck and facial paralysis, relieved by strong nasal medicine and looking at the sun, are the harms of suppressing a sneeze (སྦྲིད་པ་བཀག་པའི་སྐྱོན). Option ང.",
+  "flaw": "The stem begins with a blank; the picture was read, not the text layer.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 12 - Read the question"
+ },
+ {
+  "key": "mcq-13",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "exp": "The stem lists six actions (pressing the obstruction, seeking the lost, straightening the bent, cutting the spread, and so on) and asks which of the four treatments has its counter-measure among them. Not determined.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 13 - Read the question"
+ },
+ {
+  "key": "mcq-14",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "exp": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 14 - Read the question"
+ },
+ {
+  "key": "mcq-15",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "exp": "The stem describes a perennial woody medicinal plant (round fruit turning red-purple, collected about the eighth month, dried hollow; sour, hot, sharp; for worms, weak digestive fire and goitre). The options are pomegranate (སེ་འབྲུ), བྱི་ཏང་ག, མ་རུ་ཙེ and ན་ལེ་ཤམ; the plant could not be identified with certainty. Not determined.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 15 - Read the question"
+ },
+ {
+  "key": "mcq-16",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "exp": "The stem asks about the nature (potency) of the compound 'cong zhi dgu pa' (ཅོང་ཞི་དགུ་པ). The potency of this formula could not be confirmed. Not determined.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 16 - Read the question"
+ },
+ {
+  "key": "mcq-17",
+  "ans": 0,
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The verse from the Last Tantra (quoted in the stem): serum (chu ser) lodged in the lower body increases bad kan, flesh-and-blood disease makes the feet swell at times, and the swelling gradually becomes thick and hard - this is foot-swelling, རྐང་བམ. Option ཀ.",
+  "flaw": "The blank in the stem was read from the picture; Drungtsho to confirm the name against the printed verse.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 17 - Read the question"
+ },
+ {
+  "key": "mcq-18",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "exp": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 18 - Read the question"
+ },
+ {
+  "key": "mcq-19",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "exp": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 19 - Read the question"
+ },
+ {
+  "key": "mcq-20",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)",
+   "DDC Dzongkha-English Dictionary (2013), founder's copy via dzref.py"
+  ],
+  "exp": "The stem asks for another name of 'purple camphor' (ག་བུར་སྨུག་པོ). Camphor (ག་བུར) and musk (གླ་རྩི) are confirmed in the DDC dictionary, but which synonym the materia medica gives for this item could not be confirmed. Not determined.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 20 - Read the question"
+ },
+ {
+  "key": "mcq-21",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The verse names sle tres, kantakari, agaru, go snyod, ru rta, guggul and onion/garlic. Which humour disorder this group of medicines clears (options: wind-heat, wind-bile, bad kan heat, bad kan fullness) could not be confirmed. Not determined.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 21 - Read the question"
+ },
+ {
+  "key": "mcq-22",
+  "ans": 2,
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "When a disease's course is doubtful (will it go on or turn back) the physician first gives a trial treatment to learn what the disease is: the probing arrow, སད་མདའ (diagnostic test treatment). Option ག; 'sman rta' is the vehicle of a medicine, 'sngon 'gog' is prevention.",
+  "flaw": "Drungtsho to confirm the term སད་མདའ as used for the trial treatment.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 22 - Read the question"
+ },
+ {
+  "key": "mcq-23",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "exp": "The stem describes a plant: thorny-leaved shrub, fruit blue-green turning yellow-green, pale-green best and black wrinkled unripe weak, cooling, dry; mainly for bile and serum diseases, wind and eye disease, fever and hair loss; especially praised for black serum. Options: ་་རུ་ར, བ་རུ་ར, སྐྱུ་རུ་ར, སྟར་བུ. Not determined.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 23 - Read the question"
+ },
+ {
+  "key": "mcq-24",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "exp": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 24 - Read the question"
+ },
+ {
+  "key": "mcq-25",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "exp": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 25 - Read the question"
+ },
+ {
+  "key": "mcq-26",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "exp": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 26 - Read the question"
+ },
+ {
+  "key": "mcq-27",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "exp": "The stem asks which points the 'three meeting points' (འདུས་སོ་གསུམ) refer to. The live bank has the same term in a short answer and its answer is also unconfirmed. Not determined.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 27 - Read the question"
+ },
+ {
+  "key": "mcq-28",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "exp": "Sweet, oily, heavy, hot flesh that cures swellings of the whole body, full wind, stomach, kidney-waist, head and womb disease: options wild yak, sram (marten), fish, 'phyi ba. Not determined.",
+  "flaw": "Key left empty: the stem could not be read with certainty from the picture (no text layer) / the answer is not known to Claude. Drungtsho to set it.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 28 - Read the question"
+ },
+ {
+  "key": "mcq-29",
+  "ans": 1,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "exp": "The 'secret' (moxibustion / bloodletting point) at the nape of the neck is placed at the prominent cervical vertebra (the 7th, ལྟག་ཀོའི་ཚིགས་འབུར་པོ). Best guess ཁ.",
+  "flaw": "Not confirmed on the web; the Drungtsho must confirm the point and its vertebra.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 29 - Read the question"
+ },
+ {
+  "key": "mcq-30",
+  "ans": 2,
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The verse gives the signs of a genital disease of each humour: rlung - always erect and the skin cracks; bile - red swelling with heat; blood - black pustules that ooze blood; bad kan - slimy heavy swelling; combined - all signs; plus the foreskin turning back, adhesion of the sheath, closed mouth and blocked urine. These describe the male organ: ཕོ་མཚན་ནད་ཀྱི་རྟགས, option ག.",
+  "flaw": "Check that the printed signs belong to the Last Tantra's male-genital chapter.",
+  "stem_start": "BCSE 2015, དྲི་བ་ 30 - Read the question"
+ },
+ {
+  "key": "saq-1",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "Explanatory Tantra, chapter on the formation of the body: the body forms when the three conditions come together - the father's seed (white essence), the mother's blood, and the consciousness of the one to be born - together with the five elements (earth, water, fire, wind, space) as the support. When all causes are complete the embryo develops week by week. The womb (embryo) is protected by the mother keeping to suitable food, conduct and a calm mind, avoiding heavy exertion, unsuitable foods and drinks, sexual intercourse and strong medicines, and by giving the root verses of the rGyud bzhi on this in the student's own words.",
+  "kp": [
+   {
+    "point": "three conditions: father's seed, mother's blood, consciousness",
+    "marks": 2
+   },
+   {
+    "point": "five elements as support",
+    "marks": 1
+   },
+   {
+    "point": "stages of development of the embryo",
+    "marks": 1
+   },
+   {
+    "point": "protection of the pregnancy: food, conduct, mind",
+    "marks": 1
+   }
+  ],
+  "flaw": "The question asks for the root verses (རྩ་ཚིག); the exact verses were not quoted. Drungtsho to add them.",
+  "stem_start": "BCSE 2015, short answer question 1 (Sect"
+ },
+ {
+  "key": "saq-2",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "model": "Not determined. The question (read from the picture) asks for the names of the five kinds of 'sman chu' (medicinal water, as printed), their tastes and benefits. Claude could not confirm the list of five. Drungtsho: write the five names, taste and benefit (1 mark each).",
+  "kp": [
+   {
+    "point": "five names given",
+    "marks": 2
+   },
+   {
+    "point": "taste of each",
+    "marks": 1
+   },
+   {
+    "point": "benefit of each",
+    "marks": 2
+   }
+  ],
+  "flaw": "Answer NOT written: the five kinds of sman chu could not be identified. Drungtsho must write it.",
+  "stem_start": "BCSE 2015, short answer question 2 (Sect"
+ },
+ {
+  "key": "saq-3",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "Instructional Tantra, nose diseases. Causes: heavy exertion and wasting, sudden changes of temperature, dust and smoke, heat or cold air, injury and blocked sneezing, unsuitable food and conduct that disturb the humours. Types: nasal diseases are grouped as blocked nose, running nose, nose-bleed, nasal flesh growth (polyp, sna'i sha 'bras) and ulcer. When a flesh growth (sha 'bras) has appeared in the nose, the first thing to treat is the disturbed humour behind it (the blood-bile heat or bad kan swelling), with cooling medicine and nasal treatment, before cutting or cautery of the growth.",
+  "kp": [
+   {
+    "point": "causes of nose disease",
+    "marks": 2
+   },
+   {
+    "point": "types of nose disease",
+    "marks": 2
+   },
+   {
+    "point": "what is treated first when a flesh growth appears",
+    "marks": 1
+   }
+  ],
+  "flaw": "From general knowledge; the exact verse of the Instructional Tantra (types and the first treatment) must be confirmed by the Drungtsho.",
+  "stem_start": "BCSE 2015, short answer question 3 (Sect"
+ },
+ {
+  "key": "saq-4",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2015 paper (PDF text layer / page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "Meaning of the Last Tantra verse: at the end of the five-hundred-year age (the degenerate time) beings' diseases are many, but if the strong medicines are not found - those that are as rare as a jewel of the gods and nagas - they cannot be sought; and even if found, the poor patient cannot afford them, like a trader without goods wandering at market time. Therefore, with a loving mind, the physician teaches the simple, cheap compounds (སྔོ་ཡི་སྦྱོར་བ) made from easily found herbs, for the diseases of the poor, especially in border regions. So the lesson is to treat all patients, rich or poor, with available, affordable medicines.",
+  "kp": [
+   {
+    "point": "degenerate age: strong medicines rare, hard to find",
+    "marks": 1
+   },
+   {
+    "point": "even if found the poor cannot afford them (examples)",
+    "marks": 2
+   },
+   {
+    "point": "so simple cheap compounds taught out of compassion",
+    "marks": 2
+   }
+  ],
+  "flaw": "Meaning of སྔོ་ཡི་སྦྱོར་བ་ (cheap/simple compounds) taken from the context; Drungtsho to confirm.",
+  "stem_start": "BCSE 2015, short answer question 4 (Sect"
+ },
+ {
+  "key": "me-technical-3-tradmed2015-case1-1",
+  "conf": "medium",
+  "src": [
+   "The Case I reading printed in the 2015 paper (grum bu - gout-type joint swelling), read from the PDF text",
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "model": "1.1 (5): 'grum bu' is a disease in which water-serum (chu ser), not matured by the essence, gathers in the joints, flesh, bones and channels over a long time and forms swellings that bend and pain the limbs; it is gout-like joint disease (the reading calls it dreg grum, 'impurity' grum bu). 1.2 (5): six kinds, as the reading lists: sha 'trem (flesh), rus 'trem (bone), rtsa 'trem (channel), chu 'trem (water), 'trem dkar (white) and 'trem nag (black).",
+  "kp": [
+   {
+    "point": "meaning: serum gathers in joints/flesh/bones/channels and forms swelling",
+    "marks": 5
+   },
+   {
+    "point": "six kinds named",
+    "marks": 5
+   }
+  ],
+  "flaw": "Marks printed 5 + 5; the key points are scored out of 10 for the pair.",
+  "stem_start": "BCSE 2015, Case I, question 1 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2015-case1-2",
+  "conf": "high",
+  "src": [
+   "The Case I reading printed in the 2015 paper (grum bu - gout-type joint swelling), read from the PDF text"
+  ],
+  "model": "Causes (from the Root Tantra verse quoted in the reading): staying long in damp, wet places and homes; eating oily, hot and sour food in excess; the essence of the body not maturing, so water-serum grows; it lodges in flesh, bones, vessels and sinews and makes grum bu. Conditions: weak, wasted body after fever, bloodletting before its time, too much hard labour, blows and injuries to the joints, and long-standing swelling that becomes grum bu.",
+  "kp": [
+   {
+    "point": "damp wet place",
+    "marks": 2
+   },
+   {
+    "point": "oily and hot-sour food",
+    "marks": 2
+   },
+   {
+    "point": "serum increases / essence not matured",
+    "marks": 3
+   },
+   {
+    "point": "lodges in flesh, bone, vessels",
+    "marks": 1
+   },
+   {
+    "point": "exertion, bloodletting, injury as conditions",
+    "marks": 2
+   }
+  ],
+  "stem_start": "BCSE 2015, Case I, question 2 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2015-case1-3",
+  "conf": "medium",
+  "src": [
+   "The Case I reading printed in the 2015 paper (grum bu - gout-type joint swelling), read from the PDF text",
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "model": "3.1 (7): the general signs (shared by the types) are heavy, swollen, oily body with thickened skin, head, waist and hip pain, weak strength, sour sweat, pain and loose joints, worse on movement. Specially in flesh trem (sha 'trem) the swelling is in the muscles with puffiness and heaviness; in channel trem (rtsa 'trem) the swelling follows the vessels with pulsing pain, the vessels bulge and the pulse is weak. 3.2 (3): white trem (white serum) is cold and swollen with whitish pale urine; black trem is dark, hard, with black-red colour and strong pain.",
+  "kp": [
+   {
+    "point": "general signs",
+    "marks": 3
+   },
+   {
+    "point": "flesh trem signs",
+    "marks": 2
+   },
+   {
+    "point": "channel trem signs",
+    "marks": 2
+   },
+   {
+    "point": "white vs black trem difference",
+    "marks": 3
+   }
+  ],
+  "flaw": "Differences between white and black trem written from general knowledge; the reading does not state them. Drungtsho must check.",
+  "stem_start": "BCSE 2015, Case I, question 3 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2015-case1-4",
+  "conf": "medium",
+  "src": [
+   "The Case I reading printed in the 2015 paper (grum bu - gout-type joint swelling), read from the PDF text"
+  ],
+  "model": "Diet: avoid sweet, sour, heavy and cold foods and oily meat (yak, sheep), alcohol and sour drinks; take warm, light, drying food. Behaviour: do not live in damp or wet places, do not work standing in water; keep the joints warm, avoid cold wind and snow; avoid over-exertion; moxa, hot compress and steam baths help; keep to auspicious days for moxa. Do not take painkillers alone without internal medicine.",
+  "kp": [
+   {
+    "point": "foods to avoid: sweet, sour, heavy, cold, oily",
+    "marks": 3
+   },
+   {
+    "point": "suitable food: warm, light, dry",
+    "marks": 2
+   },
+   {
+    "point": "behaviour: no damp places, no standing in water",
+    "marks": 3
+   },
+   {
+    "point": "warmth: moxa, hot compress, steam",
+    "marks": 2
+   }
+  ],
+  "stem_start": "BCSE 2015, Case I, question 4 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2015-case1-5",
+  "conf": "medium",
+  "src": [
+   "The Case I reading printed in the 2015 paper (grum bu - gout-type joint swelling), read from the PDF text"
+  ],
+  "model": "Water trem (chu 'trem) is treated in stages as the reading teaches: first mild medicines to pacify and tame the disease (e.g. se 'bru kun bde, go yu 28, se 'bru nyi dkyil, sle tres 5 thang); only after the serum is ripened strong medicines (spos khyung 15, seng ldeng 25) to defeat it; dry needle, moxa, hot compress and steam; diet and conduct advice as in question 4.",
+  "kp": [
+   {
+    "point": "mild medicines first to pacify",
+    "marks": 3
+   },
+   {
+    "point": "strong medicines later",
+    "marks": 3
+   },
+   {
+    "point": "external therapies: moxa, compress, steam",
+    "marks": 2
+   },
+   {
+    "point": "diet and conduct",
+    "marks": 2
+   }
+  ],
+  "flaw": "Disease-specific method for chu trem not separately stated in the reading; Drungtsho to refine.",
+  "stem_start": "BCSE 2015, Case I, question 5 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2015-case2-1",
+  "conf": "high",
+  "src": [
+   "The Case II reading printed in the 2015 paper (stomach disorders, pho nad), read from the PDF text"
+  ],
+  "model": "Root Tantra verse in the reading: the cause, kinds, signs and treatment are four. Causes: tiredness and exhaustion, damp, over-eating, and food that does not suit. Conditions named in the reading: a wind-natured person, not rested, drinking much sweet tea, eating too much, long use of heavy food, oily food, a cold body, eating out of time, and long use of cooling medicine. Kinds: two - hot (tsha ba) and swollen/bloated (gang ba) stomach disease; the Instructional Tantra gives sixteen or eighteen.",
+  "kp": [
+   {
+    "point": "four topics: cause, kinds, signs, treatment",
+    "marks": 2
+   },
+   {
+    "point": "causes: tiredness, damp, over-eating, unsuitable food",
+    "marks": 4
+   },
+   {
+    "point": "kinds: hot and bloated",
+    "marks": 3
+   },
+   {
+    "point": "16/18 in Instructional Tantra",
+    "marks": 1
+   }
+  ],
+  "stem_start": "BCSE 2015, Case II, question 1 (choose C"
+ },
+ {
+  "key": "me-technical-3-tradmed2015-case2-2",
+  "conf": "low",
+  "src": [
+   "The Case II reading printed in the 2015 paper (stomach disorders, pho nad), read from the PDF text",
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "model": "Stomach-wind (pho rlung) and stomach bad kan: written from the reading's general signs - poor appetite, slow digestion, discomfort, sometimes bloating and belching, vomiting without change of food colour, no stabbing or pressing pain, low body heat, limbs swollen and cold, loss of strength, weak pulse, swollen kan vessels, slow bad kan. Wind-type adds dryness, rumbling, moving pain; bad kan type heaviness, fullness and sleepiness.",
+  "kp": [
+   {
+    "point": "general: appetite and digestion poor",
+    "marks": 2
+   },
+   {
+    "point": "stomach-wind signs",
+    "marks": 3
+   },
+   {
+    "point": "stomach bad kan signs",
+    "marks": 3
+   },
+   {
+    "point": "pulse and general",
+    "marks": 2
+   }
+  ],
+  "flaw": "The reading gives the general signs only, not wind and bad kan separately; the split here is from general knowledge. Drungtsho must check.",
+  "stem_start": "BCSE 2015, Case II, question 2 (choose C"
+ },
+ {
+  "key": "me-technical-3-tradmed2015-case2-3",
+  "conf": "medium",
+  "src": [
+   "The Case II reading printed in the 2015 paper (stomach disorders, pho nad), read from the PDF text"
+  ],
+  "model": "As the reading says (Ashtanga: treat stomach disease like indigestion): medicine - Four sebru (se 'bru bzhi pa), se 'bru lnga pa, gyam tsha bzhi thang, cong zhi drug pa, ru rta drug, zla shel, dwags sman bco lnga, chosen to the disease; boiled water at dawn; light fasting. External therapy: moxa on the twelve stomach points and the fire-loss point, warm treatment of the body to restore the stomach's heat. Prevention: warm light food, avoid heavy or raw food, do not get chilled or sweat then cool.",
+  "kp": [
+   {
+    "point": "medicines named",
+    "marks": 4
+   },
+   {
+    "point": "dawn boiled water, light diet",
+    "marks": 2
+   },
+   {
+    "point": "moxa on stomach points",
+    "marks": 2
+   },
+   {
+    "point": "prevention advice",
+    "marks": 2
+   }
+  ],
+  "stem_start": "BCSE 2015, Case II, question 3 (choose C"
+ },
+ {
+  "key": "me-technical-3-tradmed2015-case2-4",
+  "conf": "medium",
+  "src": [
+   "The Case II reading printed in the 2015 paper (stomach disorders, pho nad), read from the PDF text"
+  ],
+  "model": "The stomach is one of the six hollow organs. Position: below the xiphoid, to the left of the ribs, lying curved; the liver is on its right, the spleen on its left, the serum and blood vessel trunks lie behind. Shape: like a bag with a pit - large above, small below; its mouth where it meets the gullet is the 'door of the stomach'; inside, a thin fleshy lining (pho sul). Function: the stomach is the cooking vessel - bad kan (mnyag byed) softens the food, and bile (digestive) and 'stomach water' digest it so the essence is drawn out and the dregs sent down.",
+  "kp": [
+   {
+    "point": "position among the six hollow organs",
+    "marks": 3
+   },
+   {
+    "point": "shape",
+    "marks": 3
+   },
+   {
+    "point": "functions: softening, digesting, separating",
+    "marks": 4
+   }
+  ],
+  "stem_start": "BCSE 2015, Case II, question 4 (choose C"
+ },
+ {
+  "key": "me-technical-3-tradmed2015-case2-5",
+  "conf": "low",
+  "src": [
+   "The Case II reading printed in the 2015 paper (stomach disorders, pho nad), read from the PDF text",
+   "The question as printed in the 2015 paper (PDF text layer / page image)"
+  ],
+  "model": "Not fully determined. The nine unchanging 'secret' points of the stomach (the points on the back used for stomach disease, e.g. the twelve stomach points and the fire-loss point mentioned in the reading) and the vessels of the stomach (the 'horn' vessels) are asked to be identified. Claude could not confirm the nine points' positions. Drungtsho to write them.",
+  "kp": [
+   {
+    "point": "nine unchanging points named",
+    "marks": 5
+   },
+   {
+    "point": "stomach vessels identified",
+    "marks": 3
+   },
+   {
+    "point": "use in treatment",
+    "marks": 2
+   }
+  ],
+  "flaw": "Answer NOT reliable: positions of the nine points could not be confirmed.",
+  "stem_start": "BCSE 2015, Case II, question 5 (choose C"
+ }
+]
