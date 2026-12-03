@@ -1,0 +1,510 @@
+[
+ {
+  "key": "mcq-1",
+  "stem_start": "Which of the following does NOT describe one of Koch's Postu",
+  "ans": 3,
+  "exp": "Koch's postulates: the agent is found in every case of the disease and isolated from the victim, grown in pure culture, causes the same disease when put into a healthy host, and is re-isolated from that new host. Finding its Gram reaction is useful for identification but is not one of the postulates.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-2",
+  "stem_start": "The important class of chemicals that limit radical pH chang",
+  "ans": 2,
+  "exp": "Buffers (e.g. phosphate, bicarbonate) are mixtures of a weak acid and its conjugate base that take up or release H+ and so resist sharp pH changes in body fluids, medicines, foods and culture media.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-3",
+  "stem_start": "Chromosomes are",
+  "ans": 0,
+  "exp": "A chromosome is a long DNA molecule (with proteins) that carries many genes arranged one after another in a linear order. The other options describe organisms, viruses or organelles, not chromosomes.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ],
+  "flaw": "Bacterial chromosomes are usually circular, but the genes are still arranged in a line along the DNA; option a is the intended answer."
+ },
+ {
+  "key": "mcq-4",
+  "stem_start": "Which statement about ATP (adenosine triphosphate) is corr",
+  "ans": 3,
+  "exp": "ATP (adenosine triphosphate) is the cell's main energy carrier; it is a nucleotide (adenine + ribose + three phosphate groups), and energy is released when its terminal phosphoanhydride bonds are hydrolysed. All three statements are true.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)",
+   "OpenStax Biology 2e, 6.4 ATP: Adenosine Triphosphate - https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate"
+  ],
+  "flaw": "Option b was repaired: the printed 'Contains three high energy phosphate bonds' is wrong (ATP has three phosphate groups but only two high-energy phosphoanhydride bonds), which made the intended key d incorrect. Now reads 'Contains three phosphate groups'."
+ },
+ {
+  "key": "mcq-5",
+  "stem_start": "Microorganisms are involved in",
+  "ans": 3,
+  "exp": "Microorganisms make antibiotics, vaccines and insulin (medicines), are used in bread, cheese, yoghurt and fermented drinks (food), and break down oil, sewage and pesticides (bioremediation): all of the above.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-6",
+  "stem_start": "A DNA molecule does NOT contain the following",
+  "ans": 0,
+  "exp": "DNA contains adenine, guanine, cytosine and thymine. Uracil replaces thymine in RNA and is not normally found in DNA.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-7",
+  "stem_start": "AIDS can best be classed as",
+  "ans": 0,
+  "exp": "HIV/AIDS has spread across all continents and affects very large numbers of people worldwide, so it is a pandemic (a worldwide epidemic). AIDS itself is not an opportunistic infection; opportunistic infections occur because of AIDS.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-8",
+  "stem_start": "Which of these descriptions is NOT a characteristic of AGAR?",
+  "ans": 0,
+  "exp": "Agar is a polysaccharide from red seaweeds; it melts at about 85-100 °C and sets at about 32-42 °C, and it is used precisely because very few microbes can digest it. So 'an excellent food material for many microbes' is NOT a characteristic.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)",
+   "Agar (Wikipedia: gels at about 32-42 °C, melts at about 85 °C; few microbes digest it) - https://en.wikipedia.org/wiki/Agar"
+  ],
+  "flaw": "Options c and d were repaired: printed c 'Toxic to many microbes' was also NOT a characteristic (two correct answers), and printed d read 'E. Solidifies at 45oC' (stray 'E.'; agar sets at about 32-42 °C). Now c 'Is a polysaccharide obtained from red algae (seaweeds)' and d 'Solidifies at about 42 °C on cooling'."
+ },
+ {
+  "key": "mcq-9",
+  "stem_start": "Which of the following is NOT a reason for using microorgani",
+  "ans": 0,
+  "exp": "Microbes are used to study metabolism because they are cheap and quick to grow, they make commercial products, and their basic metabolism (glycolysis, TCA cycle, etc.) is generally similar to that of plants and animals. Saying they are 'boring' is not a reason.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ],
+  "flaw": "Option d was repaired: the printed 'always similar' is false, which made d a second NOT-reason. Now reads 'generally similar'."
+ },
+ {
+  "key": "mcq-10",
+  "stem_start": "The most common source(s) of SALMONELLOSIS infections is/are",
+  "ans": 3,
+  "exp": "Non-typhoidal Salmonella lives mainly in the gut of food animals such as poultry, pigs and cattle; most human infections come from eggs, poultry, meat and milk from these animals. Pets (especially reptiles) and people can also spread it, but less often.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)",
+   "WHO fact sheet, Salmonella (non-typhoidal) - https://www.who.int/news-room/fact-sheets/detail/salmonella-(non-typhoidal)"
+  ]
+ },
+ {
+  "key": "mcq-11",
+  "stem_start": "The oxygen in the air is lethal to",
+  "ans": 3,
+  "exp": "Obligate anaerobes lack enzymes such as catalase and superoxide dismutase that remove toxic oxygen products (superoxide, hydrogen peroxide), so oxygen kills them. Microaerophiles need low oxygen.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-12",
+  "stem_start": "What is the color of Gram-positive bacteria on a Gram staini",
+  "ans": 0,
+  "exp": "Gram-positive bacteria keep the crystal violet-iodine complex in their thick peptidoglycan wall after alcohol decolourisation and so look purple (violet); Gram-negative bacteria lose it and take up the pink/red safranin counterstain.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-13",
+  "stem_start": "What are the intrinsic factors for the microbial growth?",
+  "ans": 3,
+  "exp": "Intrinsic factors are properties of the food itself: pH, moisture content (water activity), oxidation-reduction potential, nutrients, antimicrobial constituents and biological structures. Extrinsic factors are storage temperature, relative humidity and gases.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-14",
+  "stem_start": "Which of the following articles can be sterilized in an auto",
+  "ans": 3,
+  "exp": "An autoclave (moist heat, 121 °C, 15 psi, about 15-20 min) sterilises heat- and moisture-stable items: culture media, dressings, surgical linen, glassware and rubber gloves.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-15",
+  "stem_start": "Which of the following is best used for long term storage of",
+  "ans": 1,
+  "exp": "Long-term storage of cultures is best done at ultra-low temperature (-70 to -80 °C, usually with glycerol as cryoprotectant), in liquid nitrogen or by freeze-drying. A -10 °C freezer allows ice-crystal damage; slants and plates are only short-term.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-16",
+  "stem_start": "Which is the most important surface active disinfectants?",
+  "ans": 1,
+  "exp": "The most important surface-active (surfactant) disinfectants are cationic detergents, chiefly quaternary ammonium compounds (e.g. benzalkonium chloride, cetrimide), which disrupt cell membranes. Anionic soaps mainly remove microbes mechanically.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-17",
+  "stem_start": "Preservation of foods by using salts and sugars works by",
+  "ans": 2,
+  "exp": "High salt or sugar makes the food hypertonic (high osmotic pressure, low water activity), so water leaves microbial cells by osmosis (plasmolysis) and they cannot grow.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-18",
+  "stem_start": "If a canning procedure is not properly followed, which type ",
+  "ans": 3,
+  "exp": "A sealed can is an anaerobic environment; if heating is inadequate, spores of Clostridium botulinum (an obligate anaerobe) survive, germinate and produce botulinum toxin, especially in low-acid foods.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-19",
+  "stem_start": "The process of making an object free from living organisms i",
+  "ans": 3,
+  "exp": "Sterilisation destroys or removes all forms of microbial life, including bacterial endospores, fungal spores and viruses. Disinfection and antisepsis reduce pathogens on objects and on living tissue; pasteurisation kills only most pathogens and spoilage organisms.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-20",
+  "stem_start": "Which of the following was the first widely used antiseptic ",
+  "ans": 1,
+  "exp": "Phenol (carbolic acid) was the first widely used antiseptic and disinfectant, introduced into surgery by Joseph Lister (published 1867); phenol is still the standard for comparing disinfectants (phenol coefficient).",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)",
+   "Joseph Lister (Britannica) - https://www.britannica.com/biography/Joseph-Lister-Baron-Lister-of-Lyme-Regis"
+  ],
+  "flaw": "Chlorinated lime was used earlier by Semmelweis (1847) for hand washing, but phenol is the standard textbook answer."
+ },
+ {
+  "key": "mcq-21",
+  "stem_start": "Microbes can be removed from a liquid solution by the proces",
+  "ans": 0,
+  "exp": "Filtration through membrane filters with pores of about 0.22-0.45 µm removes bacteria from heat-sensitive liquids (e.g. antibiotic or vitamin solutions). Freeze-drying and desiccation only preserve or inhibit; osmosis does not remove cells.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-22",
+  "stem_start": "Which of the following is caused by a member of the genus st",
+  "ans": 1,
+  "exp": "Staphylococcus aureus produces heat-stable enterotoxins in food and causes staphylococcal food poisoning (rapid vomiting). Plague is caused by Yersinia pestis, leprosy by Mycobacterium leprae and typhus by Rickettsia.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-23",
+  "stem_start": "Evolutionary relationships between groups of organisms are d",
+  "ans": 3,
+  "exp": "Phylogeny is worked out from all kinds of evidence: nucleotide (e.g. 16S rRNA) and protein sequences, biochemical pathways and structural (morphological) features, with molecular data now given most weight.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-24",
+  "stem_start": "Which of the following is considered the most unifying conce",
+  "ans": 3,
+  "exp": "Evolution is regarded as the unifying theme of biology ('nothing in biology makes sense except in the light of evolution' - Dobzhansky); it explains both the unity and the diversity of life.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-25",
+  "stem_start": "Who was the inventor of the Petri dish?",
+  "ans": 0,
+  "exp": "Julius Richard Petri, an assistant in Robert Koch's laboratory in Berlin, described the covered glass culture dish in 1887.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)",
+   "Julius Richard Petri (Science History Institute) - https://www.sciencehistory.org/education/scientific-biographies/julius-richard-petri/"
+  ]
+ },
+ {
+  "key": "mcq-26",
+  "stem_start": "Which one is not studied in microbiology?",
+  "ans": 1,
+  "exp": "Microbiology studies microscopic organisms - bacteria, archaea, fungi (yeasts and moulds), algae, protozoa and viruses. Animal behaviour belongs to zoology (ethology).",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-28",
+  "stem_start": "The individual best remembered for bringing microbes to the ",
+  "ans": 1,
+  "exp": "Antony van Leeuwenhoek, with his own single-lens microscopes, was the first to see and describe bacteria and protozoa ('animalcules', 1670s), bringing microbes to the world's attention. Hooke described cells in cork and moulds; Koch came two centuries later.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-29",
+  "stem_start": "The flow of genetic material in microbial cells usually take",
+  "ans": 2,
+  "exp": "The central dogma: genetic information flows from DNA (transcription) to RNA (translation) to protein. Reverse transcription (RNA to DNA) occurs only in retroviruses and some other elements.",
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "mcq-30",
+  "stem_start": "The template for PCR is",
+  "ans": 2,
+  "exp": "The usual PCR template is double-stranded DNA (e.g. genomic or plasmid DNA), which is first denatured into single strands at about 94-95 °C so that the primers can bind. RNA must first be copied into cDNA (RT-PCR).",
+  "conf": "medium",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ],
+  "flaw": "Single-stranded DNA can also serve as a template, so b is arguable; c is the standard textbook answer."
+ },
+ {
+  "key": "saq-1",
+  "stem_start": "What are the main ecological roles of bacteria?",
+  "model": "Bacteria play several key roles in ecosystems:\n1. Decomposers: they break down dead plants, animals and wastes, releasing carbon, nitrogen, phosphorus and sulphur back to the soil, water and air (mineralisation / nutrient recycling).\n2. Nitrogen cycle: nitrogen-fixing bacteria (Rhizobium in legume nodules, Azotobacter, cyanobacteria) turn N2 into ammonia; nitrifying bacteria (Nitrosomonas, Nitrobacter) turn ammonia into nitrite and nitrate; denitrifiers (Pseudomonas) return N2 to the air.\n3. Carbon, sulphur and other cycles: cyanobacteria and other photosynthetic bacteria fix CO2 and release oxygen (primary producers); methanogens and sulphur bacteria drive the methane and sulphur cycles.\n4. Symbiosis: gut bacteria of ruminants digest cellulose; human gut flora make vitamins (K, B12) and protect against pathogens; root-nodule bacteria help plants.\n5. Bioremediation and pollution control: bacteria degrade sewage, oil and pesticides; they are also pathogens that regulate populations and form the base of food chains.",
+  "kp": [
+   {
+    "point": "Decomposition / mineralisation and recycling of nutrients",
+    "marks": 1
+   },
+   {
+    "point": "Nitrogen cycle: fixation, nitrification, denitrification with examples",
+    "marks": 1.5
+   },
+   {
+    "point": "Primary production / carbon and sulphur cycles (cyanobacteria, oxygen, methanogens)",
+    "marks": 1
+   },
+   {
+    "point": "Symbiotic roles (ruminant and human gut, root nodules)",
+    "marks": 1
+   },
+   {
+    "point": "Bioremediation, sewage treatment or role as pathogens / food-chain base",
+    "marks": 0.5
+   }
+  ],
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "saq-2",
+  "stem_start": "What are the uses of fungi for some industries?",
+  "model": "Fungi are used in many industries:\n1. Food and baking: Saccharomyces cerevisiae (baker's yeast) leavens bread; moulds ripen cheeses (Penicillium roqueforti, P. camemberti); Aspergillus oryzae is used for soy sauce and miso; mushrooms are grown as food.\n2. Alcoholic beverages: yeasts ferment sugars to ethanol and CO2 in beer, wine and local drinks (e.g. ara, using fermentation starters); fuel ethanol is also produced this way.\n3. Pharmaceuticals: antibiotics (penicillin from Penicillium chrysogenum, cephalosporins from Acremonium), cyclosporin (immunosuppressant from Tolypocladium), statins (lovastatin from Aspergillus terreus), and recombinant products such as hepatitis B vaccine made in yeast.\n4. Organic acids and enzymes: citric acid from Aspergillus niger; amylases, cellulases, pectinases and proteases for food, textiles, detergents and fruit juice clarification.\n5. Agriculture and environment: biopesticides (Beauveria, Trichoderma), mycorrhizal inoculants, and degradation of wastes (bioremediation, composting).",
+  "kp": [
+   {
+    "point": "Food/baking and cheese/fermented foods with an example",
+    "marks": 1
+   },
+   {
+    "point": "Alcoholic beverages / ethanol by yeast",
+    "marks": 1
+   },
+   {
+    "point": "Pharmaceuticals: antibiotics (penicillin) and other drugs with examples",
+    "marks": 1.5
+   },
+   {
+    "point": "Organic acids and industrial enzymes (citric acid, amylase, etc.)",
+    "marks": 1
+   },
+   {
+    "point": "Other use: biocontrol, biofertiliser, bioremediation, recombinant proteins",
+    "marks": 0.5
+   }
+  ],
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "saq-3",
+  "stem_start": "A person has antibodies against the measles virus. Identify ",
+  "model": "Antibodies to measles virus can be acquired in these ways (any three):\n1. Naturally acquired active immunity: the person had measles infection; the immune system made its own antibodies and memory cells (usually lifelong protection).\n2. Artificially acquired active immunity: vaccination with live attenuated measles vaccine (MR or MMR); the body makes its own antibodies without getting the disease.\n3. Naturally acquired passive immunity: antibodies (IgG) passed from an immune mother to the fetus across the placenta, and IgA in breast milk; protects the infant for some months.\n4. Artificially acquired passive immunity: injection of ready-made antibodies (human normal immunoglobulin) after exposure, e.g. for infants or immunocompromised contacts; short-lived protection.",
+  "kp": [
+   {
+    "point": "Natural active: recovery from measles infection, own antibodies and memory",
+    "marks": 1.5
+   },
+   {
+    "point": "Artificial active: measles (MR/MMR) vaccination",
+    "marks": 1.5
+   },
+   {
+    "point": "Passive route: maternal antibodies across placenta/breast milk or injected immunoglobulin, with explanation",
+    "marks": 1.5
+   },
+   {
+    "point": "Correct active/passive and natural/artificial terms, duration of protection",
+    "marks": 0.5
+   }
+  ],
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "saq-4",
+  "stem_start": "Skin has some characteristics that make it a good nonspecifi",
+  "model": "Skin is the first line of nonspecific (innate) defence:\n1. Physical barrier: the outer epidermis is made of many layers of tightly packed, dead, keratinised cells joined by tight junctions; intact skin cannot be penetrated by most microbes.\n2. Shedding (desquamation): surface cells are constantly shed, removing microbes stuck to them.\n3. Dryness: skin has little moisture, so most microbes cannot grow on it.\n4. Acidic pH and chemicals: sebum (from sebaceous glands) and sweat give a pH of about 4-5.5; fatty acids in sebum, lactic acid, salt in sweat, lysozyme (breaks peptidoglycan of bacterial walls) and antimicrobial peptides (defensins) inhibit microbes.\n5. Normal flora: resident microbes (e.g. Staphylococcus epidermidis) compete with pathogens for space and nutrients and produce inhibitory substances (microbial antagonism).\n6. Skin immune cells: Langerhans cells in the epidermis trap antigens and start an immune response if the barrier is breached.",
+  "kp": [
+   {
+    "point": "Physical barrier: tightly packed keratinised layers",
+    "marks": 1
+   },
+   {
+    "point": "Shedding of surface cells and dryness",
+    "marks": 1
+   },
+   {
+    "point": "Acidic pH, sebum fatty acids and salty sweat",
+    "marks": 1
+   },
+   {
+    "point": "Lysozyme and antimicrobial peptides",
+    "marks": 1
+   },
+   {
+    "point": "Normal flora competition (and/or Langerhans cells)",
+    "marks": 1
+   }
+  ],
+  "conf": "high",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)"
+  ]
+ },
+ {
+  "key": "case-1",
+  "stem_start": "Case I\nFood safety inspectors from Punakha Dzongkhag report ",
+  "model": "1. Who else to interview and further steps (20 marks): (i) Interview people who ate at the Khuruthang restaurant at the same time but did NOT fall ill (controls), the restaurant owner, cooks, food handlers and waiters, suppliers of meat, milk, vegetables and water, and health staff at Punakha hospital and nearby BHUs who treated cases (to find more cases). (ii) Set a case definition (person, place, time; bloody diarrhoea, stool positive for O157:H7) and search actively for further cases in the region; draw an epidemic curve and map cases to see whether it is a single point source or continuing. (iii) Use a standard food-history questionnaire (all foods and drinks eaten in the 1-10 days before illness - incubation of O157:H7 is usually 3-4 days) for cases and controls; compute attack rates for those who ate and did not eat each food, or odds ratios in a case-control study; the food with a much higher attack rate in eaters and a significant relative risk/odds ratio is the likely vehicle, while foods eaten equally by sick and well people are ruled out. (iv) Inspect the restaurant: food sources (minced meat, undercooked beef/meat products, raw milk, salads, sprouts, water supply), cooking temperatures, cross-contamination between raw and cooked foods, storage temperature, hand-washing and toilets, water tank. (v) Collect samples of leftover and similar foods, raw ingredients, water, swabs from surfaces, chopping boards and equipment, and stool from food handlers; send them under cold chain with chain-of-custody forms to the food testing laboratory at Yusipang. (vi) Compare isolates from patients, foods and handlers by serotyping and molecular typing (PFGE or whole-genome sequencing) to link the source; trace back the implicated food to the supplier or farm (trace-back). (vii) Report findings to the food regulator and health authorities and recommend control measures (stop sale/recall of implicated food, temporary closure and disinfection of the restaurant).\n\n2. Food handler positive for O157:H7 (10 marks): Measures: exclude the food handler from handling food until symptom-free and two consecutive negative stool cultures taken at least 24 hours apart (as local rules require); treat supportively (no antibiotics or antimotility drugs routinely, because they may raise the risk of haemolytic uraemic syndrome); screen other staff; check and reinforce hand washing, toilet facilities and personal hygiene; clean and disinfect the kitchen, discard suspect foods; inform contacts and health officials; give food-safety training. Laboratory reconfirmation: culture stool and food (after enrichment, e.g. modified tryptic soy broth with novobiocin, and immunomagnetic separation) on sorbitol MacConkey agar (SMAC or CT-SMAC) - O157:H7 does not ferment sorbitol within 24 h, giving colourless colonies, and is usually beta-glucuronidase negative (MUG negative / chromogenic agar); confirm as E. coli biochemically (indole positive, IMViC ++--); latex agglutination with O157 and H7 antisera; detect Shiga toxin or stx1/stx2 and eae genes by EIA or PCR; type isolates (PFGE/WGS) to show that patient, handler and food strains are the same.\n\n3. Labelling versus treatment (20 marks; 10 for each alternative): (i) Labelling with a warning: advantages - cheap, quick, keeps product choice, informs consumers so they can cook thoroughly and handle safely; disadvantages - many consumers do not read or understand labels (literacy, language), it shifts the responsibility to consumers, does not remove the pathogen, does not protect vulnerable groups (children, elderly, immunocompromised) or people eating in restaurants, and the infectious dose of O157:H7 is very low (10-100 cells), so small mistakes cause illness; it can also harm sales. (ii) Required treatment to kill pathogens before distribution: e.g. pasteurisation of milk and juices, thorough cooking (core temperature at least 70 °C or 71 °C for minced meat), irradiation, high-pressure processing, carcass washes with organic acids; advantages - removes the hazard at source, protects everyone including vulnerable groups, is backed by HACCP and good manufacturing practice, prevents outbreaks and their costs; disadvantages - extra cost, equipment and monitoring needed, may change taste or nutrient content, possible consumer concerns (e.g. about irradiation), recontamination after treatment is still possible. Opinion: favour (ii), because O157:H7 has a low infectious dose and serious complications (haemorrhagic colitis, haemolytic uraemic syndrome), so preventing the hazard is more effective than warning; it should be combined with safe-handling labels, HACCP, hygiene of food handlers and inspection by the food regulator (now the Bhutan Food and Drug Authority). A reasoned answer favouring labelling with good arguments may also earn credit.",
+  "kp": [
+   {
+    "point": "Q1: people to interview - well diners (controls), restaurant staff/food handlers, suppliers, health workers; active case finding and case definition",
+    "marks": 6
+   },
+   {
+    "point": "Q1: food history questionnaire, attack rates / case-control analysis to separate the source from foods that did not cause illness; epidemic curve",
+    "marks": 6
+   },
+   {
+    "point": "Q1: environmental inspection and sampling of food, water, surfaces and handlers; lab testing and typing (PFGE/WGS) to link isolates; trace-back and control actions",
+    "marks": 8
+   },
+   {
+    "point": "Q2: public protection - exclude the food handler until negative stools, hygiene, cleaning, staff screening, training",
+    "marks": 5
+   },
+   {
+    "point": "Q2: lab confirmation - SMAC (sorbitol non-fermenter), biochemical ID, O157/H7 latex agglutination, Shiga toxin/stx PCR, typing",
+    "marks": 5
+   },
+   {
+    "point": "Q3 (i): labelling evaluated - pros and cons (consumers may not read/act, low infectious dose, vulnerable groups)",
+    "marks": 10
+   },
+   {
+    "point": "Q3 (ii): treatment evaluated - methods (pasteurisation, cooking, irradiation) with pros and cons; clear reasoned choice",
+    "marks": 10
+   }
+  ],
+  "conf": "medium",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)",
+   "FDA Bacteriological Analytical Manual, Chapter 4A Diarrheagenic Escherichia coli - https://www.fda.gov/food/foodscienceresearch/laboratorymethods/ucm070080.htm",
+   "USDA FSIS MLG 5C, detection and isolation of STEC / E. coli O157:H7 - https://www.fsis.usda.gov/sites/default/files/media_file/2021-04/MLG-5C.01.pdf",
+   "National Food Testing Laboratory, Yusipang (BAFRA) - https://thebhutanese.bt/local-packaged-food-to-meet-safety-standards-with-bafra-food-lab-to-be-accredited-soon/",
+   "BBS: BAFRA, BNCA and DRA merged into the Bhutan Food and Drug Authority - https://www.bbs.bt/news/?p=180165"
+  ],
+  "flaw": "Bhutan details: the lab at Yusipang is the National Food Testing Laboratory (set up under BAFRA; BAFRA, the Drug Regulatory Authority and BNCA have since merged into the Bhutan Food and Drug Authority). Exclusion rule for food handlers (two negative stools 24 h apart) follows common international guidance; check Bhutan's current food-handler rules. Q3 is an opinion question: credit any well-argued choice."
+ },
+ {
+  "key": "case-2",
+  "stem_start": "Case II\nDoctors in India aren't surprised that the Super Bug",
+  "model": "1. Why some bacteria survive antibiotics (20 marks): Bacteria in a population are not all the same. (i) Genetic variation: random spontaneous mutations occur (about 1 in 10^6-10^8 cells per gene); some mutations make a cell resistant, e.g. change the antibiotic target (altered penicillin-binding proteins, ribosomal or DNA gyrase mutations). (ii) Acquired resistance genes: genes on plasmids, transposons and integrons spread between bacteria (even between species) by conjugation, transformation and transduction (horizontal gene transfer); the New Delhi 'superbug' carries the NDM-1 gene (New Delhi metallo-beta-lactamase) on plasmids, usually in Klebsiella pneumoniae and E. coli, together with other resistance genes. (iii) Resistance mechanisms: enzymes that destroy or modify the drug (beta-lactamases and carbapenemases such as NDM-1 that break down almost all beta-lactams including carbapenems; aminoglycoside-modifying enzymes); altered target; reduced uptake (loss of porins in the outer membrane); efflux pumps that pump the drug out; bypass pathways. (iv) Non-genetic survival: dormant 'persister' cells and bacteria inside biofilms are not killed because the drug acts on growing cells, and they can regrow later; some bacteria are naturally (intrinsically) resistant. (v) Selection: when an antibiotic is used, susceptible cells die and the resistant ones survive, multiply and become the majority - natural selection (Darwinian), faster with low doses and incomplete courses.\n\n2. Factors behind increased resistance (20 marks): Biological - fast multiplication and large populations; mutation and horizontal gene transfer on mobile plasmids carrying many resistance genes; selection pressure from heavy antibiotic use; resistant bacteria colonising the gut and spreading by the faecal-oral route; use of antibiotics in livestock, poultry and fish farming; antibiotic residues in sewage, hospital and pharmaceutical effluents. Social - antibiotics sold over the counter without prescription; self-medication and sharing; doctors prescribing antibiotics for viral infections or under patient pressure; poor diagnostic facilities, so broad-spectrum drugs are used empirically; poverty - buying small doses and stopping early to save money; poor-quality or counterfeit drugs with low drug content; weak drug regulation and enforcement; overcrowded hospitals with poor infection control; poor sanitation and water supply; medical tourism and travel spreading strains between countries. Cultural - belief that antibiotics cure every illness, expectation of an 'injection or capsule' at each visit; stopping treatment once one feels better; use of leftover medicines; low awareness of resistance.\n\n3. Measures to prevent overuse (10 marks): sell antibiotics only on a valid prescription and enforce drug regulation (in Bhutan the medicines regulator, now the Bhutan Food and Drug Authority); national antibiotic prescribing guidelines and hospital antimicrobial stewardship programmes (right drug, dose, duration; restrict reserve drugs such as carbapenems and colistin); better laboratory diagnosis and culture-and-sensitivity testing before treatment; surveillance of resistance and of antibiotic use (One Health, Bhutan's National Action Plan on AMR); education of the public (complete the course, do not demand antibiotics for colds, do not share or keep leftovers) and of prescribers and dispensers; infection prevention (hand hygiene, vaccination, clean water and sanitation) to reduce the need for antibiotics; control of antibiotic use in animals (no growth promoters, veterinary prescription); quality assurance of medicines; research into new drugs and rapid diagnostics.",
+  "kp": [
+   {
+    "point": "Q1: population variation - spontaneous mutation; acquired genes by plasmids/conjugation, transformation, transduction (NDM-1)",
+    "marks": 8
+   },
+   {
+    "point": "Q1: resistance mechanisms - drug-inactivating enzymes (beta-lactamases/carbapenemases), altered target, reduced permeability, efflux pumps; persisters/biofilm",
+    "marks": 8
+   },
+   {
+    "point": "Q1: selection - antibiotic kills susceptible cells, resistant ones multiply (natural selection, low doses/incomplete courses)",
+    "marks": 4
+   },
+   {
+    "point": "Q2: biological factors - rapid growth, mutation, horizontal gene transfer, selection pressure, animal use, environmental spread",
+    "marks": 8
+   },
+   {
+    "point": "Q2: social factors - over-the-counter sale, self-medication, inappropriate prescribing, incomplete courses due to cost, poor regulation/infection control/sanitation, travel",
+    "marks": 8
+   },
+   {
+    "point": "Q2: cultural factors - beliefs and expectations about antibiotics, leftover use, low awareness",
+    "marks": 4
+   },
+   {
+    "point": "Q3: measures - prescription-only sale and regulation, stewardship and guidelines, diagnosis/sensitivity testing, surveillance, public and prescriber education, infection prevention, animal use control (any five, 2 each)",
+    "marks": 10
+   }
+  ],
+  "conf": "medium",
+  "src": [
+   "Standard microbiology textbook knowledge (e.g. Willey, Prescott's Microbiology; Tortora, Funke & Case, Microbiology: An Introduction; Talaro, Foundations in Microbiology; Jay, Modern Food Microbiology)",
+   "UK Government, Carbapenem resistance and NDM-1: public health risks and prevention - https://www.gov.uk/guidance/carbapenem-resistance-and-ndm-1-public-health-risks-and-prevention",
+   "Kumarasamy et al. 2010, NDM-1 in India, Pakistan and the UK (PMC2933358) - https://pmc.ncbi.nlm.nih.gov/articles/PMC2933358",
+   "Bhutan National Action Plan on Antimicrobial Resistance 2018-2022 - https://medbox.org/document/bhutan-national-action-plan-on-antimicrobial-resistance-2018-2022"
+  ],
+  "flaw": "The stem's statements about India are from the 2013 paper (NDM-1 news of 2010) and are kept as printed; colistin and newer agents (e.g. ceftazidime-avibactam with aztreonam, cefiderocol) are now used against some NDM producers, so 'no current antibiotics' is out of date - expert may add a note."
+ }
+]
