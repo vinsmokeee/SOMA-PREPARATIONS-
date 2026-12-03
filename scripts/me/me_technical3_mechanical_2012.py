@@ -25,26 +25,33 @@ Repeats (already live for Mechanical Engineering; not loaded again, recorded as 
 - MCQ 28 (cutting speed v = pi d n) = live 2013 MCQ 'If a job of diameter D cm is revolving at a speed of N r.p.m, cutting
   speed is computed as:'.
 - MCQ 30 (two crankshaft revolutions per four-stroke cycle) = live 2015 MCQ 'Four stroke engine requires:'.
-So Part I has 17 MCQs here (12 real + 5 new).
+- MCQ 5 (fuel cell converts chemical energy of fuel directly into DC electricity) = live 2018 MCQ 'An electrochemical energy
+  converter that converts the chemical energy of a fuel directly into DC electricity is called:'.
+So Part I has 16 MCQs here (11 real + 5 new).
 Replaced by new MCQs of the same kind (marked new):
 - 4 ('Father of Engineering Economics': Arthur M. Wellington (1887) and Eugene L. Grant are both given this title in
-  textbooks - two defensible options) -> N1;
+  textbooks - two defensible options) -> N1 (present worth formula);
 - 16 (design of pressure vessel based on hoop stress or tangential stress - hoop stress IS the tangential (circumferential)
-  stress, so b and c are the same answer) -> N2;
-- 23 (screw for power transmission in either direction: square and Acme threads both transmit power both ways) -> N3;
-- 26 (spring to absorb shocks and vibration: helical, leaf, conical and disc springs are all used for this) -> N4;
+  stress, so b and c are the same answer) -> N2 (stress in a thin spherical shell; a thin-cylinder hoop stress MCQ is already
+  live);
+- 23 (screw for power transmission in either direction: square and Acme threads both transmit power both ways) -> N3
+  (helix angle for maximum screw efficiency; a buttress-thread MCQ is already live);
+- 26 (spring to absorb shocks and vibration: helical, leaf, conical and disc springs are all used for this) -> N4 (springs in
+  series; a helical-spring stiffness MCQ is already live);
 - 27 (in thrust bearings the load acts 'along' and 'parallel to' the axis of rotation - both options are right) -> N5.
 MCQs checked and kept: 2 (Hooke's law holds up to the limit of proportionality; among the options the textbook answer is the
 elastic limit - the explanation says so); 10 (internal expanding (drum) brake - the classic textbook answer; modern cars also
 use disc brakes at the front); 12 (dead mild steel up to 0.15% C, Khurmi's classification); 13 (nickel-chrome steel for motor
 car crankshafts, Khurmi); 17 (socket or coupler joint for low-pressure water pipes, Khurmi); 29 (reducing (carburising)
 flame: less oxygen than for a neutral flame, i.e. excess acetylene).
-Kept although similar to a live item: MCQ 13 (crankshaft steel; the live 2018 MCQ asks what a crankshaft does); MCQ 29
+Kept although similar to a live item: MCQ 6 (reading the fit 100 H6/g5; the live 2025 MCQ asks how to write hole grade 8
+and shaft grade 7 - same notation, different data and direction); MCQ 17 (joint for low-pressure water pipes; the live 2019
+MCQ asks the joint for buried pipes); MCQ 13 (crankshaft steel; the live 2018 MCQ asks what a crankshaft does); MCQ 29
 (reducing flame; the live MCQ asks the oxygen-acetylene ratio of a neutral flame); short answer 1 (types of hydro turbines
 and selection factors; live items are single MCQs on turbine efficiency, specific speed and high-head turbines and a
 hydropower site calculation); Case 1 (hydrogen fuel-cell transport, 'DNH for GNH'; the live 2020 Case II asks about
 switching to ELECTRIC vehicles - similar aim, different technology and questions).
-Fixes (typing): MCQ 7 exponents '106' -> '10^6' (repeat, not loaded); MCQ 5 'convertor' kept as printed; short answer 3
+Fixes (typing): short answer 3
 'diameter of each rods' -> 'each rod'; Case 1 'in an effort to reducing' -> 'reduce'.
 Figure: short answer 4 (wedge forged from 50 mm bar) uses the drawing cropped from page 8 ->
 public/papers/me/tech3-mechanical-2012-wedge.png (labels read: 40 mm flat top length, 20 mm end height, 40 mm width,
@@ -71,7 +78,6 @@ TOPIC = "Mechanical Engineering"
 
 _M = [
     (2, "Hooke's law holds good up to", ["Yield point", "Elastic limit", "Plastic limit", "Breaking point"]),
-    (5, "An electromechanical energy convertor that converts chemical energy of fuel directly into DC electricity is called", ["Fuel cell", "Fuel generator", "Combustion engine", "DC generator"]),
     (6, "According to Indian standard specification, 100 H6/g5 refers to", ["Tolerance grade of 6 for the hole and 5 for the shaft", "Tolerance grade of 6 for the shaft and 5 for the hole", "Tolerance grade of 11 for the hole", "Tolerance grade of 11 for the shaft"]),
     (8, "In case of a multiple disc clutch, if n1 is the number of discs on the driving shaft and n2 is the number of discs on the driven shaft, the number of pairs of contact surfaces will be", ["n1 + n2", "n1 − n2", "n1 + n2 − 1", "n1 + n2 + 1"]),
     (10, "A brake commonly used in motor cars is", ["Shoe brake", "Band brake", "Band and block brake", "Internal expanding brake"]),
@@ -87,7 +93,6 @@ import json as _json
 MCQ = _json.dumps([{"n": n, "stem": s, "opts": o} for n, s, o in _M])
 KEY = {
     2: ("b", "Stress is proportional to strain up to the limit of proportionality, which for most metals practically coincides with the elastic limit - the textbook answer among these options."),
-    5: ("a", "A fuel cell converts the chemical energy of a fuel (e.g. hydrogen) and an oxidant directly into DC electricity by an electrochemical reaction, without combustion."),
     6: ("a", "In 100 H6/g5, 100 mm is the basic size, the capital letter H6 is the hole (fundamental deviation H, IT grade 6) and the small letter g5 is the shaft (deviation g, IT grade 5)."),
     8: ("c", "With n1 driving and n2 driven discs placed alternately, the number of pairs of contact surfaces is n = n1 + n2 − 1."),
     10: ("d", "Internal expanding (drum) shoe brakes are the brakes commonly used in motor cars and light trucks (textbook answer; many modern cars also use disc brakes)."),
@@ -104,12 +109,12 @@ Q = mcqs(MCQ, KEY, T)
 Q += [
     new_mcq(1, T, "In engineering economics, the present worth P of an amount F to be received n years from now at an interest rate i per year (compounded annually) is", ["P = F(1 + i)^n", "P = F / (1 + i)^n", "P = F(1 + n·i)", "P = F·i / n"], "b",
             "Discounting a future sum: P = F/(1 + i)^n; the single-payment present worth factor is (P/F, i, n) = 1/(1 + i)^n."),
-    new_mcq(2, T, "In a thin cylindrical pressure vessel under internal pressure, the hoop (circumferential) stress is", ["Equal to the longitudinal stress", "Half the longitudinal stress", "Twice the longitudinal stress", "Four times the longitudinal stress"], "c",
-            "Hoop stress = pd/2t and longitudinal stress = pd/4t, so the hoop stress is twice the longitudinal stress; the shell thickness is therefore designed on the hoop stress."),
-    new_mcq(3, T, "Which thread form is used for power screws that carry a heavy axial load in one direction only, such as in vices and gun breeches?", ["Square thread", "Acme thread", "Buttress thread", "Knuckle thread"], "c",
-            "The buttress thread has one face nearly perpendicular to the axis, combining the efficiency of a square thread and the strength of a V thread, but it transmits load in one direction only."),
-    new_mcq(4, T, "The stiffness of a closed-coil helical compression spring (G = modulus of rigidity, d = wire diameter, D = mean coil diameter, n = number of active turns) is", ["G d^3 / (8 D^4 n)", "G d^4 / (8 D^3 n)", "8 G D^3 / (d^4 n)", "G d^4 / (64 D^3 n)"], "b",
-            "Deflection δ = 8 W D^3 n / (G d^4), so the stiffness k = W/δ = G d^4 / (8 D^3 n)."),
+    new_mcq(2, T, "In a thin spherical shell of internal diameter d and wall thickness t under internal pressure p, the hoop stress is", ["pd/2t", "pd/4t", "pd/t", "2pd/t"], "b",
+            "For a thin sphere the force p(πd²/4) is resisted by the wall area πdt, so the stress (equal in all directions) is pd/4t - half the hoop stress of a cylinder of the same d and t."),
+    new_mcq(3, T, "The efficiency of a square-threaded power screw is maximum when the helix angle α is (φ = angle of friction)", ["45° + φ/2", "45° − φ/2", "90° − φ", "Equal to φ"], "b",
+            "Efficiency η = tan α / tan(α + φ) is maximum when α = 45° − φ/2, giving η_max = (1 − sin φ)/(1 + sin φ)."),
+    new_mcq(4, T, "Two springs of stiffness k1 and k2 are connected in series. Their equivalent stiffness is", ["k1 + k2", "k1·k2 / (k1 + k2)", "(k1 + k2) / 2", "√(k1·k2)"], "b",
+            "In series both springs carry the same load and the deflections add: 1/k = 1/k1 + 1/k2, so k = k1·k2/(k1 + k2). In parallel the stiffnesses add (k1 + k2)."),
     new_mcq(5, T, "Which type of bearing is designed mainly to carry an axial load on a rotating shaft?", ["Journal bearing", "Thrust (pivot or collar) bearing", "Needle roller bearing", "Cylindrical roller bearing"], "b",
             "Thrust bearings (pivot, collar or thrust ball bearings) support loads acting along the shaft axis; journal, needle and cylindrical roller bearings carry mainly radial loads."),
 ]
