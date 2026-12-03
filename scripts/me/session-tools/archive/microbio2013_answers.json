@@ -32,7 +32,7 @@
  },
  {
   "key": "mcq-4",
-  "stem_start": "ATP",
+  "stem_start": "Which statement about ATP (adenosine triphosphate) is corr",
   "ans": 3,
   "exp": "ATP (adenosine triphosphate) is the cell's main energy carrier; it is a nucleotide (adenine + ribose + three phosphate groups), and energy is released when its terminal phosphoanhydride bonds are hydrolysed. All three statements are true.",
   "conf": "high",
