@@ -38,6 +38,17 @@ only 50 for the case, so each question is 10 (as 2025). Nothing re-marked. No fi
 not extract (only ༽), so those positions were taken from the page images.
   2013 run: ... TradMed.pdf 2013 out.sql <repeats>  (see the repeat check in docs/HANDOVER.md).
 
+2012 (exam 14 October 2012; a SCAN - one 200-dpi JPEG per page, 612 x 844 pt, 9 pages, all present): Section A Part I
+30 MCQ x 1 (pages 2-6; options numbered ༡ ༢ ༣ ༤, not ཀ ཁ ག ང - `opt_labels`), Part II 4 short answers x 5 (page 7),
+Section B 20 short questions x 5, 'answer any 10' (50 marks, pages 7-9). No case studies, so Section B is re-laid to the
+latest layout as two 50-mark sets of 10 questions (questions 1-10 = Case I, 11-20 = Case II, 5 marks each, with a note in
+each stem) - as the 2023/2024 Section B lists were stored as one 50-mark passage set. Positions were read from the page
+images (an ink scan of each text line, checked by eye); the scan sits further right on odd pages, so each page has its
+own (left, right, bottom) in `pages`, every crop 528 pt wide. No figures in the paper.
+  2012 run: ... TradMed.pdf 2012 out.sql  (no item repeats a live question - checked against the 2013/2015/2016 pictures and
+  the typed 2018-2025 stems; MCQ 16 asks the same fact as the 2013 picture MCQ 2 - the first medicine compounded at the
+  first indigenous dispensary - with different options, so it is kept).
+
 Usage: python3 -I scripts/me/load_tradmed_images_year.py <paper.pdf> <year> <out.sql> [repeat MCQ numbers, e.g. 4,8]
          [repeat short answers / whole cases, e.g. saq1,case2]
   writes webp files under public/papers/me/tm<year>/ (repeats left out are not cut).
