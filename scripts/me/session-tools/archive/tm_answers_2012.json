@@ -1,0 +1,864 @@
+[
+ {
+  "key": "mcq-1",
+  "ans": 0,
+  "conf": "high",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "Root Tantra: of the seven body constituents, rlung dwells in (moves through) the bones (རུས་པ), bile in blood and sweat, bad kan in the other constituents. Option ༡.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 1 - Read the question "
+ },
+ {
+  "key": "mcq-2",
+  "ans": 1,
+  "conf": "high",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The Root Tantra gathers the 1,200 remedies (antidotes) into four: diet, behaviour, medicine and external therapy (སྨན་དཔྱད་ཟས་སྤྱོད་བཞི). Option ༢.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 2 - Read the question "
+ },
+ {
+  "key": "mcq-3",
+  "ans": 2,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed",
+   "Tibetan Medicine Education, 'Tibetan Embryology' https://tibetanmedicine-edu.org/?p=3158"
+  ],
+  "exp": "In the Explanatory Tantra's embryology the fish stage (ཉའི་གནས་སྐབས) begins about week 5 and is completed in week 9, which is the week usually named 'the fish stage'. Of the options (weeks 8, 6, 9, 10) the best fit is week 9 - option ༣. Best guess.",
+  "flaw": "All options say 'month 2, week N', and the books count the stage boundaries differently; the Drungtsho should confirm which week the paper wants.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 3 - Read the question "
+ },
+ {
+  "key": "mcq-4",
+  "ans": 3,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed",
+   "DDC Dzongkha-English Dictionary (2013), founder's copy via dzref.py"
+  ],
+  "exp": "Actions are virtuous, non-virtuous or neutral (ལུང་མ་བསྟན). The other name for the neutral (indifferent) state is བཏང་སྙོམས (equanimity / indifference, DDC p. 325). Option ༤. Best guess.",
+  "flaw": "Confirm that the rGyud bzhi conduct chapter uses བཏང་སྙོམས as the synonym here.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 4 - Read the question "
+ },
+ {
+  "key": "mcq-5",
+  "ans": 0,
+  "conf": "high",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "Root Tantra, chapter 1: around the medicine city Tanaduk, the mountain to the east is སྤོས་ངད་ལྡན (Fragrant mountain, with the arura forest); south Vindhya (འབིགས་བྱེད), west Malaya (མ་ལ་ཡ), north Gangchen (གངས་ཅན). Option ༡.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 5 - Read the question "
+ },
+ {
+  "key": "mcq-6",
+  "ans": 1,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "Of the kinds of arura, the 'fearless' arura (ཨ་རུ་ར་འཇིགས་མེད) is the one described with five ridges (ཟུར་ལྔ); the victorious arura has three. Option ༢. Best guess.",
+  "flaw": "The colour (black) and taste wording in the stem should be checked against the materia medica; another kind may be meant.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 6 - Read the question "
+ },
+ {
+  "key": "mcq-7",
+  "ans": 2,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The stem (read as 'ཅོང་ཞི་རིགས་ལྔ', the five kinds of calcite) describes a hard calcite like a broken horse's tooth with a smooth outside. Calcite is divided into male, female and neuter kinds; the hard, tooth-like one is the male calcite (ཕོ་ཅོང). Option ༣. Best guess.",
+  "flaw": "The first word of the stem was read as ཅོང་ཞི (printed like ཚོད་ཞི); the description of each kind must be checked by the Drungtsho.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 7 - Read the question "
+ },
+ {
+  "key": "mcq-8",
+  "ans": 3,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The stem describes a hot spring arising where coal (རྡོ་སོལ) and mineral pitch (read as བྲག་ཞུན) meet, balanced for the four elements. A balanced spring of mixed origin is taken to help combined (ལྷན་འདུས) disorders. Option ༤. Best guess.",
+  "flaw": "Stem words read with difficulty ('ཐག་ཟུན' read as བྲག་ཞུན); the Root Tantra hot-spring list (five kinds) should be checked for the exact indication.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 8 - Read the question "
+ },
+ {
+  "key": "mcq-9",
+  "ans": 0,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The Root Tantra is the condensed seed of the whole teaching: it is said that only the wise and sharp can understand it, while the dull cannot. Option ༡. Best guess.",
+  "flaw": "Some commentaries assign the tantras to listeners of sharp/middle/dull faculties differently; Drungtsho to confirm.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 9 - Read the question "
+ },
+ {
+  "key": "mcq-10",
+  "ans": 1,
+  "conf": "high",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The earth element (ས) forms the solid parts of the body - flesh, bone - and the sense of smell (nose). Option ༢.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 10 - Read the question"
+ },
+ {
+  "key": "mcq-11",
+  "ans": 2,
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "Explanatory Tantra, body measures (each by one's own handful): blood seven handfuls (as also faeces), chyle nine, bad kan three, urine four, fat two. Option ༣ (7).",
+  "flaw": "Measure recalled from the Explanatory Tantra, not web-confirmed.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 11 - Read the question"
+ },
+ {
+  "key": "mcq-12",
+  "ans": 3,
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "Of the seven constituents, blood (ཁྲག) moistens the body, builds flesh and sustains life (སྲོག་འཚོ). Option ༤. (Option ༣, heart, is not a constituent.)",
+  "stem_start": "BCSE 2012, དྲི་བ་ 12 - Read the question"
+ },
+ {
+  "key": "mcq-13",
+  "ans": 0,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The supporting bad kan (བད་ཀན་རྟེན་བྱེད), in the chest, supplies the water element to the body and to the other four kinds of bad kan, in accord with water. Option ༡. Best guess.",
+  "flaw": "Part of the stem ('ཆུ་ཚ? སྐྱེད་དེ་བསིལ་བ') was hard to read; option ༣ is printed 'སྐྱེམས་བྱེད', not a standard bad kan name.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 13 - Read the question"
+ },
+ {
+  "key": "mcq-14",
+  "ans": 1,
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "Jivaka Kumarabhrta (འཚོ་བྱེད་གཞོན་ནུ) said he was the best healer of the outer body, and the Buddha the best healer of the inner mind. Option ༢.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 14 - Read the question"
+ },
+ {
+  "key": "mcq-15",
+  "ans": 2,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)"
+  ],
+  "exp": "Read as 'how much water is in our body?' (ཆུ་དཔྱ, printed like ཀྱུ་དཔྱ). About two thirds of the body is water - option ༣ (two of three parts). Best guess.",
+  "flaw": "The key word of the stem is unclear on the scan; Drungtsho to confirm what is asked.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 15 - Read the question"
+ },
+ {
+  "key": "mcq-16",
+  "ans": 0,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "FTM (Faculty of Traditional Medicine, Bhutan) milestones https://www.ftm.edu.bt/?p=100 and https://www.ftm.edu.bt/?p=1851; Buddhistdoor https://www.buddhistdoor.net/?p=3798 (web search summaries, 3 Dec 2026)"
+  ],
+  "exp": "The first government dispensary of indigenous medicine opened at Dechencholing in 1968. The BCSE 2013 paper asks the same fact (its MCQ 2) with other options; the only option the two papers share is Agar 35 (ཨ་གར་སོ་ལྔ). Option ༡. Best guess from that overlap.",
+  "flaw": "Not confirmed from a source; the same fact is asked in the live 2013 picture MCQ 2 (key empty there) - set both together.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 16 - Read the question"
+ },
+ {
+  "key": "mcq-17",
+  "ans": 1,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "Root Tantra, chapter 1: the Medicine Buddha's retinue is of four kinds; the gods' retinue includes the divine physicians, the Ashvin twins (སྨན་པ་ཐ་སྐར). Brahma (མེས་པོ་ཚངས་པ) leads the non-Buddhist retinue and Ananda (ཀུན་དགའ་བོ) the Buddhist one. Option ༢. Best guess.",
+  "flaw": "Drungtsho to confirm the retinue lists; option ༡ ('མི་བཞིན་འཇུག'?) was hard to read.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 17 - Read the question"
+ },
+ {
+  "key": "mcq-18",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)"
+  ],
+  "exp": "Asks the year the formulary 'sman sbyor nus pa 'chi med bdud rtsi'i dpal ster' was published (options 2000, 2005, 2008, 2010). A web search found only the Traditional Medicine Formulary of Bhutan listed under 2007 (not an option), so the title could not be matched.",
+  "flaw": "Key left empty: Claude could not reason to an answer from the rGyud bzhi or the web. Drungtsho to set it.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 18 - Read the question"
+ },
+ {
+  "key": "mcq-19",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)"
+  ],
+  "exp": "Asks which medicine was formerly on the list of medicines but is no longer made (options Se 'bru 5, Ruta 6, Agar 15, Mkhris las rnam rgyal). A Bhutan formulary fact that could not be checked.",
+  "flaw": "Key left empty: Claude could not reason to an answer from the rGyud bzhi or the web. Drungtsho to set it.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 19 - Read the question"
+ },
+ {
+  "key": "mcq-20",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)"
+  ],
+  "exp": "Asks to identify a 'bzi med', very warm medicine (options Zhi byed 6, Se 'bru dangs gnas(?), Brag zhun 9, Agar 35). The meaning of 'བཟི་མེད' here and the second option could not be read with certainty.",
+  "flaw": "Key left empty: Claude could not reason to an answer from the rGyud bzhi or the web. Drungtsho to set it.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 20 - Read the question"
+ },
+ {
+  "key": "mcq-21",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)"
+  ],
+  "exp": "Asks the year the book 'gso rig dgongs don nad rtags kun gsal snang ba gsar pa' was published (options 2005, 2009, 2008, 2007). Not found on the web.",
+  "flaw": "Key left empty: Claude could not reason to an answer from the rGyud bzhi or the web. Drungtsho to set it.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 21 - Read the question"
+ },
+ {
+  "key": "mcq-22",
+  "ans": 3,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed",
+   "DDC Dzongkha-English Dictionary (2013), founder's copy via dzref.py"
+  ],
+  "exp": "The miscellaneous diseases (ཐོར་ནད / ཕྲན་བུ་ཐོར་ཁ) of the Instructional Tantra include loss of voice, loss of appetite, thirst (སྐོམ, DDC p. 37), hiccups and breathing trouble; smallpox is a fever, kidney and heart diseases are organ diseases. Option ༤. Best guess.",
+  "flaw": "The first words of the stem ('བདུན་པ?') were hard to read; Drungtsho to confirm.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 22 - Read the question"
+ },
+ {
+  "key": "mcq-23",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)"
+  ],
+  "exp": "Asks who praised the author of the new 'gso rig dgongs don' book in its foreword (options a Dasho, two Lopons, a Khenpo). A Bhutan-specific fact that could not be checked.",
+  "flaw": "Key left empty: Claude could not reason to an answer from the rGyud bzhi or the web. Drungtsho to set it.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 23 - Read the question"
+ },
+ {
+  "key": "mcq-24",
+  "ans": 0,
+  "conf": "high",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "FTM (Faculty of Traditional Medicine, Bhutan) milestones https://www.ftm.edu.bt/?p=100 and https://www.ftm.edu.bt/?p=1851; Buddhistdoor https://www.buddhistdoor.net/?p=3798 (web search summaries, 3 Dec 2026)"
+  ],
+  "exp": "The indigenous dispensary at Dechencholing (opened 1968) was upgraded to the National Indigenous Hospital and moved to Kawangjangsa in 1979. Option ༡.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 24 - Read the question"
+ },
+ {
+  "key": "mcq-25",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)"
+  ],
+  "exp": "Quotes signs (with bad kan, the belly swells, much ..., pale colour) and asks which 'skya rbab' (chronic dropsy-like disease of an organ: lung, liver, serum or spleen) they belong to. Not determined.",
+  "flaw": "Key left empty: Claude could not reason to an answer from the rGyud bzhi or the web. Drungtsho to set it.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 25 - Read the question"
+ },
+ {
+  "key": "mcq-26",
+  "ans": 1,
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "exp": "The Instructional Tantra has fifteen sections; the last (15th) is virility / aphrodisiacs (རོ་ཙ), after rejuvenation. Option ༢.",
+  "flaw": "Confirm the section count used in the Bhutanese curriculum.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 26 - Read the question"
+ },
+ {
+  "key": "mcq-27",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "DDC Dzongkha-English Dictionary (2013), founder's copy via dzref.py"
+  ],
+  "exp": "Asks the main language the book 'nad gzhi'i gzhi rten' was translated into (options Dzongkha, Choekey (classical, DDC p. 259), colloquial, English). The book could not be identified.",
+  "flaw": "Key left empty: Claude could not reason to an answer from the rGyud bzhi or the web. Drungtsho to set it.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 27 - Read the question"
+ },
+ {
+  "key": "mcq-28",
+  "ans": 0,
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "FTM (Faculty of Traditional Medicine, Bhutan) milestones https://www.ftm.edu.bt/?p=100 and https://www.ftm.edu.bt/?p=1851; Buddhistdoor https://www.buddhistdoor.net/?p=3798 (web search summaries, 3 Dec 2026)"
+  ],
+  "exp": "Training of indigenous menpas began in 1971 under the 32nd session of the National Assembly (resolution, article 11). Option ༡ (32nd session; the printed number reads ༣༢).",
+  "flaw": "The FTM source names a resolution for menpa training; whether the people's request was in the same session should be confirmed.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 28 - Read the question"
+ },
+ {
+  "key": "mcq-29",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)"
+  ],
+  "exp": "Asks which code ('ཀང་08', 'ཀཀ་00', 'ཀང་00', 'ཀཅ་00') the 'gso rig dgongs don nad rtags' classification gives to a bad kan disease. The code system could not be found.",
+  "flaw": "Key left empty: Claude could not reason to an answer from the rGyud bzhi or the web. Drungtsho to set it.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 29 - Read the question"
+ },
+ {
+  "key": "mcq-30",
+  "ans": null,
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)"
+  ],
+  "exp": "A disease whose nature is disturbed rlung and blood, also called by another name, and asks why it is so named (options: a disease name read as 'དྲིག/རིག་ནད', grum bu, gcin snyi, chu ser). Candidates are gout (rlung-blood) and grum bu; not settled.",
+  "flaw": "Key left empty: Claude could not reason to an answer from the rGyud bzhi or the web. Drungtsho to set it.",
+  "stem_start": "BCSE 2012, དྲི་བ་ 30 - Read the question"
+ },
+ {
+  "key": "saq-1",
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "Pain or discomfort that comes right after eating points to bad kan (བད་ཀན). The Explanatory Tantra links the timing of symptoms to the three stages of digestion: right after the meal, while food is still being churned (the sweet stage), bad kan rises - heaviness, fullness, belching and pain just after eating are bad kan signs; during digestion (the sour stage) bile rises - pain while digesting is bile; after digestion, when the stomach is empty (the bitter stage), rlung rises - pain after digestion or on an empty stomach is rlung. So this patient is classed as bad kan and is treated with warm, light food and warming digestive medicine.",
+  "kp": [
+   {
+    "point": "answer: bad kan",
+    "marks": 2
+   },
+   {
+    "point": "reason: stage of digestion just after food = bad kan",
+    "marks": 2
+   },
+   {
+    "point": "contrast: during digestion bile, after digestion rlung",
+    "marks": 1
+   }
+  ],
+  "stem_start": "BCSE 2012, short answer question 1 (Sect"
+ },
+ {
+  "key": "saq-2",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)"
+  ],
+  "model": "Not determined. The question asks for another name of the term printed as 'སྨུམ་ཚུགས' (reading uncertain). The Drungtsho should write the model answer.",
+  "kp": [
+   {
+    "point": "other name given correctly (Drungtsho to set)",
+    "marks": 5
+   }
+  ],
+  "flaw": "The term in the question could not be identified; answer left for the Drungtsho.",
+  "stem_start": "BCSE 2012, short answer question 2 (Sect"
+ },
+ {
+  "key": "saq-3",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "The Explanatory Tantra describes the channels of existence (སྲིད་པའི་རྩ). From the brain, the 'ocean of channels', white channels branch out to the sense organs; among them a channel that clarifies the sense of hearing runs to each ear (behind the ear). It carries the subtle rlung and essence that make hearing clear; if it is damaged or blocked hearing becomes dull. So the channel that clarifies the ear sense lies in the head, going from the brain to the ear.",
+  "kp": [
+   {
+    "point": "arises from the brain (channels of existence / white channels)",
+    "marks": 2
+   },
+   {
+    "point": "runs to the ear, behind the ear",
+    "marks": 2
+   },
+   {
+    "point": "function: makes hearing clear",
+    "marks": 1
+   }
+  ],
+  "flaw": "The exact place and count of this channel in the rGyud bzhi must be confirmed by the Drungtsho.",
+  "stem_start": "BCSE 2012, short answer question 3 (Sect"
+ },
+ {
+  "key": "saq-4",
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "Jivaka Kumarabhrta (འཚོ་བྱེད་གཞོན་ནུ), the king of physicians, was the son of King Bimbisara (གཟུགས་ཅན་སྙིང་པོ) of Magadha; his mother was a courtesan of Rajagriha (in the Pali story his father is Prince Abhaya, Bimbisara's son, and Bimbisara raised him). The 2012 paper itself (Section B question 14) calls Bimbisara his father. He was found as a baby, raised at the palace (hence 'kumarabhrta', raised by the prince), studied medicine at Taxila and became the Buddha's physician.",
+  "kp": [
+   {
+    "point": "father: King Bimbisara (gzugs can snying po)",
+    "marks": 3
+   },
+   {
+    "point": "context: king of Magadha / mother / raised at the palace",
+    "marks": 2
+   }
+  ],
+  "flaw": "Tibetan and Pali accounts differ (Bimbisara or Prince Abhaya); Drungtsho to confirm the textbook answer.",
+  "stem_start": "BCSE 2012, short answer question 4 (Sect"
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case1-1",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "The Explanatory Tantra explains defects at birth (a child born lame, deformed or with missing parts) from these causes: (i) past karma of the child; (ii) faults in the father's seed or mother's blood (disease, old age, weakness) or in the time of conception; (iii) the mother's diet and conduct in pregnancy - heavy work, falls and blows, too much hot, sour or harmful food, alcohol, suppressing urges, strong emotions; (iv) diseases of the mother and disturbed humours (rlung) in the womb, which hinder the growth of the limbs. Proper care in pregnancy prevents many of them.",
+  "kp": [
+   {
+    "point": "karma",
+    "marks": 1
+   },
+   {
+    "point": "faults of seed / blood / conception",
+    "marks": 1
+   },
+   {
+    "point": "mother's diet and conduct in pregnancy",
+    "marks": 2
+   },
+   {
+    "point": "mother's illness / disturbed humours",
+    "marks": 1
+   }
+  ],
+  "flaw": "Part of the question ('ཞ་ཡོང་དང་སྐྱུར་པོ...') was hard to read; it was taken to mean congenital deformity.",
+  "stem_start": "BCSE 2012, Case I, question 1 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case1-2",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "The 'support' (body) is male, female or neuter (ཕོ་མོ་མ་ནིང). The neuter (མ་ནིང) is itself divided into three: (i) a neuter with male signs (male-like neuter), (ii) a neuter with female signs (female-like neuter), and (iii) the true neuter with the signs of neither (or both). In the Explanatory Tantra's embryology, the sex of the child depends on whether seed or blood is stronger; when they are equal a neuter is born.",
+  "kp": [
+   {
+    "point": "three named",
+    "marks": 3
+   },
+   {
+    "point": "short explanation of each / cause",
+    "marks": 2
+   }
+  ],
+  "flaw": "The three subdivisions of neuter must be checked against the textbook wording.",
+  "stem_start": "BCSE 2012, Case I, question 2 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case1-3",
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "Explanatory Tantra (types of constitution): a person of bile nature is hungry and thirsty, has yellowish hair and skin, sharp intelligence, sweats and smells, is proud; such a person likes food of the sweet (མངར), bitter (ཁ) and astringent (བསྐ) tastes and cool (བསིལ) things - the tastes that calm bile.",
+  "kp": [
+   {
+    "point": "sweet",
+    "marks": 1
+   },
+   {
+    "point": "bitter",
+    "marks": 1
+   },
+   {
+    "point": "astringent",
+    "marks": 1
+   },
+   {
+    "point": "cool foods",
+    "marks": 1
+   },
+   {
+    "point": "reason: these calm bile",
+    "marks": 1
+   }
+  ],
+  "stem_start": "BCSE 2012, Case I, question 3 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case1-4",
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "Pain while food is being digested (during digestion) is a sign of bile (མཁྲིས་པ). Digestion goes through three stages: just after eating bad kan rises, during digestion bile rises, and after digestion rlung rises; so pain during digestion is bile, right after food bad kan, after digestion or on an empty stomach rlung.",
+  "kp": [
+   {
+    "point": "answer: bile",
+    "marks": 3
+   },
+   {
+    "point": "reason: three stages of digestion",
+    "marks": 2
+   }
+  ],
+  "stem_start": "BCSE 2012, Case I, question 4 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case1-5",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "In the history of medicine (Explanatory Tantra / medical histories): the first disease in the world was indigestion (མ་ཞུ་བ / བད་ཀན་མ་ཞུ), from over-eating the 'earth essence' (ས་ཞག); the first patient was the first humans who ate it (the miracle-born beings); the first medicine was boiled hot water (ཆུ་ཁོལ / ཆུ་དྲོན) - the first remedy taught; the first physician was Brahma (ཚངས་པ), who taught that cure.",
+  "kp": [
+   {
+    "point": "first disease: indigestion",
+    "marks": 2
+   },
+   {
+    "point": "first medicine: boiled water",
+    "marks": 2
+   },
+   {
+    "point": "first physician / patient named",
+    "marks": 1
+   }
+  ],
+  "flaw": "Histories differ on the first physician; Drungtsho to confirm.",
+  "stem_start": "BCSE 2012, Case I, question 5 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case1-6",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "In early times, when people suffered indigestion from over-eating, they were taught to drink boiled (hot) water - the first medicine - and to eat moderately and suited food, with exercise; this kept the digestive heat strong and prevented the disease.",
+  "kp": [
+   {
+    "point": "drinking boiled hot water",
+    "marks": 3
+   },
+   {
+    "point": "moderate eating / exercise",
+    "marks": 2
+   }
+  ],
+  "stem_start": "BCSE 2012, Case I, question 6 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case1-7",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "The first humans in this world (born by miracle, 'shed bu') lived on meditative bliss; when they began to eat the 'earth essence / earth butter' (ས་ཞག) and then grains, from greed they ate too much, the food was heavy and their digestive heat could not digest it, so indigestion (bad kan) arose - the first disease.",
+  "kp": [
+   {
+    "point": "ate earth essence / grain",
+    "marks": 2
+   },
+   {
+    "point": "greed, over-eating",
+    "marks": 2
+   },
+   {
+    "point": "weak digestive heat -> indigestion",
+    "marks": 1
+   }
+  ],
+  "flaw": "'ཤེད་བུ' taken as the first, miracle-born humans; Drungtsho to confirm the story.",
+  "stem_start": "BCSE 2012, Case I, question 7 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case1-8",
+  "conf": "high",
+  "src": [
+   "The question as printed in the 2012 paper (page image)"
+  ],
+  "model": "The first baby born through in-vitro fertilisation ('test tube' baby) was Louise Joy Brown, born on 25 July 1978 in Oldham, England (doctors Patrick Steptoe and Robert Edwards).",
+  "kp": [
+   {
+    "point": "Louise Brown",
+    "marks": 4
+   },
+   {
+    "point": "1978, England",
+    "marks": 1
+   }
+  ],
+  "stem_start": "BCSE 2012, Case I, question 8 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case1-9",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)"
+  ],
+  "model": "Not fully determined. The question asks how Jivaka, by skilful means, stopped his teacher from giving a patient the wrong medicine. A general answer: Jivaka did not shame his teacher openly; he respectfully pointed out the signs of the disease and the right remedy (or quietly prepared the right medicine), so the patient was saved and the teacher accepted the correction.",
+  "kp": [
+   {
+    "point": "story told correctly (Drungtsho to check)",
+    "marks": 3
+   },
+   {
+    "point": "skilful, respectful means",
+    "marks": 2
+   }
+  ],
+  "flaw": "The story is not known to Claude; Drungtsho to write the model answer.",
+  "stem_start": "BCSE 2012, Case I, question 9 (choose Ca"
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case1-10",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)"
+  ],
+  "model": "Not fully determined. The question asks what the Buddha did to pacify Jivaka's pride as a doctor. In the traditional story the Buddha showed Jivaka that his knowledge was limited - e.g. by showing him (or asking him to find) things beyond his skill, or by revealing the medicine realm - so Jivaka understood that the Buddha was the supreme physician and his pride was calmed.",
+  "kp": [
+   {
+    "point": "story told correctly (Drungtsho to check)",
+    "marks": 3
+   },
+   {
+    "point": "result: pride calmed, faith in the Buddha",
+    "marks": 2
+   }
+  ],
+  "flaw": "The story could not be confirmed; Drungtsho to write the model answer.",
+  "stem_start": "BCSE 2012, Case I, question 10 (choose C"
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case2-1",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "FTM (Faculty of Traditional Medicine, Bhutan) milestones https://www.ftm.edu.bt/?p=100 and https://www.ftm.edu.bt/?p=1851; Buddhistdoor https://www.buddhistdoor.net/?p=3798 (web search summaries, 3 Dec 2026)"
+  ],
+  "model": "The first government dispensary of indigenous medicine opened at Dechencholing, Thimphu, in 1968 under Drungtsho Pema Dorji, with the Ladakhi amchi Thupten Lekpai Lodroe and Drungtsho Sherub Jorden. The medicine first compounded is not confirmed here; the 2012 and 2013 papers both point to Agar 35 (ཨ་གར་སོ་ལྔ).",
+  "kp": [
+   {
+    "point": "drungtshos named",
+    "marks": 3
+   },
+   {
+    "point": "medicine named",
+    "marks": 2
+   }
+  ],
+  "flaw": "Who compounded which medicine first could not be confirmed; Drungtsho to set.",
+  "stem_start": "BCSE 2012, Case II, question 11 (choose "
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case2-2",
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "Nagarjuna (མགོན་པོ་ཀླུ་སྒྲུབ) wrote several medical treatises; two well-known ones are 'The Hundred Prescriptions' (སྦྱོར་བ་བརྒྱ་པ, Yogashataka) and 'The Sutra of Life' (འཚོ་བའི་མདོ, Jivasutra); other works ascribed to him include 'gso dpyad 'bum' (the Hundred Thousand on healing).",
+  "kp": [
+   {
+    "point": "first treatise named",
+    "marks": 3
+   },
+   {
+    "point": "second treatise named",
+    "marks": 2
+   }
+  ],
+  "flaw": "Titles as known in the Tibetan canon; Drungtsho to confirm the curriculum's names.",
+  "stem_start": "BCSE 2012, Case II, question 12 (choose "
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case2-3",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "FTM (Faculty of Traditional Medicine, Bhutan) milestones https://www.ftm.edu.bt/?p=100 and https://www.ftm.edu.bt/?p=1851; Buddhistdoor https://www.buddhistdoor.net/?p=3798 (web search summaries, 3 Dec 2026)"
+  ],
+  "model": "The first institution for indigenous medicine in Bhutan was set up on the command of the Third King, Jigme Dorji Wangchuck (1967 command; dispensary 1968), led by Drungtsho Pema Dorji. (If the question means a school of arts and medicine in older times, Drungtsho to set.)",
+  "kp": [
+   {
+    "point": "person named",
+    "marks": 3
+   },
+   {
+    "point": "date / context",
+    "marks": 2
+   }
+  ],
+  "flaw": "'རིག་གནས་དང་སྨན་གྱི་བཟོ་གྲྭ' could mean an older institution; Drungtsho to confirm.",
+  "stem_start": "BCSE 2012, Case II, question 13 (choose "
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case2-4",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)"
+  ],
+  "model": "Not fully determined. In the story, when King Bimbisara told the young Jivaka that physicians are those who remove the pain of disease, Jivaka asked what he must learn and where to find a teacher of medicine - which led him to study medicine (at Taxila).",
+  "kp": [
+   {
+    "point": "question asked (Drungtsho to check)",
+    "marks": 3
+   },
+   {
+    "point": "context of the story",
+    "marks": 2
+   }
+  ],
+  "flaw": "The story could not be confirmed; Drungtsho to write the model answer.",
+  "stem_start": "BCSE 2012, Case II, question 14 (choose "
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case2-5",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "Not fully determined (the question reads 'ཚད་པའི་ནད་གཞི་སྤྱི་ལ་མི་བུབ་ཀྱི་མིང'). Read as asking the names of the kinds of fever: the Instructional Tantra treats fevers in general and in kinds - unripe, increasing, empty, hidden, chronic and turbid fevers, then disturbed (thun), infectious (rims), smallpox, intestinal colic, throat infection (gag lhog) and cold (cham pa).",
+  "kp": [
+   {
+    "point": "kinds of fever named",
+    "marks": 4
+   },
+   {
+    "point": "grouping",
+    "marks": 1
+   }
+  ],
+  "flaw": "The question could not be read with certainty; Drungtsho to set the model answer.",
+  "stem_start": "BCSE 2012, Case II, question 15 (choose "
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case2-6",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "FTM (Faculty of Traditional Medicine, Bhutan) milestones https://www.ftm.edu.bt/?p=100 and https://www.ftm.edu.bt/?p=1851; Buddhistdoor https://www.buddhistdoor.net/?p=3798 (web search summaries, 3 Dec 2026)"
+  ],
+  "model": "The well-known 'Ladakh Amchi' who served at the first indigenous dispensary in Bhutan (Dechencholing, 1968) was Thupten Lekpai Lodroe (ཐུབ་བསྟན་ལེགས་པའི་བློ་གྲོས).",
+  "kp": [
+   {
+    "point": "real name given",
+    "marks": 5
+   }
+  ],
+  "flaw": "Name from a web summary (Buddhistdoor); spelling in Dzongkha to be checked.",
+  "stem_start": "BCSE 2012, Case II, question 16 (choose "
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case2-7",
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "Names (synonyms) for a physician: སྨན་པ (doctor), འཚོ་བྱེད (life-giver), གསོ་བྱེད (healer), ནད་སེལ (remover of disease), དྲང་སྲོང (sage), ལྷ་རྗེ (as in Tibetan usage), ཨམ་ཆི (amchi, in Ladakh/Mongolia), དྲུང་འཚོ (drungtsho, in Bhutan); the Explanatory Tantra also explains 'sman pa' as one who benefits beings and 'lha rje' as lord of the gods.",
+  "kp": [
+   {
+    "point": "at least four names",
+    "marks": 4
+   },
+   {
+    "point": "explanation of one name",
+    "marks": 1
+   }
+  ],
+  "stem_start": "BCSE 2012, Case II, question 17 (choose "
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case2-8",
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "Yuthog Yonten Gonpo the Elder (གཡུ་ཐོག་རྙིང་མ་ཡོན་ཏན་མགོན་པོ) was born in 708 CE (traditional date) at Stod lung (near Lhasa) in Tibet, in the time of King Trisong Detsen's father Me Agtsom; he became court physician and founded the Kongpo medical school.",
+  "kp": [
+   {
+    "point": "708 CE",
+    "marks": 3
+   },
+   {
+    "point": "place / context",
+    "marks": 2
+   }
+  ],
+  "flaw": "Some sources give other years; Drungtsho to confirm.",
+  "stem_start": "BCSE 2012, Case II, question 18 (choose "
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case2-9",
+  "conf": "medium",
+  "src": [
+   "The question as printed in the 2012 paper (page image)",
+   "Textbook: rGyud bzhi (Four Tantras), Root / Explanatory / Instructional / Last Tantra (Men-Tsee-Khang & FTM curriculum editions) - own knowledge, not web-confirmed"
+  ],
+  "model": "The main disciple of Yuthog Yonten Gonpo the Younger (12th century) was Sumton Yeshe Zung (སུམ་སྟོན་ཡེ་ཤེས་གཟུངས), to whom he taught the rGyud bzhi and who wrote down and spread his teachings.",
+  "kp": [
+   {
+    "point": "Sumton Yeshe Zung",
+    "marks": 4
+   },
+   {
+    "point": "role",
+    "marks": 1
+   }
+  ],
+  "stem_start": "BCSE 2012, Case II, question 19 (choose "
+ },
+ {
+  "key": "me-technical-3-tradmed2012-case2-10",
+  "conf": "low",
+  "src": [
+   "The question as printed in the 2012 paper (page image)"
+  ],
+  "model": "Not determined (the question reads 'གློ་ནད་ཀྱི་ཤེ་ཐོབ་བཅུག་མི་ ནད་བུབ་ཀྱི་མིང་ག་ཅི'). It appears to ask the name of the disease group of a lung disease. The Drungtsho should write the model answer.",
+  "kp": [
+   {
+    "point": "name given correctly (Drungtsho to set)",
+    "marks": 5
+   }
+  ],
+  "flaw": "The question could not be read with certainty.",
+  "stem_start": "BCSE 2012, Case II, question 20 (choose "
+ }
+]

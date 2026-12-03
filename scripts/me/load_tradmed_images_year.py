@@ -38,6 +38,17 @@ only 50 for the case, so each question is 10 (as 2025). Nothing re-marked. No fi
 not extract (only ༽), so those positions were taken from the page images.
   2013 run: ... TradMed.pdf 2013 out.sql <repeats>  (see the repeat check in docs/HANDOVER.md).
 
+2012 (exam 14 October 2012; a SCAN - one 200-dpi JPEG per page, 612 x 844 pt, 9 pages, all present): Section A Part I
+30 MCQ x 1 (pages 2-6; options numbered ༡ ༢ ༣ ༤, not ཀ ཁ ག ང - `opt_labels`), Part II 4 short answers x 5 (page 7),
+Section B 20 short questions x 5, 'answer any 10' (50 marks, pages 7-9). No case studies, so Section B is re-laid to the
+latest layout as two 50-mark sets of 10 questions (questions 1-10 = Case I, 11-20 = Case II, 5 marks each, with a note in
+each stem) - as the 2023/2024 Section B lists were stored as one 50-mark passage set. Positions were read from the page
+images (an ink scan of each text line, checked by eye); the scan sits further right on odd pages, so each page has its
+own (left, right, bottom) in `pages`, every crop 528 pt wide. No figures in the paper.
+  2012 run: ... TradMed.pdf 2012 out.sql  (no item repeats a live question - checked against the 2013/2015/2016 pictures and
+  the typed 2018-2025 stems; MCQ 16 asks the same fact as the 2013 picture MCQ 2 - the first medicine compounded at the
+  first indigenous dispensary - with different options, so it is kept).
+
 Usage: python3 -I scripts/me/load_tradmed_images_year.py <paper.pdf> <year> <out.sql> [repeat MCQ numbers, e.g. 4,8]
          [repeat short answers / whole cases, e.g. saq1,case2]
   writes webp files under public/papers/me/tm<year>/ (repeats left out are not cut).
@@ -60,11 +71,31 @@ DPI = 150
 OUT_DIR = f'public/papers/me/tm{YEAR}'
 BATCH = f"ME Paper III (Technical, Traditional Medicine): BCSE {YEAR} - questions as pictures"
 SOURCE = {"title": f"BCSE {YEAR} Main Examination, Technical Paper III, Traditional Medicine", "year": YEAR, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
+TM2012_NOTE = ("\n\n(Layout: the 2012 paper's Section B gave 20 questions of 5 marks and asked for any 10 (50 marks). Set to the "
+               "latest RCSC layout as two sets of 10 questions - questions 1-10 are Case I, questions 11-20 are Case II; answer all 10 of the set you choose.)")
 RUBRIC = [("Content", "Correct facts, terms and reasoning from Sowa Rigpa; answers exactly what is asked.", 12),
           ("Application", "Applies the idea to the case or question with examples or steps.", 5),
           ("Expression", "Clear, organised answer in good Dzongkha.", 3)]
 
 LAYOUT = {
+    2012: dict(
+        # a scan (one 200-dpi JPEG per page, 612 x 844 pt): the text sits further right on odd pages, so each page has
+        # its own (left, right, bottom); every crop keeps the same width (528 pt) so pieces join cleanly
+        left=50, right=578, bottom=765,
+        pages={2: (50, 578, 765), 3: (84, 612, 722), 4: (50, 578, 768), 5: (84, 612, 725), 6: (50, 578, 770),
+               7: (84, 612, 725), 8: (50, 578, 770), 9: (84, 612, 722)},
+        opt_labels=['༡', '༢', '༣', '༤'],  # the 2012 paper numbers the options 1-4, not ཀ ཁ ག ང
+        mcq={1: (2, 208.7), 2: (2, 276.9), 3: (2, 382.5), 4: (2, 515.9), 5: (2, 591.8), 6: (2, 668.1), 7: (3, 74.8),
+             8: (3, 156.9), 9: (3, 273.5), 10: (3, 383.4), 11: (3, 501.5), 12: (3, 611.9), 13: (4, 124.2), 14: (4, 234.6),
+             15: (4, 344.6), 16: (4, 451.6), 17: (4, 527.9), 18: (4, 607.6), 19: (5, 78.6), 20: (5, 152.6), 21: (5, 251.4),
+             22: (5, 381.5), 23: (5, 451.6), 24: (5, 589.4), 25: (6, 130.0), 26: (6, 239.0), 27: (6, 317.7), 28: (6, 397.4),
+             29: (6, 507.3), 30: (6, 616.7)},
+        saq={1: (7, 169.4), 2: (7, 210.6), 3: (7, 249.5), 4: (7, 287.9)},
+        saq_end=(7, 330.0),
+        # Section B printed 20 questions x 5, answer any 10: two sets of 10 (questions 1-10, 11-20), 5 marks each
+        cases={1: dict(segments=[(7, 498.0, 690.0), (8, 127.0, 440.0)], qs=list(range(1, 11)), marks=5, note=TM2012_NOTE),
+               2: dict(segments=[(8, 440.0, 728.0), (9, 74.0, 215.0)], qs=list(range(11, 21)), marks=5, note=TM2012_NOTE)},
+    ),
     2016: dict(
         left=62, right=560, bottom=716,
         # MCQ n -> (page, y of the question number)
@@ -111,6 +142,9 @@ LAYOUT = {
 }
 L = LAYOUT[YEAR]
 LEFT, RIGHT, BOTTOM = L['left'], L['right'], L['bottom']
+# a scanned paper (2012) shifts left/right between odd and even pages: page -> (left, right, bottom)
+PAGE = L.get('pages', {})
+OPTS = L.get('opt_labels', ['ཀ', 'ཁ', 'ག', 'ང'])
 
 
 def q(s):
@@ -130,7 +164,8 @@ def page_img(p):
 
 def cut(p, y0, y1):
     k = DPI / 72
-    im = page_img(p).crop((int(LEFT * k), int(y0 * k), int(RIGHT * k), int(y1 * k)))
+    left, right, _ = PAGE.get(p, (LEFT, RIGHT, BOTTOM))
+    im = page_img(p).crop((int(left * k), int(y0 * k), int(right * k), int(y1 * k)))
     # trim blank rows at the bottom (no empty space or page footer)
     px = im.load()
     bottom = im.height
@@ -159,7 +194,7 @@ for n in sorted(mcq):
     if n in SKIP:
         continue
     p, y = mcq[n]
-    im = cut(p, y - 2, end_of(mcq, n, BOTTOM))
+    im = cut(p, y - 2, end_of(mcq, n, PAGE.get(p, (LEFT, RIGHT, BOTTOM))[2]))
     if n in L.get('mcq_cont', {}):  # the question runs over onto the next page: join the pieces
         pieces = [im] + [cut(cp, y0, y1) for cp, y0, y1 in L['mcq_cont'][n]]
         im = Image.new('L', (pieces[0].width, sum(x.height for x in pieces)), 255)
@@ -168,8 +203,8 @@ for n in sorted(mcq):
             im.paste(x, (0, yy))
             yy += x.height
     img = save(im, f'mcq{n:02d}')
-    items.append(dict(type='mcq', marks=1, n=n, image=img, opts=['ཀ', 'ཁ', 'ག', 'ང'],
-                      stem=f'BCSE {YEAR}, དྲི་བ་ {n} - Read the question and its options in the picture, then choose ཀ, ཁ, ག or ང.'))
+    items.append(dict(type='mcq', marks=1, n=n, image=img, opts=OPTS,
+                      stem=f'BCSE {YEAR}, དྲི་བ་ {n} - Read the question and its options in the picture, then choose {OPTS[0]}, {OPTS[1]}, {OPTS[2]} or {OPTS[3]}.'))
 for n in sorted(saq):
     if f'saq{n}' in SKIP_PARTS:
         continue
@@ -188,9 +223,10 @@ for c, cs in L['cases'].items():
         tall.paste(x, (0, y))
         y += x.height
     img = save(tall, f'case{c}')
+    mk = cs.get('marks', 10)  # marks per question (2012: 10 questions x 5)
     for j, n in enumerate(cs['qs']):
-        items.append(dict(type='passage', marks=10, group=f'me-technical-3-tradmed{YEAR}-case{c}', pos=j + 1, image=img,
-                          stem=f'BCSE {YEAR}, Case {"I" * c}, question {n} (choose Case I or Case II; 10 marks): read the case and question {n} in the picture and write your answer.'))
+        items.append(dict(type='passage', marks=mk, group=f'me-technical-3-tradmed{YEAR}-case{c}', pos=j + 1, image=img,
+                          stem=f'BCSE {YEAR}, Case {"I" * c}, question {n} (choose Case I or Case II; {mk} marks): read the case and question {n} in the picture and write your answer.' + cs.get('note', '')))
 
 
 def rubric(marks):
