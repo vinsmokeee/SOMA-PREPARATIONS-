@@ -30,7 +30,7 @@ Items replaced by NEW ones of the same kind (marked new):
 - MCQ 12 (10th Plan Project Tied Assistance total from India - figure not confirmed) -> N5 (period of the 13th Five
   Year Plan, 2024-2029).
 - MCQ 16 (number of foreign embassies in Bhutan - a figure that changes; Technical Paper I 2021 also asks about embassies)
-  -> N6 (year India-Bhutan diplomatic relations were established, 1968).
+  -> N6 (year Bhutan joined the Colombo Plan, 1962; main session swapped it from the India-Bhutan 1968 item, which 2010 N3 already asks).
 Kept with a note: MCQ 13 (not a constitutional body - same wording as Technical Paper I 2024 C14 but different options
 and answer; tagged "(Bhutan)" to keep the stems apart), MCQ 14 and 18 (dates stated in the question), MCQ 19 (Trashigang
 still has five constituencies after the 2017 and 2023 delimitations).
@@ -287,7 +287,7 @@ new("N2", "Kangchenjunga, the third highest mountain in the world, lies on the b
 new("N3", "The Durand Line forms the international boundary between", ["India and Pakistan", "Afghanistan and Pakistan", "India and China", "Germany and Poland"], 1, "The Durand Line (1893) marks the Afghanistan-Pakistan border; the McMahon Line is India-China and the Oder-Neisse Line is Germany-Poland.", "Encyclopaedia Britannica, 'Durand Line', https://www.britannica.com/event/Durand-Line"),
 new("N4", "The national anthem of which country has music but no official words?", ["Spain", "Bahrain", "Kuwait", "Qatar"], 0, "Spain's national anthem, the Marcha Real, has no official lyrics; the anthems of Bahrain, Kuwait and Qatar all have words.", "Wikipedia, 'Marcha Real' (no official lyrics; Royal Decree 1560/1997), https://en.wikipedia.org/wiki/Marcha_Real"),
 new("N5", "Bhutan's 13th Five Year Plan covers the period", ["2018-2023", "2023-2028", "2024-2029", "2025-2030"], 2, "The 13th Five Year Plan runs from July 2024 to June 2029; the 12th Plan covered 2018-2023.", "UN OHRLLS / UN DESA, Bhutan's LDC graduation (smooth transition strategy in the 13th Five Year Plan 2024-2029), https://policy.desa.un.org/themes/cdp-news-and-events/news/bhutan-graduates-from-ldc-status"),
-new("N6", "In which year were formal diplomatic relations between Bhutan and India established?", ["1949", "1958", "1968", "1971"], 2, "Formal diplomatic relations between Bhutan and India were established in 1968 (raised to embassy level in 1978); the Treaty of Friendship dates from 1949 and Bhutan joined the UN in 1971.", "Ministry of External Affairs, India, Brief on India-Bhutan Relations (March 2024), https://meacms.mea.gov.in/Portal/ForeignRelation/Brief_on_India_Bhutan_Relations_March_2024.pdf"),
+new("N6", "Bhutan became a member of the Colombo Plan, its first international organisation, in", ["1949", "1962", "1971", "1985"], 1, "Bhutan joined the Colombo Plan in 1962, its first membership of an international organisation; it joined the UN in 1971 and was a founding member of SAARC in 1985. (Written new instead of the India-Bhutan 1968 item, which the 2010 module already asks as a new item.)", "The Colombo Plan Secretariat, member countries (Bhutan, 1962), https://colombo-plan.org/member-countries/"),
 
 dz("D1", 1, 4, DZP + """
 
