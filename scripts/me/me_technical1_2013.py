@@ -15,7 +15,9 @@ Replaced by NEW items of the same kind (marked new):
 Kept with a note: MCQ 2 (NIST 2013 ytterbium record was for stability), MCQ 4 (Croatia was the 28th EU member in 2013;
 the UK left in 2020), MCQ 7 (worded in the present tense in 2013), MCQ 9 ('died recently' = 2010), MCQ 16 ('as of 2012';
 Malala Yousafzai, 17, became the youngest laureate in 2014), Topical Q2 (describes the 2013 YDMSS policy).
-Repeat left out (the newer live copy keeps it; year 2013 to be recorded as an appearance):
+Repeats left out (the newer copy keeps it; year 2013 to be recorded as an appearance). MCQ 19 (host of the 2016
+Summer Olympics) is the same question as Technical Paper I 2016 N3 (a new item written this round):
+('me-technical-1', 'The 2016 Summer Olympic Games were held in', 2013, 'Technical Paper I 2013 MCQ 19')
 ('me-technical-1', 'Which continent has the highest number of countries?', 2013, 'Technical Paper I 2013 MCQ 5')
 Sources checked: Election Commission of Bhutan, National Assembly Elections 2013 report (turnout 66.1%),
 https://www.ecb.bt/rnp/election.pdf ; Muenselling Institute history (school started 23 Feb 1973),
@@ -230,7 +232,6 @@ mcq("C15", "Which nation became the first team to qualify for 2014 World Cup fin
 mcq("C16", "As of 2012, the five youngest Noble Laureates were all within Physics. Amongst them, the age of the youngest Noble Laureate was:", ["20 years", "25 years", "30 years", "35 years"], 1, "Lawrence Bragg shared the 1915 Physics prize at 25. (Since 2014 the youngest laureate is Malala Yousafzai, 17, Peace.)"),
 mcq("C17", "Who is popularly known as the 'Missile Man of India'?", ["Dr. C.V. Raman", "Dr. Hargobind Khurana", "Dr. S. Chandra Sekhar", "Dr. A.P.J. Abdul Kalam"], 3, "Dr A.P.J. Abdul Kalam led India's missile programme (Agni, Prithvi) and was later President of India."),
 mcq("C18", "_____ is the percentage of the total registered voters, who casted their vote during the Second Parliamentary Elections 2013 of National Assembly Members.", ["66.1%", "67.1%", "71.1%", "72.1%"], 0, "The ECB reported 66.1% turnout (252,485 of 381,790 registered voters) in the 2013 National Assembly general election. Source: https://www.ecb.bt/rnp/election.pdf"),
-mcq("C19", "Which of the following countries is the host of 2016 Summer Olympic Games?", ["Brazil", "Italy", "United Kingdom", "South Africa"], 0, "The 2016 Summer Olympics were held in Rio de Janeiro, Brazil."),
 mcq("C20", "Where is the General Secretariat of Amnesty International located?", ["Paris", "New York", "London", "Geneva"], 2, "Amnesty International's International Secretariat is in London."),
 new("N1", "Which strait separates India from Sri Lanka?", ["Strait of Malacca", "Palk Strait", "Strait of Hormuz", "Bab-el-Mandeb"], 1, "The Palk Strait lies between Tamil Nadu (India) and the Jaffna district of Sri Lanka."),
 new("N2", "In which city were the first modern Olympic Games held in 1896?", ["Paris", "London", "Athens", "Rome"], 2, "The first modern Olympic Games were held in Athens, Greece, in April 1896."),
