@@ -26,8 +26,8 @@ abandoned on each ground (commentarial traditions differ); Q4 (ga) the number of
 is an open question: the model answer is a frame.
 Sources: Kretschmar, Bodhicaryāvatāra commentary (Khenpo Kunpal's seven amazing episodes) and Saito, "Facts or Fictions:
 Reconsidering Śāntideva's Names, Life and Works" (https://icabs.repo.nii.ac.jp/record/457/files/); Stanford Encyclopedia of
-Philosophy, "Śāntideva" (https://plato.stanford.edu/entries/shantideva/); Encyclopedia of Buddhism, "Kavyadarsha"; Constitution
-of the Kingdom of Bhutan 2008, Articles 3 and 7.
+Philosophy, "Śāntideva" (https://plato.stanford.edu/entries/shantideva/); Wikipedia, "Kavyadarsha" (https://en.wikipedia.org/wiki/Kavyadarsha);
+Constitution of the Kingdom of Bhutan 2008, Articles 3 and 7 (https://www.constituteproject.org/constitution/Bhutan_2008.pdf).
 Model answers are outlines by Claude: a lopen MUST check them before publishing. Fluent Dzongkha/Chöke must be checked too.
 """
 import os, runpy
