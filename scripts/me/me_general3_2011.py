@@ -20,7 +20,7 @@ Repeats (left out; the newer question keeps the appearance):
 ('me-general-3', 'b) Article 2 (The Institution of Monarchy), clause 1 of the Constitution%', 2011, 'General Paper III 2011 Part A Q3 3')
 ('me-general-3', 'b) Clause 1 of the Article 22 of the constitution of Bhutan states%', 2011, 'General Paper III 2011 Part A Q5 1')
 ('me-general-3', 'c) In your opinion, how is Local Government important for the success of democracy%', 2011, 'General Paper III 2011 Part A Q5 2')
-('me-general-3', 'a) His Majesty, King Jigme Dorji Wangchuk%What is Gross National Happiness (GNH)? Please explain%', 2011, 'General Paper III 2011 Part B Q1 1-2')
+('me-general-3', 'c) His Majesty the King Jigme Singye Wangchuck in his thirty-four years%What is Gross National Happiness (GNH)? Please explain%', 2011, 'General Paper III 2011 Part B Q1 1-2')
 ('me-general-3', 'Globally, the most popular yardstick for development is Gross Domestic Product%', 2011, 'General Paper III 2011 Part B Q1 3')
 ('me-general-3', 'Guided by the philosophy of GNH, Bhutan has progressed well%', 2011, 'General Paper III 2011 Part B Q2')
 ('me-general-3', 'According to RMA%s Report as cited by Kuensel in its 30th August issue%', 2011, 'General Paper III 2011 Part B Q5 2')
