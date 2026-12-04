@@ -44,7 +44,8 @@ Wangpo, the demand for the Ralung relics and the flight in 1616; Citizendium "Tr
 (https://dailybhutan.com/article/how-the-country-bhutan-got-its-name): Lho Mon, Lho Tsendenjong, Lho Menjong, Lhomon Khazhi, Druk
 Yul; Abhidharmakośa 1.10 (eight kinds of sound) and 4.50 (definite karma), Madhyamakāvatāra 1.10-11 and the names of the grounds
 - from Claude's knowledge, to be checked by the lopen.
-Dzongkha references (founder's books): DDC Dzongkha-English Dictionary (2013) for spellings of terms used in the answers.
+Dzongkha references: the founder's books (dzref.py) were not needed for this paper - the text layer was clean and no Dzongkha
+spelling question arose; the lopen should still check the Chöke terms.
 Model answers are outlines by Claude: a lopen MUST check them before publishing. Fluent Dzongkha/Chöke must be checked too.
 """
 import os, runpy
