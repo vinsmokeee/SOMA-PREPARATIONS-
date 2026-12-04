@@ -121,7 +121,7 @@ dict(key="A4", real=True, type=A, topic="History: the Duar War and the Treaty of
              ("Internal strife in Bhutan (rivalry among penlops and dzongpons, civil war of the 1860s) - no single authority to negotiate", 3),
              ("Eden mission 1864: harsh reception at Punakha, forced to sign an agreement returning the Assam duars; British rejected it and declared war (November 1864)", 4),
              ("War 1864-65: British took the duars; Bhutanese resistance (e.g. Dewangiri, under Jigme Namgyel); ended by treaty", 2),
-             ("Treaty of Sinchula (11 November 1865): Bhutan ceded the Bengal and Assam duars and Dewangiri; British annual allowance rising to Rs 50,000; extradition of criminals, free trade, British arbitration of disputes with Cooch Behar and Sikkim; perpetual peace", 5),
+             ("Treaty of Sinchula (11 November 1865): Bhutan ceded the Bengal and Assam duars and Dewangiri; British annual allowance of up to Rs 50,000; extradition of criminals, free trade, British arbitration of disputes with Cooch Behar and Sikkim; perpetual peace", 5),
              ("Significance: loss of fertile land, but Bhutan's independence kept; basis for later treaties (1910, 1949)", 2)],
  model="""Circumstances leading to the Duar War:
 1. The duars - the eighteen 'gateways' of fertile lowland along the plains of Bengal and Assam - had long been held by Bhutan and were an important source of revenue. As the British East India Company expanded in Assam and Bengal, the two sides came into constant contact.
@@ -134,7 +134,7 @@ The war (1864-65): British forces occupied the duars. Bhutanese forces resisted 
 Salient features of the Treaty of Sinchula (11 November 1865):
 - Perpetual peace and friendship between the British Government and Bhutan.
 - Bhutan ceded the Bengal and Assam duars and the territory of Dewangiri to the British.
-- In return the British agreed to pay Bhutan an annual allowance, rising in stages to Rs 50,000.
+- In return the British agreed to pay Bhutan an annual allowance not exceeding Rs 50,000 (raised to Rs 1,00,000 by the Treaty of Punakha, 1910).
 - Both sides agreed to surrender criminals who fled across the border.
 - Free trade between the two territories without duties.
 - Disputes between Bhutan and Cooch Behar or Sikkim were to be referred to the British for arbitration.
