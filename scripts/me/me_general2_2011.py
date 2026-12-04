@@ -24,7 +24,8 @@ D18 (20 May 2011, opening of the 7th session); D20 (Prime Minister, Constitution
 D16 (GNH Commission, formerly the Planning Commission; the answer notes its 2022 reorganisation); C4 (employment - a
 different question from the live National Employment Policy item); the 2011 opinion questions (Arab Spring, civil
 society, tourism) kept as history, model answers bring them up to date.
-Answers and marking guides were written by Claude: please check before publishing.
+D2, D12, D17, N1 and N5 are word for word the same as Dzongkha-category Paper II 2011 items (me-dzongkha-2), so they
+carry a short tag in brackets. Answers and marking guides were written by Claude: please check before publishing.
 """
 import os, runpy
 _base = runpy.run_path(os.path.join(os.path.dirname(__file__), "me_general2_2025.py"))
@@ -316,7 +317,7 @@ What is needed:
 
 His Majesty's warning remains as important today as in 2004; the goal is not yet achieved, but it is achievable with sustained effort from the government, the private sector and young people themselves."""),
 
-mcq("D2", "General knowledge: geography", "Which is the largest archipelago in the world?", ["The Philippines", "The Maldives", "Indonesia", "Japan"], "c", "Indonesia, with more than 17,000 islands, is the world's largest archipelago (and largest archipelagic state)."),
+mcq("D2", "General knowledge: geography", "Which is the largest archipelago in the world? (geography)", ["The Philippines", "The Maldives", "Indonesia", "Japan"], "c", "Indonesia, with more than 17,000 islands, is the world's largest archipelago (and largest archipelagic state)."),
 mcq("D4", "General knowledge: regional organisations", "Which year was designated by the South Asia Association for Regional Cooperation (SAARC) as the SAARC Year of Poverty Eradication?", ["1995", "2005", "2011", "1986"], "a", "The Eighth SAARC Summit in New Delhi (May 1995) declared 1995 the SAARC Year of Poverty Eradication.",
     issues=["Source: UN document A/50/215 (Delhi Declaration of the Eighth SAARC Summit), https://digitallibrary.un.org/record/202360"]),
 mcq("D6", "General knowledge: geography", "Which geographical line divides Canada and the United States of America?", ["Maginot Line", "Durand Line", "49th Parallel", "38th Parallel"], "c", "Much of the Canada-US border follows the 49th parallel north; the Durand Line separates Afghanistan and Pakistan and the 38th parallel divided Korea."),
@@ -325,17 +326,17 @@ mcq("D8", "General knowledge: United Nations", "Mr. Dag Hammarskjold, the second
 mcq("D9", "General knowledge: international organisations", "In which country is the headquarters of the International Monetary Fund (IMF) located?", ["Switzerland", "Australia", "United States", "France"], "c", "The IMF is headquartered in Washington, D.C., United States, next to the World Bank."),
 mcq("D10", "General knowledge: literature", "William Shakespeare was abbreviated or alternatively known as", ["Father of English Poetry", "Grand old man of Britain", "Bard of Avon", "Voltaire"], "c", "Shakespeare, born in Stratford-upon-Avon, is called the Bard of Avon; Chaucer is the Father of English Poetry."),
 mcq("D11", "General knowledge: geography", "The highest land point on the earth is Mount Everest. Which is the lowest land point on the earth?", ["Dead Sea", "Caspian Sea", "Red Sea", "Arabian Sea"], "a", "The shore of the Dead Sea, about 430 m below sea level, is the lowest point on land."),
-mcq("D12", "General knowledge: Bhutan history", "In which year was the Treaty of Sinchula signed between Bhutan and British India?", ["1864", "1865", "1866", "1867"], "b", "The Treaty of Sinchula was signed on 11 November 1865, after the Duar War; Bhutan ceded the Duars for an annual payment."),
+mcq("D12", "General knowledge: Bhutan history", "In which year was the Treaty of Sinchula signed between Bhutan and British India? (Bhutan history)", ["1864", "1865", "1866", "1867"], "b", "The Treaty of Sinchula was signed on 11 November 1865, after the Duar War; Bhutan ceded the Duars for an annual payment."),
 mcq("D15", "General knowledge: Bhutan", "2nd June is celebrated as which day in Bhutan", ["Children's Day", "Social Forestry Day", "Anti-Tobacco Day", "Environment Day"], "b", "2 June, the Coronation Day of the Fourth Druk Gyalpo, is observed as Social Forestry Day; World Environment Day is 5 June and World No Tobacco Day 31 May."),
 mcq("D16", "General knowledge: Bhutan institutions", "The Gross National Happiness Commission was erstwhile known as", ["Planning Commission", "National Development Commission", "Department of Aid & Debt Management", "Ministry of Planning"], "a", "The Planning Commission was renamed the Gross National Happiness Commission in 2008; in the 2022 reforms its secretariat's work moved to the Ministry of Finance."),
-mcq("D17", "General knowledge: Bhutan history", "His Majesty the Fourth Druk Gyalpo issued the Royal Kasho of stepping down from the Golden Throne on", ["January 6, 2006", "December 6, 2005", "November 9, 2005", "December 9, 2006"], "d", "On 9 December 2006 the Fourth Druk Gyalpo issued the Kasho handing over the throne to the Crown Prince, Jigme Khesar Namgyel Wangchuck."),
+mcq("D17", "General knowledge: Bhutan history", "His Majesty the Fourth Druk Gyalpo issued the Royal Kasho of stepping down from the Golden Throne on (Bhutan history)", ["January 6, 2006", "December 6, 2005", "November 9, 2005", "December 9, 2006"], "d", "On 9 December 2006 the Fourth Druk Gyalpo issued the Kasho handing over the throne to the Crown Prince, Jigme Khesar Namgyel Wangchuck."),
 mcq("D18", "General knowledge: Bhutan royal family", "His Majesty the King announced his Royal Wedding to Ashi Jetsun Pema during the 7th Session of the Parliament on", ["21st May 2011", "20th May 2011", "19th May 2011", "18th May 2011"], "b", "His Majesty announced the wedding at the opening of the seventh session of Parliament on 20 May 2011; the wedding took place in Punakha on 13 October 2011.",
     issues=["Source: OneIndia (citing Kuensel), 'Bhutan king to marry commoner in October', https://www.oneindia.com/2011/05/21/bhutanking-to-marry-commoner-inoctober-aid0126.html"]),
 mcq("D20", "General knowledge: Constitution of Bhutan", "The annual 'State of the Nation' address to the Parliament of Bhutan is made by", ["The Prime Minister", "His Majesty the King", "The Finance Minister", "The Speaker of the National Assembly"], "a", "Under Article 10(10) of the Constitution, the Prime Minister presents the annual report on the State of the Nation to a joint sitting of Parliament.",
     issues=["Source: National Assembly of Bhutan, 'Prime Minister presents the annual State of the Nation report to the Parliament', https://nab.gov.bt/post/prime-minister-presents-the-annual-state-of-the-nation-report-to-the-parliament"]),
 
 # ---- new questions of the same kind, replacing real MCQs left out (written by Claude; check before publishing)
-new_mcq("N1", "General knowledge: geography", "At 8,586 metres, which is the third highest mountain in the world?", ["Kangchenjunga", "Makalu", "Nanga Parbat", "Jomolhari"], "a",
+new_mcq("N1", "General knowledge: geography", "At 8,586 metres, which is the third highest mountain in the world? (geography)", ["Kangchenjunga", "Makalu", "Nanga Parbat", "Jomolhari"], "a",
         "Kangchenjunga (8,586 m) on the Nepal-India (Sikkim) border is third after Everest and K2; Makalu (8,485 m) is fifth and Nanga Parbat (8,126 m) ninth.",
         "New question replacing Section D Question 3 of the 2011 paper ('8,481 m, the fourth highest mountain' - flawed: Makalu is 8,485 m and fifth; the fourth, Lhotse, is not an option). Source: Encyclopaedia Britannica, 'Kanchenjunga', https://www.britannica.com/place/Kanchenjunga"),
 new_mcq("N2", "General knowledge: regional organisations", "The Seventeenth SAARC Summit, held in November 2011, took place in which country?", ["India", "The Maldives", "Nepal", "Bangladesh"], "b",
@@ -347,7 +348,7 @@ new_mcq("N3", "General knowledge: Bhutan sports", "In which year was the Bhutan 
 new_mcq("N4", "General knowledge: Bhutan democracy", "Who was elected the first Chairperson (Thrizin) of the National Council of Bhutan in April 2008?", ["Namgye Penjore", "Sonam Kinga", "Jigme Tshultim", "Chenkyab Dorji"], "a",
         "Dasho Namgye Penjore of Punakha was elected the first NC Chairperson on 29 April 2008; Sonam Kinga succeeded him in 2013, and Jigme Tshultim was the first Speaker of the National Assembly.",
         "New question replacing Section D Question 14 of the 2011 paper ('The Chairperson of the National Council' - out of date). Sources: The Bhutanese, 'A look back at the 2008 NC Elections', https://thebhutanese.bt/a-look-back-at-the-2008-nc-elections/; Wikipedia, 'National Council (Bhutan)', https://en.wikipedia.org/wiki/National_Council_(Bhutan)"),
-new_mcq("N5", "General knowledge: Bhutan democracy", "How many National Assembly constituencies (demkhongs) are there in Bhutan?", ["20", "47", "72", "205"], "b",
+new_mcq("N5", "General knowledge: Bhutan democracy", "How many National Assembly constituencies (demkhongs) are there in Bhutan? (elections)", ["20", "47", "72", "205"], "b",
         "The National Assembly has 47 members, one from each demkhong; the National Council has 20 elected members, one per dzongkhag, and there are 205 gewogs.",
         "New question replacing Section D Question 19 of the 2011 paper ('How many constituencies are there in Bhutan?' - unclear: 47 National Assembly or 20 National Council constituencies). Source: Election Commission of Bhutan, Delimitation of National Assembly constituencies, https://www.ecb.bt"),
 ]
