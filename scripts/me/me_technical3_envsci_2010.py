@@ -21,7 +21,7 @@ has 23 real + 4 new = 27 MCQs here:
   data of' (threatened species).
 Similar topics kept (different questions): MCQ 4 (which is NOT biodegradable; live 2016/2022 ask which IS biodegradable,
 with no biodegradable option), MCQ 21 (carbon monoxide not a primary greenhouse contributor; live 2024 'NOT a greenhouse
-gas' keys nitrogen), MCQ 22 (pipes = point sources; live asks for a non-point source), MCQ 24 (BOD rises with organic
+gas' keys nitrogen), MCQ 10 (coal and minerals are non-renewable resources; live 2016 asks which ENERGY source is not renewable - natural gas), MCQ 22 (pipes = point sources; live asks for a non-point source), MCQ 24 (BOD rises with organic
 matter; live asks what a high BOD indicates), Case I (PAs and 60% forest cover: advantages/ disadvantages, development
 inside PAs, keeping 60%) beside the live Case 1 on PA types, benefits and 'would you support PAs', Case II (composting,
 landfill, incineration) beside the live waste case (what is waste, categories, impacts, how to reduce).
