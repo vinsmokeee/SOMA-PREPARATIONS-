@@ -55,6 +55,7 @@ Students buy a **45-day package (PE or ME) whenever they want**, so the site sel
 - [ ] Test: sign up with a new e-mail, confirm, reset the password, sign in on a second phone.
 
 ### 3. Payments
+- [ ] **Automatic payment gateway** (founder idea, 5 Dec 2026; talk to the bank first, then Claude builds; see HANDOVER). Until then the manual QR flow below stays.
 - [ ] One **real QR payment** from start to finish (pay, upload proof, approve in Admin → Orders, access opens).
 - [ ] **Package prices and access periods** confirmed (Admin → Packages).
 - [ ] E-mail checked before payment (students must confirm their e-mail first).
