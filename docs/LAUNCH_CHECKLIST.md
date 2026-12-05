@@ -127,3 +127,5 @@ Editors verify; **only you publish**. Published questions go to their own subjec
 10. **Editors:** remove an editor's access when they stop working with you (Admin → Editors → Remove).
 11. **Back-ups:** with Supabase Pro, daily backups run automatically; before any big change Claude also keeps an undo
     file (as for the Dzongkha corrections).
+
+- [ ] (After all ME work) General Knowledge section for ME students: ~500 notes, web-checked, editor-verified (see HANDOVER 5 Dec 2026). Dictionary section cancelled.
