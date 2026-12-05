@@ -15,7 +15,7 @@ checked by calculation.
 """
 import os, runpy
 _c = runpy.run_path(os.path.join(os.path.dirname(__file__), "technical3_common.py"))
-STANDARD, new_mcq = _c["STANDARD"], _c["new_mcq"]
+RUBRIC, STANDARD, new_mcq = _c["RUBRIC"], _c["STANDARD"], _c["new_mcq"]
 
 BATCH = "ME Paper III (Technical, Library Science): new questions, batch 1"
 GROUP_TAG = "libnew1"
@@ -892,7 +892,7 @@ _NEW = _NEW = [(1,
   'CAS includes lists of recent additions, contents pages and bulletins.',
   ['Written by Claude from standard library and information science knowledge; no copied text; check by the Library Science editor before publishing.']),
  (139,
-  'The Selective Dissemination of Information (SDI) service matches',
+  'In an SDI service, the library matches',
   ['old books with new covers', 'borrower records with fines', 'the interest profiles of users with new documents', 'classification with cataloguing'],
   'c',
   'SDI uses a user profile to notify each user of new items on his or her interests.',
@@ -1722,3 +1722,6 @@ _NEW = _NEW = [(1,
   ['Written by Claude from standard library and information science knowledge; no copied text; check by the Library Science editor before publishing.'])]
 
 Q = [new_mcq(n, T, s, o, l, e, issues=i) for (n, s, o, l, e, i) in _NEW]
+
+# Dropped by the main session: N4 (open access vs Ranganathan's laws) has an arguable answer.
+Q = [x for x in Q if x["key"] != "N4"]
