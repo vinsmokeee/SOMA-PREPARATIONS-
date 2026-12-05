@@ -1,0 +1,66 @@
+import random
+from common import *
+rng = random.Random(5120)
+B = []
+def add(*a): B.append(mk(rng, *a))
+
+# number series (6)
+add("Complete the series of daily admissions on a ward: 4, 7, 12, 19, 28, ?", 39, [37, 40, 38, 36], "Differences are 3, 5, 7, 9, so the next difference is 11: 28 + 11 = 39.")
+add("In a series of bed numbers 3, 6, 12, 24, 48, ? the next number is", 96, [72, 84, 60, 98], "Each term is double the one before: 48 x 2 = 96.")
+add("Find the missing number: 2, 6, 12, 20, 30, ?", 42, [40, 44, 36, 48], "The terms are n(n+1): 1x2, 2x3, 3x4, 4x5, 5x6, 6x7 = 42.")
+add("Find the next number in the series 100, 91, 83, 76, 70, ?", 65, [64, 66, 63, 60], "The differences are 9, 8, 7, 6, so the next difference is 5: 70 - 5 = 65.")
+add("In the series 1, 4, 9, 16, 25, ?, 49 the missing number is", 36, [30, 35, 38, 40], "These are square numbers; 6 squared is 36.")
+add("A pattern of ward visitors per hour is 5, 10, 8, 16, 14, 28, ? The next number is", 26, [24, 30, 56, 28], "The pattern alternates: double, then subtract 2 (5x2=10, 10-2=8, 8x2=16, 16-2=14, 14x2=28, 28-2=26).")
+
+# ratio / staffing (5)
+add("A ward follows a staffing norm of 1 nurse for every 6 patients on the day shift. How many nurses are needed for 54 patients?", 9, [8, 10, 6, 12], "54 / 6 = 9 nurses.")
+add("The ratio of nurses to patients on a night shift is 2 : 15. If 8 nurses are on duty, how many patients can they care for under this ratio?", 60, [50, 48, 64, 120], "8 / 2 = 4 units; 4 x 15 = 60 patients.")
+add("In a hospital the ratio of doctors to nurses is 3 : 8. If there are 24 doctors, how many staff (doctors plus nurses) work there?", 88, [64, 72, 96, 80], "24 / 3 = 8 units; nurses = 8 x 8 = 64; total = 24 + 64 = 88.")
+add("Two nurses share 45 dressings in the ratio 4 : 5. How many dressings does the one with the larger share do?", 25, [20, 24, 27, 30], "Each part = 45/9 = 5; larger share = 5 x 5 = 25.")
+add("A health centre has 5 staff for every 1,200 people in its catchment. If the catchment grows to 3,000 people, how many staff would the same ratio suggest?", 12.5, [10, 15, 12, 14], "5 x 3000 / 1200 = 12.5, so about 12 or 13 staff in practice; the ratio value is 12.5.")
+
+# percentage / occupancy (5)
+add("A 40-bed ward has 34 patients. What is its bed occupancy percentage?", 85, [80, 90, 75, 84], "34 / 40 x 100 = 85%.")
+add("A ward had 60 patients on Monday. By Tuesday, 15% were discharged and 6 new patients were admitted. How many patients are there on Tuesday?", 57, [51, 63, 54, 60], "15% of 60 = 9 discharged; 60 - 9 + 6 = 57.")
+add("A hospital has 250 beds. If 20% of beds must always be kept free for emergencies, how many beds can be used for routine admissions?", 200, [50, 180, 225, 220], "80% of 250 = 200 beds.")
+add("The number of deliveries in a hospital rose from 400 to 460 in a year. What is the percentage increase?", 15, [12, 13, 60, 10], "(460 - 400) / 400 x 100 = 15%.")
+add("In a class of 40 nursing students, 65% passed the first attempt. After a repeat test 6 more passed. How many have still not passed?", 8, [14, 10, 6, 12], "65% of 40 = 26 passed; 26 + 6 = 32; 40 - 32 = 8.")
+
+# time / shifts (4)
+add("A nurse starts a 9-hour shift at 6:45 a.m. with a 45-minute break included. At what time does the shift end?", "3:45 p.m.", ["3:00 p.m.", "4:30 p.m.", "2:45 p.m.", "3:15 p.m."], "6:45 a.m. + 9 hours = 3:45 p.m.; the break is part of the 9 hours.")
+add("A patient's observation is needed every 90 minutes starting at 6:00 a.m. What is the time of the fourth observation (the first is at 6:00 a.m.)?", "10:30 a.m.", ["10:00 a.m.", "9:00 a.m.", "11:00 a.m.", "10:45 a.m."], "Times: 6:00, 7:30, 9:00, 10:30. The fourth is 10:30 a.m.")
+add("Nurse A can finish the morning dressings alone in 6 hours and nurse B alone in 3 hours. Working together, how long do they take?", "2 hours", ["4.5 hours", "3 hours", "1.5 hours", "2.5 hours"], "Rate = 1/6 + 1/3 = 1/2 per hour, so 2 hours.")
+add("A ward clock shows 2:15 p.m. A patient was admitted 7 hours 50 minutes ago. At what time was the patient admitted?", "6:25 a.m.", ["6:35 a.m.", "7:25 a.m.", "6:05 a.m.", "5:25 a.m."], "2:15 p.m. = 14:15; 14:15 - 7:50 = 6:25 a.m.")
+
+# travel (3)
+add("An ambulance travels at 60 km/h on a mountain road. How long will it take to cover 45 km?", "45 minutes", ["30 minutes", "1 hour", "40 minutes", "50 minutes"], "Time = 45/60 hour = 45 minutes.")
+add("A health worker walks 3 km to a village at 4 km/h and returns at 6 km/h. What is the total time for the round trip?", "75 minutes", ["60 minutes", "90 minutes", "45 minutes", "100 minutes"], "Going: 45 min; returning: 30 min; total 75 min.")
+add("A referral vehicle covers a 120 km journey in 3 hours. At the same speed, how far would it travel in 80 minutes?", "53.3 km", ["40 km", "60 km", "50 km", "48 km"], "Speed 40 km/h; 80 min = 4/3 h; distance 53.3 km.")
+
+# averages / simple (4)
+add("The weights (kg) of five newborns are 2.8, 3.2, 3.0, 3.4 and 2.6. What is the mean birth weight?", "3.0 kg", ["3.2 kg", "2.9 kg", "3.1 kg", "3.4 kg"], "Total 15.0 / 5 = 3.0 kg.")
+add("The mean age of 5 patients in a room is 40 years. One 60-year-old leaves and the mean of the remaining four becomes", "35 years", ["38 years", "32 years", "40 years", "36 years"], "Total 200; minus 60 = 140; 140 / 4 = 35.")
+add("A nurse's three test scores average 72. What score on the fourth test makes the average of four tests 75?", "84", ["80", "75", "78", "90"], "Needed total 300; present total 216; 300 - 216 = 84.")
+add("Pema is taller than Dorji, and Dorji is taller than Karma. Sonam is shorter than Karma. Who is the second shortest?", "Karma", ["Dorji", "Sonam", "Pema", "Cannot be determined"], "Order tallest to shortest: Pema, Dorji, Karma, Sonam, so Karma is second shortest.")
+
+# logic / verbal (10)
+add("All nurses in the ward are trained in first aid. Some first-aid-trained staff are also trained in CPR. Which conclusion MUST be true?", "Some trained in first aid are nurses", ["All nurses are trained in CPR", "No nurse is trained in CPR", "All first-aid-trained staff are nurses"], "All nurses are in the first-aid group, so at least some first-aid-trained people are nurses (if nurses exist); nothing certain follows about CPR.")
+add("If every vaccinated child is registered and no registered child is turned away, then", "No vaccinated child is turned away", ["All registered children are vaccinated", "Some vaccinated children are turned away", "No registered child is vaccinated"], "Vaccinated implies registered, and registered implies not turned away, so vaccinated children are not turned away.")
+add("In a code, NURSE is written as OVSTF (each letter moved one place forward). How is CARE written in this code?", "DBSF", ["DCSF", "BZQD", "DBSD", "EBTG"], "C->D, A->B, R->S, E->F gives DBSF.")
+add("If DOCTOR is coded as 4-15-3-20-15-18 (position of each letter), what is the code for BED?", "2-5-4", ["2-4-5", "1-5-4", "3-5-4", "2-5-5"], "B=2, E=5, D=4.")
+add("Choose the odd one out:", "Thermometer", ["Paracetamol", "Amoxicillin", "Ibuprofen"], "Thermometer is an instrument; the other three are medicines.")
+add("Choose the odd one out:", "Femur", ["Stomach", "Liver", "Pancreas"], "The femur is a bone; the other three are digestive organs.")
+add("Dorji walks 5 m north from the nurses' station, turns right and walks 3 m, then turns right again and walks 5 m. In which direction is he from the station?", "East", ["West", "North", "South"], "He ends 3 m east of the station.")
+add("Tashi says, \"Her mother is the only daughter of my mother.\" How is the woman related to Tashi?", "Daughter", ["Sister", "Mother", "Niece"], "The only daughter of Tashi's mother is Tashi; so the woman's mother is Tashi, and the woman is Tashi's daughter.")
+add("If today is Wednesday, what day will it be 100 days from today?", "Friday", ["Thursday", "Saturday", "Monday"], "100 mod 7 = 2; Wednesday + 2 days = Friday.")
+add("A ward round starts on the first Monday of a month that has 31 days and begins on a Saturday. On what date is the first Monday?", "3rd", ["2nd", "1st", "4th"], "Saturday is the 1st, Sunday the 2nd, Monday the 3rd.")
+
+# ranking & arrangement (3)
+add("Five patients are in beds numbered 1 to 5 in a row. Pema is in bed 2. Sonam is next to Pema but not in bed 1. Dorji is at the left end. Who is in bed 3?", "Sonam", ["Karma", "Pema", "Dorji"], "Dorji is in bed 1 (left end); Pema in 2; Sonam beside Pema but not bed 1 so bed 3.")
+add("In a queue at the OPD, Lhamo is 7th from the front and 12th from the back. How many people are in the queue?", "18", ["19", "20", "17"], "7 + 12 - 1 = 18.")
+add("There are 6 nurses, and each must shake hands once with every other nurse at a ward party. How many handshakes occur?", "15", ["12", "30", "21"], "n(n-1)/2 = 6 x 5 / 2 = 15.")
+
+# fluid arithmetic (non-dose)(3)
+add("A patient's fluid intake over the day was 1,250 ml orally and 1,000 ml intravenously. The urine output was 1,800 ml and other losses were 300 ml. What is the fluid balance?", "+150 ml", ["-150 ml", "+450 ml", "+2,250 ml", "0 ml"], "Intake 2,250 ml minus output 2,100 ml = +150 ml.")
+add("The ward uses 3 rolls of bandage per day. A store has 100 rolls. For how many full days will the store last?", "33 days", ["30 days", "34 days", "32 days"], "100 / 3 = 33.3, so 33 full days.")
+add("A store keeps gloves in boxes of 100. A ward uses 36 pairs per day (2 gloves per pair). How many full boxes are needed for 25 days?", "18", ["9", "20", "17"], "36 x 2 x 25 = 1,800 gloves; 1,800 / 100 = 18 boxes.")

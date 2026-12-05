@@ -1,0 +1,45 @@
+"""ME Technical Paper II (General Subject Knowledge), NURSING group: NEW questions, batch 3 (written by Claude, not from a real paper).
+75 MCQs for Section B (Problem solving: clinical reasoning, prioritisation, triage, logical and verbal-numerical reasoning;
+no drug-dose or drip-rate calculation) and 225 MCQs for Section C (Data interpretation: the table or chart data is written
+into every stem; 45 data sets x 5 questions). Every number in Section C is invented for illustration (nothing is official
+Bhutan data) and every answer was computed with python3 from the same data that is printed in the stem. Two START-triage
+questions carry a source in ai_review.issues (web search summary only). Everything is in Claude's own words and flagged for editors.
+"""
+import os, runpy
+
+_c = runpy.run_path(os.path.join(os.path.dirname(__file__), "technical2_common.py"))
+RUBRIC = _c["RUBRIC"]
+
+BATCH = "ME Paper II (Technical, Nursing): new questions, batch 3"
+GROUP_TAG = "nursenew3"
+PAPER = "me-technical-2"
+SUBJECT = "general-subject-knowledge"
+SUBJECT_GROUP = "nursing"
+MIN_WORDS = 0
+ADDS_TO_PAPER = True
+SOURCE = {"title": "Merit Guide new questions", "year": None, "url": None}
+TA, TB, TC = "Nursing: general health sciences", "Nursing: problem solving", "Nursing: data interpretation"
+PATTERN = [
+    {"title": "Section A: General health sciences", "type": "mcq", "count": 50, "marks_each": 1, "answer_any": None, "topic": "nursing-general-health-sciences"},
+    {"title": "Section B: Problem solving", "type": "mcq", "count": 25, "marks_each": 1, "answer_any": None, "topic": "nursing-problem-solving"},
+    {"title": "Section C: Data interpretation", "type": "mcq", "count": 25, "marks_each": 1, "answer_any": None, "topic": "nursing-data-interpretation"},
+]
+
+# (stem, options, correct letter, explanation, optional source note)
+B_ITEMS = @@B@@
+
+C_ITEMS = @@C@@
+
+
+def mk():
+    out = []
+    for topic, tag, items in ((TB, "B", B_ITEMS), (TC, "C", C_ITEMS)):
+        for i, it in enumerate(items):
+            stem, opts, letter, exp = it[:4]
+            issues = [it[4]] if len(it) > 4 and it[4] else []
+            out.append(dict(key=f"N{tag}{i + 1}", new=True, type="mcq", topic=topic, stem=stem, opts=list(opts),
+                            ans="abcd".index(letter), exp=exp, issues=issues))
+    return out
+
+
+Q = mk()
