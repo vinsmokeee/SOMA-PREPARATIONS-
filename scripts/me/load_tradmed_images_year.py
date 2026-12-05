@@ -49,6 +49,20 @@ own (left, right, bottom) in `pages`, every crop 528 pt wide. No figures in the 
   the typed 2018-2025 stems; MCQ 16 asks the same fact as the 2013 picture MCQ 2 - the first medicine compounded at the
   first indigenous dispensary - with different options, so it is kept).
 
+2010 (exam 24 November 2010; US Letter pages 612 x 792, 19 pages, all present; text layer in Uchen fonts that extract
+only in part): Section A Part I 30 MCQ x 1 (pages 2-10), Part II 4 short answers x 5 (page 11) - as the latest layout.
+Section B (pages 12-19) prints two research write-ups ('read the two and answer one', 50 marks): Case I a research proposal
+on the diagnostic methods (བརྟག་ཐབས) used in Sowa Rigpa practice (pages 12-16) and Case II a practical (action) research on
+teaching the cool/ warm/ neutral nature and the toxic medicines (བསིལ་དྲོད་སྙོམས་པ་བཟི་སྨན) to student physicians (pages
+17-19). Each case prints only three questions and no marks per question, so each is re-laid to the latest 50-mark case
+as 17 + 17 + 16 marks (`marks` given as a list; noted in each stem). No figures. Question-number positions came from
+`pdftotext -bbox-layout` (all 34 extract) and were checked on the page images.
+  2010 run: ... TradMed.pdf 2010 out.sql 23  (MCQ 23 - the Instructional Tantra signs of a tumour in the place of bile -
+  repeats the live 2013 picture MCQ 25 with a different option set: not loaded, recorded as a 2010 appearance; 29 MCQ + 4
+  short answers + both cases. Checked against the 2012/2013/2015/2016 pictures (their answer notes) and the typed
+  2018-2025 stems. Short answer 3 (the gates of examination) asks more than the 2016 picture MCQ 2 on the three methods
+  of diagnosis, so it is kept.)
+
 Usage: python3 -I scripts/me/load_tradmed_images_year.py <paper.pdf> <year> <out.sql> [repeat MCQ numbers, e.g. 4,8]
          [repeat short answers / whole cases, e.g. saq1,case2]
   writes webp files under public/papers/me/tm<year>/ (repeats left out are not cut).
@@ -71,6 +85,8 @@ DPI = 150
 OUT_DIR = f'public/papers/me/tm{YEAR}'
 BATCH = f"ME Paper III (Technical, Traditional Medicine): BCSE {YEAR} - questions as pictures"
 SOURCE = {"title": f"BCSE {YEAR} Main Examination, Technical Paper III, Traditional Medicine", "year": YEAR, "url": "https://rcsc.gov.bt/technical-paper-iii/"}
+TM2010_NOTE = ("\n\n(Layout: the 2010 paper prints three questions for each case and no marks per question; set to the latest "
+               "RCSC layout of 50 marks per case as 17 + 17 + 16 marks.)")
 TM2012_NOTE = ("\n\n(Layout: the 2012 paper's Section B gave 20 questions of 5 marks and asked for any 10 (50 marks). Set to the "
                "latest RCSC layout as two sets of 10 questions - questions 1-10 are Case I, questions 11-20 are Case II; answer all 10 of the set you choose.)")
 RUBRIC = [("Content", "Correct facts, terms and reasoning from Sowa Rigpa; answers exactly what is asked.", 12),
@@ -78,6 +94,21 @@ RUBRIC = [("Content", "Correct facts, terms and reasoning from Sowa Rigpa; answe
           ("Expression", "Clear, organised answer in good Dzongkha.", 3)]
 
 LAYOUT = {
+    2010: dict(
+        left=104, right=512, bottom=722,
+        mcq={1: (2, 239.3), 2: (2, 409.4), 3: (2, 579.5), 4: (3, 71.3), 5: (3, 241.3), 6: (3, 411.5), 7: (3, 581.6),
+             8: (4, 71.3), 9: (4, 217.1), 10: (4, 387.2), 11: (4, 557.2), 12: (5, 71.3), 13: (5, 217.1), 14: (5, 362.9),
+             15: (5, 533.0), 16: (6, 71.3), 17: (6, 241.3), 18: (6, 411.5), 19: (6, 581.6), 20: (7, 71.3), 21: (7, 241.3),
+             22: (7, 484.4), 23: (8, 71.3), 24: (8, 314.3), 25: (8, 508.6), 26: (9, 71.3), 27: (9, 289.9), 28: (9, 533.0),
+             29: (10, 71.3), 30: (10, 314.3)},
+        saq={1: (11, 95.5), 2: (11, 144.1), 3: (11, 192.7), 4: (11, 241.3)},
+        saq_end=(11, 270.0),
+        # each case prints three questions without marks: 17 + 17 + 16 = 50 (latest layout: 50 per case)
+        cases={1: dict(segments=[(12, 64.0, 722.0), (13, 64.0, 722.0), (14, 64.0, 722.0), (15, 64.0, 722.0), (16, 64.0, 220.0)],
+                       qs=[1, 2, 3], marks=[17, 17, 16], note=TM2010_NOTE),
+               2: dict(segments=[(17, 64.0, 722.0), (18, 64.0, 722.0), (19, 64.0, 722.0)],
+                       qs=[1, 2, 3], marks=[17, 17, 16], note=TM2010_NOTE)},
+    ),
     2012: dict(
         # a scan (one 200-dpi JPEG per page, 612 x 844 pt): the text sits further right on odd pages, so each page has
         # its own (left, right, bottom); every crop keeps the same width (528 pt) so pieces join cleanly
@@ -223,8 +254,9 @@ for c, cs in L['cases'].items():
         tall.paste(x, (0, y))
         y += x.height
     img = save(tall, f'case{c}')
-    mk = cs.get('marks', 10)  # marks per question (2012: 10 questions x 5)
+    mks = cs.get('marks', 10)  # marks per question (2012: 10 questions x 5; 2010: a list, 17 + 17 + 16)
     for j, n in enumerate(cs['qs']):
+        mk = mks[j] if isinstance(mks, list) else mks
         items.append(dict(type='passage', marks=mk, group=f'me-technical-3-tradmed{YEAR}-case{c}', pos=j + 1, image=img,
                           stem=f'BCSE {YEAR}, Case {"I" * c}, question {n} (choose Case I or Case II; {mk} marks): read the case and question {n} in the picture and write your answer.' + cs.get('note', '')))
 
