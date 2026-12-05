@@ -927,3 +927,7 @@ def mk():
     return out
 
 Q = mk()
+
+# Dropped by the main session: these six repeat questions of batch 1 (near-identical stems).
+_DROP = {"NA106", "NA132", "NA46", "NA47", "NB126", "NB127"}
+Q = [x for x in Q if x["key"] not in _DROP]

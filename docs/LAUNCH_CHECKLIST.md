@@ -129,3 +129,5 @@ Editors verify; **only you publish**. Published questions go to their own subjec
     file (as for the Dzongkha corrections).
 
 - [ ] (After all ME work) General Knowledge section for ME students: ~500 notes, web-checked, editor-verified (see HANDOVER 5 Dec 2026). Dictionary section cancelled.
+
+- [ ] Speed: `my_training` (training plan) is 740 ms vs the 600 ms limit in perf/health.sql after the Nursing questions load; make it cheaper before launch (cache per-subject pool counts) and re-run health. Also Supabase Pro before the database passes 400 MB (now 392 MB).
