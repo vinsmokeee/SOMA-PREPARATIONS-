@@ -19,7 +19,9 @@ objective of seasoning'; MCQ 19 (Notre Dame sketch) differs from the live 2013 W
 bond sketch) differs from the live 2023 Flemish bond image; MCQ 21 (picture plane distance) differs from the live perspective
 MCQs; short answer 31 (sustainable concepts found in a traditional Bhutanese house) differs from the live 'three sustainable
 concepts ... adopted through your design'; Case II (Trashiyangtse house with showroom) differs from the live Case 2 (Mr Dorji
-and Aum Pem's family house in Thimphu).
+and Aum Pem's family house in Thimphu) - its asks 2 (design concept) and 3 (schematic drawings) are worded like the live Case 2 asks,
+but they belong to a different brief and site. N5 (choesham) was written instead of an attic question because a live item already
+asks about the attic space.
 Replaced by new MCQs of the same kind (marked new): 9 (strength of brickwork mainly depends on the type of mortar or on the
 strength of the brick - both are defensible) -> N1; 13 (M15 for RCC works in buildings: out of date - IS 456:2000 requires at
 least M20 for reinforced concrete) -> N2; 16 (unit of the Vitruvian orders: Vitruvius used the lower diameter, later writers
