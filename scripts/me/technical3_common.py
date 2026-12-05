@@ -31,8 +31,9 @@ def mcqs(mcq_json, key, topic, fix=None):
     return out
 
 
-def new_mcq(i, topic, stem, opts, letter, exp):
-    return dict(key=f"N{i}", new=True, type="mcq", topic=topic, stem=stem, opts=list(opts), ans="abcd".index(letter), exp=exp)
+def new_mcq(i, topic, stem, opts, letter, exp, issues=()):
+    """issues: web sources / notes for the editor, e.g. "Source: <title> <url>" (stored in ai_review.issues)."""
+    return dict(key=f"N{i}", new=True, type="mcq", topic=topic, stem=stem, opts=list(opts), ans="abcd".index(letter), exp=exp, issues=list(issues))
 
 
 def saq(n, topic, stem, kp, model, marks=5, issues=(), image=None):
