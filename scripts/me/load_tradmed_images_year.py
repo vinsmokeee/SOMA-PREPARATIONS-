@@ -57,7 +57,11 @@ teaching the cool/ warm/ neutral nature and the toxic medicines (བསིལ་
 17-19). Each case prints only three questions and no marks per question, so each is re-laid to the latest 50-mark case
 as 17 + 17 + 16 marks (`marks` given as a list; noted in each stem). No figures. Question-number positions came from
 `pdftotext -bbox-layout` (all 34 extract) and were checked on the page images.
-  2010 run: ... TradMed.pdf 2010 out.sql <repeats>  (see the repeat check in docs/HANDOVER.md).
+  2010 run: ... TradMed.pdf 2010 out.sql 23  (MCQ 23 - the Instructional Tantra signs of a tumour in the place of bile -
+  repeats the live 2013 picture MCQ 25 with a different option set: not loaded, recorded as a 2010 appearance; 29 MCQ + 4
+  short answers + both cases. Checked against the 2012/2013/2015/2016 pictures (their answer notes) and the typed
+  2018-2025 stems. Short answer 3 (the gates of examination) asks more than the 2016 picture MCQ 2 on the three methods
+  of diagnosis, so it is kept.)
 
 Usage: python3 -I scripts/me/load_tradmed_images_year.py <paper.pdf> <year> <out.sql> [repeat MCQ numbers, e.g. 4,8]
          [repeat short answers / whole cases, e.g. saq1,case2]
