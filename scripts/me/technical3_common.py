@@ -49,3 +49,16 @@ def case(paper_tag, c, topic, intro, items, issues=(), image=None):
     return [dict(key=f"C{c}Q{i + 1}", real=True, type="passage", marks=m, topic=topic, group=g, pos=i + 1,
                  stem=f"{intro.strip()}\n\n{text.strip()} ({m} marks)", key_points=kp, model=model, issues=list(issues), image=image)
             for i, (text, m, kp, model) in enumerate(items)]
+
+
+def saq_new(n, topic, stem, kp, model, marks=5, issues=()):
+    """Like saq() but a NEW question (not a real past-paper question): no source/appearance, marked new."""
+    return dict(key=f"NS{n}", new=True, type="short_answer", marks=marks, topic=topic, stem=stem, key_points=kp, model=model, issues=list(issues))
+
+
+def case_new(paper_tag, c, topic, intro, items, issues=()):
+    """Like case() but NEW questions (keys NC<c>Q<i>, marked new, not real)."""
+    g = f"me-technical-3-{paper_tag}-case{c}"
+    return [dict(key=f"NC{c}Q{i + 1}", new=True, type="passage", marks=m, topic=topic, group=g, pos=i + 1,
+                 stem=f"{intro.strip()}\n\n{text.strip()} ({m} marks)", key_points=kp, model=model, issues=list(issues))
+            for i, (text, m, kp, model) in enumerate(items)]
