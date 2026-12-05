@@ -9,7 +9,9 @@ Re-layout: the paper printed no marks for the short answers' content or the Sect
 parts 1.-3. marked 20 + 15 + 15 = 50; question 2 (composting, landfill, incineration) becomes Case II with parts 1.-4.
 marked 12 + 12 + 12 + 14 = 50. Parts printed a.-d. are numbered 1.-4.
 Small fixes to the printed wording: MCQ 19 'a prime health risks' -> 'a prime health risk', option 'increased live cancer' -> 'increased
-liver cancer' (a misprint; the key is skin cancer either way); MCQ 22 'are the example of' -> 'are examples of'; MCQ 23
+liver cancer' (a misprint; the key is skin cancer either way); MCQ 22 'Which of the following are the example of Municipal and industrial discharge
+pipes' -> 'Municipal and industrial discharge pipes are examples of'; MCQ 27 'was enacted in Bhutan in the year' -> 'of Bhutan
+was enacted on' (the options are dates); MCQ 23
 'indicate' -> 'indicates'; MCQ 24 'How the biological oxygen demand gets affected' -> 'How is the biological oxygen demand
 affected'; MCQ 25 'processes is used' -> 'processes are used', 'plants' -> 'plant'; short answer 4 'Bhutan generate' ->
 'Bhutan generates'; 'sulpher' -> 'sulphur'.
