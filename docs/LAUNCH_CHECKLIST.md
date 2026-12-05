@@ -85,7 +85,7 @@ Editors verify; **only you publish**. Published questions go to their own subjec
       5-9 for General and Technical Paper I, 1-13 for Paper II, once all questions are published. The founder's target
       is 15; real papers alone give about 6 per subject (30 MCQs a year), so Claude writes extra new MCQs for the
       most-taken subjects first. After the fresh mocks run out, mocks still work and reuse the least-seen questions.
-- [ ] **15 fresh mocks per ME paper per subject** (founder, 1 Dec 2026), after all papers are loaded. On 1 Dec 2026
+- [ ] **10 fresh mocks per ME paper per subject** (founder, 5 Dec 2026; lowered from 15, about 9,900 questions missing: Paper III 6,400, Paper II 3,000, B.Ed III 500), after all papers are loaded. On 1 Dec 2026
       about 28,000 questions were still missing (mostly MCQs; about 400 per Paper III subject). Claude writes them in
       batches, most-taken subjects first, and reports the gap with `mock_gap.sql`; editors check every new question.
 - [ ] Publish the sample examinations (Admin → Examinations).
