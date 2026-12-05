@@ -28,7 +28,7 @@ and will start buying 2-3 months before their exam. If RCSC announces the exam d
 
 ### 1. Paid plans (so the site does not stop or slow down)
 - [ ] **Vercel Pro** (about $20/month). **Founder's decision (1 Dec 2026): upgrade on launch day, before the first payment, and keep it all year** (the free Hobby plan is for non-commercial sites only).
-- [ ] **Supabase Pro** (about $25/month). The free plan has a 500 MB limit (now 316 MB), **no daily backups**, and
+- [ ] **Supabase Pro** (about $25/month). **Keep it ALL YEAR: the free plan pauses the project (site down) after about a week of low use and has no daily backups (founder asked 5 Dec 2026 that nothing like this can go wrong).** The free plan has a 500 MB limit (now 316 MB), **no daily backups**, and
       pauses when nobody uses it. Pro gives daily backups. Do this before launch, and at the latest at 400 MB.
 - [ ] **Supabase compute size for launch:** Micro (now) handles about 300 students active at the same time.
       Recommended **Large** (~$110/month) from launch; raise to **XL** for the 3-4 busiest weeks before each PE/ME
