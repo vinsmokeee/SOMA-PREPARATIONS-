@@ -59,7 +59,7 @@ def m(stem, ok, w1, w2, w3, exp, *iss):
 # ---- chunk 1: macronutrients, micronutrients, vitamins, minerals, water, fibre, energy
 m("Which fatty acid is an omega-6 essential fatty acid?", "Linoleic acid", "Alpha-linolenic acid", "Oleic acid", "Palmitic acid",
   "Linoleic acid (18:2 n-6) cannot be made by humans and is essential; alpha-linolenic acid is the essential omega-3, oleic is monounsaturated omega-9 and palmitic is saturated.", S_FAOF)
-m("Which of the following is a water-soluble vitamin?", "Pyridoxine", "Retinol", "Tocopherol", "Phylloquinone",
+m("Which one of these vitamins dissolves in water and is not stored much in the body?", "Pyridoxine", "Retinol", "Tocopherol", "Phylloquinone",
   "Pyridoxine (B6) dissolves in water; retinol (A), tocopherol (E) and phylloquinone (K1) are fat-soluble.", S_NIN)
 m("Rickets in children is mainly the result of a deficiency of", "vitamin D", "vitamin C", "vitamin K", "niacin",
   "Lack of vitamin D (and calcium) prevents proper mineralisation of growing bone, causing soft, bowed bones.", S_NIN)
@@ -153,7 +153,7 @@ m("A person who eats only plant foods (a strict vegan) should be advised to take
   "B12 occurs essentially only in animal foods, so vegans need fortified foods or supplements.", S_NIN)
 m("The ratio of kcal per gram of alcohol is about", "7", "4", "9", "2",
   "Ethanol provides about 7 kcal per gram.", S_FAOE)
-m("The Dietary Fibre Fraction that is fermented by colonic bacteria to short-chain fatty acids is mostly", "soluble and fermentable fibre such as pectin and resistant starch", "lignin", "cellulose in wood", "protein",
+m("The dietary fibre fraction that is fermented by colonic bacteria to short-chain fatty acids is mostly", "soluble and fermentable fibre such as pectin and resistant starch", "lignin", "cellulose in wood", "protein",
   "Short-chain fatty acids (butyrate, acetate, propionate) from fermentation feed colon cells.", S_WHOPA)
 m("WHO recommends that adults eat at least how many grams of fruit and vegetables a day?", "400 g", "100 g", "200 g", "1 kg",
   "WHO advises at least 400 g (five portions) of fruit and vegetables a day (excluding starchy tubers).", S_WHOPA)
@@ -458,3 +458,114 @@ m("The sensory test in which the panel is asked which of three samples is differ
   "A triangle test checks for a perceptible difference between two products.", "Source: ISO 4120:2021 Sensory analysis - Triangle test https://www.iso.org/standard/76669.html")
 m("The 9-point hedonic scale in sensory evaluation measures", "the degree of liking", "the amount of vitamin", "the pH", "food colour in nm",
   "It runs from 'dislike extremely' to 'like extremely' and measures consumer acceptance.", S_AN)
+
+# ---- chunk 5: meal planning, cooking, community nutrition, food security, Bhutan context
+S_WHO916 = "Source: WHO/FAO, Diet, nutrition and the prevention of chronic diseases, TRS 916 (2003) https://iris.who.int/handle/10665/42665"
+S_COOK = "Source: standard food science texts (Potter & Hotchkiss, Food Science; Bender, Nutrition and Food Science); no web page opened."
+S_FS = "Source: FAO, Rome Declaration and World Food Summit Plan of Action (1996); FAO Policy brief on food security (2006) https://www.fao.org/fileadmin/templates/faoitaly/documents/pdf/pdf_Food_Security_Cocept_Note.pdf"
+m("According to WHO/FAO (2003), the population goal for total fat intake is", "15-30% of total energy", "5-10% of energy", "45-60% of energy", "70% of energy",
+  "Total fat 15-30%, protein 10-15%, total carbohydrate 55-75% of energy; free sugars below 10%.", S_WHO916)
+m("A balanced diet is one that", "gives all nutrients in the right proportions to meet the body's needs", "has only high-protein foods", "contains only fruits", "is the most expensive",
+  "It supplies adequate energy and all essential nutrients from a variety of food groups.", S_NIN)
+m("In planning meals for a family, the first step is usually to", "work out the nutritional needs of each member by age, sex and activity", "buy the costliest foods", "decide the colour of plates", "choose only fried dishes",
+  "Needs are used to decide food amounts from food groups, then meals are distributed over the day and costed.", S_NIN)
+m("Food exchange lists group foods that give nearly the same amount of", "energy, carbohydrate, protein and fat per portion", "colour and shape", "price", "preparation time",
+  "Any food in a list can be swapped for another in the same list for variety without changing the plan's nutrient content.", S_ADA)
+m("In the carbohydrate-counting approach for people with diabetes, one carbohydrate choice usually equals", "15 g of carbohydrate", "100 g of carbohydrate", "1 g of carbohydrate", "50 g of carbohydrate",
+  "One carbohydrate exchange (choice) is about 15 g carbohydrate, e.g. a small slice of bread.", S_ADA)
+m("The EAR of a nutrient is 40 g and its coefficient of variation is 10%. The RDA, taken as EAR + 2 SD, is", "48 g", "44 g", "40 g", "60 g",
+  "SD = 10% of 40 = 4; RDA = 40 + 2 x 4 = 48 g (1.2 x EAR).", "Source: ICMR-NIN Nutrient Requirements for Indians (2020) https://www.nin.res.in/RDA_Full_Report_2020.html ; Institute of Medicine DRI concept")
+m("The best combination to improve the protein quality of a vegetarian meal is", "rice with dal", "rice with rice", "bread with sugar", "tea with biscuits",
+  "Cereals are low in lysine and rich in methionine; pulses are the reverse, so together they complement.", S_FAOP)
+m("Which of the following is most helpful when planning a school lunch for children aged 6-12 years?", "A meal with cereal, pulses or egg, vegetables and fruit", "Only instant noodles", "Only sweet drinks", "Biscuits and chips",
+  "A mix of food groups gives energy, protein, iron, vitamin A and fibre.", S_WHOPA)
+m("Boiling vegetables in a large volume of water and discarding the water mostly causes loss of", "water-soluble vitamins and minerals", "fat-soluble vitamins", "dietary fibre only", "protein only",
+  "Vitamin C and the B vitamins leach into the water and are partly destroyed by heat.", S_COOK)
+m("Which cooking method generally retains most vitamin C of vegetables?", "Steaming or microwaving with little water", "Prolonged boiling in much water", "Deep frying", "Cooking with baking soda",
+  "Short time, little water and low contact with oxygen keep the vitamin.", S_COOK)
+m("Adding baking soda to dal or vegetables while cooking destroys", "thiamine and vitamin C", "calcium", "vitamin A", "dietary fibre",
+  "Thiamine and ascorbic acid are unstable in alkaline medium.", S_COOK)
+m("Parboiling of paddy results in rice that has", "higher retention of B vitamins because they move into the endosperm", "no starch", "lower protein", "no fibre",
+  "Steaming before milling pushes thiamine and niacin inward so less is lost when the bran is removed.", S_COOK)
+m("Repeated washing of rice before cooking and discarding the cooking water causes loss of", "B vitamins and minerals", "carbohydrate only", "fat", "all protein",
+  "Water-soluble thiamine, niacin and some minerals are lost; the practice is advised against.", S_COOK)
+m("Sprouting of pulses increases the content of", "vitamin C", "saturated fat", "cholesterol", "vitamin D",
+  "Germination synthesises ascorbic acid and improves mineral availability through phytase action.", S_COOK)
+m("Soaking and fermenting cereals and pulses improves mineral absorption because it", "reduces phytic acid", "adds oxalate", "removes all protein", "increases tannins",
+  "Phytase activity breaks down phytate that binds iron and zinc.", S_COOK)
+m("Riboflavin is sensitive to", "light", "freezing", "acid", "salt",
+  "Milk in clear bottles loses riboflavin when exposed to sunlight.", S_COOK)
+m("The true retention of a nutrient after cooking is calculated as nutrient in cooked food (total) divided by nutrient in raw food (total) x 100. If 100 g raw spinach has 40 mg vitamin C and the cooked portion made from it has 18 mg in all, the true retention is", "45%", "18%", "22%", "55%",
+  "18 / 40 x 100 = 45%.", "Source: USDA table of nutrient retention factors https://www.ars.usda.gov/ARSUserFiles/80400525/Data/retn/retn06.pdf ; arithmetic checked with python3")
+m("Deep-frying oil that is reheated many times develops", "harmful polar compounds and trans fats", "more vitamin E", "more omega-3", "less colour",
+  "Repeated heating oxidises and polymerises oil; reuse should be limited and the oil discarded when dark or foaming.", "Source: WHO/FAO, Fats and oils in human nutrition (1994); WHO Healthy diet https://www.who.int/news-room/fact-sheets/detail/healthy-diet")
+m("Pressure cooking of pulses and meat saves", "time and fuel, with good nutrient retention", "fibre only", "water only", "none of the above",
+  "Higher temperature shortens cooking and reduces total exposure of heat-sensitive vitamins.", S_COOK)
+m("Nutrition counselling is most effective when the counsellor", "listens, assesses the client's practices and agrees on small achievable actions", "lectures for an hour", "only distributes leaflets", "criticises the client",
+  "Counselling is a two-way, client-centred process with goal setting and follow-up.", "Source: WHO/UNICEF, Infant and young child feeding counselling: an integrated course (2006) https://www.who.int/publications/i/item/9789241594745")
+m("Behaviour change communication (BCC) in nutrition programmes aims to", "change knowledge, attitudes and practices using targeted messages", "increase food prices", "change laws", "supply seeds",
+  "BCC uses interpersonal communication, media and community mobilisation to adopt healthy practices.", "Source: UNICEF, Communication for development in nutrition programming https://www.unicef.org/nutrition")
+m("A KAP survey assesses", "knowledge, attitudes and practices of a community", "kilocalories, amino acids and proteins", "key action plans", "kitchen area per person",
+  "KAP surveys guide the design of nutrition education.", "Source: FAO, Guidelines for assessing nutrition-related knowledge, attitudes and practices (2014) https://www.fao.org/3/i3545e/i3545e.pdf")
+m("In growth monitoring and promotion, the most important part is", "counselling the mother after plotting the child's weight on the chart", "just weighing the child", "keeping the chart secret", "referring every child to hospital",
+  "The chart is a tool for discussion and action on feeding and care.", S_WHOGS)
+m("The WHO 30-cluster survey design of the Expanded Programme on Immunization is also used for", "rapid assessment of coverage and nutritional status in a community", "testing water purity", "industrial inspection", "calculating RDAs",
+  "Thirty clusters of seven children each (30 x 7) give a quick estimate of coverage with acceptable precision.", "Source: WHO, Immunization coverage cluster survey - reference manual (2018) https://www.who.int/publications/i/item/WHO-IVB-18.09")
+m("Positive deviance in community nutrition means", "finding and spreading good practices from poor families whose children are well nourished", "punishing families", "using only imported foods", "ignoring local practices",
+  "The approach identifies uncommon practices of 'positive deviants' that others can adopt.", "Source: Save the Children / CORE, Positive Deviance Hearth approach https://www.positivedeviance.org")
+m("The FAO definition of food security includes four dimensions. They are", "availability, access, utilisation and stability", "production, price, packaging and promotion", "sowing, harvesting, storing and selling", "protein, fat, carbohydrate and vitamins",
+  "Food security exists when all people always have physical, social and economic access to sufficient, safe and nutritious food (World Food Summit 1996).", S_FS)
+m("Which indicator is NOT a component of the Global Hunger Index?", "Adult obesity", "Undernourishment", "Child stunting", "Child mortality",
+  "GHI uses undernourishment, child wasting, child stunting and child mortality.", "Source: Global Hunger Index methodology https://www.globalhungerindex.org/about.html")
+m("The Food Insecurity Experience Scale (FIES) measures food insecurity by", "asking people about their own experiences of difficulty in obtaining food", "weighing grain stores", "counting livestock", "measuring rainfall",
+  "FAO's FIES uses eight questions on experiences such as skipping meals or running out of food; it feeds SDG indicator 2.1.2.", "Source: FAO, Voices of the Hungry - FIES https://www.fao.org/in-action/voices-of-the-hungry/fies/en/")
+m("Food loss and waste reduction contributes to food security mainly by", "increasing the amount of food available for people", "increasing import duties", "reducing nutrition education", "banning storage",
+  "Reducing post-harvest losses and waste increases effective availability.", "Source: FAO, The State of Food and Agriculture 2019 https://www.fao.org/state-of-food-agriculture/2019/en/")
+m("Which of the following is a sign of household food insecurity coping behaviour?", "Reducing the number or size of meals", "Buying more fruits", "Eating out", "Storing extra grain",
+  "Coping strategies index includes eating less preferred foods, limiting portions, borrowing food and skipping meals.", "Source: WFP, Coping Strategies Index https://www.wfp.org/publications/coping-strategies-index-field-methods-manual")
+m("In the 2015 Bhutan National Nutrition Survey, approximately what share of children under five were stunted?", "about 21%", "about 5%", "about 50%", "about 75%",
+  "Reported values are 21-22%, about one in five children, much lower than in 2008 (about 35%).", S_NNS)
+m("Compared with the 2008 survey, stunting among Bhutanese children under five in the 2015 National Nutrition Survey", "had fallen substantially", "had doubled", "was unchanged", "was not measured",
+  "Stunting fell from about 35% in 2008 to about 21% in 2015.", S_NNS)
+m("Anaemia in Bhutanese children aged 6-59 months in the 2015 National Nutrition Survey affected roughly", "two in five children (about 44%)", "one in a hundred", "nine in ten", "none",
+  "Anaemia prevalence was over 44%, about half the level in 2003, but remained a public health problem.", S_NNS)
+m("Which agency supported school feeding in Bhutan for more than four decades before handing over operations to the Government?", "World Food Programme", "World Bank", "International Monetary Fund", "UNESCO",
+  "WFP, which arrived in Bhutan in 1974, handed the programme over to the Ministry of Education (2018-2019), and the National School Feeding and Nutrition Programme continues.", "Source: WFP, Bhutan: how school meals are nourishing futures https://www.wfp.org/stories/bhutan-how-school-meals-are-nourishing-futures ; WFP, Overview of nutrition activities in Bhutan https://docs.wfp.org/api/documents/WFP-0000109859/download (search summaries only; handover date 2018 or 2019 differs between sources, so it is left out of the options)")
+m("Buckwheat, a staple grain in the higher valleys of Bhutan, is suitable for people with coeliac disease because it", "contains no gluten", "contains gliadin", "is a type of wheat", "is rich in barley protein",
+  "Buckwheat is a pseudocereal related to rhubarb, not wheat, and is naturally gluten-free (cross-contamination in milling should be avoided).", "Source: Celiac Disease Foundation, Gluten-free grains https://celiac.org/gluten-free-living/gluten-free-foods/ ; botanical fact")
+m("Fresh chilli, a daily ingredient of Bhutanese dishes such as ema datshi, is a good source of", "vitamin C", "vitamin D", "vitamin B12", "iodine",
+  "Fresh chillies contain more vitamin C than citrus per 100 g; drying and long cooking reduce it.", "Source: ICMR-NIN, Nutritive Value of Indian Foods (Gopalan et al.) https://www.nin.res.in ; USDA FoodData Central https://fdc.nal.usda.gov")
+m("Dried dark green leafy vegetables, widely eaten in Bhutan in winter, will, compared with fresh, usually have", "lower vitamin C and carotene because of drying losses", "much more vitamin C", "more water", "no minerals",
+  "Drying concentrates minerals per gram but sun-drying loses vitamin C and carotenoids.", S_COOK)
+m("Under the Food Act of Bhutan 2005, which other body is set up to deal with Codex matters alongside the Codex Contact Point?", "The National Codex Committee", "The Judicial Service Council", "The Anti-Corruption Commission", "The Bhutan Olympic Committee",
+  "The Act has the Codex Contact Point in BAFRA act as secretariat for the Commission and the National Codex Committee.", S_ACT)
+m("Which statement about the WHO child growth standards of 2006 is correct?", "They were based on healthy breastfed children raised in good conditions in six countries", "They were based only on formula-fed US children", "They apply to adults", "They have no cut-offs",
+  "The Multicentre Growth Reference Study used children from Brazil, Ghana, India, Norway, Oman and the USA.", S_WHOGS)
+m("A child is classed as overweight under the WHO 2006 standard (under five years) when the weight-for-height Z-score is above", "+2", "+1", "0", "+5",
+  "Above +2 SD is overweight and above +3 SD is obesity in children under five.", S_WHOGS)
+m("In school-age children and adolescents (5-19 years), WHO classes obesity as BMI-for-age above", "+2 SD", "+1 SD", "+3 SD only", "-2 SD",
+  "WHO 2007 reference: overweight above +1 SD; obesity above +2 SD; thinness below -2 SD.", "Source: de Onis M et al., Development of a WHO growth reference for school-aged children and adolescents, Bull WHO 2007;85:660-667 https://doi.org/10.2471/BLT.07.043497")
+m("The recommended adult iodine intake (WHO/UNICEF/ICCIDD) is", "150 micrograms a day", "15 micrograms a day", "1500 micrograms a day", "5 mg a day",
+  "RNI is 150 ug for adults, 250 ug for pregnant and lactating women, 90 ug for children 1-5 years.", S_WHOI)
+m("Human milk is low in", "iron and vitamin D", "lactose", "whey protein", "antibodies",
+  "Breast milk iron is well absorbed but small in amount; infants need iron-rich complementary foods from 6 months, and vitamin D from sun or supplements.", S_WHOBF)
+m("Which of the following nutrients are ADDED in many countries to refined wheat flour as mandatory fortification?", "Iron and folic acid", "Vitamin C and sodium", "Fibre and fat", "Vitamin K and chloride",
+  "Flour fortification with iron and folic acid is a common public health measure against anaemia and neural tube defects.", "Source: Food Fortification Initiative, Global progress https://www.ffinetwork.org/global-progress")
+
+
+assert len(_M) == 240, len(_M)
+
+
+def _rot(i, o, l):
+    """Move the correct option (listed first above) to a varied position (A-D used about equally)."""
+    k = (i * 3 + i // 4) % 4
+    ok = o[0]; rest = o[1:]
+    return rest[:k] + [ok] + rest[k:], "abcd"[k]
+
+
+Q = []
+for i, (s, o, l, e, iss) in enumerate(_M):
+    o2, l2 = _rot(i, list(o), l)
+    Q.append(new_mcq(i + 1, T, s, o2, l2, e, issues=iss))
+
+PATTERN = STANDARD
