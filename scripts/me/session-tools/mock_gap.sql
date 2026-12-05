@@ -1,9 +1,9 @@
--- ME: how many questions are still needed so every paper and subject has TARGET fresh mocks (founder, 1 Dec 2026: 15).
+-- ME: how many questions are still needed so every paper and subject has TARGET fresh mocks (founder, 5 Dec 2026: 10 per paper; was 15).
 -- A fresh mock repeats no question the student has seen. One mock needs, per question type, the pattern's question_count
 -- (paper_blueprint_sections) in distinct question groups (me_group_key: a case study or multi-part question = 1 group).
 -- 'have' counts every question that is not rejected/archived (drafts will be published); change the status filter to
 -- ('published') to see what students can use today. Run: bash scripts/me/session-tools/q.sh scripts/me/session-tools/mock_gap.sql
-with t as (select 15 target),
+with t as (select 10 target),
 need as (
   select b.paper_id, b.specialisation_id spec, b.subject_group_id grp, b.question_type, sum(b.question_count)::int need
   from public.paper_blueprint_sections b group by 1,2,3,4),

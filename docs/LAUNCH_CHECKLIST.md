@@ -28,7 +28,7 @@ and will start buying 2-3 months before their exam. If RCSC announces the exam d
 
 ### 1. Paid plans (so the site does not stop or slow down)
 - [ ] **Vercel Pro** (about $20/month). **Founder's decision (1 Dec 2026): upgrade on launch day, before the first payment, and keep it all year** (the free Hobby plan is for non-commercial sites only).
-- [ ] **Supabase Pro** (about $25/month). The free plan has a 500 MB limit (now 316 MB), **no daily backups**, and
+- [ ] **Supabase Pro** (about $25/month). **Keep it ALL YEAR: the free plan pauses the project (site down) after about a week of low use and has no daily backups (founder asked 5 Dec 2026 that nothing like this can go wrong).** The free plan has a 500 MB limit (now 316 MB), **no daily backups**, and
       pauses when nobody uses it. Pro gives daily backups. Do this before launch, and at the latest at 400 MB.
 - [ ] **Supabase compute size for launch:** Micro (now) handles about 300 students active at the same time.
       Recommended **Large** (~$110/month) from launch; raise to **XL** for the 3-4 busiest weeks before each PE/ME
@@ -55,6 +55,7 @@ Students buy a **45-day package (PE or ME) whenever they want**, so the site sel
 - [ ] Test: sign up with a new e-mail, confirm, reset the password, sign in on a second phone.
 
 ### 3. Payments
+- [ ] **Automatic payment gateway** (founder idea, 5 Dec 2026; talk to the bank first, then Claude builds; see HANDOVER). Until then the manual QR flow below stays.
 - [ ] One **real QR payment** from start to finish (pay, upload proof, approve in Admin → Orders, access opens).
 - [ ] **Package prices and access periods** confirmed (Admin → Packages).
 - [ ] E-mail checked before payment (students must confirm their e-mail first).
@@ -85,7 +86,7 @@ Editors verify; **only you publish**. Published questions go to their own subjec
       5-9 for General and Technical Paper I, 1-13 for Paper II, once all questions are published. The founder's target
       is 15; real papers alone give about 6 per subject (30 MCQs a year), so Claude writes extra new MCQs for the
       most-taken subjects first. After the fresh mocks run out, mocks still work and reuse the least-seen questions.
-- [ ] **15 fresh mocks per ME paper per subject** (founder, 1 Dec 2026), after all papers are loaded. On 1 Dec 2026
+- [ ] **10 fresh mocks per ME paper per subject** (founder, 5 Dec 2026; lowered from 15, about 9,900 questions missing: Paper III 6,400, Paper II 3,000, B.Ed III 500), after all papers are loaded. On 1 Dec 2026
       about 28,000 questions were still missing (mostly MCQs; about 400 per Paper III subject). Claude writes them in
       batches, most-taken subjects first, and reports the gap with `mock_gap.sql`; editors check every new question.
 - [ ] Publish the sample examinations (Admin → Examinations).
@@ -126,3 +127,5 @@ Editors verify; **only you publish**. Published questions go to their own subjec
 10. **Editors:** remove an editor's access when they stop working with you (Admin → Editors → Remove).
 11. **Back-ups:** with Supabase Pro, daily backups run automatically; before any big change Claude also keeps an undo
     file (as for the Dzongkha corrections).
+
+- [ ] (After all ME work) General Knowledge section for ME students: ~500 notes, web-checked, editor-verified (see HANDOVER 5 Dec 2026). Dictionary section cancelled.

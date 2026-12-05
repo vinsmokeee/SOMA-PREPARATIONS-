@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { AnswerWorkflow, type WorkflowProps } from "@/components/written/answer-workflow";
 import type { EvaluationRow } from "@/components/written/evaluation-view";
+import { QuestionStem } from "@/components/exam/question-stem";
 import { Badge } from "@/components/ui/badge";
 import { requireUser } from "@/lib/auth/dal";
 import type { AttemptResult } from "@/lib/exam/types";
@@ -68,7 +69,15 @@ export default async function WrittenAnswerPage({ params }: PageProps<"/dashboar
         <Badge tone="neutral">{practice ? "Practice" : "Examination simulation"}</Badge>
       </div>
       <p className="mt-3 text-sm text-muted-foreground">{att.exams?.title} · {formatDate(a.saved_at)}{q.subject ? ` · ${q.subject}` : ""}</p>
-      <h1 className="mt-2 whitespace-pre-wrap font-serif text-2xl font-semibold leading-snug">{q.stem}</h1>
+      {/* Long passages read as normal body text; only a short question is shown as a heading (founder, 5 Dec 2026). */}
+      {q.stem.length > 300 ? (
+        <>
+          <h1 className="mt-2 font-serif text-xl font-semibold leading-snug">Question</h1>
+          <QuestionStem stem={q.stem} imageUrl={q.image_url} className="mt-2 text-[15px]" />
+        </>
+      ) : (
+        <h1 className="mt-2 whitespace-pre-wrap font-serif text-xl font-semibold leading-snug">{q.stem}</h1>
+      )}
       <p className="mt-2 text-sm text-muted-foreground">{Number(q.marks)} marks{q.word_limit ? ` · about ${q.word_limit} words` : ""}</p>
       {!practice && a.answer_mode === "handwritten" && canEditPages && !ev ? (
         <p className="mt-4 rounded-lg bg-warning-soft p-3 text-sm text-warning">You have about {minutesLeft} minute{minutesLeft === 1 ? "" : "s"} left to add or rearrange answer-sheet photos for this examination.</p>
