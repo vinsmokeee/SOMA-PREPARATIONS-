@@ -8,8 +8,8 @@ influenza at a commercial poultry farm in Pasakha; Case 2: flank laparotomy in a
 MCQ repeats of questions already live for Veterinary Science (recorded as 2011 appearances, NOT loaded and NOT padded): 4 (gold
 standard test for rabies = 2022 MCQ), 8 (disease eradicated from the earth - rinderpest = 2018 MCQ 'One of these diseases is
 globally eradicated?'), 12 (dog that licked Cythion - atropine; the live 2013 MCQ 12 is the same question for a calf with the
-same options), 17 (drug for fascioliasis in cattle = 2022 MCQ), 20 (treatment of early canine TVT = 2018 MCQ), 21 (agent of
-glanders = 2018 MCQ), 26 (parturient paresis - low blood calcium = 2025 MCQ 'primary metabolic disorder that causes milk
+same options), 17 (drug for fascioliasis in cattle = 2022 MCQ), 20 (treatment of early canine TVT = 2022 MCQ), 21 (agent of
+glanders = 2022 MCQ), 26 (parturient paresis - low blood calcium = 2025 MCQ 'primary metabolic disorder that causes milk
 fever').
 Kept although similar: MCQ 13 (H5N1 strain that killed over 300 people since 2003) - live MCQs compare H5N1 with H7N9 or swine
 flu, or ask when H5N1 reached Bhutan; MCQ 10 (preservative for FMD epithelium) - the live 2013 MCQ asks the preservative for

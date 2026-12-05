@@ -11,7 +11,7 @@ Kept although similar: MCQ 16 (bamboo flowers once in a lifetime) - the only sim
 2024 cases describe pine die-back and ask how to manage it, not which species; short answer 3 (Tala's plantation of dry sites in
 the Wang basin) - the live pine die-back cases ask whether to keep planting on those die-back sites, in a different setting;
 short answer 1 (basal area) - the live 2024 MCQ (DBH 40 cm) is a NEW question.
-MCQ tidy-ups: 8 'cluster of three leave needles,' -> 'needles in clusters of three?'; 12 'Tetracentron sinensis' ->
+Tidy-ups: Case I heading "Shemgang" -> "Zhemgang"; 8 'cluster of three leave needles,' -> 'needles in clusters of three?'; 12 'Tetracentron sinensis' ->
 'Tetracentron sinense' (correct name).
 Replaced (marked new): 1 (Director of DoFPS in 2011 - out of date), 4 (share of protected areas and corridors - 2011 figure,
 now 51.44% after later changes), 5 (Chief Forest Officer of the Wildlife Division in 2011 - out of date), 6 (year the Forest
