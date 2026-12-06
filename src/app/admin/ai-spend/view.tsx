@@ -1,8 +1,12 @@
 import { PageTitle } from "@/components/app/app-shell";
+import { ActionForm } from "@/components/app/action-form";
+import { SelectField, TextField } from "@/components/app/fields";
 import { Alert } from "@/components/ui/alert";
+import { computeFunds, type FundsData } from "@/lib/ai/funds";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { formatUsd, sumCost } from "@/lib/ai/prices";
+import { recordAiFundsAction } from "./actions";
 
 export type WeekRow = { week: string; kind: string; model: string; jobs: number; tin: number; tout: number };
 export type StudentRow = { user_id: string; name: string; week: string; model: string; jobs: number; tin: number; tout: number };
@@ -35,7 +39,8 @@ function group<T>(rows: T[], key: (r: T) => string): Map<string, T[]> {
   return m;
 }
 
-export function AiSpendView({ spend, error }: { spend: Spend; error: boolean }) {
+export function AiSpendView({ spend, error, funds, canRecord }: { spend: Spend; error: boolean; funds: FundsData | null; canRecord: boolean }) {
+  const state = funds ? computeFunds(funds) : null;
   const weeks = [...group(spend.weeks, (r) => r.week).entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1));
   const latestWeek = weeks[0]?.[0];
   const thisWeek = latestWeek ? sumCost(weeks[0][1]) : { cost: 0, unpricedTokens: 0 };
@@ -69,6 +74,76 @@ export function AiSpendView({ spend, error }: { spend: Spend; error: boolean }) 
         description="An estimate of what AI marking and drafting costs, by week, by student and by examination. It updates by itself. The exact bill and the credit balance are in the Anthropic console (platform.claude.com)."
       />
       {error ? <Alert tone="danger" className="mb-6">The figures could not be loaded.</Alert> : null}
+      <h2 className="mb-3 text-lg font-semibold text-ink">Funds</h2>
+      {state ? (
+        <>
+          {state.level !== "ok" ? (
+            <Alert tone={state.level === "empty" ? "danger" : "warning"} className="mb-4">
+              {state.level === "empty"
+                ? "The recorded funds are used up. AI marking will stop when the Anthropic credit runs out: add funds now."
+                : "Funds are getting low. Add funds soon so AI marking does not stop."}
+            </Alert>
+          ) : null}
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Card>
+              <CardHeader>
+                <CardDescription>Estimated funds left</CardDescription>
+                <CardTitle className="text-2xl">{usd(Math.max(state.remaining, 0))}</CardTitle>
+              </CardHeader>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardDescription>Spent since {new Date(funds?.baseline_at ?? "").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Thimphu" })}</CardDescription>
+                <CardTitle className="text-2xl">{usd(state.spentSince)}</CardTitle>
+              </CardHeader>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardDescription>At the last 4 weeks&apos; pace</CardDescription>
+                <CardTitle className="text-2xl">{state.weeksLeft === null ? "No spending yet" : `about ${Math.max(Math.round(state.weeksLeft), 0)} weeks left`}</CardTitle>
+              </CardHeader>
+            </Card>
+          </div>
+        </>
+      ) : (
+        <Alert tone="warning" className="mb-4">No funds recorded yet. Record the money you add to the Anthropic account below, and this page will show how much is left.</Alert>
+      )}
+      {canRecord ? (
+        <Card className="mt-4">
+          <CardHeader>
+            <CardTitle>Record funds</CardTitle>
+            <CardDescription>
+              After you add credit at platform.claude.com, enter it here. Now and then, check the balance in the Anthropic console and record it as &ldquo;Balance now&rdquo;: this corrects any small difference in the estimate.
+            </CardDescription>
+          </CardHeader>
+          <div className="px-6 pb-6">
+            <ActionForm action={recordAiFundsAction} submitLabel="Save" className="grid gap-4 sm:grid-cols-3">
+              <SelectField name="kind" label="What happened" options={[{ value: "added", label: "I added funds" }, { value: "balance", label: "Balance now (from the Anthropic console)" }]} />
+              <TextField type="number" step="0.01" name="amount_usd" label="Amount (US dollars)" required />
+              <TextField name="note" label="Note (optional)" />
+            </ActionForm>
+          </div>
+        </Card>
+      ) : null}
+      {funds && funds.entries.length > 0 ? (
+        <Table className="mt-4">
+          <THead>
+            <TR><TH>When</TH><TH>What</TH><TH className="text-right">Amount</TH><TH>Note</TH></TR>
+          </THead>
+          <TBody>
+            {funds.entries.map((e) => (
+              <TR key={e.id}>
+                <TD className="whitespace-nowrap tabular-nums text-muted-foreground">{new Date(e.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Thimphu" })}</TD>
+                <TD>{e.kind === "added" ? "Funds added" : "Balance read from console"}</TD>
+                <TD className="text-right tabular-nums">{usd(Number(e.amount_usd))}</TD>
+                <TD className="text-muted-foreground">{e.note ?? ""}</TD>
+              </TR>
+            ))}
+          </TBody>
+        </Table>
+      ) : null}
+
+      <h2 className="mt-8 mb-3 text-lg font-semibold text-ink">Spending</h2>
       <div className="grid gap-4 sm:grid-cols-3">
         <Card>
           <CardHeader>
