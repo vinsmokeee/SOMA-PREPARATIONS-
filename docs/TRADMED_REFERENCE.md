@@ -26,4 +26,6 @@ cloud container; the founder sends the PDFs).
 | `Doen_noed_sowa.pdf` | 61 | Spirit-related disorders and organ disorders (kidney, stomach, etc.). |
 | `Doed_ney.pdf` | 66 | Spirit-related ("gdon") disorders, five chapters. |
 
+Recovered text of Tsawa, Jorwa, Zhejed and Tshadpa is in the same private repo, `tradmed/text/*.txt` (page markers `=== PDF page N`); search it first.
+
 Titles are the founder's file names; the content notes come from the contents pages only and were not yet read in full.
