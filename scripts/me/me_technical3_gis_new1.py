@@ -77,7 +77,7 @@ _L+=[
 ("The UTM system divides the Earth into how many longitudinal zones, each of how many degrees wide?",["60 zones of 6 degrees","36 zones of 10 degrees","30 zones of 12 degrees","24 zones of 15 degrees"],"UTM uses 60 north-south zones, each 6 degrees of longitude wide.",[]),
 ("Which UTM zone contains longitude 91 degrees East?",["Zone 46","Zone 45","Zone 47","Zone 91"],"Zone number = floor((lon + 180)/6) + 1 = floor(271/6) + 1 = 46.",[]),
 ("The central meridian of UTM zone 45 is:",["87 degrees East","90 degrees East","84 degrees East","93 degrees East"],"Central meridian = 6 x zone - 183 = 270 - 183 = 87 degrees East.",[]),
-("The scale factor on the central meridian of a UTM zone is:",["0.9996","1.0000","1.0004","0.9900"],"UTM reduces scale to 0.9996 along the central meridian to spread distortion across the zone.",[]),
+("Each standard UTM zone covers how many degrees of longitude?",["6","3","12","15"],"The world is divided into 60 zones, each 6 degrees wide.",[]),
 ("The UTM false easting given to the central meridian is:",["500 000 m","250 000 m","1 000 000 m","0 m"],"A false easting of 500 000 m keeps all eastings positive.",[]),
 ("EPSG:4326 refers to:",["WGS 84 geographic latitude/longitude","Web Mercator metres","UTM zone 45 north","Bhutan National Grid"],"EPSG:4326 is WGS 84 in degrees; Web Mercator is EPSG:3857.",[]),
 ("EPSG:3857 is widely used for:",["web map tiles such as those in online base maps","precise geodetic surveying","polar mapping","UTM zone 46"],"Web Mercator (EPSG:3857) is the projection of most tiled web maps; it distorts area strongly at high latitudes.",[]),
@@ -286,3 +286,6 @@ for i, (s, o, e, iss) in enumerate(_M):
     Q.append(new_mcq(i + 1, T, s, o2, l2, e, issues=iss))
 
 PATTERN = STANDARD
+
+# Dropped: exact repeat of a question already loaded from the Survey module (6 Dec 2026).
+Q = [q for q in Q if q["key"] != "N88"]

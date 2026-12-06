@@ -26,7 +26,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N2', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '.prj', false, 1), ('B', '.shp', false, 2), ('C', '.shx', false, 3), ('D', '.dbf', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N2';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '.prj', false, 1), ('B', '.dbf', true, 2), ('C', '.shp', false, 3), ('D', '.shx', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N2';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -38,7 +38,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N3', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a map symbol library', false, 1), ('B', 'a single-file SQLite-based container for vector and raster data', true, 2), ('C', 'a web map tile naming scheme', false, 3), ('D', 'a satellite navigation message format', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N3';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a map symbol library', false, 1), ('B', 'a web map tile naming scheme', false, 2), ('C', 'a satellite navigation message format', false, 3), ('D', 'a single-file SQLite-based container for vector and raster data', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N3';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -50,7 +50,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N4', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'WCS', false, 1), ('B', 'CSW', false, 2), ('C', 'WMS', true, 3), ('D', 'WFS', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N4';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'WCS', false, 1), ('B', 'WMS', true, 2), ('C', 'CSW', false, 3), ('D', 'WFS', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N4';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -62,7 +62,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N5', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'WMS', false, 1), ('B', 'WMTS', false, 2), ('C', 'WFS (transactional)', true, 3), ('D', 'KML', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N5';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'WMS', false, 1), ('B', 'WMTS', false, 2), ('C', 'KML', false, 3), ('D', 'WFS (transactional)', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N5';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -74,7 +74,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N6', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'WFS', false, 1), ('B', 'WMS', false, 2), ('C', 'GML', false, 3), ('D', 'WCS', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N6';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'WCS', true, 1), ('B', 'WFS', false, 2), ('C', 'WMS', false, 3), ('D', 'GML', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N6';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -86,7 +86,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N7', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'cannot hold more than one band', false, 1), ('B', 'carries georeferencing information in its tags', true, 2), ('C', 'stores only vector lines', false, 3), ('D', 'uses lossy compression only', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N7';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'carries georeferencing information in its tags', true, 1), ('B', 'cannot hold more than one band', false, 2), ('C', 'stores only vector lines', false, 3), ('D', 'uses lossy compression only', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N7';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -98,7 +98,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N8', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'JSON text with geometry and properties', true, 1), ('B', 'a proprietary compressed mesh', false, 2), ('C', 'a binary raster grid', false, 3), ('D', 'a spreadsheet macro', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N8';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a proprietary compressed mesh', false, 1), ('B', 'a binary raster grid', false, 2), ('C', 'a spreadsheet macro', false, 3), ('D', 'JSON text with geometry and properties', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N8';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -110,7 +110,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N9', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'It can only hold raster images', false, 1), ('B', 'It records which features are adjacent or connected', true, 2), ('C', 'It removes the need for coordinates', false, 3), ('D', 'It stores each polygon independently with no shared boundaries', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N9';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'It can only hold raster images', false, 1), ('B', 'It removes the need for coordinates', false, 2), ('C', 'It records which features are adjacent or connected', true, 3), ('D', 'It stores each polygon independently with no shared boundaries', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N9';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -122,7 +122,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N10', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'stores the map scale', false, 1), ('B', 'lists all other tables', false, 2), ('C', 'holds the geometry', false, 3), ('D', 'uniquely identifies each record', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N10';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'stores the map scale', false, 1), ('B', 'lists all other tables', false, 2), ('C', 'uniquely identifies each record', true, 3), ('D', 'holds the geometry', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N10';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -134,7 +134,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N11', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'join', true, 1), ('B', 'dissolve', false, 2), ('C', 'buffer', false, 3), ('D', 'clip', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N11';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'dissolve', false, 1), ('B', 'buffer', false, 2), ('C', 'clip', false, 3), ('D', 'join', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N11';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -146,7 +146,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N12', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a common field name only', false, 1), ('B', 'the colour of symbols', false, 2), ('C', 'the file size', false, 3), ('D', 'location relationship such as ''within'' or ''nearest''', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N12';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a common field name only', false, 1), ('B', 'location relationship such as ''within'' or ''nearest''', true, 2), ('C', 'the colour of symbols', false, 3), ('D', 'the file size', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N12';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -158,7 +158,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N13', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a printing format for maps', false, 1), ('B', 'a spatial extension of the PostgreSQL database', true, 2), ('C', 'a satellite sensor', false, 3), ('D', 'a handheld GPS receiver', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N13';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a printing format for maps', false, 1), ('B', 'a satellite sensor', false, 2), ('C', 'a spatial extension of the PostgreSQL database', true, 3), ('D', 'a handheld GPS receiver', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N13';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -182,7 +182,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N15', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'the same coordinate system', true, 1), ('B', 'the same colour', false, 2), ('C', 'the same file extension', false, 3), ('D', 'the same author name', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N15';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'the same colour', false, 1), ('B', 'the same file extension', false, 2), ('C', 'the same author name', false, 3), ('D', 'the same coordinate system', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N15';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -194,7 +194,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N16', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'only one editor at any time', false, 1), ('B', 'several editors to work at the same time without locking the whole dataset', true, 2), ('C', 'automatic conversion to raster', false, 3), ('D', 'editing without any database', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N16';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'several editors to work at the same time without locking the whole dataset', true, 1), ('B', 'only one editor at any time', false, 2), ('C', 'automatic conversion to raster', false, 3), ('D', 'editing without any database', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N16';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -206,7 +206,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N17', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Text attribute table only', false, 1), ('B', 'Polyline vector only', false, 2), ('C', 'Point vector only', false, 3), ('D', 'Raster (field) model', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N17';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Text attribute table only', false, 1), ('B', 'Polyline vector only', false, 2), ('C', 'Raster (field) model', true, 3), ('D', 'Point vector only', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N17';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -218,7 +218,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N18', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'converting GPS time', false, 1), ('B', 'projecting maps', false, 2), ('C', 'compressing raster data', true, 3), ('D', 'drawing vector buffers', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N18';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'compressing raster data', true, 1), ('B', 'converting GPS time', false, 2), ('C', 'projecting maps', false, 3), ('D', 'drawing vector buffers', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N18';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -230,7 +230,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N19', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '27.0 km2', false, 1), ('B', '0.20 km2', false, 2), ('C', '6 km2', false, 3), ('D', '180 km2', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N19';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '27.0 km2', false, 1), ('B', '0.20 km2', false, 2), ('C', '180 km2', true, 3), ('D', '6 km2', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N19';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -254,7 +254,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N21', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'display it faster at small scales', true, 1), ('B', 'convert it to vector', false, 2), ('C', 'increase the cell size permanently', false, 3), ('D', 'remove its projection', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N21';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'convert it to vector', false, 1), ('B', 'increase the cell size permanently', false, 2), ('C', 'display it faster at small scales', true, 3), ('D', 'remove its projection', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N21';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -266,7 +266,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N22', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'classifying soils', false, 1), ('B', 'describing geographic information and datasets', true, 2), ('C', 'drawing contours', false, 3), ('D', 'calculating satellite orbits', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N22';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'classifying soils', false, 1), ('B', 'drawing contours', false, 2), ('C', 'calculating satellite orbits', false, 3), ('D', 'describing geographic information and datasets', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N22';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -278,7 +278,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N23', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a copy of the cadastral map of the land', true, 1), ('B', 'a soil sample report', false, 2), ('C', 'a satellite image of the district', false, 3), ('D', 'a GPS almanac', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N23';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a soil sample report', false, 1), ('B', 'a copy of the cadastral map of the land', true, 2), ('C', 'a satellite image of the district', false, 3), ('D', 'a GPS almanac', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N23';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -290,7 +290,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N24', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '1 July 2010', false, 1), ('B', '1 January 2008', true, 2), ('C', '15 August 2005', false, 3), ('D', '1 January 2007', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N24';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '1 July 2010', false, 1), ('B', '15 August 2005', false, 2), ('C', '1 January 2008', true, 3), ('D', '1 January 2007', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N24';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -302,7 +302,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N25', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Election Commission', false, 1), ('B', 'Ministry of Health', false, 2), ('C', 'National Land Commission', true, 3), ('D', 'Department of Livestock', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N25';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Election Commission', false, 1), ('B', 'National Land Commission', true, 2), ('C', 'Ministry of Health', false, 3), ('D', 'Department of Livestock', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N25';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -314,7 +314,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N26', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Lambert Conformal Conic', true, 1), ('B', 'Polar stereographic', false, 2), ('C', 'Sinusoidal', false, 3), ('D', 'Mercator cylindrical', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N26';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Polar stereographic', false, 1), ('B', 'Lambert Conformal Conic', true, 2), ('C', 'Sinusoidal', false, 3), ('D', 'Mercator cylindrical', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N26';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -326,7 +326,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N27', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '30 zones of 12 degrees', false, 1), ('B', '36 zones of 10 degrees', false, 2), ('C', '60 zones of 6 degrees', true, 3), ('D', '24 zones of 15 degrees', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N27';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '60 zones of 6 degrees', true, 1), ('B', '30 zones of 12 degrees', false, 2), ('C', '36 zones of 10 degrees', false, 3), ('D', '24 zones of 15 degrees', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N27';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -338,7 +338,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N28', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Zone 47', false, 1), ('B', 'Zone 45', false, 2), ('C', 'Zone 91', false, 3), ('D', 'Zone 46', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N28';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Zone 47', false, 1), ('B', 'Zone 45', false, 2), ('C', 'Zone 46', true, 3), ('D', 'Zone 91', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N28';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -350,11 +350,11 @@ with nq as (
   returning id
 )
 insert into me_q select 'N29', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '84 degrees East', false, 1), ('B', '90 degrees East', false, 2), ('C', '87 degrees East', true, 3), ('D', '93 degrees East', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N29';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '84 degrees East', false, 1), ('B', '87 degrees East', true, 2), ('C', '90 degrees East', false, 3), ('D', '93 degrees East', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N29';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
-  values ('ME', 'mcq', 'The scale factor on the central meridian of a UTM zone is:', null, 'UTM reduces scale to 0.9996 along the central meridian to spread distortion across the zone.', '[]'::jsonb, (select id from public.subjects where slug = 'subject-specialisation'),
+  values ('ME', 'mcq', 'Each standard UTM zone covers how many degrees of longitude?', null, 'The world is divided into 60 zones, each 6 degrees wide.', '[]'::jsonb, (select id from public.subjects where slug = 'subject-specialisation'),
     (select t.id from public.topics t where t.subject_id = (select id from public.subjects where slug = 'subject-specialisation') and t.slug = 'geographic-information-system-gis'), (select id from public.exam_papers where code = 'me-technical-3'), 'standard', 1,
     60, 'ai_variation', 'awaiting_review',
     null, null,
@@ -362,7 +362,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N30', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '1.0000', false, 1), ('B', '0.9900', false, 2), ('C', '0.9996', true, 3), ('D', '1.0004', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N30';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '6', true, 1), ('B', '3', false, 2), ('C', '15', false, 3), ('D', '12', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N30';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -374,7 +374,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N31', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'WGS 84 geographic latitude/longitude', true, 1), ('B', 'Web Mercator metres', false, 2), ('C', 'UTM zone 45 north', false, 3), ('D', 'Bhutan National Grid', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N31';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Web Mercator metres', false, 1), ('B', 'UTM zone 45 north', false, 2), ('C', 'Bhutan National Grid', false, 3), ('D', 'WGS 84 geographic latitude/longitude', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N31';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -386,7 +386,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N32', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'polar mapping', false, 1), ('B', 'UTM zone 46', false, 2), ('C', 'precise geodetic surveying', false, 3), ('D', 'web map tiles such as those in online base maps', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N32';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'polar mapping', false, 1), ('B', 'web map tiles such as those in online base maps', true, 2), ('C', 'UTM zone 46', false, 3), ('D', 'precise geodetic surveying', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N32';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -398,7 +398,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N33', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'azimuthal only', false, 1), ('B', 'conformal', true, 2), ('C', 'equidistant', false, 3), ('D', 'equal-area', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N33';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'azimuthal only', false, 1), ('B', 'equidistant', false, 2), ('C', 'equal-area', false, 3), ('D', 'conformal', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N33';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -410,7 +410,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N34', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'comparing the areas of land-cover classes', true, 1), ('B', 'measuring angles accurately for surveying', false, 2), ('C', 'drawing rhumb lines', false, 3), ('D', 'navigation by constant compass bearing', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N34';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'measuring angles accurately for surveying', false, 1), ('B', 'drawing rhumb lines', false, 2), ('C', 'navigation by constant compass bearing', false, 3), ('D', 'comparing the areas of land-cover classes', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N34';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -434,7 +434,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N36', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'scale distortion is greatest', false, 1), ('B', 'the cone is cut off', false, 2), ('C', 'scale is correct', true, 3), ('D', 'longitude is zero', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N36';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'scale distortion is greatest', false, 1), ('B', 'the cone is cut off', false, 2), ('C', 'longitude is zero', false, 3), ('D', 'scale is correct', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N36';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -446,7 +446,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N37', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'one', false, 1), ('B', 'three', false, 2), ('C', 'none', false, 3), ('D', 'two', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N37';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'one', false, 1), ('B', 'three', false, 2), ('C', 'two', true, 3), ('D', 'none', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N37';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -458,7 +458,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N38', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'h = H x N', false, 1), ('B', 'h = H + N', true, 2), ('C', 'h = H - N', false, 3), ('D', 'h = N / H', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N38';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'h = H x N', false, 1), ('B', 'h = H - N', false, 2), ('C', 'h = N / H', false, 3), ('D', 'h = H + N', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N38';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -470,7 +470,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N39', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'local sea level at the nearest port', false, 1), ('B', 'geoid', false, 2), ('C', 'contour datum of the map', false, 3), ('D', 'reference ellipsoid', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N39';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'reference ellipsoid', true, 1), ('B', 'local sea level at the nearest port', false, 2), ('C', 'geoid', false, 3), ('D', 'contour datum of the map', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N39';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -482,7 +482,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N40', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a table is sorted', false, 1), ('B', 'two datasets use different datums', true, 2), ('C', 'a layer is symbolised', false, 3), ('D', 'a layer is printed', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N40';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a table is sorted', false, 1), ('B', 'a layer is symbolised', false, 2), ('C', 'two datasets use different datums', true, 3), ('D', 'a layer is printed', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N40';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -494,7 +494,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N41', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '30.2500', false, 1), ('B', '30.1536', false, 2), ('C', '30.2600', true, 3), ('D', '30.2536', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N41';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '30.2500', false, 1), ('B', '30.2600', true, 2), ('C', '30.1536', false, 3), ('D', '30.2536', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N41';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -518,7 +518,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N43', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'the index of features', false, 1), ('B', 'the symbol colours', false, 2), ('C', 'the coordinate reference system definition', true, 3), ('D', 'the attribute values', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N43';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'the index of features', false, 1), ('B', 'the symbol colours', false, 2), ('C', 'the attribute values', false, 3), ('D', 'the coordinate reference system definition', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N43';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -542,7 +542,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N45', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '24 satellites', false, 1), ('B', '7 satellites', true, 2), ('C', '66 satellites', false, 3), ('D', '3 satellites', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N45';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '24 satellites', false, 1), ('B', '66 satellites', false, 2), ('C', '7 satellites', true, 3), ('D', '3 satellites', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N45';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -566,7 +566,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N47', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'signals reflected from buildings, rock faces or water', true, 1), ('B', 'errors in the map scale', false, 2), ('C', 'ink bleeding in prints', false, 3), ('D', 'slow computers', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N47';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'errors in the map scale', false, 1), ('B', 'ink bleeding in prints', false, 2), ('C', 'signals reflected from buildings, rock faces or water', true, 3), ('D', 'slow computers', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N47';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -578,7 +578,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N48', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'next to a tall glass building or in a narrow valley', true, 1), ('B', 'on a mountain ridge with clear sky', false, 2), ('C', 'on an open flat field', false, 3), ('D', 'at sea with no objects nearby', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N48';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'on a mountain ridge with clear sky', false, 1), ('B', 'on an open flat field', false, 2), ('C', 'at sea with no objects nearby', false, 3), ('D', 'next to a tall glass building or in a narrow valley', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N48';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -590,7 +590,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N49', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'making satellites move faster', false, 1), ('B', 'delaying them and creating range error', true, 2), ('C', 'blocking them completely', false, 3), ('D', 'changing their colour', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N49';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'making satellites move faster', false, 1), ('B', 'blocking them completely', false, 2), ('C', 'changing their colour', false, 3), ('D', 'delaying them and creating range error', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N49';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -602,7 +602,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N50', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'printer resolution', false, 1), ('B', 'map projection distortion', false, 2), ('C', 'receiver clock bias in cheap handhelds', false, 3), ('D', 'ionospheric delay', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N50';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'printer resolution', false, 1), ('B', 'ionospheric delay', true, 2), ('C', 'map projection distortion', false, 3), ('D', 'receiver clock bias in cheap handhelds', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N50';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -614,7 +614,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N51', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'sending corrections from a reference station of known position', true, 1), ('B', 'decreasing the number of satellites', false, 2), ('C', 'using a paper map', false, 3), ('D', 'using larger satellites', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N51';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'decreasing the number of satellites', false, 1), ('B', 'using a paper map', false, 2), ('C', 'using larger satellites', false, 3), ('D', 'sending corrections from a reference station of known position', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N51';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -626,7 +626,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N52', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'carrier-phase measurements with corrections from a base or network', true, 1), ('B', 'map matching', false, 2), ('C', 'only code (pseudorange) measurements from a handheld', false, 3), ('D', 'only the almanac', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N52';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'map matching', false, 1), ('B', 'carrier-phase measurements with corrections from a base or network', true, 2), ('C', 'only code (pseudorange) measurements from a handheld', false, 3), ('D', 'only the almanac', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N52';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -638,7 +638,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N53', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'classify satellite images', false, 1), ('B', 'store cadastral attributes', false, 2), ('C', 'print topographic maps', false, 3), ('D', 'give continuous reference data for precise positioning', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N53';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'classify satellite images', false, 1), ('B', 'store cadastral attributes', false, 2), ('C', 'give continuous reference data for precise positioning', true, 3), ('D', 'print topographic maps', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N53';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -650,7 +650,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N54', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'exact local weather', false, 1), ('B', 'land ownership records', false, 2), ('C', 'approximate orbits and health of all satellites', true, 3), ('D', 'map symbols', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N54';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'approximate orbits and health of all satellites', true, 1), ('B', 'exact local weather', false, 2), ('C', 'land ownership records', false, 3), ('D', 'map symbols', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N54';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -662,7 +662,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N55', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'BeiDou', false, 1), ('B', 'GLONASS', false, 2), ('C', 'NavIC', false, 3), ('D', 'Galileo', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N55';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'BeiDou', false, 1), ('B', 'GLONASS', false, 2), ('C', 'Galileo', true, 3), ('D', 'NavIC', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N55';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -686,7 +686,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N57', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Only the three 60 m bands', false, 1), ('B', 'Blue, green, red and near infrared', true, 2), ('C', 'All 13 bands', false, 3), ('D', 'Only the thermal bands', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N57';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Only the three 60 m bands', false, 1), ('B', 'All 13 bands', false, 2), ('C', 'Only the thermal bands', false, 3), ('D', 'Blue, green, red and near infrared', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N57';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -698,7 +698,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N58', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'vegetation counting', false, 1), ('B', 'road extraction', false, 2), ('C', 'atmospheric correction and cloud screening', true, 3), ('D', 'colour printing', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N58';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'atmospheric correction and cloud screening', true, 1), ('B', 'vegetation counting', false, 2), ('C', 'road extraction', false, 3), ('D', 'colour printing', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N58';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -722,7 +722,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N60', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '30 days', false, 1), ('B', '16 days', false, 2), ('C', '1 day', false, 3), ('D', '5 days', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N60';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '30 days', false, 1), ('B', '5 days', true, 2), ('C', '16 days', false, 3), ('D', '1 day', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N60';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -746,7 +746,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N62', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '5 days', false, 1), ('B', '1 day', false, 2), ('C', '60 days', false, 3), ('D', '16 days', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N62';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '16 days', true, 1), ('B', '5 days', false, 2), ('C', '1 day', false, 3), ('D', '60 days', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N62';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -770,7 +770,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N64', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'has no orbit', false, 1), ('B', 'uses only visible light', false, 2), ('C', 'is a weather balloon', false, 3), ('D', 'carries a C-band radar and works through cloud', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N64';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'has no orbit', false, 1), ('B', 'uses only visible light', false, 2), ('C', 'carries a C-band radar and works through cloud', true, 3), ('D', 'is a weather balloon', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N64';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -794,7 +794,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N66', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Red', false, 1), ('B', 'Ultraviolet', false, 2), ('C', 'Near infrared', true, 3), ('D', 'Blue', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N66';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Near infrared', true, 1), ('B', 'Red', false, 2), ('C', 'Ultraviolet', false, 3), ('D', 'Blue', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N66';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -806,7 +806,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N67', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'NBR', false, 1), ('B', 'SAVI', false, 2), ('C', 'NDVI', false, 3), ('D', 'NDWI/MNDWI', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N67';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'NDWI/MNDWI', true, 1), ('B', 'NBR', false, 2), ('C', 'SAVI', false, 3), ('D', 'NDVI', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N67';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -818,7 +818,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N68', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '0.67', true, 1), ('B', '-0.67', false, 2), ('C', '0.40', false, 3), ('D', '5.00', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N68';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '-0.67', false, 1), ('B', '0.40', false, 2), ('C', '5.00', false, 3), ('D', '0.67', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N68';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -830,7 +830,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N69', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '0.83', false, 1), ('B', '0.09', true, 2), ('C', '1.20', false, 3), ('D', '0.55', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N69';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '0.83', false, 1), ('B', '1.20', false, 2), ('C', '0.55', false, 3), ('D', '0.09', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N69';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -878,7 +878,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N73', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'NIR and red edge', false, 1), ('B', 'thermal and radar', false, 2), ('C', 'red and blue', false, 3), ('D', 'green and shortwave infrared', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N73';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'NIR and red edge', false, 1), ('B', 'green and shortwave infrared', true, 2), ('C', 'thermal and radar', false, 3), ('D', 'red and blue', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N73';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -890,7 +890,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N74', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'lower the image file size', false, 1), ('B', 'remove clouds by drawing', false, 2), ('C', 'change pixel size', false, 3), ('D', 'convert at-sensor radiance to surface reflectance', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N74';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'convert at-sensor radiance to surface reflectance', true, 1), ('B', 'lower the image file size', false, 2), ('C', 'remove clouds by drawing', false, 3), ('D', 'change pixel size', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N74';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -902,7 +902,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N75', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'terrain relief and sensor geometry', true, 1), ('B', 'cloud shadows only', false, 2), ('C', 'seasons', false, 3), ('D', 'colour palette choices', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N75';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'cloud shadows only', false, 1), ('B', 'seasons', false, 2), ('C', 'colour palette choices', false, 3), ('D', 'terrain relief and sensor geometry', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N75';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -914,7 +914,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N76', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Cubic convolution', false, 1), ('B', 'Bilinear', false, 2), ('C', 'Bicubic spline smoothing', false, 3), ('D', 'Nearest neighbour', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N76';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Cubic convolution', false, 1), ('B', 'Nearest neighbour', true, 2), ('C', 'Bilinear', false, 3), ('D', 'Bicubic spline smoothing', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N76';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -926,7 +926,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N77', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Red, green, blue', false, 1), ('B', 'NIR, red, green', true, 2), ('C', 'Blue, NIR, red', false, 3), ('D', 'SWIR, thermal, blue', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N77';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Red, green, blue', false, 1), ('B', 'Blue, NIR, red', false, 2), ('C', 'NIR, red, green', true, 3), ('D', 'SWIR, thermal, blue', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N77';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -938,7 +938,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N78', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'reduce redundancy between correlated bands', true, 1), ('B', 'create contours', false, 2), ('C', 'add new bands from nothing', false, 3), ('D', 'select map projections', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N78';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'create contours', false, 1), ('B', 'add new bands from nothing', false, 2), ('C', 'reduce redundancy between correlated bands', true, 3), ('D', 'select map projections', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N78';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -962,7 +962,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N80', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'its probability of membership is highest', true, 1), ('B', 'its file name matches', false, 2), ('C', 'its row number is largest', false, 3), ('D', 'its DN value is lowest', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N80';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'its file name matches', false, 1), ('B', 'its row number is largest', false, 2), ('C', 'its probability of membership is highest', true, 3), ('D', 'its DN value is lowest', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N80';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -974,7 +974,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N81', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'number of bands divided by classes', false, 1), ('B', 'area of map divided by file size', false, 2), ('C', 'correctly classified samples divided by total samples', true, 3), ('D', 'cell size divided by scale', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N81';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'correctly classified samples divided by total samples', true, 1), ('B', 'number of bands divided by classes', false, 2), ('C', 'area of map divided by file size', false, 3), ('D', 'cell size divided by scale', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N81';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -986,7 +986,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N82', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '24%', false, 1), ('B', '85%', false, 2), ('C', '75%', true, 3), ('D', '60%', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N82';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '75%', true, 1), ('B', '24%', false, 2), ('C', '85%', false, 3), ('D', '60%', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N82';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1022,7 +1022,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N85', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'share of mapped pixels that are right on the ground', false, 1), ('B', 'share of reference samples of the class that were classified correctly', true, 2), ('C', 'kappa divided by classes', false, 3), ('D', 'total map area', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N85';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'share of reference samples of the class that were classified correctly', true, 1), ('B', 'share of mapped pixels that are right on the ground', false, 2), ('C', 'kappa divided by classes', false, 3), ('D', 'total map area', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N85';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1034,7 +1034,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N86', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'covers more than one land-cover type', true, 1), ('B', 'is larger than the scene', false, 2), ('C', 'has no value', false, 3), ('D', 'is only found in radar', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N86';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'is larger than the scene', false, 1), ('B', 'has no value', false, 2), ('C', 'covers more than one land-cover type', true, 3), ('D', 'is only found in radar', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N86';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1046,19 +1046,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N87', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'only vector lines', false, 1), ('B', 'only metadata', false, 2), ('C', 'groups of similar pixels (segments)', true, 3), ('D', 'each pixel alone only', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N87';
-with nq as (
-  insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
-                                estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
-  values ('ME', 'mcq', 'Pan-sharpening combines:', null, 'It gives colour images at the panchromatic resolution.', '[]'::jsonb, (select id from public.subjects where slug = 'subject-specialisation'),
-    (select t.id from public.topics t where t.subject_id = (select id from public.subjects where slug = 'subject-specialisation') and t.slug = 'geographic-information-system-gis'), (select id from public.exam_papers where code = 'me-technical-3'), 'standard', 1,
-    60, 'ai_variation', 'awaiting_review',
-    null, null,
-    '{"verdict": "pass", "issues": [], "checker_notes": "Model answer, marking guide and rubric written by Claude from the RCSC paper; facts were checked against what is widely published, but please read before publishing. Real past-paper questions keep RCSC wording.", "batch": "ME Paper III (Technical, GIS): new questions, batch 1", "what_changed": "Same kind of question as the RCSC paper (same part, marks and skills), on a new topic."}'::jsonb, null, null, null, null, (select id from public.specialisations where code = 'gis'), null)
-  returning id
-)
-insert into me_q select 'N88', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a map and a table', false, 1), ('B', 'a high-resolution panchromatic band with lower-resolution multispectral bands', true, 2), ('C', 'two DEMs', false, 3), ('D', 'two radar scenes', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N88';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'groups of similar pixels (segments)', true, 1), ('B', 'only vector lines', false, 2), ('C', 'only metadata', false, 3), ('D', 'each pixel alone only', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N87';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1070,7 +1058,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N89', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'change projection', false, 1), ('B', 'add clouds', false, 2), ('C', 'exclude cloud and shadow pixels from analysis', true, 3), ('D', 'raise resolution', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N89';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'change projection', false, 1), ('B', 'add clouds', false, 2), ('C', 'raise resolution', false, 3), ('D', 'exclude cloud and shadow pixels from analysis', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N89';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1082,7 +1070,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N90', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'timing the return of laser pulses', true, 1), ('B', 'using radio from GPS', false, 2), ('C', 'photographing at night', false, 3), ('D', 'measuring thermal emission only', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N90';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'using radio from GPS', false, 1), ('B', 'photographing at night', false, 2), ('C', 'timing the return of laser pulses', true, 3), ('D', 'measuring thermal emission only', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N90';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1094,7 +1082,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N91', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '10 m', false, 1), ('B', '2000 m', false, 2), ('C', '100 m', false, 3), ('D', '1000 m', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N91';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '10 m', false, 1), ('B', '2000 m', false, 2), ('C', '1000 m', true, 3), ('D', '100 m', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N91';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1106,7 +1094,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N92', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Intersect', true, 1), ('B', 'Merge', false, 2), ('C', 'Union', false, 3), ('D', 'Erase', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N92';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Merge', false, 1), ('B', 'Union', false, 2), ('C', 'Intersect', true, 3), ('D', 'Erase', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N92';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1118,7 +1106,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N93', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Intersect', false, 1), ('B', 'Select', false, 2), ('C', 'Union', true, 3), ('D', 'Clip', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N93';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Intersect', false, 1), ('B', 'Union', true, 2), ('C', 'Select', false, 3), ('D', 'Clip', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N93';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1154,7 +1142,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N96', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'calculate NDVI', false, 1), ('B', 're-project data', false, 2), ('C', 'show distance bands of service', true, 3), ('D', 'digitise polygons', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N96';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'calculate NDVI', false, 1), ('B', 're-project data', false, 2), ('C', 'digitise polygons', false, 3), ('D', 'show distance bands of service', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N96';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1178,7 +1166,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N98', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'apply mathematical operations cell by cell', true, 1), ('B', 'only print maps', false, 2), ('C', 'enter GPS tracks', false, 3), ('D', 'draw buffers around lines', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N98';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'only print maps', false, 1), ('B', 'apply mathematical operations cell by cell', true, 2), ('C', 'enter GPS tracks', false, 3), ('D', 'draw buffers around lines', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N98';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1190,7 +1178,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N99', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'be larger than 1000', false, 1), ('B', 'reflect their relative importance and sum to 100%', true, 2), ('C', 'be random numbers', false, 3), ('D', 'be equal for all layers always', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N99';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'reflect their relative importance and sum to 100%', true, 1), ('B', 'be larger than 1000', false, 2), ('C', 'be random numbers', false, 3), ('D', 'be equal for all layers always', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N99';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1202,7 +1190,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N100', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'exclude areas completely (Boolean)', true, 1), ('B', 'are only drawn in blue', false, 2), ('C', 'give a smooth suitability score', false, 3), ('D', 'carry no geometry', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N100';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'are only drawn in blue', false, 1), ('B', 'give a smooth suitability score', false, 2), ('C', 'carry no geometry', false, 3), ('D', 'exclude areas completely (Boolean)', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N100';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1214,7 +1202,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N101', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'pairwise comparisons', true, 1), ('B', 'random sampling of pixels', false, 2), ('C', 'satellite orbit data', false, 3), ('D', 'map scales', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N101';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'random sampling of pixels', false, 1), ('B', 'satellite orbit data', false, 2), ('C', 'pairwise comparisons', true, 3), ('D', 'map scales', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N101';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1226,7 +1214,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N102', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'useless', false, 1), ('B', 'unfinished', false, 2), ('C', 'acceptably consistent', true, 3), ('D', 'random', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N102';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'useless', false, 1), ('B', 'acceptably consistent', true, 2), ('C', 'unfinished', false, 3), ('D', 'random', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N102';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1238,7 +1226,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N103', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'bring different factors to a common scale', true, 1), ('B', 'calculate buffer areas', false, 2), ('C', 'reduce the coordinate system', false, 3), ('D', 'print the legend', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N103';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'calculate buffer areas', false, 1), ('B', 'bring different factors to a common scale', true, 2), ('C', 'reduce the coordinate system', false, 3), ('D', 'print the legend', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N103';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1250,7 +1238,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N104', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Resample', false, 1), ('B', 'Network Analyst - shortest path', true, 2), ('C', 'Fill sinks', false, 3), ('D', 'Zonal statistics', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N104';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Resample', false, 1), ('B', 'Fill sinks', false, 2), ('C', 'Zonal statistics', false, 3), ('D', 'Network Analyst - shortest path', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N104';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1262,7 +1250,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N105', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'the roads reachable within a chosen travel time or distance', true, 1), ('B', 'land cover', false, 2), ('C', 'slope', false, 3), ('D', 'only the Euclidean circle', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N105';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'land cover', false, 1), ('B', 'the roads reachable within a chosen travel time or distance', true, 2), ('C', 'slope', false, 3), ('D', 'only the Euclidean circle', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N105';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1274,7 +1262,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N106', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'clean topology', false, 1), ('B', 'project coordinates', false, 2), ('C', 'calculate map scale', false, 3), ('D', 'choose facility sites that best serve demand points', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N106';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'choose facility sites that best serve demand points', true, 1), ('B', 'clean topology', false, 2), ('C', 'project coordinates', false, 3), ('D', 'calculate map scale', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N106';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1286,7 +1274,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N107', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a cost surface and a source', true, 1), ('B', 'only an attribute table', false, 2), ('C', 'only a vector point', false, 3), ('D', 'a printed map', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N107';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'only an attribute table', false, 1), ('B', 'only a vector point', false, 2), ('C', 'a cost surface and a source', true, 3), ('D', 'a printed map', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N107';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1334,7 +1322,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N111', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'raise mountain peaks', false, 1), ('B', 'reclassify land cover', false, 2), ('C', 'remove small depressions so water can flow out', true, 3), ('D', 'draw contours', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N111';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'raise mountain peaks', false, 1), ('B', 'remove small depressions so water can flow out', true, 2), ('C', 'reclassify land cover', false, 3), ('D', 'draw contours', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N111';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1346,7 +1334,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N112', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'all eight neighbours equally', false, 1), ('B', 'only the north neighbour', false, 2), ('C', 'a random neighbour', false, 3), ('D', 'one of its eight neighbours with the steepest descent', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N112';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'all eight neighbours equally', false, 1), ('B', 'one of its eight neighbours with the steepest descent', true, 2), ('C', 'only the north neighbour', false, 3), ('D', 'a random neighbour', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N112';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1358,7 +1346,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N113', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'the elevation', false, 1), ('B', 'the slope aspect', false, 2), ('C', 'the land cover class', false, 3), ('D', 'the number of upstream cells draining through it', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N113';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'the number of upstream cells draining through it', true, 1), ('B', 'the elevation', false, 2), ('C', 'the slope aspect', false, 3), ('D', 'the land cover class', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N113';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1370,7 +1358,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N114', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Fill, Flow Direction, Watershed', true, 1), ('B', 'Resample, Mosaic, Merge', false, 2), ('C', 'Union, Erase, Intersect', false, 3), ('D', 'Buffer, Clip, Dissolve', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N114';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Resample, Mosaic, Merge', false, 1), ('B', 'Union, Erase, Intersect', false, 2), ('C', 'Buffer, Clip, Dissolve', false, 3), ('D', 'Fill, Flow Direction, Watershed', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N114';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1406,7 +1394,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N117', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a stream valley', true, 1), ('B', 'a lake', false, 2), ('C', 'a summit', false, 3), ('D', 'a ridge', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N117';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a lake', false, 1), ('B', 'a summit', false, 2), ('C', 'a ridge', false, 3), ('D', 'a stream valley', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N117';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1418,7 +1406,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N118', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a road polyline only', false, 1), ('B', 'a DEM and an observer point', true, 2), ('C', 'an SQL server', false, 3), ('D', 'a population table', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N118';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a DEM and an observer point', true, 1), ('B', 'a road polyline only', false, 2), ('C', 'an SQL server', false, 3), ('D', 'a population table', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N118';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1430,7 +1418,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N119', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'triangles joined between irregularly spaced points', true, 1), ('B', 'a regular square grid', false, 2), ('C', 'image pixels', false, 3), ('D', 'only polygon centroids', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N119';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a regular square grid', false, 1), ('B', 'image pixels', false, 2), ('C', 'triangles joined between irregularly spaced points', true, 3), ('D', 'only polygon centroids', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N119';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1442,7 +1430,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N120', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'no point lies inside the circumcircle of any triangle', true, 1), ('B', 'triangles must overlap', false, 2), ('C', 'each triangle is right-angled', false, 3), ('D', 'all triangles are equal', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N120';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'triangles must overlap', false, 1), ('B', 'each triangle is right-angled', false, 2), ('C', 'no point lies inside the circumcircle of any triangle', true, 3), ('D', 'all triangles are equal', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N120';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1454,7 +1442,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N121', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'points are evenly spread', false, 1), ('B', 'distance weights are used', false, 2), ('C', 'sample points are few and clustered unevenly', true, 3), ('D', 'the surface is smooth', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N121';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'sample points are few and clustered unevenly', true, 1), ('B', 'points are evenly spread', false, 2), ('C', 'distance weights are used', false, 3), ('D', 'the surface is smooth', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N121';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1466,7 +1454,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N122', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '2 to 1', false, 1), ('B', '1 to 4', false, 2), ('C', '1 to 1', false, 3), ('D', '4 to 1', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N122';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '2 to 1', false, 1), ('B', '1 to 4', false, 2), ('C', '4 to 1', true, 3), ('D', '1 to 1', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N122';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1514,7 +1502,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N126', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'strong clustering of similar values', true, 1), ('B', 'perfect dispersion', false, 2), ('C', 'no data', false, 3), ('D', 'random pattern', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N126';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'perfect dispersion', false, 1), ('B', 'strong clustering of similar values', true, 2), ('C', 'no data', false, 3), ('D', 'random pattern', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N126';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1526,7 +1514,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N127', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'the map scale', false, 1), ('B', 'only the highest value', false, 2), ('C', 'the best projection', false, 3), ('D', 'statistically significant clusters of high or low values', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N127';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'the map scale', false, 1), ('B', 'statistically significant clusters of high or low values', true, 2), ('C', 'only the highest value', false, 3), ('D', 'the best projection', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N127';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1538,7 +1526,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N128', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a single polygon', false, 1), ('B', 'a smooth surface of intensity per unit area', true, 2), ('C', 'a TIN', false, 3), ('D', 'a contour', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N128';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'a smooth surface of intensity per unit area', true, 1), ('B', 'a single polygon', false, 2), ('C', 'a TIN', false, 3), ('D', 'a contour', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N128';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1550,7 +1538,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N129', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'perfectly random', false, 1), ('B', 'perfect cluster', false, 2), ('C', 'clustered', false, 3), ('D', 'dispersed (regular)', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N129';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'dispersed (regular)', true, 1), ('B', 'perfectly random', false, 2), ('C', 'perfect cluster', false, 3), ('D', 'clustered', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N129';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1562,7 +1550,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N130', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'raw counts only', false, 1), ('B', 'elevation profiles', false, 2), ('C', 'exact point locations', false, 3), ('D', 'rates or ratios by area units such as population density by dzongkhag', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N130';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'raw counts only', false, 1), ('B', 'rates or ratios by area units such as population density by dzongkhag', true, 2), ('C', 'elevation profiles', false, 3), ('D', 'exact point locations', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N130';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1574,7 +1562,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N131', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Defined interval', false, 1), ('B', 'Equal interval', false, 2), ('C', 'Quantile', true, 3), ('D', 'Natural breaks', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N131';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Quantile', true, 1), ('B', 'Defined interval', false, 2), ('C', 'Equal interval', false, 3), ('D', 'Natural breaks', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N131';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1586,7 +1574,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N132', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Equal interval', false, 1), ('B', 'Jenks natural breaks', true, 2), ('C', 'Manual only', false, 3), ('D', 'Quantile', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N132';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'Jenks natural breaks', true, 1), ('B', 'Equal interval', false, 2), ('C', 'Manual only', false, 3), ('D', 'Quantile', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N132';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1622,7 +1610,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N135', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '1.4 cm', false, 1), ('B', '14 cm', true, 2), ('C', '35 cm', false, 3), ('D', '3.5 cm', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N135';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '1.4 cm', false, 1), ('B', '35 cm', false, 2), ('C', '14 cm', true, 3), ('D', '3.5 cm', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N135';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1646,7 +1634,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N137', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '1:2000', false, 1), ('B', '1:200 000', false, 2), ('C', '1:20 000', true, 3), ('D', '1:45 000', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N137';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '1:20 000', true, 1), ('B', '1:2000', false, 2), ('C', '1:200 000', false, 3), ('D', '1:45 000', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N137';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1694,7 +1682,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N141', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'is a drawing', false, 1), ('B', 'is always in black and white', false, 2), ('C', 'has relief and tilt displacement removed so it has uniform scale', true, 3), ('D', 'has no ground detail', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N141';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'has relief and tilt displacement removed so it has uniform scale', true, 1), ('B', 'is a drawing', false, 2), ('C', 'is always in black and white', false, 3), ('D', 'has no ground detail', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N141';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1706,7 +1694,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N142', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'tie the image block to ground coordinates', true, 1), ('B', 'increase the focal length', false, 2), ('C', 'paint the image', false, 3), ('D', 'remove all clouds', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N142';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'increase the focal length', false, 1), ('B', 'tie the image block to ground coordinates', true, 2), ('C', 'paint the image', false, 3), ('D', 'remove all clouds', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N142';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1718,7 +1706,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N143', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'higher accuracy in all cases', false, 1), ('B', 'larger ground sample distance (coarser images)', true, 2), ('C', 'finer detail', false, 3), ('D', 'no change', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N143';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'larger ground sample distance (coarser images)', true, 1), ('B', 'higher accuracy in all cases', false, 2), ('C', 'finer detail', false, 3), ('D', 'no change', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N143';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1730,7 +1718,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N144', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '27.3 cm', false, 1), ('B', '2.4 cm', false, 2), ('C', '2.7 cm', true, 3), ('D', '0.3 cm', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N144';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '2.7 cm', true, 1), ('B', '27.3 cm', false, 2), ('C', '2.4 cm', false, 3), ('D', '0.3 cm', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N144';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1754,7 +1742,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N146', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'multiplying NDVI by area', false, 1), ('B', 'subtracting the DTM from the DSM', true, 2), ('C', 'dividing slope by aspect', false, 3), ('D', 'adding DTM and DSM', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N146';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'subtracting the DTM from the DSM', true, 1), ('B', 'multiplying NDVI by area', false, 2), ('C', 'dividing slope by aspect', false, 3), ('D', 'adding DTM and DSM', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N146';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1766,7 +1754,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N147', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '"dem" - 3.28084', false, 1), ('B', '"dem" / 3.28084 * 100', false, 2), ('C', '"dem" * 3.28084', true, 3), ('D', '"dem" + 3.28084', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N147';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '"dem" - 3.28084', false, 1), ('B', '"dem" / 3.28084 * 100', false, 2), ('C', '"dem" + 3.28084', false, 3), ('D', '"dem" * 3.28084', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N147';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1790,7 +1778,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N149', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'it converts raster to vector', false, 1), ('B', 'it removes all attributes', false, 2), ('C', 'pre-rendered image tiles are served instead of drawing the map each time', true, 3), ('D', 'it reduces the number of satellites', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N149';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'it converts raster to vector', false, 1), ('B', 'pre-rendered image tiles are served instead of drawing the map each time', true, 2), ('C', 'it removes all attributes', false, 3), ('D', 'it reduces the number of satellites', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N149';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1802,7 +1790,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N150', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'records attributes and GPS location in the field and syncs to a database', true, 1), ('B', 'replaces satellites', false, 2), ('C', 'prints maps in the field', false, 3), ('D', 'only edits raster images', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N150';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'replaces satellites', false, 1), ('B', 'prints maps in the field', false, 2), ('C', 'records attributes and GPS location in the field and syncs to a database', true, 3), ('D', 'only edits raster images', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N150';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1814,7 +1802,7 @@ with nq as (
   returning id
 )
 insert into me_q select 'N151', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'the map scale is 1:5', false, 1), ('B', 'the typical difference from true positions is about 5 m', true, 2), ('C', 'the data have 5 layers', false, 3), ('D', 'every error is exactly 5 m', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N151';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', 'the typical difference from true positions is about 5 m', true, 1), ('B', 'the map scale is 1:5', false, 2), ('C', 'the data have 5 layers', false, 3), ('D', 'every error is exactly 5 m', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N151';
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
@@ -1826,5 +1814,5 @@ with nq as (
   returning id
 )
 insert into me_q select 'N152', id from nq;
-insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '2.00 m', false, 1), ('B', '3.50 m', false, 2), ('C', '3.67 m', true, 3), ('D', '14.00 m', false, 4)) as v(label, body, ok, pos) where me_q.key = 'N152';
+insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values ('A', '2.00 m', false, 1), ('B', '3.50 m', false, 2), ('C', '14.00 m', false, 3), ('D', '3.67 m', true, 4)) as v(label, body, ok, pos) where me_q.key = 'N152';
 commit;
