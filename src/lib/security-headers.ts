@@ -10,7 +10,7 @@
  */
 export type HeaderPair = { key: string; value: string };
 
-export function contentSecurityPolicy(supabaseUrl: string | undefined, isDev: boolean, upgradeInsecure = false): string {
+export function contentSecurityPolicy(supabaseUrl: string | undefined, isDev: boolean, upgradeInsecure = false, turnstile = false): string {
   let supabase = "";
   let supabaseWs = "";
   try {
@@ -24,11 +24,13 @@ export function contentSecurityPolicy(supabaseUrl: string | undefined, isDev: bo
   }
   const directives = [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${turnstile ? " https://challenges.cloudflare.com" : ""}`,
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob: ${supabase}`.trim(),
     "font-src 'self' data:",
-    `connect-src 'self' ${supabase} ${supabaseWs}`.replace(/\s+/g, " ").trim(),
+    `connect-src 'self' ${supabase} ${supabaseWs}${turnstile ? " https://challenges.cloudflare.com" : ""}`.replace(/\s+/g, " ").trim(),
+    // Cloudflare Turnstile (CAPTCHA) shows its check in a frame; only allowed when it is switched on.
+    ...(turnstile ? ["frame-src https://challenges.cloudflare.com"] : []),
     "media-src 'self' blob:",
     "worker-src 'self' blob:",
     "manifest-src 'self'",
@@ -42,8 +44,8 @@ export function contentSecurityPolicy(supabaseUrl: string | undefined, isDev: bo
   return directives.join("; ");
 }
 
-export function securityHeaders(opts: { supabaseUrl?: string; isDev: boolean; enforceCsp: boolean }): HeaderPair[] {
-  const csp = contentSecurityPolicy(opts.supabaseUrl, opts.isDev, opts.enforceCsp);
+export function securityHeaders(opts: { supabaseUrl?: string; isDev: boolean; enforceCsp: boolean; turnstile?: boolean }): HeaderPair[] {
+  const csp = contentSecurityPolicy(opts.supabaseUrl, opts.isDev, opts.enforceCsp, opts.turnstile);
   return [
     { key: opts.enforceCsp ? "Content-Security-Policy" : "Content-Security-Policy-Report-Only", value: csp },
     { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },

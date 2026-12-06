@@ -156,7 +156,7 @@ async function Reports({ db }: { db: Db }) {
 }
 
 type AiStatus = {
-  limits: { per_student_daily: number; per_active_student_usd: number; min_daily_usd: number; max_concurrent: number; paused: boolean; pause_reason?: string | null; paused_at?: string | null };
+  limits: { per_student_daily: number; per_student_daily_usd?: number; per_active_student_usd: number; min_daily_usd: number; max_concurrent: number; paused: boolean; pause_reason?: string | null; paused_at?: string | null };
   spend_today: number; cap_today: number; running: number; queued: number; oldest_queued_at: string | null;
 };
 
@@ -197,6 +197,7 @@ async function Settings({ db, canEdit }: { db: Db; canEdit: boolean }) {
         <ActionForm action={saveAiLimitsAction} submitLabel="Save AI limits" className="mt-4 space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <Num name="per_student_daily" label="AI evaluations one student can start per day" value={s.limits.per_student_daily} />
+            <Num name="per_student_daily_usd" label="Most AI money one student can use per day (US$)" value={s.limits.per_student_daily_usd ?? 0.5} step="0.05" />
             <Num name="per_active_student_usd" label="Daily budget per active ME Premium student (US$)" value={s.limits.per_active_student_usd} step="0.01" />
             <Num name="min_daily_usd" label="Minimum daily budget (US$)" value={s.limits.min_daily_usd} step="0.01" />
             <Num name="max_concurrent" label="AI calls running at the same time" value={s.limits.max_concurrent} />

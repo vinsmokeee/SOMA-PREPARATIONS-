@@ -168,6 +168,7 @@ export function AnswerWorkflow(p: WorkflowProps) {
 function waitNote(reason: string | null | undefined): string | null {
   switch (reason) {
     case "daily_limit": return "You have reached today's limit of AI evaluations. This one is saved and will start automatically after midnight (Bhutan time).";
+    case "student_spend": return "You have used today's AI allowance (a daily limit that applies to every student). This one is saved and will start automatically after midnight (Bhutan time). Nothing extra is used from your plan.";
     case "spend_cap": return "Many students are using AI today. Your request is saved and will run automatically, at the latest after midnight.";
     case "paused": return "AI help is paused for a short while. Your request is saved and will run automatically.";
     case "busy": case "retry": return "Waiting in the queue. It will start automatically within a few minutes.";

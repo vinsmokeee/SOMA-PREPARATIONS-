@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
+import { Turnstile } from "@/components/app/turnstile";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldHint, Input, Label } from "@/components/ui/input";
@@ -53,6 +54,7 @@ export function RegisterForm() {
         </label>
         <FieldError>{fe.acceptTerms}</FieldError>
       </div>
+<Turnstile />
       <Button type="submit" size="lg" className="w-full" disabled={pending}>
         {pending ? "Creating account…" : "Create free account"}
       </Button>

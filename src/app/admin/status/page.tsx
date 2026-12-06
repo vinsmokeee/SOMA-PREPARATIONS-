@@ -62,6 +62,17 @@ export default async function StatusPage() {
     if (failing) checks.push({ label: "News sources", state: "warning", detail: `${failing} active source${failing === 1 ? " is" : "s are"} failing repeatedly.`, fix: "Admin → Current affairs → Sources: change the feed address or turn the source off." });
   }
 
+  // Abuse protection (rate limits) and the optional CAPTCHA.
+  const { data: abuse } = await (await createClient()).rpc("abuse_summary", { _days: 7 });
+  const ab = (abuse ?? { mode: "log", rules: [] }) as { mode: string; rules: { rule: string; events: number; blocked: number }[] };
+  const would = ab.rules.reduce((n, r) => n + r.events, 0);
+  checks.push(ab.mode === "enforce"
+    ? { label: "Abuse protection", state: "ok", detail: `Rate limits are ON. ${would} attempt${would === 1 ? "" : "s"} over a limit in the last 7 days${would ? ` (${ab.rules.map((r) => `${r.rule}: ${r.events}`).join(", ")})` : ""}.` }
+    : { label: "Abuse protection", state: "warning", detail: `Rate limits are in LOG-ONLY mode: they record what they would block but block nothing. ${would} attempt${would === 1 ? "" : "s"} would have been blocked in the last 7 days${would ? ` (${ab.rules.map((r) => `${r.rule}: ${r.events}`).join(", ")})` : ""}.`, fix: "Claude switches them on after a few days of log without real students affected." });
+  checks.push(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && process.env.TURNSTILE_SECRET_KEY
+    ? { label: "CAPTCHA (Turnstile)", state: "ok", detail: "Switched on for sign-up, password reset and the contact form." }
+    : { label: "CAPTCHA (Turnstile)", state: "warning", detail: "Not switched on yet (optional, free). Bots can still try the sign-up and contact forms, but the rate limits slow them.", fix: "Create a free Cloudflare Turnstile site, then add NEXT_PUBLIC_TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY in Vercel and redeploy." });
+
   const Icon = { ok: CheckCircle2, missing: XCircle, warning: CircleAlert };
   const tone = { ok: "text-primary", missing: "text-danger", warning: "text-warning" };
 

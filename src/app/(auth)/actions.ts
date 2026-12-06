@@ -1,6 +1,9 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { clientIp, rateCheck, rateRecord } from "@/lib/abuse/rate-limit";
+import { waitMessage } from "@/lib/abuse/rules";
+import { TURNSTILE_MESSAGE, verifyTurnstile } from "@/lib/abuse/turnstile";
 import { emailLinkClient } from "@/lib/supabase/email-link";
 import { siteConfig } from "@/config/site";
 import { isSupabaseConfigured } from "@/lib/env";
@@ -20,12 +23,19 @@ export async function signIn(_prev: AuthState, formData: FormData): Promise<Auth
   if (!parsed.success) return { status: "error", fieldErrors: toFieldErrors(parsed.error) };
   if (!isSupabaseConfigured()) return NOT_CONFIGURED;
 
+  // Abuse protection: a short wait after repeated wrong passwords for one e-mail from one address (never permanent).
+  const ip = await clientIp();
+  const failKey = `${parsed.data.email}|${ip}`;
+  const [overall, fails] = await Promise.all([rateCheck("login_ip", ip), rateCheck("login_fail", failKey, { record: false })]);
+  if (!overall.allowed || !fails.allowed) return { status: "error", message: waitMessage(Math.max(overall.retryAfter, fails.retryAfter)) };
+
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) {
     if (error.code === "email_not_confirmed") {
       return { status: "error", message: "Please confirm your email address first. Check your inbox for the confirmation link." };
     }
+    await rateRecord("login_fail", failKey);
     await recordFailedLogin(parsed.data.email);
     // Deliberately generic: do not reveal whether the email exists.
     return { status: "error", message: "The email or password is incorrect." };
@@ -58,6 +68,11 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
   });
   if (!parsed.success) return { status: "error", fieldErrors: toFieldErrors(parsed.error) };
   if (!isSupabaseConfigured()) return NOT_CONFIGURED;
+
+  const regIp = await clientIp();
+  const gate = await rateCheck("register_ip", regIp);
+  if (!gate.allowed) return { status: "error", message: waitMessage(gate.retryAfter) };
+  if (!(await verifyTurnstile(formData, regIp))) return { status: "error", message: TURNSTILE_MESSAGE };
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
@@ -92,6 +107,13 @@ export async function requestPasswordReset(_prev: AuthState, formData: FormData)
   if (!parsed.success) return { status: "error", fieldErrors: toFieldErrors(parsed.error) };
   if (!isSupabaseConfigured()) return NOT_CONFIGURED;
 
+  // Over the limit: answer exactly as if the e-mail was sent (nothing is revealed, nothing is sent).
+  const forgotIp = await clientIp();
+  if (!(await verifyTurnstile(formData, forgotIp))) return { status: "error", message: TURNSTILE_MESSAGE };
+  const [byIp, byEmail] = await Promise.all([rateCheck("forgot_ip", forgotIp), rateCheck("forgot_email", parsed.data.email)]);
+  if (!byIp.allowed || !byEmail.allowed) {
+    return { status: "success", message: "If an account exists for that email, a password reset link is on its way." };
+  }
   // Implicit-flow link so it works whichever browser or mail app opens it.
   await emailLinkClient().auth.resetPasswordForEmail(parsed.data.email, {
     redirectTo: `${siteConfig.url}/auth/link?next=/reset-password`,
@@ -125,6 +147,8 @@ export async function sendDeviceLink(_prev: AuthState, formData: FormData): Prom
   const { data } = await supabase.auth.getClaims();
   const email = typeof data?.claims?.email === "string" ? data.claims.email : null;
   if (!email) return { status: "error", message: "Please sign in again." };
+  const gate = await rateCheck("device_link_user", String(data?.claims?.sub ?? email));
+  if (!gate.allowed) return { status: "error", message: waitMessage(gate.retryAfter) };
   const next = safeRedirectPath(formData.get("next"));
   // Implicit-flow link so it works whichever browser or mail app opens it.
   const { error } = await emailLinkClient().auth.signInWithOtp({

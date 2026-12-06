@@ -92,6 +92,7 @@ export async function saveSubjectCriteriaAction(_prev: ActionState, formData: Fo
 
 const aiLimitsSchema = z.object({
   per_student_daily: z.coerce.number().int().min(1).max(200),
+  per_student_daily_usd: z.coerce.number().min(0.05).max(100),
   per_active_student_usd: z.coerce.number().min(0).max(100),
   min_daily_usd: z.coerce.number().min(0).max(10000),
   max_concurrent: z.coerce.number().int().min(1).max(50),

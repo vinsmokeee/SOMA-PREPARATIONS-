@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { Alert } from "@/components/ui/alert";
+import { Turnstile } from "@/components/app/turnstile";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, Input, Label, Select, Textarea } from "@/components/ui/input";
 import { CONTACT_TOPICS } from "@/lib/validation/contact";
@@ -49,6 +50,7 @@ export function ContactForm() {
         <label htmlFor="company">Company</label>
         <input id="company" name="company" tabIndex={-1} autoComplete="off" />
       </div>
+<Turnstile />
       <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
         {pending ? "Sending…" : "Send message"}
       </Button>
