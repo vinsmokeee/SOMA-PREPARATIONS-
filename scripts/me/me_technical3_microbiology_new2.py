@@ -430,3 +430,11 @@ Q += case_new(GROUP_TAG, 11, T, C11, items=[
         ),
 ])
 PATTERN = STANDARD
+
+# Case 1 added up to 45 marks; QC is raised to 20 so the case is 50 (audit 6 Dec 2026).
+_NEWKP = ("Monitoring and closure: record new cases daily, repeat water and stool tests, report to the district health office, and declare the outbreak over after two incubation periods with no new case", 5)
+for _q in Q:
+    if _q["key"] == "NC1Q3":
+        _q["marks"] = 20
+        _q["stem"] = _q["stem"].replace("(15 marks)", "(20 marks)")
+        _q["key_points"] = list(_q["key_points"]) + [_NEWKP]
