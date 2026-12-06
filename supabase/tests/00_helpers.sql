@@ -15,6 +15,13 @@ end $$;
 create or replace function tests.login(_uid uuid) returns void language plpgsql as $$
 begin
   perform set_config('request.jwt.claim.sub', coalesce(_uid::text, ''), false);
+  perform set_config('request.jwt.claims', '', false);
+end $$;
+
+-- Sets extra login-token claims (session_id, amr) for the current user; tests.login() clears them.
+create or replace function tests.set_claims(_claims jsonb) returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', coalesce(_claims, '{}'::jsonb)::text, false);
 end $$;
 
 create or replace function tests.assert(_cond boolean, _msg text) returns void language plpgsql as $$

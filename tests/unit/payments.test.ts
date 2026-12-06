@@ -52,6 +52,16 @@ describe("payment webhooks", () => {
     expect(calls.some((c) => c.fn === "confirm_payment")).toBe(false);
   });
 
+  it("stores nothing for a forged notification, so it cannot block the real one", async () => {
+    const raw = body({ event_id: "evt-forged-first" });
+    const forged = await handleWebhook("sandbox", headers(raw, "0".repeat(64)), raw);
+    expect(forged.httpStatus).toBe(401);
+    expect(calls.some((c) => c.fn === "record_payment_event")).toBe(false);
+    const real = await handleWebhook("sandbox", headers(raw), raw);
+    expect(real.outcome.status).not.toBe("duplicate");
+    expect(calls.map((c) => c.fn)).toContain("record_payment_event");
+  });
+
   it("does not trust the notification's claimed status: the provider decides", async () => {
     tx!.raw = { sandbox_outcome: "pending" };
     const raw = body({ event_id: "evt-3", status: "succeeded" });

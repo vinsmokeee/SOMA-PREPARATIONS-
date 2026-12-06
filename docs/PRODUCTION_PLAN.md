@@ -119,4 +119,5 @@ backup and recovery. Each item marked verified / not verified / needs founder.
 | Phase | Status | Tests | Notes |
 |---|---|---|---|
 | 0 Baseline | done 6 Dec 2026 | lint, types, 216 unit, 50 DB files, build: all pass | |
-| 1 App security | done 6 Dec 2026, PR pending merge | lint, types, 222 unit, 50 DB files, build, 109 e2e (also 109 with CSP enforcing): all pass; npm audit 0 | CSP report-only on live; sign-up message kept until confirm-email is on |
+| 1 App security | done 6 Dec 2026, merged (#295), live headers verified | lint, types, 222 unit, 50 DB files, build, 109 e2e (also 109 with CSP enforcing): all pass; npm audit 0 | CSP report-only on live; sign-up message kept until confirm-email is on |
+| 2 Database hardening | done 6 Dec 2026, applied live; PR pending merge (webhook code) | lint, types, 223 unit, 51 DB files (new 99_db_hardening fails without the fix), build, 109 e2e: all pass; live check as a student-only account (rolled back) passed | manual-payment amount warning already existed |

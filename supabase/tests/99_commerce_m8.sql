@@ -129,7 +129,10 @@ set local role authenticated;
 select tests.login(:'s');
 select tests.assert(((public.touch_session('5e000000-0000-4000-8000-00000000000a', repeat('9', 64), 'Phone2', 'IN', 'ua', false)) ->> 'status') = 'ok', 'two countries in a day (BT/IN border networks) is normal');
 select tests.assert(((public.touch_session('5e000000-0000-4000-8000-000000000004', repeat('d', 64), 'Other', 'NP', 'ua', false)) ->> 'status') = 'verify', 'a third country within a day asks for verification');
+-- The e-mail link sign-in is read from the login token (amr), not from the caller (6 Dec 2026).
+select tests.set_claims(jsonb_build_object('session_id', '5e000000-0000-4000-8000-000000000004', 'amr', jsonb_build_array(jsonb_build_object('method', 'otp', 'timestamp', extract(epoch from now())::bigint))));
 select tests.assert(((public.touch_session('5e000000-0000-4000-8000-000000000004', repeat('d', 64), 'Other', 'IN', 'ua', true)) ->> 'status') = 'ok', 'e-mail link verification clears it');
+select tests.set_claims('{}');
 select tests.assert(public.revoke_my_sessions('5e000000-0000-4000-8000-000000000004') >= 1, 'sign out other devices');
 select tests.assert((select count(*) from public.user_sessions where revoked_at is null) = 1, 'only current session left');
 select tests.login(:'o');
