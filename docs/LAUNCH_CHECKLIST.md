@@ -48,6 +48,17 @@ Students buy a **45-day package (PE or ME) whenever they want**, so the site sel
       days by migration 20261231003300). Access starts when the payment is approved; a renewal adds 45 days to the
       current end date.
 
+### 0. Domain and e-mail, in this order (founder, 6 Dec 2026: "I'll buy the domain after a few weeks")
+The e-mail sender needs the domain first, so do these in order. Nothing here is urgent before March 2027 unless the founder wants it sooner.
+- [ ] 1. **Choose a name and check it is free** (Claude can help check). `.bt` names go through the Bhutan registry; `.com` through any seller. Founder asks the registry or seller for the current price and rules.
+- [ ] 2. **Buy the domain** (founder; yearly fee; use the business card).
+- [ ] 3. **Connect the domain to the website in Vercel** (Claude guides step by step; the old `soma-preparations.vercel.app` address keeps working).
+- [ ] 4. **Create an e-mail service account** (Brevo or Resend; check the current free limits) and **verify the domain** there (a few DNS records, Claude guides).
+- [ ] 5. **Connect the sender to Supabase** (Project -> Authentication -> SMTP), send from an address like `no-reply@yourdomain`, and set the Merit Guide wording of the e-mails.
+- [ ] 6. **Test:** password reset and a new-device sign-in reach a real inbox (not spam), on a phone.
+- [ ] 7. Set `NEXT_PUBLIC_SITE_URL` in Vercel to the new address, then redeploy.
+Without a domain the e-mails would come from a free address and often land in spam, so password resets could fail for students.
+
 ### 2. E-mail (sign-up and password reset)
 - [ ] **Own e-mail sender (custom SMTP)** in Supabase, e.g. Brevo or Resend. The built-in sender allows only a few
       e-mails per hour, so many students would not get their sign-up or password e-mail. Claude can set the Merit
