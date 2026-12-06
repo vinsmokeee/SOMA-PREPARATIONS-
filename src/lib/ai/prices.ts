@@ -6,6 +6,10 @@
 export const AI_PRICES_PER_MILLION: Record<string, { input: number; output: number }> = {
   // Opus 5.5 list price (third-party price pages, 6 Dec 2026; confirm on platform.claude.com/docs/en/about-claude/pricing).
   "claude-opus-5-5": { input: 4, output: 20 },
+  // Sonnet 5.5 and Haiku 5.5 (third-party price pages, 6 Dec 2026). Haiku's price is for prompts up to 100,000 tokens,
+  // which is all this site sends.
+  "claude-sonnet-5-5": { input: 2, output: 10 },
+  "claude-haiku-5-5": { input: 0.1, output: 0.5 },
 };
 
 export type TokenUse = { model: string; tin: number; tout: number };
