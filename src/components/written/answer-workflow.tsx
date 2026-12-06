@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export type WorkflowProps = {
   userId: string; answerId: string; attemptId: string; examQuestionId: string;
   mode: "typed" | "handwritten"; textAnswer: string | null; wordCount: number | null; wordLimit: number | null;
-  transcript: { status: string | null; text: string | null; confidence: string | null; notes: { message?: string; retake?: boolean; page_issues?: { page: number; issue: string }[] } | null; editRatio: number | null };
+  transcript: { status: string | null; text: string | null; confidence: string | null; notes: { message?: string; queued?: string; retake?: boolean; page_issues?: { page: number; issue: string }[] } | null; editRatio: number | null };
   pageCount: number; canEditPages: boolean; maxPages: number; dzongkhaBeta: boolean;
   evaluation: EvaluationRow | null; allowance: { limit: number; used: number; remaining: number; plan: string } | null; reported: boolean;
   /** Free handwriting re-reads left for this answer (after that, each uses one AI evaluation). */
@@ -71,7 +71,10 @@ export function AnswerWorkflow(p: WorkflowProps) {
         <section aria-labelledby="text-h" className="space-y-3">
           <h2 id="text-h" className="text-lg font-semibold">Text of your answer</h2>
           {ts === "reading" ? (
-            <p className="flex items-center gap-2 text-sm text-muted-foreground" role="status"><Loader2 className="size-4 animate-spin" aria-hidden /> Reading your handwriting… this usually takes under a minute.</p>
+            <div role="status" className="space-y-1">
+              <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" aria-hidden /> Reading your handwriting… this usually takes under a minute.</p>
+              {waitNote(p.transcript.notes?.queued) ? <p className="text-sm text-muted-foreground">{waitNote(p.transcript.notes?.queued)}</p> : null}
+            </div>
           ) : ts === "needs_review" || (ts === "confirmed" && !locked) ? (
             <div className="space-y-3">
               {p.transcript.notes?.message ? (
@@ -135,7 +138,10 @@ export function AnswerWorkflow(p: WorkflowProps) {
         {evStatus === "completed" && p.evaluation ? (
           <EvaluationView ev={p.evaluation} answerId={p.answerId} reported={p.reported} />
         ) : evStatus === "queued" || evStatus === "in_progress" ? (
-          <p className="flex items-center gap-2 text-sm text-muted-foreground" role="status"><Loader2 className="size-4 animate-spin" aria-hidden /> Evaluating your answer… this usually takes one to two minutes. You can leave this page and come back.</p>
+          <div role="status" className="space-y-1">
+            <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" aria-hidden /> Evaluating your answer… this usually takes one to two minutes. You can leave this page and come back.</p>
+            {evStatus === "queued" && waitNote(p.evaluation?.queue_reason) ? <p className="text-sm text-muted-foreground">{waitNote(p.evaluation?.queue_reason)}</p> : null}
+          </div>
         ) : (
           <div className="space-y-2">
             {evStatus === "withdrawn" ? <p className="rounded-lg bg-muted p-3 text-sm">Your previous evaluation was withdrawn by the Merit Guide team after review. You can request a new one; it was not counted towards your allowance.</p> : null}
@@ -156,6 +162,17 @@ export function AnswerWorkflow(p: WorkflowProps) {
       {error ? <p role="alert" className="text-sm font-medium text-danger">{error}</p> : null}
     </div>
   );
+}
+
+/** Why a saved request is still waiting (it runs automatically; nothing more is used from the allowance). */
+function waitNote(reason: string | null | undefined): string | null {
+  switch (reason) {
+    case "daily_limit": return "You have reached today's limit of AI evaluations. This one is saved and will start automatically after midnight (Bhutan time).";
+    case "spend_cap": return "Many students are using AI today. Your request is saved and will run automatically, at the latest after midnight.";
+    case "paused": return "AI help is paused for a short while. Your request is saved and will run automatically.";
+    case "busy": case "retry": return "Waiting in the queue. It will start automatically within a few minutes.";
+    default: return null;
+  }
 }
 
 function AnswerText({ text, words, limit, note }: { text: string | null; words: number | null; limit: number | null; note?: string }) {

@@ -89,3 +89,30 @@ export async function saveSubjectCriteriaAction(_prev: ActionState, formData: Fo
   revalidatePath("/admin/evaluations");
   return { status: "success", message: "Saved." };
 }
+
+const aiLimitsSchema = z.object({
+  per_student_daily: z.coerce.number().int().min(1).max(200),
+  per_active_student_usd: z.coerce.number().min(0).max(100),
+  min_daily_usd: z.coerce.number().min(0).max(10000),
+  max_concurrent: z.coerce.number().int().min(1).max(50),
+  enabled: z.preprocess((v) => v === "on", z.boolean()),
+});
+
+/** Saves the AI limits; other values in the setting (prices, pause details) are kept. */
+export async function saveAiLimitsAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const denied = await guard("settings.manage");
+  if (denied) return denied;
+  const parsed = aiLimitsSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return { status: "error", message: parsed.error.issues[0]?.message ?? "Check the values." };
+  const { enabled, ...limits } = parsed.data;
+  const db = await createClient();
+  const { data: cur } = await db.from("app_settings").select("value").eq("key", "ai.limits").maybeSingle();
+  const old = (cur?.value ?? {}) as Record<string, unknown>;
+  const value = { ...old, ...limits, paused: !enabled,
+    pause_reason: enabled ? null : (old.paused ? old.pause_reason ?? null : "paused by an admin"),
+    paused_at: enabled ? null : (old.paused ? old.paused_at ?? null : new Date().toISOString()) };
+  const { error } = await db.from("app_settings").upsert({ key: "ai.limits", value, is_public: false });
+  if (error) return { status: "error", message: "Could not save the AI limits." };
+  revalidatePath("/admin/evaluations");
+  return { status: "success", message: enabled ? "Saved. Waiting requests start within a minute." : "Saved. AI work is paused; requests wait in the queue." };
+}

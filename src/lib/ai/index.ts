@@ -12,6 +12,20 @@ export function getAiProvider(model?: string): AiProvider | null {
   return null;
 }
 
+/**
+ * The provider for students' answers (reading and marking). Two tries of at most 2 minutes each stay under
+ * the 5-minute server limit (answers take about 20 seconds), so a slow call is retried by the queue instead
+ * of being cut off half-way.
+ */
+export function getStudentAiProvider(): AiProvider | null {
+  const provider = (process.env.AI_PROVIDER || "anthropic").toLowerCase();
+  if (provider === "anthropic") {
+    if (!process.env.ANTHROPIC_API_KEY) return null;
+    return new AnthropicProvider(undefined, { timeoutMs: 2 * 60 * 1000, maxRetries: 1 });
+  }
+  return null;
+}
+
 /** Approximate list prices (US$ per million tokens) for cost estimates and budget caps. */
 export const MODEL_PRICES: Record<string, { input: number; output: number }> = {
   "claude-opus-5-5": { input: 4, output: 20 },
