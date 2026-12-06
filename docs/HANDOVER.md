@@ -1038,3 +1038,7 @@ See `docs/ROADMAP.md` for detail.
 
 See `CLAUDE.md`. Checks before any PR: lint, typecheck, unit, SQL (`npm run test:db`, needs a
 local PostgreSQL), build with `SOMA_PUBLIC_DATA=fixture`, Playwright.
+
+## ME FRESH MOCKS ROUND 18 DONE (6 Dec 2026): seven single-question gaps closed
+New drafts (flagged for editors, textbook facts, own words): GIS `_new3` (2 MCQ), Library `_new4` (2 MCQ), Conservator III `_new5` (2 MCQ), Conservator II `_new4` (2 MCQ), Geology `_new3` (1 short answer), Horticulture `_new3` (1 short answer), B.Ed Paper III `_new3` (2 MCQ). Loaded live; audit unchanged (2 known leftovers).
+Still open: B.Ed General essay 1 (Dzongkha) and the whole Traditional Medicine Paper II gap (465 MCQ, 74 descriptive, 24 short answer; the real paper is in Dzongkha/Choeke, keys must be checked by a Drungtsho).
