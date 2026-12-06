@@ -3,14 +3,14 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { getCurrentUser } from "@/lib/auth/dal";
+import { getActionUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 
 const stage = z.enum(["PE", "ME"]);
 
 /** The student chose the Free option for an exam: remember it and open that exam. */
 export async function startFreeAction(formData: FormData): Promise<void> {
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user) redirect("/login");
   const s = stage.safeParse(formData.get("stage"));
   if (!s.success) redirect("/dashboard");
@@ -25,7 +25,7 @@ export async function startFreeAction(formData: FormData): Promise<void> {
 
 /** The student picked PE or ME on the "Which exam" screen: remember it (one exam at a time) and open it. */
 export async function chooseExamAction(formData: FormData): Promise<void> {
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user) redirect("/login");
   const s = stage.safeParse(formData.get("stage"));
   if (!s.success) redirect("/dashboard");
@@ -47,7 +47,7 @@ const ENTRY_ERRORS: Record<string, string> = {
 
 /** ME Premium: the student confirms the subject shown in the pop-up; then all other subjects are locked. */
 export async function confirmMeEntryAction(formData: FormData): Promise<void> {
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user) redirect("/login");
   const parsed = z.object({ category: z.uuid(), specialisation: z.union([z.uuid(), z.literal("")]).optional() })
     .safeParse({ category: formData.get("category"), specialisation: formData.get("specialisation") ?? "" });
@@ -61,7 +61,7 @@ export async function confirmMeEntryAction(formData: FormData): Promise<void> {
 
 /** The student picked their ME entry: category; B.Ed. graduate type; Technical specialisation and Paper II group. */
 export async function setMeEntryAction(formData: FormData): Promise<void> {
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user) redirect("/login");
   const parsed = z.object({ category: z.uuid(), specialisation: z.union([z.uuid(), z.literal("")]).optional(), subject_group: z.union([z.uuid(), z.literal("")]).optional() })
     .safeParse({ category: formData.get("category"), specialisation: formData.get("specialisation") ?? "", subject_group: formData.get("subject_group") ?? "" });

@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getCurrentUser } from "@/lib/auth/dal";
+import { getActionUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 import { toFieldErrors, type FieldErrors } from "@/lib/validation/auth";
 import { profileSchema } from "@/lib/validation/profile";
@@ -9,7 +9,7 @@ import { profileSchema } from "@/lib/validation/profile";
 export type ProfileState = { status: "idle" | "success" | "error"; message?: string; fieldErrors?: FieldErrors };
 
 export async function updateProfile(_prev: ProfileState, formData: FormData): Promise<ProfileState> {
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user) return { status: "error", message: "Your session has expired. Please sign in again." };
 
   const parsed = profileSchema.safeParse({

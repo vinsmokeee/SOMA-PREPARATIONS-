@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { ActionState } from "@/components/app/action-form";
-import { getCurrentUser } from "@/lib/auth/dal";
+import { getActionUser } from "@/lib/auth/dal";
 import { getMyDesks } from "@/lib/editor/desks";
 import { createClient } from "@/lib/supabase/server";
 
@@ -13,7 +13,7 @@ const flagSchema = z.object({ id: z.uuid(), desk: z.string().max(20), flagged: z
 export async function setFlagAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const parsed = flagSchema.safeParse({ id: formData.get("id"), desk: formData.get("desk"), flagged: formData.get("flagged"), note: formData.get("note") ?? undefined });
   if (!parsed.success) return { status: "error", message: "Invalid request." };
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user || (await getMyDesks()).length === 0) return { status: "error", message: "You do not have permission for this action." };
   const db = await createClient();
   const { error } = await db.rpc("set_question_flag", { _id: parsed.data.id, _flagged: parsed.data.flagged === "1", _note: parsed.data.note ?? null });

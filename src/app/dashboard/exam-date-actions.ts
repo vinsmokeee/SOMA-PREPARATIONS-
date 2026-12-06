@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { getCurrentUser } from "@/lib/auth/dal";
+import { getActionUser } from "@/lib/auth/dal";
 import { isAllowedExamDate } from "@/lib/student/countdown";
 import { createClient } from "@/lib/supabase/server";
 
@@ -12,7 +12,7 @@ const input = z.object({ stage: z.enum(["PE", "ME"]), date: z.string().regex(/^\
 
 /** The student entered the date of their PE or ME for the countdown (their own profile only, under RLS). */
 export async function saveExamDateAction(_prev: ExamDateState, formData: FormData): Promise<ExamDateState> {
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user) return { error: "Please sign in again." };
   const parsed = input.safeParse({ stage: formData.get("stage"), date: formData.get("date") });
   if (!parsed.success) return { error: "Choose PE or ME and pick your exam date." };

@@ -137,10 +137,22 @@ export class AuthorizationError extends Error {
   }
 }
 
+/**
+ * Use in server actions and route handlers instead of getCurrentUser(): a session
+ * that still has to confirm its device (sign-in from a new device flagged by the
+ * account-sharing rules) is treated as signed out, the same way pages send it to
+ * /verify-device. Only the verify-device flow itself uses getCurrentUser().
+ */
+export async function getActionUser(): Promise<CurrentUser | null> {
+  const user = await getCurrentUser();
+  return user && !user.needsVerification ? user : null;
+}
+
 /** Use in server actions: throws instead of redirecting. */
 export async function assertPermission(permission: Permission): Promise<CurrentUser> {
   const user = await getCurrentUser();
   if (!user) throw new AuthorizationError("Your session has expired. Please sign in again.");
+  if (user.needsVerification) throw new AuthorizationError("Please confirm this device first (check your e-mail), then try again.");
   if (!can(user, permission)) throw new AuthorizationError();
   return user;
 }

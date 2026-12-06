@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getCurrentUser } from "@/lib/auth/dal";
+import { getActionUser } from "@/lib/auth/dal";
 import { settleTransaction } from "@/lib/payments/process";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -10,7 +10,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
  */
 export async function GET(request: NextRequest) {
   const tx = request.nextUrl.searchParams.get("tx") ?? "";
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!/^[0-9a-f-]{36}$/i.test(tx) || !user) return NextResponse.redirect(new URL("/dashboard/subscription", request.url));
   const db = createAdminClient();
   const { data } = await db.from("payment_transactions").select("order_id, orders(user_id)").eq("id", tx).maybeSingle();

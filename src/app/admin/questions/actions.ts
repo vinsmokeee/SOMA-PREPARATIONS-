@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { ActionState } from "@/components/app/action-form";
-import { assertPermission, AuthorizationError, can, getCurrentUser } from "@/lib/auth/dal";
+import { assertPermission, AuthorizationError, can, getActionUser } from "@/lib/auth/dal";
 import { getMyDesks } from "@/lib/editor/desks";
 import { createClient } from "@/lib/supabase/server";
 import { questionPayloadSchema, REVIEW_ACTIONS, type QuestionPayload } from "@/lib/validation/question";
@@ -21,7 +21,7 @@ export async function saveQuestionAction(payload: QuestionPayload): Promise<Save
     await assertPermission("questions.create");
   } catch (e) {
     // Reviewers without questions.create may still edit content; so may desk editors (only their desk: RLS).
-    const user = await getCurrentUser();
+    const user = await getActionUser();
     const deskEditor = !!user && !!payload?.id && (await getMyDesks()).length > 0; // editors only edit existing questions
     if (!can(user, "questions.review") && !deskEditor) return { ok: false, message: e instanceof AuthorizationError ? e.message : "Not allowed." };
   }
@@ -85,7 +85,7 @@ export async function reviewQuestionAction(_prev: ActionState, formData: FormDat
     .object({ id: z.uuid(), action: z.enum(REVIEW_ACTIONS), comment: z.string().trim().max(2000).optional() })
     .safeParse({ id: formData.get("id"), action: formData.get("action"), comment: formData.get("comment") ?? undefined });
   if (!parsed.success) return { status: "error", message: "Invalid request." };
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user || !(can(user, "questions.create") || can(user, "questions.review") || can(user, "questions.publish") || (await getMyDesks()).length > 0)) {
     return { status: "error", message: "You do not have permission for this action." };
   }
@@ -114,7 +114,7 @@ export type ImportRowResult = { row: number; ok: boolean; message: string; id?: 
 
 /** Imports already-validated CSV rows as drafts (max 50 per call). */
 export async function importQuestionsAction(rows: { row: number; payload: QuestionPayload }[]): Promise<ImportRowResult[]> {
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!can(user, "questions.create")) return rows.map((r) => ({ row: r.row, ok: false, message: "Not allowed." }));
   const out: ImportRowResult[] = [];
   for (const { row, payload } of rows.slice(0, 50)) {

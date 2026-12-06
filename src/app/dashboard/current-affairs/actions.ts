@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { getCurrentUser } from "@/lib/auth/dal";
+import { getActionUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 
 export type CaStartState = { error?: string };
@@ -17,7 +17,7 @@ const MESSAGES: Record<string, string> = {
 const msg = (e: { message: string } | null) => Object.entries(MESSAGES).find(([k]) => e?.message.includes(k))?.[1] ?? "Could not start. Please try again.";
 
 async function start(rpc: string, args: Record<string, unknown>): Promise<CaStartState> {
-  if (!(await getCurrentUser())) return { error: MESSAGES.NOT_SIGNED_IN };
+  if (!(await getActionUser())) return { error: MESSAGES.NOT_SIGNED_IN };
   const db = await createClient();
   const { data, error } = await db.rpc(rpc, args);
   if (error || !data) return { error: msg(error) };

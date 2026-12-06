@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { getCurrentUser } from "@/lib/auth/dal";
+import { getActionUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 
 export type ItemState = { error?: string };
@@ -21,7 +21,7 @@ const message = (e: { message: string } | null) => Object.entries(MESSAGES).find
 const itemSchema = z.object({ item: z.uuid() });
 
 export async function startItemAction(_prev: ItemState, formData: FormData): Promise<ItemState> {
-  if (!(await getCurrentUser())) return { error: "Please sign in again." };
+  if (!(await getActionUser())) return { error: "Please sign in again." };
   const parsed = itemSchema.safeParse({ item: formData.get("item") });
   if (!parsed.success) return { error: "Invalid request." };
   const db = await createClient();
@@ -34,7 +34,7 @@ export async function startItemAction(_prev: ItemState, formData: FormData): Pro
 }
 
 export async function skipItemAction(_prev: ItemState, formData: FormData): Promise<ItemState> {
-  if (!(await getCurrentUser())) return { error: "Please sign in again." };
+  if (!(await getActionUser())) return { error: "Please sign in again." };
   const parsed = itemSchema.safeParse({ item: formData.get("item") });
   if (!parsed.success) return { error: "Invalid request." };
   const db = await createClient();

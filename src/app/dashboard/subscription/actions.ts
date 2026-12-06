@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { getCurrentUser } from "@/lib/auth/dal";
+import { getActionUser } from "@/lib/auth/dal";
 import { getProvider } from "@/lib/payments/registry";
 import { siteConfig } from "@/config/site";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -32,7 +32,7 @@ export type QuoteState = { status: "idle" | "ok" | "error"; subtotal?: number; d
 export async function quoteAction(_prev: QuoteState, formData: FormData): Promise<QuoteState> {
   const parsed = z.object({ packageId: z.uuid(), code: z.string().trim().max(40) }).safeParse({ packageId: formData.get("packageId"), code: formData.get("code") ?? "" });
   if (!parsed.success) return { status: "error", message: "Invalid request." };
-  if (!(await getCurrentUser())) return { status: "error", message: "Please sign in again." };
+  if (!(await getActionUser())) return { status: "error", message: "Please sign in again." };
   const db = await createClient();
   const { data, error } = await db.rpc("quote_order", { _package_id: parsed.data.packageId, _code: parsed.data.code || null });
   if (error || !data) return { status: "error", message: msg(error, "Could not check the price.") };
@@ -44,7 +44,7 @@ export async function quoteAction(_prev: QuoteState, formData: FormData): Promis
 export async function createOrderAction(_prev: { error?: string }, formData: FormData): Promise<{ error?: string }> {
   const parsed = z.object({ packageId: z.uuid(), code: z.string().trim().max(40) }).safeParse({ packageId: formData.get("packageId"), code: formData.get("code") ?? "" });
   if (!parsed.success) return { error: "Invalid request." };
-  if (!(await getCurrentUser())) return { error: "Please sign in again." };
+  if (!(await getActionUser())) return { error: "Please sign in again." };
   const db = await createClient();
   const { data, error } = await db.rpc("create_order", { _package_id: parsed.data.packageId, _code: parsed.data.code || null });
   if (error || !data) return { error: msg(error, "The order could not be created.") };
@@ -62,7 +62,7 @@ const manualSchema = z.object({
 export async function submitManualPaymentAction(_prev: { status: string; message?: string }, formData: FormData) {
   const parsed = manualSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { status: "error", message: parsed.error.issues[0]?.message ?? "Check the details." };
-  if (!(await getCurrentUser())) return { status: "error", message: "Please sign in again." };
+  if (!(await getActionUser())) return { status: "error", message: "Please sign in again." };
   const db = await createClient();
   const { error } = await db.rpc("submit_manual_payment", { _order_id: parsed.data.orderId, _payer_reference: parsed.data.reference, _proof_path: parsed.data.proofPath || null, _amount: parsed.data.amount });
   if (error) return { status: "error", message: msg(error, "The payment details could not be submitted.") };
@@ -75,7 +75,7 @@ export async function submitManualPaymentAction(_prev: { status: string; message
 export async function startGatewayPaymentAction(_prev: { error?: string }, formData: FormData): Promise<{ error?: string }> {
   const parsed = z.object({ orderId: z.uuid(), provider: z.string().regex(/^[a-z0-9_]{2,40}$/) }).safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: "Invalid request." };
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user) return { error: "Please sign in again." };
   const provider = getProvider(parsed.data.provider);
   if (!provider || !provider.isConfigured()) return { error: MESSAGES.PROVIDER_NOT_ENABLED };
@@ -107,7 +107,7 @@ export async function cancelOrderAction(orderId: string): Promise<void> {
 }
 
 export async function markNotificationsReadAction(): Promise<void> {
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user) return;
   const db = await createClient();
   await db.from("notifications").update({ read_at: new Date().toISOString() }).is("read_at", null);

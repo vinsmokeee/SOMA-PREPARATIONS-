@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
-import { ACCESS_COOKIE, accessToken, isOpenPath } from "@/lib/site-access";
+import { ACCESS_COOKIE, accessToken, isOpenPath, sameToken } from "@/lib/site-access";
 
 /**
  * Runs before protected routes:
@@ -18,7 +18,7 @@ export async function proxy(request: NextRequest) {
   // Private preview mode (SITE_ACCESS_CODE set): everything except /access and machine endpoints needs the code.
   const code = process.env.SITE_ACCESS_CODE;
   if (code && !isOpenPath(request.nextUrl.pathname)) {
-    const ok = request.cookies.get(ACCESS_COOKIE)?.value === (await accessToken(code));
+    const ok = sameToken(request.cookies.get(ACCESS_COOKIE)?.value, await accessToken(code));
     if (!ok) {
       const gate = request.nextUrl.clone();
       gate.pathname = "/access";

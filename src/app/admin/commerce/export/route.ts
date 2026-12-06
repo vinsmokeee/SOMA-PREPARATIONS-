@@ -1,4 +1,4 @@
-import { getCurrentUser, can } from "@/lib/auth/dal";
+import { getActionUser, can } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 
 /** CSV exports for records and offline backups (staff with payments.verify; read as the user, RLS applies). */
@@ -14,7 +14,7 @@ const csv = (rows: Record<string, unknown>[]) => {
 };
 
 export async function GET(request: Request) {
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!can(user, "payments.verify")) return new Response("Not allowed", { status: 403 });
   const type = new URL(request.url).searchParams.get("type");
   const db = await createClient();

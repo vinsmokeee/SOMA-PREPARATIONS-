@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { getCurrentUser } from "@/lib/auth/dal";
+import { getActionUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 
 export type PracticeState = { error?: string; freeLimit?: boolean };
@@ -34,7 +34,7 @@ export async function startPractice(_prev: PracticeState, formData: FormData): P
     mode: formData.get("mode") ?? "mixed",
   });
   if (!parsed.success) return { error: "Please check your choices." };
-  if (!(await getCurrentUser())) return { error: MESSAGES.NOT_SIGNED_IN };
+  if (!(await getActionUser())) return { error: MESSAGES.NOT_SIGNED_IN };
   const d = parsed.data;
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("create_practice_set", {

@@ -4,7 +4,7 @@ import { revalidatePath, revalidateTag, updateTag } from "next/cache";
 import { after } from "next/server";
 import { z } from "zod";
 import type { ActionState } from "@/components/app/action-form";
-import { assertPermission, AuthorizationError, getCurrentUser } from "@/lib/auth/dal";
+import { assertPermission, AuthorizationError, getActionUser } from "@/lib/auth/dal";
 import { runPipeline } from "@/lib/ca/pipeline";
 import { bhutanDate } from "@/lib/ca/rules";
 import { CACHE_TAGS } from "@/lib/data/public";
@@ -24,7 +24,7 @@ export async function runPipelineNowAction(_prev: ActionState): Promise<ActionSt
   void _prev;
   const denied = await guard();
   if (denied) return denied;
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   after(async () => {
     await runPipeline({ trigger: "manual", requestedBy: user?.id ?? null });
     try { revalidateTag(CACHE_TAGS.currentAffairs, "max"); } catch {}
@@ -40,7 +40,7 @@ export async function storyStatusAction(_prev: ActionState, formData: FormData):
   if (denied) return denied;
   const parsed = storyAction.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { status: "error", message: "Invalid request." };
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   const db = await createClient();
   const { id, action } = parsed.data;
   const at = new Date().toISOString();

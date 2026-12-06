@@ -10,9 +10,16 @@ import type { PaymentProvider, ParseWebhookResult, VerifyResult } from "../types
  * Admin-only (payments.config.sandbox_enabled + payments.verify). Never
  * moves real money.
  */
+// On the live site the test gateway needs its own secret (PAYMENT_SANDBOX_SECRET),
+// so it is never switched on just because the Supabase key exists. Previews and
+// local development may still fall back to the Supabase key.
+function baseSecret(): string {
+  if (process.env.VERCEL_ENV === "production") return process.env.PAYMENT_SANDBOX_SECRET || "";
+  return process.env.PAYMENT_SANDBOX_SECRET || process.env.SUPABASE_SECRET_KEY || "";
+}
+
 function secret(): string {
-  const base = process.env.PAYMENT_SANDBOX_SECRET || process.env.SUPABASE_SECRET_KEY || "";
-  return createHmac("sha256", "soma-sandbox").update(base).digest("hex");
+  return createHmac("sha256", "soma-sandbox").update(baseSecret()).digest("hex");
 }
 
 export function signSandbox(body: string): string {
@@ -22,7 +29,7 @@ export function signSandbox(body: string): string {
 export const sandboxProvider: PaymentProvider = {
   id: "sandbox",
   displayName: "Test gateway (sandbox)",
-  isConfigured: () => Boolean(process.env.PAYMENT_SANDBOX_SECRET || process.env.SUPABASE_SECRET_KEY),
+  isConfigured: () => Boolean(baseSecret()),
 
   async createPayment(input) {
     return { ok: true, redirectUrl: `/pay/sandbox/${input.transactionId}`, providerRef: `SBX-${input.transactionId.slice(0, 8).toUpperCase()}` };
