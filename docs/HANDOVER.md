@@ -1049,3 +1049,7 @@ Honest limit: the remaining Traditional Medicine gap (about 400 MCQ, 74 descript
 
 ## ME ROUND 20 (6 Dec 2026): B.Ed General essay gap closed
 `me_bed1_general_new1.py`: 2 new Dzongkha essays (environment; reading habit), drafts for a Dzongkha teacher to check. Loaded live. Only Traditional Medicine Paper II still has a fresh-mock gap (about 400 MCQ, 74 descriptive, 24 short answer; needs a Drungtsho).
+
+## ME ROUND 21 (6 Dec 2026): Traditional Medicine Paper II, batches 2 and 3
+`me_technical2_tradmed_new2.py`: 48 MCQ (core facts asked from several directions) + 24 short-answer sets (fill in, true/false, matching) built from a small fact table. `me_technical2_tradmed_new3.py`: 32 descriptive questions (3 marks) with outline answers. All Dzongkha drafts, all flagged for a Drungtsho. Facts not web-confirmed (pulse-organ map, Bhutan founding dates, treatment details) were left out. Database 455 MB.
+Traditional Medicine Paper II now: short answer DONE (10 fresh mocks); descriptive 5 fresh mocks (needs 42 more); MCQ 3 fresh mocks (needs 350 more). Further MCQs need a Drungtsho's topics; Claude's confident fact table is used up.
