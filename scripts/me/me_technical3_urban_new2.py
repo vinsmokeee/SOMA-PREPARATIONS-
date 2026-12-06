@@ -149,7 +149,7 @@ P0 = 24000; g = 0.035; yrs_n = 15; hh = 4.2
 P15 = P0*(1+g)**yrs_n; hh_now = P0/hh; hh_f = P15/hh; new_hh = hh_f-hh_now
 backlog = 600; units = new_hh+backlog
 dens = 60; land = units/dens
-mix = {"Affordable (below Nu 2.5 million)": 0.40, "Middle-income": 0.45, "Higher-income": 0.15}
+mix = {"Affordable (low-income)": 0.40, "Middle-income": 0.45, "Higher-income": 0.15}
 dens_alt = 100; land_alt = units/dens_alt
 c2 = (f"CASE II: Housing need in Town Q\nTown Q is an imaginary town with {P0:,} people. It is growing at {g*100}% per year, compounded, and is expected to continue so for {yrs_n} years. The average household has {hh} persons. At present {backlog} households live in overcrowded or unsafe dwellings and must be rehoused. The thromde wants to provide housing for all additional households and the backlog. A gross residential density of {dens} dwellings per hectare is proposed (including roads and open space). Most new households are young and have low or middle incomes, and many own no land.")
 CASEL.append((c2, [
