@@ -519,7 +519,8 @@ def _kp(letter, text, marks):
     items = [t.strip() for t in text.split(" | ") if t.strip()]
     if marks < 2 or len(items) < 2:
         return [(f"{letter}) {text.replace(' | ', '; ')}", marks)]
-    items = items[:marks]
+    if len(items) > marks:  # more points than marks: fold the extra points into the last mark
+        items = items[:marks - 1] + ["; ".join(items[marks - 1:])]
     base, extra = divmod(marks, len(items))
     return [(f"{letter}) {t}", base + (1 if i < extra else 0)) for i, t in enumerate(items)]
 
