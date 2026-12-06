@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { getCurrentUser } from "@/lib/auth/dal";
+import { getActionUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 
 const MESSAGES: Record<string, string> = {
@@ -14,7 +14,7 @@ const MESSAGES: Record<string, string> = {
 
 /** The student's choice of questions in an "answer any N" mock (checked again in the database). */
 export async function chooseQuestionsAction(attemptId: string, groups: string[]): Promise<{ ok: true } | { ok: false; message: string }> {
-  if (!(await getCurrentUser())) return { ok: false, message: "Please sign in again." };
+  if (!(await getActionUser())) return { ok: false, message: "Please sign in again." };
   const parsed = z.object({ attemptId: z.uuid(), groups: z.array(z.string().min(1).max(80)).max(50) }).safeParse({ attemptId, groups });
   if (!parsed.success) return { ok: false, message: "Invalid request." };
   const db = await createClient();

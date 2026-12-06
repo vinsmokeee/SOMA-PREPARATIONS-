@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { securityHeaders } from "./src/lib/security-headers";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -7,7 +8,14 @@ const nextConfig: NextConfig = {
   experimental: { serverActions: { bodySizeLimit: "3mb" } },
   // Private preview mode: ask search engines not to index anything.
   async headers() {
-    return process.env.SITE_ACCESS_CODE ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : [];
+    const security = securityHeaders({
+      supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
+      isDev: process.env.NODE_ENV === "development",
+      enforceCsp: process.env.CSP_ENFORCE === "1",
+    });
+    const rules = [{ source: "/:path*", headers: security }];
+    if (process.env.SITE_ACCESS_CODE) rules.push({ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] });
+    return rules;
   },
   partialPrefetching: true,
   turbopack: {

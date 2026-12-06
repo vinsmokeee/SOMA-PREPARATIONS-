@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { z } from "zod";
-import { getCurrentUser } from "@/lib/auth/dal";
+import { getActionUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 import { runEvaluation, runImprovedAnswer, runTranscription } from "@/lib/written/runner";
 
@@ -44,7 +44,7 @@ export type Result<T = undefined> = { ok: true; data: T } | { ok: false; message
 const uuid = z.uuid();
 
 async function signedIn() {
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user) throw new Error("Not signed in");
   return createClient();
 }
@@ -174,7 +174,7 @@ export type ReportState = { status: "idle" | "success" | "error"; message?: stri
 export async function reportEvaluationAction(_prev: ReportState, formData: FormData): Promise<ReportState> {
   const parsed = reportSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { status: "error", message: parsed.error.issues[0]?.message ?? "Invalid report." };
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user) return { status: "error", message: "Please sign in again." };
   const db = await createClient();
   const { error } = await db.from("evaluation_reports").insert({ evaluation_id: parsed.data.evaluationId, user_id: user.id, reason: parsed.data.reason, message: parsed.data.message });

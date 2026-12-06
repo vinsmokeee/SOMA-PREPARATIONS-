@@ -114,3 +114,9 @@ backup and recovery. Each item marked verified / not verified / needs founder.
 | 8 | Allow a throwaway Supabase project for the restore drill and load test (a few hours) | Phases 6, 7 | a few dollars |
 | 9 | Anthropic console: check the rate-limit tier; consider a low-balance alert | Phase 3 | $0 |
 | 10 | At launch: Vercel Pro, domain + e-mail sender, PITR add-on, compute size from the load test | launch | see audit D |
+
+## Progress
+| Phase | Status | Tests | Notes |
+|---|---|---|---|
+| 0 Baseline | done 6 Dec 2026 | lint, types, 216 unit, 50 DB files, build: all pass | |
+| 1 App security | done 6 Dec 2026, PR pending merge | lint, types, 222 unit, 50 DB files, build, 109 e2e (also 109 with CSP enforcing): all pass; npm audit 0 | CSP report-only on live; sign-up message kept until confirm-email is on |

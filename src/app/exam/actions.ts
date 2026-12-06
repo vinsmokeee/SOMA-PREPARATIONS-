@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { getCurrentUser } from "@/lib/auth/dal";
+import { getActionUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 
 const KNOWN = ["PAUSED_EXAM_EXISTS", "ATTEMPT_PAUSED", "FREE_DAILY_LIMIT", "ATTEMPT_CLOSED", "ATTEMPT_NOT_FOUND", "ACCESS_REQUIRED", "EXAM_NOT_FOUND", "EXAM_EMPTY", "INVALID_OPTION", "QUESTION_NOT_IN_ATTEMPT", "ANSWER_TOO_LONG", "NOT_SIGNED_IN"] as const;
@@ -33,7 +33,7 @@ export async function startExam(_prev: StartState, formData: FormData): Promise<
     confirmed: formData.get("confirmed") ?? undefined,
   });
   if (!parsed.success) return { error: "Please confirm that you have read the instructions." };
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user) return { error: START_MESSAGES.NOT_SIGNED_IN };
 
   const supabase = await createClient();
@@ -91,7 +91,7 @@ export async function submitAttempt(attemptId: string): Promise<SubmitResult> {
 /** Premium: build a fresh full-length mock test from questions the student has not seen. */
 export async function createMockAction(prev: StartState): Promise<StartState> {
   void prev;
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user) return { error: START_MESSAGES.NOT_SIGNED_IN };
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("create_mock_test", { _stage: "PE" });
@@ -125,7 +125,7 @@ export async function pauseAttempt(attemptId: string): Promise<{ ok: boolean; me
 export async function resumeAttemptAction(formData: FormData): Promise<void> {
   const parsed = z.uuid().safeParse(formData.get("attemptId"));
   if (!parsed.success) redirect("/dashboard");
-  if (!(await getCurrentUser())) redirect("/login");
+  if (!(await getActionUser())) redirect("/login");
   const supabase = await createClient();
   const { error } = await supabase.rpc("resume_attempt", { _attempt_id: parsed.data });
   if (error) redirect(`/dashboard/results/${parsed.data}`);

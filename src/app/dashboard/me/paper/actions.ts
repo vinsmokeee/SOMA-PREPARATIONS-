@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { getCurrentUser } from "@/lib/auth/dal";
+import { getActionUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -29,7 +29,7 @@ const TYPES = ["short_answer", "long_answer", "essay", "analytical", "descriptiv
 export type StartState = { error?: string };
 
 export async function startPaperPracticeAction(_prev: StartState, formData: FormData): Promise<StartState> {
-  if (!(await getCurrentUser())) redirect("/login");
+  if (!(await getActionUser())) redirect("/login");
   const parsed = z.object({ paper: z.uuid(), type: z.enum(TYPES) }).safeParse({ paper: formData.get("paper"), type: formData.get("type") });
   if (!parsed.success) return { error: "Invalid request." };
   const db = await createClient();
@@ -40,7 +40,7 @@ export async function startPaperPracticeAction(_prev: StartState, formData: Form
 }
 
 export async function startPaperMockAction(_prev: StartState, formData: FormData): Promise<StartState> {
-  if (!(await getCurrentUser())) redirect("/login");
+  if (!(await getActionUser())) redirect("/login");
   const parsed = z.object({ paper: z.uuid() }).safeParse({ paper: formData.get("paper") });
   if (!parsed.success) return { error: "Invalid request." };
   const db = await createClient();
@@ -52,7 +52,7 @@ export async function startPaperMockAction(_prev: StartState, formData: FormData
 
 /** "Retry my mistakes" after an ME mock: an untimed practice with only the skipped, wrong or low-scoring questions. */
 export async function startRetryAction(_prev: StartState, formData: FormData): Promise<StartState> {
-  if (!(await getCurrentUser())) redirect("/login");
+  if (!(await getActionUser())) redirect("/login");
   const parsed = z.object({ attempt: z.uuid() }).safeParse({ attempt: formData.get("attempt") });
   if (!parsed.success) return { error: "Invalid request." };
   const db = await createClient();

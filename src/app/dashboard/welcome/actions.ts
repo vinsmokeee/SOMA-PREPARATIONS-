@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { getCurrentUser } from "@/lib/auth/dal";
+import { getActionUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 
 const optUuid = z.union([z.uuid(), z.literal("")]).optional().transform((v) => v || null);
@@ -22,7 +22,7 @@ const DB_ERRORS: Record<string, string> = {
 };
 
 export async function saveWelcomeAction(_prev: { error?: string }, formData: FormData): Promise<{ error?: string }> {
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user) return { error: "Please sign in again." };
   const parsed = schema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Check the details." };

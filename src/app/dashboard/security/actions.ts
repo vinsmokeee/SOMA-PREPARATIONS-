@@ -3,12 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { ActionState } from "@/components/app/action-form";
-import { getCurrentUser } from "@/lib/auth/dal";
+import { getActionUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 
 export async function signOutOtherDevicesAction(_prev: ActionState): Promise<ActionState> {
   void _prev;
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user) return { status: "error", message: "Please sign in again." };
   const db = await createClient();
   const { data, error } = await db.rpc("revoke_my_sessions", { _keep: user.sessionId, _only: null });
@@ -18,7 +18,7 @@ export async function signOutOtherDevicesAction(_prev: ActionState): Promise<Act
 }
 
 export async function signOutSessionAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user) return { status: "error", message: "Please sign in again." };
   const id = z.uuid().safeParse(formData.get("id"));
   if (!id.success || id.data === user.sessionId) return { status: "error", message: "Invalid request." };
@@ -35,7 +35,7 @@ const pw = z.object({
 }).refine((v) => v.password === v.confirm, { message: "The passwords do not match.", path: ["confirm"] });
 
 export async function changePasswordAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (!user) return { status: "error", message: "Please sign in again." };
   const parsed = pw.safeParse({ password: formData.get("password"), confirm: formData.get("confirm") });
   if (!parsed.success) return { status: "error", message: parsed.error.issues[0]?.message ?? "Check the password." };

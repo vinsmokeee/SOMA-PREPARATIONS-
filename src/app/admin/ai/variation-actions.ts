@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { z } from "zod";
 import type { ActionState } from "@/components/app/action-form";
-import { assertPermission, AuthorizationError, can, getCurrentUser } from "@/lib/auth/dal";
+import { assertPermission, AuthorizationError, can, getActionUser } from "@/lib/auth/dal";
 import type { Permission } from "@/lib/auth/permissions";
 import { VARIATION_KEYS } from "@/lib/ai/question-variations";
 import { generateVariations } from "@/lib/ai/variation-runner";
@@ -93,7 +93,7 @@ async function approve(formData: FormData, wantPublish: boolean): Promise<Action
   if (denied) return { status: "error", message: denied };
   const ids = z.array(z.uuid()).min(1, "Select at least one draft.").max(50).safeParse(formData.getAll("ids"));
   if (!ids.success) return { status: "error", message: ids.error.issues[0]?.message ?? "Select drafts." };
-  const user = await getCurrentUser();
+  const user = await getActionUser();
   if (wantPublish && !can(user, "questions.publish")) return { status: "error", message: "You do not have permission to publish questions." };
   const publish = wantPublish;
   const db = await createClient();
