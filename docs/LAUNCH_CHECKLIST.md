@@ -104,6 +104,15 @@ Editors verify; **only you publish**. Published questions go to their own subjec
 - [ ] Archive the two old current-affairs questions that say "According to the note…" / "According to The Hindu
       report…".
 
+### 5b. AI account and money (founder, 6 Dec 2026)
+The Anthropic account is **"Jigme's Individual Org"** (the site's key `merit-guide-site`, created 6 Dec 2026; the old key was in another account that had run out of credit). Credit is prepaid and topped up by hand. **Auto-reload is OFF** on purpose.
+- [ ] **Real answer test** with the real AI: one student answer marked from start to finish (about 4 cents). Check it in Admin -> Written-answer evaluation.
+- [ ] **Raise the monthly spend limit** in the Anthropic Console (Spending & usage -> Spend limits; now $25) in step with the credit you add. Rule of thumb: $5 per paying ME student + $10 for the site's own background AI. Raise the e-mail alert too (now $5).
+- [ ] **Anthropic tier** (the console showed a $500 a month tier limit on 6 Dec 2026): before hundreds of students join, check the tier and rate limits (Spend limits and Rate limits pages) and ask Anthropic support to raise them if needed.
+- [ ] **At launch turn auto-reload ON with small steps** (for example when the balance reaches $20, top up to $40) so the balance never hits zero while students are using it. The monthly limit still caps the total.
+- [ ] **Lower the site's daily AI budget** (Admin -> Written-answer evaluation -> Settings, now minimum $5 a day) while there are few students; raise it as students join. Current-affairs has its own daily budget (Admin -> Current affairs, $0.50 a day).
+- [ ] Weekly: Admin -> **AI spend** (and "AI funds left"). If AI stops (no credit) students' requests wait safely and run after you top up; you also get an admin notice.
+
 ### 6. Facts and legal
 - [ ] **RCSC facts confirmed** against the official announcement: paper marks and times, PE exemptions, Paper II
       groups (Admin → Examination structure; unknown values stay empty, never guessed).

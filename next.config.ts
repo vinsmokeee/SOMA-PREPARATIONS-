@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
       supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
       isDev: process.env.NODE_ENV === "development",
       enforceCsp: process.env.CSP_ENFORCE === "1",
+      turnstile: Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY),
     });
     const rules = [{ source: "/:path*", headers: security }];
     if (process.env.SITE_ACCESS_CODE) rules.push({ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] });

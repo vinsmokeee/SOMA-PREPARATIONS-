@@ -21,6 +21,8 @@ same variables in Project → Settings → Environment Variables.
 | `PAYMENT_SANDBOX_SECRET` | server | **Yes** | Optional | Signs test-gateway notifications. **On the live site (VERCEL_ENV=production) the test gateway is only switched on when this is set** (6 Dec 2026); previews and local development fall back to a value derived from `SUPABASE_SECRET_KEY`. |
 | `SITE_ACCESS_SECRET` | server | **Yes** | Optional | Key for the access-code cookie (HMAC). Without it the Supabase secret key is used. Changing it makes everyone enter the access code again. |
 | `CSP_ENFORCE` | server (build) | No | Optional | `1` = the Content-Security-Policy blocks instead of only reporting. Leave unset until the reports show nothing legitimate is blocked (docs/PRODUCTION_PLAN.md). |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | public (build) | No | Optional | Cloudflare Turnstile (free CAPTCHA) site key. With the secret below, sign-up, password reset and the contact form show the check. Unset = no CAPTCHA (the rate limits still apply). Needs a redeploy. |
+| `TURNSTILE_SECRET_KEY` | server | **Yes** | Optional | Cloudflare Turnstile secret key; the server verifies each form with it. Unset = not checked. Also add the same keys in Supabase -> Authentication -> Bot and Abuse Protection if you want Supabase's own sign-in checked. |
 | `RESEND_API_KEY`, `EMAIL_FROM` | server | **Yes** / No | Optional | E-mail notifications (needs your own domain, e.g. `Soma <no-reply@yourdomain>`). Without them notifications are in-app only |
 | Bank gateway variables | server | **Yes** | When a bank is integrated | Defined by the bank adapter — see `docs/PAYMENT_INTEGRATION_GUIDE.md` |
 

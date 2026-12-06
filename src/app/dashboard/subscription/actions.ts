@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { rateCheck } from "@/lib/abuse/rate-limit";
+import { waitMessage } from "@/lib/abuse/rules";
 import { getActionUser } from "@/lib/auth/dal";
 import { getProvider } from "@/lib/payments/registry";
 import { siteConfig } from "@/config/site";
@@ -32,7 +34,13 @@ export type QuoteState = { status: "idle" | "ok" | "error"; subtotal?: number; d
 export async function quoteAction(_prev: QuoteState, formData: FormData): Promise<QuoteState> {
   const parsed = z.object({ packageId: z.uuid(), code: z.string().trim().max(40) }).safeParse({ packageId: formData.get("packageId"), code: formData.get("code") ?? "" });
   if (!parsed.success) return { status: "error", message: "Invalid request." };
-  if (!(await getActionUser())) return { status: "error", message: "Please sign in again." };
+  const user = await getActionUser();
+  if (!user) return { status: "error", message: "Please sign in again." };
+  // Only code checks are limited (guessing codes); a plain price check is free.
+  if (parsed.data.code) {
+    const gate = await rateCheck("coupon_user", user.id);
+    if (!gate.allowed) return { status: "error", message: waitMessage(gate.retryAfter) };
+  }
   const db = await createClient();
   const { data, error } = await db.rpc("quote_order", { _package_id: parsed.data.packageId, _code: parsed.data.code || null });
   if (error || !data) return { status: "error", message: msg(error, "Could not check the price.") };
@@ -44,7 +52,10 @@ export async function quoteAction(_prev: QuoteState, formData: FormData): Promis
 export async function createOrderAction(_prev: { error?: string }, formData: FormData): Promise<{ error?: string }> {
   const parsed = z.object({ packageId: z.uuid(), code: z.string().trim().max(40) }).safeParse({ packageId: formData.get("packageId"), code: formData.get("code") ?? "" });
   if (!parsed.success) return { error: "Invalid request." };
-  if (!(await getActionUser())) return { error: "Please sign in again." };
+  const user = await getActionUser();
+  if (!user) return { error: "Please sign in again." };
+  const gate = await rateCheck("order_user", user.id);
+  if (!gate.allowed) return { error: waitMessage(gate.retryAfter) };
   const db = await createClient();
   const { data, error } = await db.rpc("create_order", { _package_id: parsed.data.packageId, _code: parsed.data.code || null });
   if (error || !data) return { error: msg(error, "The order could not be created.") };

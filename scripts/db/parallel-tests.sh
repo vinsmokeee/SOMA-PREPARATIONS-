@@ -79,6 +79,13 @@ IDS=($("${P[@]}" -c "select id from public.evaluations where requested_by = '$S'
 for e in "${IDS[@]}"; do "${P[@]}" -c "set role service_role" -c "select public.ai_claim_evaluation('$e') ->> 'ok'" > "/tmp/par_burst_$e" 2>&1 & done; wait
 check "$(cat /tmp/par_burst_* | grep -c '^true$')" 2 "burst of ${#IDS[@]} claims with 2 allowed at once starts 2"
 rm -f /tmp/par_burst_*
+# 5. The limiter itself under a burst: 20 callers at once on one key with a limit of 5, in enforce mode: exactly 5 pass.
+"${P[@]}" -c "update public.app_settings set value = '{\"mode\": \"enforce\"}' where key = 'abuse.config'" > /dev/null
+RK="par-$SUF"
+for i in $(seq 20); do "${P[@]}" -c "set role service_role" -c "select public.rate_limit_check('parallel', '$RK', 5, 60) ->> 'allowed'" > "/tmp/par_rl_$i" 2>&1 & done; wait
+check "$(cat /tmp/par_rl_* | grep -c '^true$')" 5 "20 simultaneous attempts with a limit of 5: exactly 5 pass"
+rm -f /tmp/par_rl_*
+"${P[@]}" -c "update public.app_settings set value = '{\"mode\": \"log\"}' where key = 'abuse.config'" -c "delete from public.rate_limit_hits where key like 'rate_limit%' or hit_at > now() - interval '1 hour' and false" > /dev/null
 # Leave nothing "running", so the script can be run again on the same database.
 "${P[@]}" -c "update public.evaluations set status = 'failed' where requested_by = '$S' and status = 'in_progress'" > /dev/null
 exit $fail
