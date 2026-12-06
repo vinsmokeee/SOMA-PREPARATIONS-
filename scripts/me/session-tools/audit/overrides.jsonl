@@ -1,0 +1,24 @@
+{"id_prefix":"695fd2e8","v":"dup","of_prefix":"6bdb3a33","note":"near (reported by c015 reviewer)"}
+{"id_prefix":"6f0255c6","v":"dup","of_prefix":"b4188fe2","note":"near (c033 reviewer)"}
+{"id_prefix":"7be6b313","v":"dup","of_prefix":"af7a7384","note":"near (c033 reviewer)"}
+{"id_prefix":"72854468","v":"dup","of_prefix":"b6cac80e","note":"near (c033 reviewer)"}
+{"id_prefix":"67f6c882","v":"dup","of_prefix":"88622813","note":"near (c048 reviewer)"}
+{"id_prefix":"2e275efb","v":"dup","of_prefix":"576a7f1e","note":"near: AI item duplicates hist (c047 reviewer)"}
+{"id_prefix":"16171502","v":"dup","of_prefix":"1e232136","note":"near (c052 reviewer)"}
+{"id_prefix":"d139add5","v":"dup","of_prefix":"b64d8c4e","note":"near (c057 reviewer)"}
+{"id":"a9d3d02b","v":"dup","of":"67577e6c","src":"c088"}
+{"id":"ab5afaf5","v":"dup","of":"4790f8d3","src":"c088"}
+{"id":"fc1f532c","v":"dup","of":"a3b5488b","src":"c088"}
+{"id":"bf408dc1","v":"dup","of":"53b4fbab","src":"c088"}
+{"id":"e3e2f0af","v":"dup","of":"72ea70a6","src":"c088"}
+{"id":"af736763","v":"dup","of":"691a7d79","src":"c109"}
+{"id":"5fce1edb","v":"dup","of":"7957ea97","src":"c114"}
+{"id":"0e383192","v":"dup","of":"66eab2a2","src":"c118","note":"reverse: keep historical"}
+{"id":"66eab2a2","v":"ok","src":"c118","note":"historical kept"}
+{"id":"8660f79b","v":"dup","of":"90693a8c","src":"c112"}
+{"id":"6cf42a92","v":"dup","of":"70f179ed","src":"c122"}
+{"id":"2e491e0d","v":"dup","of":"47b15a83","src":"c130"}
+{"id":"366074b1","v":"dup","of":"2c868515","src":"c137"}
+{"id":"afeaee1e","v":"dup","of":"b7568644","src":"c138"}
+{"id":"c5ae8f9b","v":"dup","of":"aae61eed","src":"c138"}
+{"id":"c7bf3723","v":"dup","of":"b8a466dc","src":"c138"}

@@ -1,0 +1,13 @@
+c058 stopped at line 40 by safety check
+NOTE: 'passage missing' flags may be an artifact of compact.py shared-text dedupe (first member holds text) - verify against bank.jsonl stems
+c085: ccb69245 has two lines; the later (error) wins. merge must take last line per id.
+c088: 20 stems doubled marks label '(N marks) (N marks)' - systemic, scan bank.
+double_marks.json: 49 stems with '(N marks) (N marks)', none published - central fix
+resumed after 12:30 limit: c059 c096 c099-c102 (6 at a time to avoid limit)
+c099 9d4ade70: no correct option (DDC rule of application) - human review
+c109 9f350f99: shared case text '100 occasions' should be 200 (passage text fix)
+OT slug 'occupational-therapy-technology' is named 'OT Technology (Operation Theatre)' - content correct; slug misleading only, no change.
+c124 16eb5342: shared Case II 'right sciatica' likely 'left' - human check
+header_glued.json: 4 options with PDF page header glued (068fee62 08cd65ae 2e6099f6 a7229e4b) - central fix; a7229e4b not flagged by reviewer
+c128 out file not in input order (flagged after ok in batches) - merge by id, not order
+float glitch 3.5000000000000004% in 4 Town Q passages (16c432c3 43cacd16 8fa95971 d6915618) -> 3.5%; 6d919dd4 intentional
