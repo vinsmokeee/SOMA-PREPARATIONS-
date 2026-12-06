@@ -198,3 +198,13 @@ S(8, "Differentiate between accuracy, precision (repeatability) and resolution o
 S(9, "Compare Modbus RTU and the CAN bus as communication systems for machines. State two differences and one suitable application of each.",
   [("Two differences: master-slave polling vs multi-master message-based arbitration; speed/ frames; addressing by node vs identifier; error handling", 3), ("One application each: Modbus RTU: reading meters/ drives from PLC/SCADA; CAN: vehicles, motion/ robot controllers", 2)],
   """Modbus RTU is a master-slave protocol: one master polls each slave address and asks it to read or write registers, usually over RS-485 at modest speeds. CAN is a multi-master, message-based bus: any node may send when the bus is free, and messages are identified by an identifier whose priority is settled by bit-wise arbitration, with built-in error detection and retransmission. Modbus RTU is suited for connecting a PLC or SCADA to energy meters, drives and instruments; CAN is suited for vehicles and for connecting motion controllers or sensors in robots where fast, prioritised messages are needed.""", src=S_MOD)
+
+# Part II is ONE 20-mark question of 5 short answers (2.5+5+5+5+2.5), like the 2025 paper (audit 6 Dec 2026).
+# These nine become group 1 (full) and group 2 (needs one more 2.5-mark item, written in mechatronics_new3).
+_G = {"NS3": ("me-technical-3-mechnew2-part2-1", 1), "NS1": ("me-technical-3-mechnew2-part2-1", 2), "NS2": ("me-technical-3-mechnew2-part2-1", 3),
+      "NS4": ("me-technical-3-mechnew2-part2-1", 4), "NS8": ("me-technical-3-mechnew2-part2-1", 5),
+      "NS6": ("me-technical-3-mechnew2-part2-2", 1), "NS5": ("me-technical-3-mechnew2-part2-2", 2), "NS7": ("me-technical-3-mechnew2-part2-2", 3),
+      "NS9": ("me-technical-3-mechnew2-part2-2", 4)}
+for _q in Q:
+    if _q["key"] in _G:
+        _q["group"], _q["pos"] = _G[_q["key"]]
