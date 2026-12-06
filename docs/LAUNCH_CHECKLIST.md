@@ -138,6 +138,14 @@ Editors verify; **only you publish**. Published questions go to their own subjec
 10. **Editors:** remove an editor's access when they stop working with you (Admin → Editors → Remove).
 11. **Back-ups:** with Supabase Pro, daily backups run automatically; before any big change Claude also keeps an undo
     file (as for the Dzongkha corrections).
+12. **Recovery and safety (before launch), see docs/RECOVERY_PLAN.md:**
+    - [ ] Password manager set up; master password on paper in a safe place.
+    - [ ] Two-step login and printed recovery codes for Apple ID, main e-mail, GitHub, Vercel, Supabase, Anthropic.
+    - [ ] Apple ID Recovery Contact and a second recovery phone/e-mail.
+    - [ ] A second trusted owner on GitHub, Vercel and Supabase.
+    - [ ] Sealed envelope with where the codes are and who to call.
+    - [ ] Weekly database export to a second place (Claude to build).
+    - [ ] One practice restore into a throwaway Supabase project.
 
 - [ ] (After all ME work) General Knowledge section for ME students: ~500 notes, web-checked, editor-verified (see HANDOVER 5 Dec 2026). Dictionary section cancelled.
 
