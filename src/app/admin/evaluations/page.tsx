@@ -7,7 +7,7 @@ import { Field, FieldHint, Input, Label, Select, Textarea } from "@/components/u
 import { can, requirePermission } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
-import { resolveReportAction, saveEvaluationSettingsAction, saveSubjectCriteriaAction } from "./actions";
+import { resolveReportAction, saveAiLimitsAction, saveEvaluationSettingsAction, saveSubjectCriteriaAction } from "./actions";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Written-answer evaluation" };
@@ -34,6 +34,7 @@ export default async function EvaluationsAdminPage({ searchParams }: PageProps<"
           <Link key={k} href={`/admin/evaluations?tab=${k}`} className={cn("rounded-full border px-4 py-1.5 text-sm font-medium", tab === k ? "border-primary bg-primary text-white" : "border-border-strong hover:bg-muted")}>{l}</Link>
         ))}
       </nav>
+      <AiQueueBanner db={db} />
       {tab === "overview" ? <Overview db={db} /> : null}
       {tab === "review" ? <Review db={db} filter={String(sp.filter ?? "all")} /> : null}
       {tab === "reports" ? <Reports db={db} /> : null}
@@ -154,10 +155,56 @@ async function Reports({ db }: { db: Db }) {
   );
 }
 
+type AiStatus = {
+  limits: { per_student_daily: number; per_active_student_usd: number; min_daily_usd: number; max_concurrent: number; paused: boolean; pause_reason?: string | null; paused_at?: string | null };
+  spend_today: number; cap_today: number; running: number; queued: number; oldest_queued_at: string | null;
+};
+
+async function aiStatus(db: Db): Promise<AiStatus | null> {
+  const { data } = await db.rpc("ai_status");
+  return (data ?? null) as AiStatus | null;
+}
+
+/** Shown on every tab while the AI queue is paused or over today's budget. */
+async function AiQueueBanner({ db }: { db: Db }) {
+  const s = await aiStatus(db);
+  if (!s) return null;
+  const over = Number(s.spend_today) >= Number(s.cap_today);
+  if (!s.limits.paused && !over) return null;
+  return (
+    <p role="alert" className="mb-6 rounded-lg bg-warning-soft p-3 text-sm text-warning">
+      {s.limits.paused
+        ? <>AI work for students is <strong>paused</strong>{s.limits.pause_reason ? `: ${s.limits.pause_reason}` : ""}. {s.queued} request(s) are waiting. Fix the cause, then switch AI back on in <Link href="/admin/evaluations?tab=settings" className="font-medium underline">Settings</Link>.</>
+        : <>Today&apos;s AI budget (US${Number(s.cap_today).toFixed(2)}) is used up. {s.queued} request(s) wait until after midnight, or raise the budget in <Link href="/admin/evaluations?tab=settings" className="font-medium underline">Settings</Link>.</>}
+    </p>
+  );
+}
+
 async function Settings({ db, canEdit }: { db: Db; canEdit: boolean }) {
   const { data } = await db.rpc("evaluation_config");
   const c = (data ?? {}) as Record<string, string | number | boolean>;
+  const s = await aiStatus(db);
   return (
+    <div className="space-y-6">
+    {s ? (
+      <section className="max-w-2xl rounded-xl border border-border p-5">
+        <h2 className="font-semibold text-ink">AI limits and queue</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Today: US${Number(s.spend_today).toFixed(2)} of US${Number(s.cap_today).toFixed(2)} used · {s.running} running · {s.queued} waiting
+          {s.oldest_queued_at ? ` (oldest since ${formatDate(s.oldest_queued_at)})` : ""}. When a limit is reached, requests wait in the queue
+          and run automatically later; nothing is lost or charged twice.
+        </p>
+        <ActionForm action={saveAiLimitsAction} submitLabel="Save AI limits" className="mt-4 space-y-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Num name="per_student_daily" label="AI evaluations one student can start per day" value={s.limits.per_student_daily} />
+            <Num name="per_active_student_usd" label="Daily budget per active ME Premium student (US$)" value={s.limits.per_active_student_usd} step="0.01" />
+            <Num name="min_daily_usd" label="Minimum daily budget (US$)" value={s.limits.min_daily_usd} step="0.01" />
+            <Num name="max_concurrent" label="AI calls running at the same time" value={s.limits.max_concurrent} />
+          </div>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="enabled" defaultChecked={!s.limits.paused} /> AI work for students is on (untick to pause; requests wait)</label>
+        </ActionForm>
+      </section>
+    ) : null}
     <section className="max-w-2xl rounded-xl border border-border p-5">
       {!canEdit ? <p className="mb-4 text-sm text-warning">Only users with the settings permission can change these values.</p> : null}
       <ActionForm action={saveEvaluationSettingsAction} submitLabel="Save settings">
@@ -176,11 +223,12 @@ async function Settings({ db, canEdit }: { db: Db; canEdit: boolean }) {
         </Field>
       </ActionForm>
     </section>
+    </div>
   );
 }
 
-function Num({ name, label, value }: { name: string; label: string; value: unknown }) {
-  return <Field><Label htmlFor={name}>{label}</Label><Input id={name} name={name} type="number" defaultValue={String(value ?? "")} className="h-10" /></Field>;
+function Num({ name, label, value, step }: { name: string; label: string; value: unknown; step?: string }) {
+  return <Field><Label htmlFor={name}>{label}</Label><Input id={name} name={name} type="number" step={step} defaultValue={String(value ?? "")} className="h-10" /></Field>;
 }
 
 async function Criteria({ db, canEdit }: { db: Db; canEdit: boolean }) {

@@ -25,6 +25,7 @@ const MESSAGES: Record<string, string> = {
   NO_PAGES: "Upload at least one page first.",
   ALREADY_READING: "Your handwriting is already being read.",
   RATE_LIMIT: "Daily limit reached. Please try again tomorrow.",
+  AI_BUSY: "AI help is paused for a short while. Nothing was used from your allowance; please try again later.",
   ENTRY_NOT_CONFIRMED: "Please confirm your subject first on your ME home page.",
   CONFIRM_TRANSCRIPT_FIRST: "Check and confirm the text of your handwritten answer first.",
   SUBMIT_FIRST: "Submit your answer before requesting an evaluation.",
@@ -124,8 +125,8 @@ export async function readHandwritingAction(answerId: string): Promise<Result> {
   const db = await signedIn();
   const { data, error } = await db.rpc("begin_transcription", { _answer_id: answerId });
   if (error || !data) return { ok: false, message: message(error, "Could not start reading your handwriting.") };
-  const { paths, charge_id } = data as { paths: string[]; charge_id: string | null };
-  after(() => runTranscription(answerId, paths, charge_id ?? null));
+  // Starts at once if the limits allow; otherwise it waits in the queue and the scheduler starts it later.
+  after(() => runTranscription(answerId));
   revalidatePath(`/dashboard/written/${answerId}`);
   return { ok: true, data: undefined };
 }
@@ -146,10 +147,10 @@ export async function requestEvaluationAction(answerId: string): Promise<Result>
   const db = await signedIn();
   const { data: evId, error } = await db.rpc("request_answer_evaluation", { _answer_id: answerId });
   if (error || !evId) return { ok: false, message: message(error, "The evaluation could not be requested.") };
-  const { data: ev } = await db.from("evaluations").select("status, assigned_at").eq("id", evId as string).single();
-  // Start it if new, or restart it if a previous run stopped without finishing (e.g. a timeout).
-  const stale = ev && ev.status === "in_progress" && Date.now() - new Date(ev.assigned_at).getTime() > 10 * 60 * 1000;
-  if (ev && (ev.status === "queued" || stale)) after(() => runEvaluation(evId as string));
+  const { data: ev } = await db.from("evaluations").select("status").eq("id", evId as string).single();
+  // Start it at once if the limits allow; otherwise it waits in the queue. Work that stopped half-way (e.g. a
+  // timeout) is put back in the queue by the scheduler after 10 minutes.
+  if (ev?.status === "queued") after(() => runEvaluation(evId as string));
   revalidatePath(`/dashboard/written/${answerId}`);
   return { ok: true, data: undefined };
 }

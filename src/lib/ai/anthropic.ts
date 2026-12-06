@@ -1,8 +1,11 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
+import {
+  APIConnectionError, APIError, AuthenticationError, InternalServerError, PermissionDeniedError, RateLimitError,
+} from "@anthropic-ai/sdk/error";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import type { z } from "zod";
-import type { AiProvider, StructuredRequest, StructuredResult } from "./provider";
+import type { AiProvider, FailureReason, StructuredRequest, StructuredResult } from "./provider";
 
 export const DEFAULT_ANTHROPIC_MODEL = "claude-opus-5-5";
 
@@ -17,8 +20,8 @@ export class AnthropicProvider implements AiProvider {
   readonly name = "anthropic";
   private client: Anthropic;
 
-  constructor(readonly model: string = process.env.AI_MODEL || DEFAULT_ANTHROPIC_MODEL) {
-    this.client = new Anthropic({ timeout: 5 * 60 * 1000, maxRetries: 2 });
+  constructor(readonly model: string = process.env.AI_MODEL || DEFAULT_ANTHROPIC_MODEL, opts: { timeoutMs?: number; maxRetries?: number } = {}) {
+    this.client = new Anthropic({ timeout: opts.timeoutMs ?? 5 * 60 * 1000, maxRetries: opts.maxRetries ?? 2 });
   }
 
   async generateStructured<S extends z.ZodType>(req: StructuredRequest<S>): Promise<StructuredResult<z.infer<S>>> {
@@ -52,12 +55,26 @@ export class AnthropicProvider implements AiProvider {
       const usedFallback = (response.usage.iterations ?? []).some((i: { type?: string }) => i.type === "fallback_message");
       return { ok: true, data: parsed.data, usedFallback, ...usage };
     } catch (e) {
-      if (e instanceof Anthropic.AuthenticationError) return { ok: false, reason: "not_configured", message: "The AI provider rejected the API key." };
-      if (e instanceof Anthropic.RateLimitError) return { ok: false, reason: "error", message: "The AI provider is busy (rate limited). Try again in a minute." };
-      if (e instanceof Anthropic.APIError) return { ok: false, reason: "error", message: `AI provider error (${e.status ?? "network"}).` };
-      // Keep a short reason so failures can be diagnosed from the AI jobs log.
-      const why = e instanceof Error ? `${e.name}: ${e.message}`.slice(0, 160) : "unknown";
-      return { ok: false, reason: "error", message: `The AI request failed (${why}).` };
+      const failure = classifyAnthropicError(e);
+      return { ok: false, ...failure };
     }
   }
+}
+
+/** Turns an SDK error into a reason the queue can act on (pause, retry later, or give up). */
+export function classifyAnthropicError(e: unknown): { reason: FailureReason; message: string } {
+  const text = e instanceof Error ? e.message : "";
+  if (e instanceof APIError && /credit balance|billing|purchase credits/i.test(text)) {
+    return { reason: "no_credit", message: "The AI account has run out of credit." };
+  }
+  if (e instanceof AuthenticationError || e instanceof PermissionDeniedError) {
+    return { reason: "not_configured", message: "The AI provider rejected the API key." };
+  }
+  if (e instanceof RateLimitError) return { reason: "unavailable", message: "The AI provider is busy (rate limited). Try again in a minute." };
+  if (e instanceof APIConnectionError) return { reason: "unavailable", message: "The AI provider could not be reached (network or timeout)." };
+  if (e instanceof InternalServerError) return { reason: "unavailable", message: `The AI provider is having problems (${e.status ?? "5xx"}).` };
+  if (e instanceof APIError) return { reason: "error", message: `AI provider error (${e.status ?? "network"}).` };
+  // Keep a short reason so failures can be diagnosed from the AI jobs log.
+  const why = e instanceof Error ? `${e.name}: ${e.message}`.slice(0, 160) : "unknown";
+  return { reason: "error", message: `The AI request failed (${why}).` };
 }

@@ -22,7 +22,13 @@ export type AiImage = { mediaType: "image/jpeg" | "image/png" | "image/webp"; ba
 
 export type StructuredResult<T> =
   | { ok: true; data: T; model: string; inputTokens: number; outputTokens: number; usedFallback: boolean }
-  | { ok: false; reason: "refused" | "invalid_output" | "truncated" | "error" | "not_configured"; message: string; model?: string; inputTokens?: number; outputTokens?: number };
+  | { ok: false; reason: FailureReason; message: string; model?: string; inputTokens?: number; outputTokens?: number };
+
+/**
+ * Why an AI call failed. "no_credit" (account out of credit) and "not_configured" (key missing or rejected) need
+ * the founder; "unavailable" (busy, overloaded, network, timeout) usually passes, so the work is retried later.
+ */
+export type FailureReason = "refused" | "invalid_output" | "truncated" | "error" | "not_configured" | "no_credit" | "unavailable";
 
 export interface AiProvider {
   readonly name: string;

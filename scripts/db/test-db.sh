@@ -22,4 +22,6 @@ fail=0
 for t in supabase/tests/*.sql; do
   if psql_db -f "$t" > /dev/null; then echo "✓ $(basename "$t")"; else echo "✗ $(basename "$t")"; fail=1; fi
 done
+# Real concurrency checks (separate connections at the same moment).
+if [ -x scripts/db/parallel-tests.sh ]; then scripts/db/parallel-tests.sh || fail=1; fi
 exit $fail
