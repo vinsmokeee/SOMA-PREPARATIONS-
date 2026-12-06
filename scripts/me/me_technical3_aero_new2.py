@@ -185,3 +185,72 @@ c) What is the difference between limit load and ultimate load? (1 mark)""",
   ("c) Limit load: the highest load expected in service, no permanent deformation; ultimate load = limit x 1.5; must be carried for 3 seconds without failure", 1)],
  f"a) The V-n diagram plots load factor n against equivalent airspeed V. On each side (positive and negative) a parabola n = (V/Vs)2 shows the maximum load factor the wing can make at a given speed before stalling. Horizontal lines show the positive and negative limit load factors. The parabola meets the positive limit load line at the manoeuvring speed VA. A vertical line at the design dive speed VD closes the envelope on the right, and the cruise speed VC lies below it. Gust lines can be added. Flight inside the envelope is within structural limits.\nb) VA = Vs sqrt(n) = {Vs1:.0f} x sqrt({nlim}) = {VA:.1f} m/s. Ultimate load factor = 1.5 x {nlim} = {nult:.1f}.\nc) Limit load is the largest load expected in service; the structure must carry it without permanent deformation. Ultimate load is the limit load multiplied by the factor of safety (1.5) and the structure must carry it without failure (for at least 3 seconds in tests).",
  issues=[S_CFR303])
+
+# ---------------------------------------------------------------- 11-16
+sa(11, """Answer the following on aircraft materials.
+a) Compare the aluminium alloys 2024-T3 and 7075-T6 and state where each is typically used on an airframe. (2 marks)
+b) State two advantages and two disadvantages of carbon-fibre reinforced polymer (CFRP) compared with aluminium alloy. (2 marks)
+c) What is galvanic corrosion and how is it prevented where CFRP is fastened to aluminium? (1 mark)""",
+ [("a) 2024-T3 (Al-Cu): good fatigue strength and damage tolerance, used in lower wing skin and fuselage skin; 7075-T6 (Al-Zn): highest strength, used in upper wing skin and spars/ highly stressed parts; but less fracture toughness and more prone to stress corrosion cracking", 2),
+  ("b) Advantages: high specific strength and stiffness (low weight), good fatigue and corrosion resistance, tailored layup; disadvantages: costly, brittle/ barely visible impact damage, delamination, difficult inspection and repair, lightning protection needed (any two each, 0.5 each)", 2),
+  ("c) Galvanic corrosion: electrochemical attack of the less noble metal (aluminium) when in electrical contact with a more noble material (carbon) in the presence of moisture; prevent by isolating layers (glass-fibre ply, sealant), coating, titanium or corrosion-resistant fasteners", 1)],
+ "a) 2024-T3 is an aluminium-copper alloy with good fatigue strength and fracture toughness (damage tolerance), so it is used where tension and fatigue dominate, such as lower wing skins and pressurised fuselage skins. 7075-T6 is an aluminium-zinc alloy with the highest strength of the common aluminium alloys, used for highly loaded parts such as upper wing skins, spars and fittings, but it has lower fracture toughness and is more sensitive to stress corrosion cracking.\nb) CFRP gives a very high strength-to-weight and stiffness-to-weight ratio, reduces weight, resists fatigue and corrosion, and allows the fibres to be laid in the load direction. Its disadvantages are high cost, damage that can be hidden below the surface (barely visible impact damage and delamination), more difficult inspection and repair, and the need for lightning protection because it conducts poorly compared with metal.\nc) Galvanic corrosion occurs when two different metals (or a metal and carbon) are in electrical contact in the presence of an electrolyte such as moisture; the less noble material, aluminium, corrodes. When CFRP is attached to aluminium, the parts are separated by a glass-fibre layer or sealant, are coated, and titanium or suitably coated fasteners are used.",
+ issues=["Textbook level; typical applications as in standard airframe materials texts. The Aeronautical Engineering expert should check."])
+
+wl = 5000.0; Ls = 6.0; Mroot = wl * Ls ** 2 / 2; Vroot = wl * Ls; Ib = 2.5e-4; cb = 0.12
+sig = Mroot * cb / Ib; sy = 400e6; ms = sy / sig - 1
+sa(12, f"""A wing spar is idealised as a cantilever beam of length {Ls:.0f} m carrying a uniformly distributed lift load of {wl / 1000:.0f} kN per metre.
+a) Calculate the shear force and the bending moment at the root. (2 marks)
+b) The root cross-section has a second moment of area of {Ib:.1e} m4 and the extreme fibre is {cb * 1000:.0f} mm from the neutral axis. Calculate the maximum bending stress. (2 marks)
+c) If the yield strength of the material is {sy / 1e6:.0f} MPa, find the margin of safety on yield. (1 mark)""",
+ [(f"a) Shear force at root = w L = {wl:.0f} x {Ls:.0f} = {Vroot / 1000:.0f} kN", 1),
+  (f"a) Bending moment at root = w L^2/2 = {wl:.0f} x {Ls ** 2:.0f}/2 = {Mroot / 1000:.0f} kN m", 1),
+  (f"b) sigma = M c / I = {Mroot:.0f} x {cb} / {Ib:.1e} = {sig / 1e6:.1f} MPa", 2),
+  (f"c) MS = yield/ stress - 1 = {sy / 1e6:.0f}/{sig / 1e6:.1f} - 1 = {ms:.2f}", 1)],
+ f"a) For a cantilever with a uniformly distributed load w over the length L, the shear force is greatest at the root: V = wL = {wl:.0f} x {Ls:.0f} = {Vroot:.0f} N = {Vroot / 1000:.0f} kN. The bending moment at the root is M = wL2/2 = {wl:.0f} x {Ls:.0f}2/2 = {Mroot:.0f} N m = {Mroot / 1000:.0f} kN m.\nb) The bending stress is sigma = M c / I = {Mroot:.0f} x {cb} / {Ib:.1e} = {sig:.3e} Pa = {sig / 1e6:.1f} MPa (tension at the lower fibre and compression at the upper fibre in an upward-bending wing).\nc) The margin of safety is (allowable stress/ applied stress) - 1 = {sy / 1e6:.0f}/{sig / 1e6:.1f} - 1 = {ms:.2f}. A positive margin means the spar does not yield at this load; for design the load would also be multiplied by the factor of safety of 1.5 to check the ultimate load.",
+ issues=["Idealised textbook beam problem; numbers are given in the question."])
+
+mdot_a = 50.0; V0 = 250.0; Ve = 600.0; f_ = 0.02
+F = mdot_a * ((1 + f_) * Ve - V0); mf = f_ * mdot_a; tsfc = mf / F; etap = 2 * V0 / (V0 + Ve)
+sa(13, f"""A turbojet engine takes in {mdot_a:.0f} kg/s of air at a flight speed of {V0:.0f} m/s. The fuel-air ratio is {f_} and the exhaust gas leaves the nozzle at {Ve:.0f} m/s (the nozzle is fully expanded, so there is no pressure thrust).
+a) Calculate the net thrust. (2 marks)
+b) Calculate the thrust specific fuel consumption in kg/(N h). (1.5 marks)
+c) Calculate the propulsive efficiency using 2V/(V + Ve) and explain why high-bypass turbofans are more efficient than turbojets at subsonic speed. (1.5 marks)""",
+ [(f"a) F = mdot_a[(1 + f) Ve - V0] = {mdot_a:.0f} x [1.02 x {Ve:.0f} - {V0:.0f}] = {F:.0f} N", 2),
+  (f"b) Fuel flow = {f_} x {mdot_a:.0f} = {mf:.1f} kg/s = {mf * 3600:.0f} kg/h; TSFC = {mf * 3600:.0f}/{F:.0f} = {tsfc * 3600:.3f} kg/(N h)", 1.5),
+  (f"c) eta_p = 2 x {V0:.0f}/({V0:.0f} + {Ve:.0f}) = {etap:.3f}", 0.5),
+  ("c) Bypass turbofan accelerates a large mass of air to a smaller velocity increase; exhaust speed closer to flight speed, so more efficient propulsive efficiency, lower fuel burn and noise", 1)],
+ f"a) Thrust F = mdot_air [(1 + f) Ve - V0] = {mdot_a:.0f} x [(1.02 x {Ve:.0f}) - {V0:.0f}] = {mdot_a:.0f} x {1.02 * Ve - V0:.0f} = {F:.0f} N (about {F / 1000:.1f} kN).\nb) Fuel flow = f x air flow = {f_} x {mdot_a:.0f} = {mf:.1f} kg/s = {mf * 3600:.0f} kg/h. TSFC = fuel flow/thrust = {mf * 3600:.0f}/{F:.0f} = {tsfc * 3600:.3f} kg/(N h).\nc) Propulsive efficiency = 2V0/(V0 + Ve) = 2 x {V0:.0f}/({V0:.0f} + {Ve:.0f}) = {etap:.3f}. It is highest when the jet speed is close to the flight speed. A high-bypass turbofan produces its thrust by giving a small increase of speed to a very large mass of air, so its exhaust speed is lower and nearer to the flight speed than that of a turbojet; therefore it has better propulsive efficiency, burns less fuel for the same thrust and is quieter at subsonic speeds.")
+
+nrev = 40.0; Dp = 1.9; Vp = 60.0; Pp = 150e3; Tp = 1900.0; a_sl = 340.3
+J = Vp / (nrev * Dp); Vrot = math.pi * nrev * Dp; Vhel = math.hypot(Vrot, Vp); Mtip = Vhel / a_sl; etapp = Tp * Vp / Pp
+sa(14, f"""A propeller of diameter {Dp} m turns at {nrev * 60:.0f} rpm. The aeroplane flies at {Vp:.0f} m/s at sea level (speed of sound {a_sl} m/s). The engine delivers {Pp / 1000:.0f} kW to the propeller, which produces a thrust of {Tp / 1000:.1f} kN.
+a) Calculate the advance ratio. (1 mark)
+b) Calculate the rotational tip speed, the helical tip speed and the tip Mach number. (2 marks)
+c) Calculate the propeller efficiency and say why a constant-speed propeller is useful. (2 marks)""",
+ [(f"a) n = {nrev * 60:.0f}/60 = {nrev:.0f} rev/s; J = V/(nD) = {Vp:.0f}/({nrev:.0f} x {Dp}) = {J:.3f}", 1),
+  (f"b) Rotational tip speed = pi n D = {Vrot:.1f} m/s; helical = sqrt({Vrot:.1f}^2 + {Vp:.0f}^2) = {Vhel:.1f} m/s; M = {Mtip:.3f}", 2),
+  (f"c) eta = T V/P = {Tp:.0f} x {Vp:.0f}/{Pp:.0f} = {etapp:.3f}", 1),
+  ("c) Constant-speed propeller: governor changes blade pitch to keep rpm constant, so good efficiency at take-off, climb and cruise and fine control of engine power", 1)],
+ f"a) The rotational speed is {nrev * 60:.0f}/60 = {nrev:.0f} rev/s, so J = V/(nD) = {Vp:.0f}/({nrev:.0f} x {Dp}) = {J:.3f}.\nb) The rotational tip speed is pi n D = pi x {nrev:.0f} x {Dp} = {Vrot:.1f} m/s. The tip also moves forward with the aeroplane, so the helical tip speed is sqrt({Vrot:.1f}2 + {Vp:.0f}2) = {Vhel:.1f} m/s, and the tip Mach number is {Vhel:.1f}/{a_sl} = {Mtip:.3f}. This is below the Mach number at which compressibility drag and noise rise sharply (about 0.85 and more), so it is acceptable.\nc) Efficiency = thrust power/shaft power = T V/P = {Tp:.0f} x {Vp:.0f}/{Pp:.0f} = {etapp:.3f} ({etapp * 100:.0f} percent). A constant-speed propeller has a governor that changes the blade pitch to hold the rpm set by the pilot as the speed and power change; the blades work at a good angle of attack in take-off, climb and cruise, giving good efficiency in all of them and letting the engine run at its best speed.")
+
+sa(15, """Answer the following on international and national aviation regulation.
+a) State the subject of each of the following ICAO Annexes: Annex 1, Annex 6, Annex 8, Annex 13, Annex 14 and Annex 19. (3 marks)
+b) Explain the roles of the Department of Air Transport (DoAT) and the Bhutan Civil Aviation Authority (BCAA), and name the Act under which DoAT was established. (2 marks)""",
+ [("a) Annex 1 personnel licensing; Annex 6 operation of aircraft; Annex 8 airworthiness of aircraft; Annex 13 aircraft accident and incident investigation; Annex 14 aerodromes; Annex 19 safety management (0.5 each)", 3),
+  ("b) DoAT: provides airport services and air navigation services (owns and maintains the airports); BCAA: aviation safety regulator (licences, certification, oversight); separated in 2015 to avoid conflict of interest; DoAT established under the Civil Aviation Act 2016", 2)],
+ "a) Annex 1: personnel licensing (pilots, controllers, engineers). Annex 6: operation of aircraft (including fuel, equipment and crew rules). Annex 8: airworthiness of aircraft (certification). Annex 13: aircraft accident and incident investigation. Annex 14: aerodromes (design and operation). Annex 19: safety management (state safety programme and safety management systems).\nb) The Department of Air Transport provides the airport and air navigation services, and owns and maintains Bhutan's airports. The Bhutan Civil Aviation Authority is the regulator: it sets and enforces national standards in line with ICAO, issues licences and certificates and oversees safety. The two roles were separated when the earlier Department of Civil Aviation was split in 2015, so that the regulator is independent of the operator of the airports and a conflict of interest is avoided. DoAT is a statutory department under the Ministry of Infrastructure and Transport, constituted by the Civil Aviation Act of 2016.",
+ issues=[S_ANNEX, S_DOAT])
+
+EAS = 150.0; rho_a = 0.70; TAS = EAS * math.sqrt(1.225 / rho_a)
+sigma = rho_a / 1.225
+sa(16, f"""Answer the following on airspeed and altimeter settings.
+a) Define indicated airspeed (IAS), calibrated airspeed (CAS), equivalent airspeed (EAS) and true airspeed (TAS). (2 marks)
+b) An aeroplane flies at an equivalent airspeed of {EAS:.0f} m/s where the air density is {rho_a} kg/m3. Calculate its true airspeed. (1.5 marks)
+c) State the meaning of the altimeter settings QNH, QFE and QNE (standard setting). (1.5 marks)""",
+ [("a) IAS: reading on the airspeed indicator (with instrument error); CAS: IAS corrected for instrument and position error; EAS: CAS corrected for compressibility; TAS: EAS corrected for density = speed relative to the air", 2),
+  (f"b) TAS = EAS / sqrt(sigma) = {EAS:.0f}/sqrt({sigma:.3f}) = {TAS:.1f} m/s", 1.5),
+  ("c) QNH: set to read altitude above mean sea level at the airfield (elevation on ground); QFE: set to read zero on the runway (height above aerodrome); QNE: 1013.25 hPa, gives pressure altitude/ flight levels", 1.5)],
+ f"a) IAS is what the airspeed indicator shows, based on the dynamic pressure and the standard sea-level density, including the instrument's own errors. CAS is IAS corrected for instrument and pressure (position) error. EAS is CAS corrected for compressibility; it is the speed at sea level that would give the same dynamic pressure. TAS is the actual speed of the aeroplane through the air; it is EAS corrected for the density, TAS = EAS/sqrt(sigma), where sigma = rho/1.225.\nb) sigma = {rho_a}/1.225 = {sigma:.3f}, so TAS = {EAS:.0f}/sqrt({sigma:.3f}) = {EAS:.0f}/{math.sqrt(sigma):.3f} = {TAS:.1f} m/s, about {TAS / EAS:.2f} times the EAS.\nc) QNH is the pressure setting that makes the altimeter read altitude above mean sea level (on the ground at an airfield it shows the airfield elevation). QFE makes the altimeter read zero on the runway, so it shows height above the aerodrome. QNE is the standard setting of 1013.25 hPa, which gives pressure altitude and is used for flight levels above the transition altitude.",
+ issues=["Textbook definitions; no outside data needed."])
+assert len(Q) == 16
