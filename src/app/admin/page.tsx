@@ -4,7 +4,9 @@ import { CheckCircle2, Circle } from "lucide-react";
 import { PageTitle } from "@/components/app/app-shell";
 import { Alert } from "@/components/ui/alert";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { requirePermission } from "@/lib/auth/dal";
+import { can, requirePermission } from "@/lib/auth/dal";
+import { computeFunds, type FundsData } from "@/lib/ai/funds";
+import { formatUsd } from "@/lib/ai/prices";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Administration" };
@@ -14,14 +16,22 @@ type Counts = Record<"students" | "staff" | "questions_published" | "questions_i
 export default async function AdminOverview() {
   const user = await requirePermission("admin.access");
   const supabase = await createClient();
-  const [{ data, error }, unverified] = await Promise.all([
+  const [{ data, error }, unverified, { data: online }, { data: fundsData }] = await Promise.all([
     supabase.rpc("admin_overview_counts"),
     supabase.from("exam_papers").select("id", { count: "exact", head: true }).eq("verification_status", "unverified"),
+    supabase.rpc("admin_online_now"),
+    can(user, "ai.run") ? supabase.rpc("admin_ai_funds") : Promise.resolve({ data: null }),
   ]);
+  const funds = fundsData ? computeFunds(fundsData as FundsData) : null;
+  const live = (online ?? null) as { online_15m: number; today: number; week: number } | null;
   const counts = (data ?? null) as Counts | null;
 
-  const stats: [string, number | undefined, string?][] = [
+  const stats: [string, number | string | undefined, string?][] = [
     ["Students", counts?.students, "/admin/users"],
+    ["Students online now (last 15 min)", live?.online_15m],
+    ...(can(user, "ai.run") ? ([["AI funds left (estimate)", funds ? formatUsd(Math.max(funds.remaining, 0)) : "Not recorded", "/admin/ai-spend"]] as [string, string | number | undefined, string?][]) : []),
+    ["Students active in 24 hours", live?.today],
+    ["Students active in 7 days", live?.week],
     ["Published questions", counts?.questions_published],
     ["Questions awaiting review", counts?.questions_in_review],
     ["Recorded RCSC documents", counts?.source_documents],
