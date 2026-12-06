@@ -38,13 +38,18 @@ export async function handleWebhook(providerId: string, headers: Headers, rawBod
   if (!provider || !provider.isConfigured()) return { httpStatus: 404, outcome: { status: "error", message: "Unknown provider" } };
   const parsed = await provider.parseWebhook({ headers, rawBody });
   if (!parsed.ok) return { httpStatus: 400, outcome: { status: "error", message: parsed.message } };
+  // Check the signature BEFORE storing anything (6 Dec 2026): an unsigned caller must not be able to
+  // pre-register an event id and make the genuine notification look like a duplicate.
+  if (!parsed.signatureValid) {
+    console.warn("payment webhook: invalid signature", providerId);
+    return { httpStatus: 401, outcome: { status: "error", message: "Invalid signature" } };
+  }
   const db = createAdminClient();
   const ev = parsed.event;
   const { data: isNew } = await db.rpc("record_payment_event", {
     _provider: providerId, _event_id: ev.eventId, _type: ev.type, _payload: ev.payload as object,
-    _signature_ok: parsed.signatureValid, _tx_id: ev.transactionId && /^[0-9a-f-]{36}$/i.test(ev.transactionId) ? ev.transactionId : null,
+    _signature_ok: true, _tx_id: ev.transactionId && /^[0-9a-f-]{36}$/i.test(ev.transactionId) ? ev.transactionId : null,
   });
-  if (!parsed.signatureValid) return { httpStatus: 401, outcome: { status: "error", message: "Invalid signature" } };
   if (isNew === false) return { httpStatus: 200, outcome: { status: "duplicate" } };
   if (!ev.transactionId) return { httpStatus: 200, outcome: { status: "ignored" } };
   // Never act on the notification alone: ask the provider.
