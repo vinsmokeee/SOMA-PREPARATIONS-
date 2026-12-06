@@ -386,7 +386,7 @@ SS("ECG", [
  ("What is the Q-wave criterion for a pathological Q wave?", 1, "Width of at least 0.04 s (1 small square) or depth more than one-quarter of the R wave in that lead."),
  ("What is a delta wave and in which condition does it occur?", 2, "A slurred slow upstroke of the QRS caused by pre-excitation through an accessory pathway; seen in Wolff-Parkinson-White syndrome."),
  ("State the formula for heart rate from the ECG for a regular rhythm.", 1, "300 divided by the number of large squares between two R waves (or 1500 divided by small squares)."),
- ("What is the normal QRS axis range?", 1, "-30 to +90 degrees."),
+ ("In degrees, what range of frontal-plane QRS axis is normal?", 1, "-30 to +90 degrees."),
  ("Name three ECG features of acute pericarditis.", 3, "Widespread concave ST elevation; PR depression (PR elevation in aVR); no reciprocal changes or Q waves."),
  ("What ECG change is seen in hypocalcaemia?", 1, "Prolonged QT interval (long ST segment)."),
  ("State two ECG features of atrial flutter.", 2, "Regular saw-tooth flutter waves at about 300/min (best seen in II, III, aVF); a fixed AV block, commonly 2:1, giving a ventricular rate near 150/min."),
@@ -401,7 +401,7 @@ SS("Heart sounds and murmurs", [
  ("What is a fixed split second heart sound and in which lesion does it occur?", 2, "S2 split that does not vary with respiration; atrial septal defect."),
  ("Name the murmur of aortic stenosis and where it radiates.", 1, "Harsh ejection systolic murmur radiating to the carotids."),
  ("Which murmur is heard in mitral stenosis?", 1, "Low-pitched mid-diastolic rumbling murmur at the apex with an opening snap and loud S1 (best heard in left lateral position)."),
- ("Describe the Austin Flint murmur.", 2, "A mid-diastolic rumble at the apex in severe aortic regurgitation, caused by the regurgitant jet striking the anterior mitral leaflet."),
+ ("Explain the mechanism and timing of the Austin Flint murmur.", 2, "A mid-diastolic rumble at the apex in severe aortic regurgitation, caused by the regurgitant jet striking the anterior mitral leaflet."),
  ("What is the Graham Steell murmur?", 1, "Early diastolic murmur of pulmonary regurgitation secondary to pulmonary hypertension."),
  ("State two manoeuvres that increase the murmur of hypertrophic obstructive cardiomyopathy.", 2, "Valsalva strain phase and standing from squatting (both reduce preload and LV size)."),
  ("Which heart sound occurs in atrial systole and in which conditions?", 2, "S4, caused by atrial contraction into a stiff ventricle: hypertension, LVH, ischaemia."),
@@ -456,7 +456,7 @@ SS("Heart failure and hypertension", [
 ])
 SS("Acute coronary syndrome and catheterisation", [
  ("Define the Fourth Universal Definition type 2 MI.", 2, "Myocardial infarction due to an imbalance of oxygen supply and demand (such as anaemia, tachyarrhythmia or hypotension) without acute atherothrombosis."),
- ("Which biomarker is preferred today to diagnose myocardial infarction?", 1, "High-sensitivity cardiac troponin (T or I); CK-MB is no longer preferred."),
+ ("Name the blood test of choice for confirming myocardial necrosis.", 1, "High-sensitivity cardiac troponin (T or I); CK-MB is no longer preferred."),
  ("State two ECG criteria for STEMI in the Universal Definition.", 2, "New ST elevation at the J point in two contiguous leads of 1 mm or more (2 mm in V2-V3 in men aged 40+, 2.5 mm under 40, 1.5 mm in women); 1 mm or more in other contiguous leads."),
  ("Name the drug class that relieves ongoing ischaemic chest pain and the one that reduces mortality early.", 2, "Nitrates relieve pain; aspirin and beta-blockers reduce mortality."),
  ("What is the door-to-balloon time goal in STEMI?", 1, "Within 90 minutes (first medical contact to device within 120 minutes if PCI-capable centre not available)."),
@@ -472,7 +472,7 @@ SS("Acute coronary syndrome and catheterisation", [
 SS("Congenital and valvular heart disease", [
  ("Name the commonest congenital heart defect in children.", 1, "Ventricular septal defect."),
  ("State two cyanotic congenital heart diseases.", 2, "Tetralogy of Fallot, transposition of the great arteries, tricuspid atresia, truncus arteriosus (any two)."),
- ("What is Eisenmenger syndrome?", 2, "Reversal of a left-to-right shunt to right-to-left because of fixed pulmonary vascular disease, causing cyanosis."),
+ ("Define the condition in which a long-standing shunt reverses because of pulmonary vascular disease.", 2, "Eisenmenger syndrome: a left-to-right shunt reverses to right-to-left because of fixed pulmonary vascular disease, causing cyanosis."),
  ("Trace the flow of blood from the right atrium to the aorta, naming the valves passed.", 3, "Right atrium, tricuspid valve, right ventricle, pulmonary valve, lungs, left atrium, mitral valve, left ventricle, aortic valve."),
  ("What is the cause of rheumatic mitral stenosis?", 1, "Previous rheumatic fever causing commissural fusion and leaflet thickening."),
  ("State the normal mitral valve area.", 1, "About 4-6 cm2 (severe stenosis is 1.5 cm2 or less)."),
