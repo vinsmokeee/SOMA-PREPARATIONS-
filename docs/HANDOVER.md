@@ -1046,3 +1046,6 @@ Still open: B.Ed General essay 1 (Dzongkha) and the whole Traditional Medicine P
 ## ME ROUND 19 (6 Dec 2026): Traditional Medicine Paper II, first batch
 `me_technical2_tradmed_new1.py`: 67 new MCQs in Dzongkha (Four Tantras structure, three humours, five elements, six tastes, seven constituents, sub-types, diagnosis, causes, medicines). Only core facts Claude is confident of; Gyud-zhi chapter counts web-checked (search summary). All drafts, flagged for a Drungtsho. Database 454 MB.
 Honest limit: the remaining Traditional Medicine gap (about 400 MCQ, 74 descriptive, 24 short answer) cannot be filled with confident Sowa Rigpa facts in Dzongkha. Needs a Drungtsho to write or supply topics (or the founder to accept mocks that reuse the 150 questions). Founder to decide. Also open: 1 B.Ed General Dzongkha essay.
+
+## ME ROUND 20 (6 Dec 2026): B.Ed General essay gap closed
+`me_bed1_general_new1.py`: 2 new Dzongkha essays (environment; reading habit), drafts for a Dzongkha teacher to check. Loaded live. Only Traditional Medicine Paper II still has a fresh-mock gap (about 400 MCQ, 74 descriptive, 24 short answer; needs a Drungtsho).
