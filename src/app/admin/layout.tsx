@@ -32,6 +32,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
         ...item("/admin/evaluations", "Written-answer evaluation", "evaluations.assign"),
         ...item("/admin/ai", "AI question drafts", "ai.run"),
         ...item("/admin/ai/variations", "AI variations", "ai.run"),
+        ...item("/admin/ai-spend", "AI spend", "ai.run"),
         ...item("/admin/ai/review", "Review AI drafts", "questions.review"),
         ...item("/admin/current-affairs", "Current affairs", "ca.manage"),
         ...(user.isSuperAdmin ? [{ href: "/editor", label: "Editor desks" }] : []),

@@ -14,14 +14,19 @@ type Counts = Record<"students" | "staff" | "questions_published" | "questions_i
 export default async function AdminOverview() {
   const user = await requirePermission("admin.access");
   const supabase = await createClient();
-  const [{ data, error }, unverified] = await Promise.all([
+  const [{ data, error }, unverified, { data: online }] = await Promise.all([
     supabase.rpc("admin_overview_counts"),
     supabase.from("exam_papers").select("id", { count: "exact", head: true }).eq("verification_status", "unverified"),
+    supabase.rpc("admin_online_now"),
   ]);
+  const live = (online ?? null) as { online_15m: number; today: number; week: number } | null;
   const counts = (data ?? null) as Counts | null;
 
   const stats: [string, number | undefined, string?][] = [
     ["Students", counts?.students, "/admin/users"],
+    ["Students online now (last 15 min)", live?.online_15m],
+    ["Students active in 24 hours", live?.today],
+    ["Students active in 7 days", live?.week],
     ["Published questions", counts?.questions_published],
     ["Questions awaiting review", counts?.questions_in_review],
     ["Recorded RCSC documents", counts?.source_documents],
