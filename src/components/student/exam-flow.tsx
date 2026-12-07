@@ -333,7 +333,7 @@ export function ExamArea({ d }: { d: AreaData }) {
         currentAffairs,
         { href: "/dashboard/omr-practice", label: "OMR sketch practice", sub: "Practise your shading for the RCSC PE", icon: PencilLine, tint: "from-slate-700 to-slate-500" },
         pausedTile,
-        { href: "/dashboard/last-minute?stage=PE", label: "Last-minute summary", sub: "Your key points to revise", icon: ClipboardCheck, tint: "from-[#be123c] to-[#f43f5e]" },
+        { href: "/dashboard/last-minute?stage=PE", label: "Last-minute summary", sub: "Your key points to revise", icon: ClipboardCheck, tint: "from-sky-700 to-cyan-500" },
         notebookTile,
       ]
     : [
@@ -341,7 +341,7 @@ export function ExamArea({ d }: { d: AreaData }) {
         pausedTile,
         { href: "/dashboard/analytics?stage=ME", label: "My scores", sub: d.written ? `${d.written} answer${d.written === 1 ? "" : "s"} marked` : "Your progress", icon: BarChart3, tint: "from-emerald-600 to-teal-500" },
         currentAffairs,
-        { href: "/dashboard/last-minute?stage=ME", label: "Last-minute summary", sub: "Your key points to revise", icon: ClipboardCheck, tint: "from-[#be123c] to-[#f43f5e]" },
+        { href: "/dashboard/last-minute?stage=ME", label: "Last-minute summary", sub: "Your key points to revise", icon: ClipboardCheck, tint: "from-sky-700 to-cyan-500" },
         notebookTile,
       ];
 
