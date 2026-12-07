@@ -30,7 +30,7 @@ and will start buying 2-3 months before their exam. If RCSC announces the exam d
 - [ ] **Vercel Pro** (about $20/month). **Founder's decision (1 Dec 2026): upgrade on launch day, before the first payment, and keep it all year** (the free Hobby plan is for non-commercial sites only).
 - [x] **Supabase Pro** (about $25/month). **Keep it ALL YEAR: the free plan pauses the project (site down) after about a week of low use and has no daily backups (founder asked 5 Dec 2026 that nothing like this can go wrong).** The free plan has a 500 MB limit (now 316 MB), **no daily backups**, and **DONE 6 Dec 2026 (founder subscribed on the founder's personal card; swap to the business card later in Billing: add the new card, make it default, then remove the old one). Spend cap left ON. Compute moved Nano to Micro at no extra cost (60 connections). Daily backups (7 days) and no pausing are on. Still to do before launch: pick a bigger compute size if many students will be online together, then re-run the load test.**
       pauses when nobody uses it. Pro gives daily backups. Do this before launch, and at the latest at 400 MB.
-- [ ] **Supabase compute size for launch:** Micro (now) handles about 300 students active at the same time.
+- [ ] **Supabase compute size for launch:** Micro (now) handles about **600** students active at the same time (load test 7 Dec 2026; was 300 on 1 Dec).
       Recommended **Large** (~$110/month) from launch; raise to **XL** for the 3-4 busiest weeks before each PE/ME
       exam, then lower again (billed by the hour). After any change, Claude re-runs the load test
       (`docs/LOAD_TEST_REPORT.md`).
