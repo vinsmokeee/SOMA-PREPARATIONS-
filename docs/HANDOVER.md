@@ -1088,3 +1088,5 @@ The old hardcoded box (sample questions, logo, ...) now shows the real launch li
 
 ## 7 Dec 2026 - Merit Guide mailbox
 Founder created the business Gmail (meritguide.bt@gmail.com). It is the default contact address in src/config/site.ts and shows on the Contact page as 'Email us here'. When the domain e-mail exists, set NEXT_PUBLIC_SUPPORT_EMAIL in Vercel to override.
+
+## 7 Dec 2026 - Dashboard menu: 'Contact & support' added under My account (links to the public /contact page).
