@@ -1092,3 +1092,5 @@ Founder created the business Gmail (meritguide.bt@gmail.com). It is the default 
 ## 7 Dec 2026 - Dashboard menu: 'Contact & support' added under My account (links to the public /contact page).
 
 ## 7 Dec 2026 - Footer logo: uses merit-guide-wordmark-trim.jpg (empty border trimmed only) and fills the footer column width.
+
+## 7 Dec 2026 - Contact page has a Back button (src/components/site/back-button.tsx: goes to the page the visitor came from, home if none). Reusable on other public pages.
