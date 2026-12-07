@@ -32,8 +32,11 @@ fi
 
 echo "3) rows"
 "${P[@]}" -c "do \$\$ declare t text; begin for t in select format('%I.%I', schemaname, tablename) from pg_tables where schemaname = 'public' loop execute 'truncate ' || t || ' cascade'; end loop; end \$\$"
-PGOPTIONS="$PGOPTIONS -c session_replication_role=replica" "${P[@]}" -f "$WORK/parts/public.sql" > /dev/null
-[ -f "$WORK/parts/auth.sql" ] && PGOPTIONS="$PGOPTIONS -c session_replication_role=replica" "${P[@]}" -f "$WORK/parts/auth.sql" > /dev/null
+# Rows go in with triggers and foreign-key checks off (they reference logins loaded next). This is set inside the
+# session, not through PGOPTIONS: Supabase's connection pooler ignores start-up options (found by the 7 Dec 2026
+# real-project drill). Public rows and logins load in ONE transaction, so a failure leaves no half-loaded tables.
+AUTH_PART=(); [ -f "$WORK/parts/auth.sql" ] && AUTH_PART=(-f "$WORK/parts/auth.sql")
+"${P[@]}" -1 -c "set session_replication_role = replica" -f "$WORK/parts/public.sql" "${AUTH_PART[@]}" > /dev/null
 
 if [ -f "$WORK/parts/storage_objects.sql" ]; then
   echo "4) file ownership"
