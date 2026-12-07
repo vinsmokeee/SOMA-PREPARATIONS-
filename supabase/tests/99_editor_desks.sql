@@ -17,7 +17,7 @@ values ('00000000-0000-4000-8000-0000000d0003', 'ME', 'short_answer', 'Name the 
 
 select tests.assert((select desks = '{dzongkha,pe}' from public.questions where id = '00000000-0000-4000-8000-0000000d0001'), 'PE Dzongkha question is on the Dzongkha and PE desks');
 select tests.assert((select desks = '{english,pe}' from public.questions where id = '00000000-0000-4000-8000-0000000d0002'), 'PE English question is on the English and PE desks');
-select tests.assert((select desks = '{microbiology}' from public.questions where id = '00000000-0000-4000-8000-0000000d0003'), 'Microbiology question is on the Microbiology desk');
+select tests.assert((select desks = '{english,microbiology}' from public.questions where id = '00000000-0000-4000-8000-0000000d0003'), 'English-written Microbiology question is on the Microbiology and English desks');
 
 -- access by e-mail: existing account -> granted; unknown e-mail -> invitation, claimed at sign-up
 set local role authenticated;
@@ -77,4 +77,10 @@ select public.revoke_editor_desk('ed-dz@test.bt', 'dzongkha');
 select tests.login(:'e');
 select tests.assert((select count(*) = 0 from public.questions where id::text like '00000000-0000-4000-8000-0000000d%'), 'removed editor sees nothing');
 reset role;
+
+-- language desks: any subject, by the language the question is written in
+select question_desks_test.d from (select public.question_desks('ME'::public.exam_stage, null, null, null, 'Explain the role of a civil servant.', 'A model answer.', null) d) question_desks_test \gset
+select tests.assert(:'d' = '{english}', 'an English ME question of any subject is on the English desk');
+select question_desks_test.d from (select public.question_desks('ME'::public.exam_stage, null, null, null, 'འབྲུག་གི་རྒྱལ་ཁབ་ནི་ག་ཅི་སྨོ།', null, null) d) question_desks_test \gset
+select tests.assert(:'d' = '{dzongkha}', 'a question written in Dzongkha is on the Dzongkha desk');
 rollback;

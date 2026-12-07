@@ -273,3 +273,5 @@ trigger and `review_question` let them verify, request revision, reject and edit
 still needs `questions.publish`. Functions: `my_desks`, `desk_questions`, `desk_counts`, `set_question_flag`,
 `grant_editor_desk`, `revoke_editor_desk`, `list_editors` (the last three need `users.manage`), `admin_editor_progress` (migration 20261231004600: per-desk and per-editor numbers for the Admin home, `users.manage` only; index `content_reviews_reviewer_idx`).
 
+
+Language desks (migration 20261231004700): `question_desks` now puts every question on the English desk unless it is written in Dzongkha script or is a Dzongkha / Buddhist Studies subject (Dzongkha desk); Traditional Medicine stays on the Drungtsho desk only; Microbiology, Biotechnology and PE desks are added on top.
