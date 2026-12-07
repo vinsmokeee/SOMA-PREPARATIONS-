@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageTitle } from "@/components/app/app-shell";
+import { EditorProgressCard, type EditorProgress } from "@/components/admin/editor-progress";
 import { ActionForm } from "@/components/app/action-form";
 import { Badge } from "@/components/ui/badge";
 import { Input, Label, Select } from "@/components/ui/input";
@@ -15,7 +16,7 @@ export const metadata: Metadata = { title: "Editors" };
 export default async function EditorsPage() {
   await requirePermission("users.manage", "/admin/editors");
   const db = await createClient();
-  const { data } = await db.rpc("list_editors");
+  const [{ data }, { data: progress }] = await Promise.all([db.rpc("list_editors"), db.rpc("admin_editor_progress")]);
   const rows = (data ?? []) as { email: string; desk: string; status: string; since: string }[];
   return (
     <>
@@ -33,6 +34,7 @@ export default async function EditorsPage() {
         </ActionForm>
         <p className="mt-3 text-xs text-muted-foreground">If the person has no account yet, they get access as soon as they sign up with this e-mail. Editors open the desk at /editor.</p>
       </section>
+      <div className="mb-8"><EditorProgressCard p={(progress ?? null) as EditorProgress | null} full /></div>
       <h2 className="mb-3 font-semibold text-ink">Current editors</h2>
       {rows.length === 0 ? <p className="text-sm text-muted-foreground">No editors yet.</p> : (
         <ul className="divide-y divide-border rounded-2xl border border-border">

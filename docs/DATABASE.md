@@ -271,5 +271,5 @@ and `flag_note` mark questions to check first. Desk editors are not staff: polic
 `rubric_criteria`, `question_references` and `content_reviews` add `desks && (select public.my_desks())`; the workflow
 trigger and `review_question` let them verify, request revision, reject and edit their desk's questions; publishing
 still needs `questions.publish`. Functions: `my_desks`, `desk_questions`, `desk_counts`, `set_question_flag`,
-`grant_editor_desk`, `revoke_editor_desk`, `list_editors` (the last three need `users.manage`).
+`grant_editor_desk`, `revoke_editor_desk`, `list_editors` (the last three need `users.manage`), `admin_editor_progress` (migration 20261231004600: per-desk and per-editor numbers for the Admin home, `users.manage` only; index `content_reviews_reviewer_idx`).
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, Circle } from "lucide-react";
 import { PageTitle } from "@/components/app/app-shell";
+import { EditorProgressCard, type EditorProgress } from "@/components/admin/editor-progress";
 import { Alert } from "@/components/ui/alert";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { can, requirePermission } from "@/lib/auth/dal";
@@ -16,11 +17,12 @@ type Counts = Record<"students" | "staff" | "questions_published" | "questions_i
 export default async function AdminOverview() {
   const user = await requirePermission("admin.access");
   const supabase = await createClient();
-  const [{ data, error }, unverified, { data: online }, { data: fundsData }] = await Promise.all([
+  const [{ data, error }, unverified, { data: online }, { data: fundsData }, { data: progressData }] = await Promise.all([
     supabase.rpc("admin_overview_counts"),
     supabase.from("exam_papers").select("id", { count: "exact", head: true }).eq("verification_status", "unverified"),
     supabase.rpc("admin_online_now"),
     can(user, "ai.run") ? supabase.rpc("admin_ai_funds") : Promise.resolve({ data: null }),
+    can(user, "users.manage") ? supabase.rpc("admin_editor_progress") : Promise.resolve({ data: null }),
   ]);
   const funds = fundsData ? computeFunds(fundsData as FundsData) : null;
   const live = (online ?? null) as { online_15m: number; today: number; week: number } | null;
@@ -80,6 +82,7 @@ export default async function AdminOverview() {
           return href ? <Link key={label} href={href}>{body}</Link> : <div key={label}>{body}</div>;
         })}
       </div>
+      <EditorProgressCard p={(progressData ?? null) as EditorProgress | null} />
       <Card className="mt-8">
         <CardHeader>
           <CardTitle>Launch checklist ({doneCount} of {checklist.length} done)</CardTitle>
