@@ -1096,3 +1096,6 @@ Founder created the business Gmail (meritguide.bt@gmail.com). It is the default 
 ## 7 Dec 2026 - Contact page has a Back button (src/components/site/back-button.tsx: goes to the page the visitor came from, home if none). Reusable on other public pages.
 
 ## 7 Dec 2026 - Current affairs tile (PE and ME home) now says 'Daily news and notes' (no 'Question of the Day'; the Question of the Day practice row above the tiles is unchanged).
+
+## 7 Dec 2026 - Quotes tab (founder: replaces News tab)
+Bottom tab 'Quotes' (and 'Quotes' in the menu under Prepare) -> /dashboard/quotes. 405 short quotes in src/lib/quotes/data.ts (one per line; 'text | author'; no author = original Merit Guide wording; attributions only for well-documented sayings, uncertain ones left out). Quote of the day changes at midnight Bhutan time, same for all students; Previous/Next steps through every quote before repeats. Add more quotes by adding lines (unit test checks short, no repeats). Dev preview: /dev/quotes-preview (fixture build only). News/Current affairs still reachable from the home tile and the menu.
