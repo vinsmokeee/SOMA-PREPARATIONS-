@@ -73,6 +73,22 @@ export default async function StatusPage() {
     ? { label: "CAPTCHA (Turnstile)", state: "ok", detail: "Switched on for sign-up, password reset and the contact form." }
     : { label: "CAPTCHA (Turnstile)", state: "warning", detail: "Not switched on yet (optional, free). Bots can still try the sign-up and contact forms, but the rate limits slow them.", fix: "Create a free Cloudflare Turnstile site, then add NEXT_PUBLIC_TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY in Vercel and redeploy." });
 
+  // Monitoring (phase 5): the same check the uptime monitor reads at /api/health, and recent server errors.
+  type Health = { ok: boolean; problems: string[]; details?: Record<string, number> };
+  const health: Health | null = secretOk
+    ? (((await createAdminClient().rpc("system_health")).data as Health | null) ?? null)
+    : null;
+  checks.push(!health
+    ? { label: "Health check", state: "warning", detail: "Could not run the health check (needs the database server key)." }
+    : health.ok
+      ? { label: "Health check", state: "ok", detail: `All fine: AI queue, scheduled jobs, error rate and database size (${health.details?.database_mb ?? "?"} MB). The same check answers at /api/health for an uptime monitor.` }
+      : { label: "Health check", state: "warning", detail: `Problems: ${health.problems.map((p) => p.replace(/_/g, " ")).join(", ")}. Super admins get a notification once a day per problem.`, fix: "See docs/MONITORING.md for what each problem means and what to do." });
+  const { data: errs } = await (await createClient()).rpc("app_errors_summary", { _days: 7 });
+  const errors = (errs ?? { last_hour: 0, groups: [] }) as {
+    last_hour: number;
+    groups: { fingerprint: string; source: string; route: string | null; route_type: string | null; message: string | null; digest: string | null; n: number; last_seen: string }[];
+  };
+
   const Icon = { ok: CheckCircle2, missing: XCircle, warning: CircleAlert };
   const tone = { ok: "text-primary", missing: "text-danger", warning: "text-warning" };
 
@@ -94,6 +110,27 @@ export default async function StatusPage() {
           );
         })}
       </ul>
+      <section className="mt-6 rounded-xl border border-border p-5">
+        <h2 className="font-semibold text-ink">Recent errors (last 7 days)</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Website errors and blocked browser content, grouped. {errors.last_hour} in the last hour. Nothing personal is stored.
+        </p>
+        {errors.groups.length === 0 ? (
+          <p className="mt-3 text-sm text-foreground">No errors recorded.</p>
+        ) : (
+          <ul className="mt-3 divide-y divide-border text-sm">
+            {errors.groups.map((g) => (
+              <li key={`${g.source}-${g.fingerprint}`} className="py-2">
+                <p className="font-medium text-ink break-words">{g.message ?? "(no message)"}</p>
+                <p className="text-muted-foreground">
+                  {g.source === "csp" ? "Browser policy" : `Server ${g.route_type ?? ""}`.trim()} · {g.route ?? "-"} · {g.n} time{g.n === 1 ? "" : "s"} · last {formatDate(g.last_seen)}
+                  {g.digest ? ` · ref ${g.digest}` : ""}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
       {can(user, "ai.run") ? (
         <section className="mt-6 max-w-xl rounded-xl border border-border p-5">
           <h2 className="font-semibold text-ink">Test the AI connection</h2>
