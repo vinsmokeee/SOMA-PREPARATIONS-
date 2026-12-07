@@ -36,6 +36,8 @@ Scripts: `scripts/backup/` (backup.sh, verify.sh = restore drill, restore.sh = r
 2. Download the newest release file (`soma-backup-....tar.gz.gpg`) from `soma-backups` > Releases.
 3. Run (Claude, in a session with the file and the new project's details; the founder types the backup password):
    `BACKUP_PASSPHRASE=... TARGET_SUPABASE_URL=... TARGET_SUPABASE_SECRET_KEY=... bash scripts/backup/restore.sh FILE "SESSION_POOLER_URL"`
+   Or, without a Claude session: add the three `DRILL_*` secrets in `Soma-Backups` for the new project and run the
+   Action "Restore into test project" (its log is saved to the branch `loadtest-results`).
    It refuses any database that already has users (so it can never overwrite the live site), applies the
    migrations, uploads the files, loads every row and logins, copies file ownership and compares every table.
 4. Supabase settings of the new project (dashboard): Authentication > URL configuration (site URL and redirect
@@ -58,4 +60,24 @@ including Supabase's own auth and storage, end to end. Claude records the result
   and file records, both files identical. Wrong password: refused. One row removed: caught. One file changed
   by one bit: caught. restore.sh into an empty database: every table identical; into a database with users: refused.
 - Live (7 Dec 2026, first run): 117 tables, 435,926 rows, 8 files, 58 MB encrypted; restore drill passed in GitHub Actions. Repository: `vinsmokeee/Soma-Backups` (private).
-- Not yet run into a real Supabase project: part D (with the founder, before launch).
+- **Part D, real Supabase project (7 Dec 2026, throw-away project `soma-loadtest`, Micro, Tokyo):** run by the
+  GitHub Action "Restore into test project" in `Soma-Backups` (secrets `DRILL_DB_URL` = session pooler URI,
+  `DRILL_SUPABASE_URL`, `DRILL_SUPABASE_SECRET_KEY`; logs with secrets removed go to the branch `loadtest-results`).
+  Result: migrations applied, **8 of 8 files uploaded, 82 public tables and 26 auth tables identical** to the backup
+  (row counts and checksums). Not done: step 7 (pointing a copy of the website at it and logging in) - the data
+  and logins are proven identical, the website itself was not switched.
+  Three problems found and fixed on the way (all would have broken a real restore):
+  1. The session pooler host of a new project can differ from the live one (`aws-0-...` vs `aws-1-...`): copy it
+     from the new project's Connect > Session pooler, never from the old project. The Action now tries aws-0/1/2.
+  2. File upload sent every file as a generic type and the image-only buckets refused it (HTTP 400). Fixed in
+     `storage_files.py` (real type from the name or the bytes; upsert so a re-run works; the reason is shown).
+  3. Supabase's pooler ignores start-up options, so `session_replication_role=replica` via PGOPTIONS did nothing
+     and foreign keys refused the rows. Fixed in `restore.sh` (set inside the session; public rows and logins load
+     in one transaction, so a failure leaves nothing half-loaded).
+  4. **A new Supabase project does not give the API roles (anon, authenticated) the table permissions the live
+     project got from its default privileges**, so the restored site answered "permission denied for table
+     profiles" (found by the load test on the copy). Fixed: `backup.sh` now saves `grants.sql`
+     (`scripts/backup/grants.sql`) and `restore.sh` re-applies it (checked locally: identical permissions). A backup
+     made before this fix has no `grants.sql`: restore.sh then stops and asks for `GRANTS_FILE` (run
+     `scripts/backup/grants.sql` on the live project, or use `drill-grants.sql` in `Soma-Backups` from 7 Dec 2026).
+  Scheduled jobs are NOT re-created by the restore (on purpose): a restored copy never calls the live website.

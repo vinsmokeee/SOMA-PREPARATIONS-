@@ -1,0 +1,89 @@
+# Manual restore into a THROW-AWAY Supabase project (restore runbook part D; also the copy used for the load test).
+# Needs three extra repository secrets for the throw-away project (never the live one):
+#   DRILL_DB_URL               Session pooler URI of the throw-away project (with its database password)
+#   DRILL_SUPABASE_URL         https://<throw-away-project>.supabase.co
+#   DRILL_SUPABASE_SECRET_KEY  its secret key
+# restore.sh refuses any database that already has users, so this can never overwrite the live site.
+name: Restore into test project
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: restore-test
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: vinsmokeee/SOMA-PREPARATIONS-
+          # TEMPORARY (7 Dec 2026): the file-type fix in scripts/backup/storage_files.py is not merged yet; back to main after merge
+          ref: claude/wizardly-albattani-a9o7v1
+          path: app
+          persist-credentials: false
+      - name: PostgreSQL 17 client
+        id: pg
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSo /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-17 > /dev/null
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+      - name: Find the pooler address
+        id: pick
+        env:
+          U: ${{ secrets.DRILL_DB_URL }}
+        run: |
+          mkdir -p out
+          for h in "" aws-0 aws-1 aws-2; do
+            V="$U"; [ -n "$h" ] && V=$(printf '%s' "$U" | sed -E "s/@aws-[0-9]+-/@$h-/")
+            if psql "$V" -X -At -c "select 1" > /tmp/e 2>&1; then
+              echo "::add-mask::$V"; echo "DRILL_URL=$V" >> "$GITHUB_ENV"; echo "pooler ok (${h:-as given})" | tee -a out/restore.log; exit 0; fi
+            echo "try ${h:-as given}: $(sed -E 's#postgres(ql)?://[^ ]*#***#g' /tmp/e | head -2 | tr '\n' ' ')" | tee -a out/restore.log
+          done
+          echo "no pooler address worked" | tee -a out/restore.log; psql "$U" -X -c "select 1" 2>&1 | sed -E 's#postgres(ql)?://[^ ]*#***#g' | tee -a out/restore.log; exit 1
+      - name: Newest backup
+        id: dl
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out
+          exec > >(tee -a out/restore.log) 2>&1
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=1" --jq '.[0].tag_name')
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern '*.gpg' --dir in
+          ls -l in
+      - name: Restore into the throw-away project
+        id: rs
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          TARGET_SUPABASE_URL: ${{ secrets.DRILL_SUPABASE_URL }}
+          TARGET_SUPABASE_SECRET_KEY: ${{ secrets.DRILL_SUPABASE_SECRET_KEY }}
+          DRILL_DB_URL: ${{ secrets.DRILL_DB_URL }}
+        run: |
+          mkdir -p out
+          case "$DRILL_DB_URL" in *ihmyqurrogrodtodxfef*) echo "REFUSED: this is the live project" | tee -a out/restore.log; exit 1;; esac
+          set -o pipefail
+          bash app/scripts/backup/restore.sh in/*.gpg "$DRILL_URL" 2>&1 | tee -a out/restore.log
+      - name: Save log (secrets removed)
+        if: always()
+        env:
+          S1: ${{ secrets.DRILL_DB_URL }}
+          S2: ${{ secrets.DRILL_SUPABASE_SECRET_KEY }}
+          S3: ${{ secrets.BACKUP_PASSPHRASE }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out; touch out/restore.log
+          echo "steps: client=${{ steps.pg.outcome }} download=${{ steps.dl.outcome }} restore=${{ steps.rs.outcome }}" >> out/restore.log
+          python3 -I -c 'import os,sys; t=open(sys.argv[1]).read()
+          for k in ("S1","S2","S3"):
+              v=os.environ.get(k) or ""
+              if len(v)>3: t=t.replace(v,"***")
+          import re; t=re.sub(r"postgres(ql)?://[^\s]*","postgresql://***",t)
+          open(sys.argv[1],"w").write(t)' out/restore.log
+          d=$(date -u +%Y%m%d-%H%M)
+          git clone -q "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY" res
+          cd res
+          if git ls-remote --exit-code origin loadtest-results >/dev/null; then git checkout -q loadtest-results; else git checkout -q --orphan loadtest-results; git rm -rqf . >/dev/null; fi
+          mkdir -p logs && cp ../out/restore.log "logs/restore-$d.log"
+          git add logs && git -c user.name=loadtest -c user.email=loadtest@users.noreply.github.com commit -qm "Restore log $d" && git push -q origin loadtest-results

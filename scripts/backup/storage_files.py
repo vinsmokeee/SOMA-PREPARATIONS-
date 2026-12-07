@@ -1,6 +1,6 @@
 """Downloads every uploaded file listed in storage.objects (bucket<TAB>name<TAB>size) using the Supabase Storage
 API with the secret key, or uploads them back during a restore. Checks each size against the database record."""
-import json, os, sys, urllib.parse, urllib.request
+import json, mimetypes, os, sys, urllib.error, urllib.parse, urllib.request
 
 def req(method, path, data=None, ctype=None):
     url = os.environ["SUPABASE_URL"].rstrip("/") + path
@@ -8,8 +8,13 @@ def req(method, path, data=None, ctype=None):
     r = urllib.request.Request(url, data=data, method=method, headers={"Authorization": f"Bearer {key}", "apikey": key})
     if ctype:
         r.add_header("Content-Type", ctype)
-    with urllib.request.urlopen(r, timeout=120) as resp:
-        return resp.read()
+        r.add_header("x-upsert", "true")  # a restore run again after a failure overwrites what it already uploaded
+    try:
+        with urllib.request.urlopen(r, timeout=120) as resp:
+            return resp.read()
+    except urllib.error.HTTPError as e:
+        # say why (e.g. a bucket that only accepts images), never the key
+        raise SystemExit(f"storage {method} failed: HTTP {e.code} {e.read()[:300].decode('utf-8', 'replace')}")
 
 def safe_join(root, bucket, name):
     p = os.path.normpath(os.path.join(root, bucket, name))
@@ -36,6 +41,14 @@ def download(listing, root):
     if bad:
         sys.exit(1)
 
+def sniff(b):
+    for magic, t in ((b"\x89PNG", "image/png"), (b"\xff\xd8\xff", "image/jpeg"), (b"%PDF", "application/pdf")):
+        if b.startswith(magic):
+            return t
+    if b[:4] == b"RIFF" and b[8:12] == b"WEBP":
+        return "image/webp"
+    return "application/octet-stream"
+
 def upload(root):
     n = 0
     for bucket in sorted(os.listdir(root)):
@@ -46,7 +59,9 @@ def upload(root):
                 name = os.path.relpath(full, base).replace(os.sep, "/")
                 with open(full, "rb") as f:
                     data = f.read()
-                req("POST", f"/storage/v1/object/{urllib.parse.quote(bucket)}/{urllib.parse.quote(name)}", data, "application/octet-stream")
+                # buckets limit the file types they accept, so send the real type (png, jpg, pdf...), not a generic one
+                ctype = mimetypes.guess_type(name)[0] or sniff(data)
+                req("POST", f"/storage/v1/object/{urllib.parse.quote(bucket)}/{urllib.parse.quote(name)}", data, ctype)
                 n += 1
     print(f"files uploaded: {n}")
 
