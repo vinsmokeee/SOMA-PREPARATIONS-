@@ -38,10 +38,10 @@ error log works end to end; it is deleted automatically after 30 days.
 | profiles.is_active can only be changed by staff | VERIFIED (trigger, phase 2). |
 | Payment QR image type checked from the file's bytes | VERIFIED: fixed in this phase (before, the browser-reported type was trusted; staff-only, low risk). |
 | News-feed reader size limit | VERIFIED: fixed in this phase (the 5 MB limit now stops the download; before it was checked after reading). |
-| News-feed DNS-rebinding gap (address checked, then looked up again by fetch) | POTENTIAL, low: feeds are staff-chosen allow-listed sites. Left for after launch. |
+| News-feed DNS-rebinding gap (address checked, then looked up again by fetch) | FIXED 7 Dec 2026: news feeds and document imports now connect through `src/lib/net/public-fetch.ts`, which checks the address in the lookup the connection itself uses (unit test incl. a local HTTPS server). |
 | Secrets in code | VERIFIED: none (search for key formats; only a fake key in a unit test). npm audit: 0 vulnerabilities. |
 | audit_logs size | VERIFIED: 279 MB of 491 MB. A retention rule needs the founder's decision (no deletion without asking). |
-| Unindexed foreign keys | VERIFIED: none on tables that grow with students except ai_jobs.requested_by (790 rows, harmless now; add an index later). The others are on the question bank and news tables (staff-written). |
+| Unindexed foreign keys | VERIFIED: none on tables that grow with students. ai_jobs.requested_by indexed 7 Dec 2026 (migration 20261231004500, applied live; used by the per-student AI limits). The others are on the question bank and news tables (staff-written). |
 
 ## 3. Payments
 | Check | Result |
@@ -66,7 +66,7 @@ error log works end to end; it is deleted automatically after 30 days.
 | Check | Result |
 |---|---|
 | touch_session cannot be told "verified" by the caller | VERIFIED live: the session id must match the login token and "verified by e-mail" is read from the token. |
-| Country value | POTENTIAL, low: still passed by the website (from Vercel's country header); a student calling the function directly could give a wrong country, which only weakens their own risk signal. |
+| Country value | ACCEPTED by the founder (7 Dec 2026: students are only Bhutanese): a student could only fake their own country, which weakens only their own risk signal; a non-Bhutan login is itself a useful flag. Not changed. |
 | Device and session limits, risk flags | VERIFIED live function body (unchanged rules). |
 
 ## 6. Abuse and bots
@@ -82,7 +82,7 @@ error log works end to end; it is deleted automatically after 30 days.
 | Health check limits (perf/health.sql) | VERIFIED live: training plan 181 ms (was 1,203), ME practice menu 27 ms (was 412), ME progress 291 ms, slowest app query average 698 ms (limit 800). |
 | Autosave retry jitter, exam page in one round | VERIFIED: done in phase 7. |
 | Expired exams left open | VERIFIED: 28 on live. Left on purpose: they close safely when opened; a closing job would change streaks. |
-| ME home page makes about 14 data calls | POTENTIAL: fine at today's load; revisit with the load test. |
+| ME home page makes about 14 data calls | CHECKED by the 7 Dec load test: ME home calls stay fast at 500 students (progress 71 ms, practice menu 8 ms on average). Left as it is (changing it adds risk for no gain). |
 | Load test (many students at once) | VERIFIED 7 Dec 2026 on a restored copy (database level, same calls as the site): Micro handles about **600 students at once** with 0 errors (500: p95 wait 13 ms); 1,000 queues (17 s). Not measured: Vercel and login service under load. docs/LOAD_TEST_REPORT.md |
 
 ## 8. Monitoring

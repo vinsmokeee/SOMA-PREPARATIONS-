@@ -2,6 +2,7 @@ import "server-only";
 import { lookup } from "node:dns/promises";
 import { checkImportUrl, isPrivateAddress } from "@/lib/imports/url";
 import { readCapped } from "@/lib/file-checks";
+import { publicFetch } from "@/lib/net/public-fetch";
 
 const MAX_FEED_BYTES = 5 * 1024 * 1024;
 
@@ -26,9 +27,9 @@ export async function fetchFeed(url: string): Promise<{ ok: true; text: string }
     }
     let res: Response;
     try {
-      res = await fetch(check.url, {
-        redirect: "manual",
-        signal: AbortSignal.timeout(20_000),
+      // connects only to a public address, checked again at connect time (no DNS rebinding)
+      res = await publicFetch(check.url, {
+        timeoutMs: 20_000,
         headers: { "User-Agent": "MeritGuide-CurrentAffairs/1.0 (+education; feed reader)", Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5" },
       });
     } catch {

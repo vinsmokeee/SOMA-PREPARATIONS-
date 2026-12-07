@@ -1,6 +1,7 @@
 import "server-only";
 import { lookup } from "node:dns/promises";
 import { checkImportUrl, isPrivateAddress } from "./url";
+import { publicFetch } from "@/lib/net/public-fetch";
 
 export const MAX_DOCUMENT_BYTES = 25 * 1024 * 1024;
 const ALLOWED_TYPES = ["application/pdf", "application/octet-stream"];
@@ -28,11 +29,8 @@ export async function fetchDocument(input: string, allowedHosts: string[]): Prom
 
     let res: Response;
     try {
-      res = await fetch(check.url, {
-        redirect: "manual",
-        signal: AbortSignal.timeout(30_000),
-        headers: { "User-Agent": "MeritGuide-DocumentImport/1.0", Accept: "application/pdf" },
-      });
+      // connects only to a public address, checked again at connect time (no DNS rebinding)
+      res = await publicFetch(check.url, { timeoutMs: 30_000, headers: { "User-Agent": "MeritGuide-DocumentImport/1.0", Accept: "application/pdf" } });
     } catch {
       return { ok: false, reason: "The site did not respond. It may be temporarily unavailable." };
     }
