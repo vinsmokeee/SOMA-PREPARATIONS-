@@ -38,6 +38,8 @@ export function contentSecurityPolicy(supabaseUrl: string | undefined, isDev: bo
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
+    // Browsers send what the policy blocks (or would block) here; recorded in Admin > Status > Recent errors.
+    "report-uri /api/csp-report",
   ];
   // Browsers ignore this directive in a report-only policy, so it is only sent once enforcing.
   if (upgradeInsecure && !isDev) directives.push("upgrade-insecure-requests");

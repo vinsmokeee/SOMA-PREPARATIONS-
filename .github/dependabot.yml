@@ -1,0 +1,25 @@
+# Security updates (production phase 5). Dependabot opens a pull request; nothing is merged automatically.
+# Grouped and weekly to respect the Vercel daily build limit.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      minor-and-patch:
+        update-types: [minor, patch]
+        patterns: ["*"]
+    ignore:
+      # Major versions change behaviour; Claude upgrades them by hand with the tests.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
