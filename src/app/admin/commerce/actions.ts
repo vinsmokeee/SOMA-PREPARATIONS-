@@ -8,6 +8,7 @@ import type { Permission } from "@/lib/auth/permissions";
 import { getProvider } from "@/lib/payments/registry";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { imageKindFromBytes } from "@/lib/file-checks";
 
 async function guard(...perms: Permission[]): Promise<ActionState | null> {
   try { for (const p of perms) await assertPermission(p); return null; }
@@ -202,11 +203,13 @@ export async function addQrMethodAction(_prev: ActionState, formData: FormData):
   if (!label) return { status: "error", message: "Give the method a name, e.g. “T Bank QR”." };
   if (!(file instanceof File) || file.size === 0) return { status: "error", message: "Choose the QR code image." };
   if (file.size > 2 * 1024 * 1024) return { status: "error", message: "The image must be under 2 MB." };
-  const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : file.type === "image/jpeg" ? "jpg" : null;
+  // The real type comes from the file's first bytes, not from what the browser says.
+  const ext = imageKindFromBytes(new Uint8Array(await file.slice(0, 16).arrayBuffer()));
   if (!ext) return { status: "error", message: "Use a PNG or JPG image." };
+  const contentType = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg";
   const db = await createClient();
   const path = `payment-qr/${crypto.randomUUID()}.${ext}`;
-  const { error: upErr } = await db.storage.from("site-assets").upload(path, file, { contentType: file.type, upsert: false });
+  const { error: upErr } = await db.storage.from("site-assets").upload(path, file, { contentType, upsert: false });
   if (upErr) return { status: "error", message: "The image could not be uploaded." };
   const imageUrl = db.storage.from("site-assets").getPublicUrl(path).data.publicUrl;
   const { data: pay } = await db.from("app_settings").select("value").eq("key", "payments.config").maybeSingle();
