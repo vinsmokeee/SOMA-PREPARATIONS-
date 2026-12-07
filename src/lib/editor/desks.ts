@@ -3,9 +3,9 @@ import { createClient } from "@/lib/supabase/server";
 
 /** Editor desks (founder, 1 Dec 2026). Which questions are on a desk is decided in the database (questions.desks). */
 export const DESKS = [
-  { code: "dzongkha", name: "Dzongkha", short: "All questions in Dzongkha (PE and ME), except Traditional Medicine." },
+  { code: "dzongkha", name: "Dzongkha", short: "Every question written in Dzongkha, whatever the subject (PE and ME), except Traditional Medicine." },
   { code: "drungtsho", name: "Drungtsho (Traditional Medicine)", short: "Traditional Medicine Paper II and Paper III." },
-  { code: "english", name: "English", short: "All English language questions (PE and ME)." },
+  { code: "english", name: "English", short: "Every question written in English, whatever the subject (PE and ME)." },
   { code: "microbiology", name: "Microbiology", short: "Microbiology Technical Paper III." },
   { code: "biotechnology", name: "Biotechnology", short: "Biotechnology Technical Paper III." },
   { code: "pe", name: "PE (Preliminary Examination)", short: "All Preliminary Examination questions." },
