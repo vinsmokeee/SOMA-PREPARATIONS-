@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Newspaper } from "lucide-react";
+import { Home, Quote } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const TABS = [
   { href: "/dashboard", label: "Home", icon: Home, exact: true },
-  { href: "/dashboard/current-affairs", label: "News", icon: Newspaper },
+  { href: "/dashboard/quotes", label: "Quotes", icon: Quote },
 ];
 
-/** Phone navigation for students: Home and News. */
+/** Phone navigation for students: Home and Quotes. */
 export function BottomNav() {
   const path = usePathname();
   const home = (h: string) => h === "/dashboard" && (path === "/dashboard" || path === "/dashboard/pe" || path === "/dashboard/me");
