@@ -25,8 +25,8 @@ export const siteConfig = {
   },
   wordmark: { src: "/brand/merit-guide-wordmark.jpg", width: 1326, height: 371, alt: "Merit Guide" },
   contact: {
-    // Set NEXT_PUBLIC_SUPPORT_EMAIL once the business mailbox exists.
-    email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? null,
+    // Business mailbox (founder, 7 Dec 2026). NEXT_PUBLIC_SUPPORT_EMAIL overrides it (e.g. a domain address later).
+    email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "meritguide.bt@gmail.com",
   },
 } as const;
 

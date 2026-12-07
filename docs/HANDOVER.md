@@ -1085,3 +1085,6 @@ Cause: the founder's session had two-step on but the code not yet entered (aal1)
 
 ## 7 Dec 2026 - Admin home launch checklist replaced
 The old hardcoded box (sample questions, logo, ...) now shows the real launch list in groups (Questions, Plans and money, Domain and e-mail, Payments, Legal, Launch day) in src/app/admin/page.tsx. Two items tick themselves (papers verified; all questions reviewed and published); the rest are manual flags in that file: when the founder finishes one, set `done: true` there and tick docs/LAUNCH_CHECKLIST.md too. Also: Last-minute summary tile is sky blue (PR #310).
+
+## 7 Dec 2026 - Merit Guide mailbox
+Founder created the business Gmail (meritguide.bt@gmail.com). It is the default contact address in src/config/site.ts and shows on the Contact page as 'Email us here'. When the domain e-mail exists, set NEXT_PUBLIC_SUPPORT_EMAIL in Vercel to override.
