@@ -24,8 +24,16 @@ export default async function ExamPage({ params, searchParams }: PageProps<"/exa
   let paper = data as AttemptPaper;
   if (paper.attempt.status !== "in_progress") redirect(`/dashboard/results/${attemptId}`);
 
+  // The rest is read in one round (it used to be three calls one after another).
+  const hasWritten = paper.questions.some((q) => q.type !== "mcq");
+  const [{ data: state }, { data: exam }, writtenRows, writtenCfg] = await Promise.all([
+    supabase.from("exam_attempts").select("paused_at, paused_seconds").eq("id", attemptId).maybeSingle(),
+    supabase.from("exams").select("untimed").eq("id", paper.exam.id).maybeSingle(),
+    hasWritten ? supabase.from("attempt_answers").select("id, exam_question_id, answer_mode, answer_pages(count)").eq("attempt_id", attemptId) : null,
+    hasWritten ? supabase.rpc("evaluation_config") : null,
+  ]);
+
   // A paused exam opens with its Continue button; the timer starts again only when the student continues.
-  const { data: state } = await supabase.from("exam_attempts").select("paused_at, paused_seconds").eq("id", attemptId).maybeSingle();
   if (state?.paused_at) {
     return (
       <main className="mx-auto max-w-lg px-4 py-10">
@@ -48,14 +56,11 @@ export default async function ExamPage({ params, searchParams }: PageProps<"/exa
   }
 
   const written: Record<string, WrittenMode> = {};
-  const { data: exam } = await supabase.from("exams").select("untimed").eq("id", paper.exam.id).maybeSingle();
   const untimed = Boolean(exam?.untimed);
   let maxPages = 10;
   if (paper.questions.some((q) => q.type !== "mcq")) {
-    const [{ data: rows }, { data: cfg }] = await Promise.all([
-      supabase.from("attempt_answers").select("id, exam_question_id, answer_mode, answer_pages(count)").eq("attempt_id", attemptId),
-      supabase.rpc("evaluation_config"),
-    ]);
+    const rows = writtenRows?.data;
+    const cfg = writtenCfg?.data;
     for (const r of (rows ?? []) as { id: string; exam_question_id: string; answer_mode: "typed" | "handwritten"; answer_pages: { count: number }[] }[]) {
       written[r.exam_question_id] = { mode: r.answer_mode, answerId: r.id, pages: r.answer_pages?.[0]?.count ?? 0 };
     }

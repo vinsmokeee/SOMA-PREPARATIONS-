@@ -57,4 +57,5 @@ including Supabase's own auth and storage, end to end. Claude records the result
 - Backup of a test database with users and two files (one 300 KB) -> restore drill: 81 public tables, logins
   and file records, both files identical. Wrong password: refused. One row removed: caught. One file changed
   by one bit: caught. restore.sh into an empty database: every table identical; into a database with users: refused.
-- Not yet run against the live project: needs part A. Not yet run into a real Supabase project: part D.
+- Live (7 Dec 2026, first run): 117 tables, 435,926 rows, 8 files, 58 MB encrypted; restore drill passed in GitHub Actions. Repository: `vinsmokeee/Soma-Backups` (private).
+- Not yet run into a real Supabase project: part D (with the founder, before launch).

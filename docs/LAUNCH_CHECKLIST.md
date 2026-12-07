@@ -146,7 +146,10 @@ The Anthropic account is **"Jigme's Individual Org"** (the site's key `merit-gui
 9. **One change at a time:** merge one PR, check the site, then the next.
 10. **Editors:** remove an editor's access when they stop working with you (Admin → Editors → Remove).
 11. **Back-ups:** with Supabase Pro, daily backups run automatically; before any big change Claude also keeps an undo
-    file (as for the Dzongkha corrections).
+    file (as for the Dzongkha corrections). **Off-site nightly backup LIVE since 7 Dec 2026** (private repo
+    `Soma-Backups`, database + logins + uploaded files, test-restored every night; docs/RESTORE_RUNBOOK.md). Keep the
+    "Soma backup password" in the Passwords app forever: without it no backup can be opened. Never delete `Soma-Backups`.
+    Before launch, one full restore drill into a throw-away project with Claude (runbook part D).
 12. **Recovery and safety (before launch), see docs/RECOVERY_PLAN.md:**
     - [ ] Password manager set up; master password on paper in a safe place.
     - [ ] Two-step login and printed recovery codes for Apple ID, main e-mail, GitHub, Vercel, Supabase, Anthropic.
@@ -158,4 +161,4 @@ The Anthropic account is **"Jigme's Individual Org"** (the site's key `merit-gui
 
 - [ ] (After all ME work) General Knowledge section for ME students: ~500 notes, web-checked, editor-verified (see HANDOVER 5 Dec 2026). Dictionary section cancelled.
 
-- [ ] Speed: `my_training` (training plan) is 888 ms (5 Dec 2026, after Conservator; was 740) vs the 600 ms limit in perf/health.sql after the Nursing questions load; make it cheaper before launch (cache per-subject pool counts) and re-run health. Also Supabase Pro before the database passes 400 MB (now 392 MB).
+- [x] Speed: `my_training` (training plan) was 888-1,203 ms vs the 600 ms limit. FIXED 7 Dec 2026 (phase 7): the practice pool is built in one pass; live now 181 ms (practice menu 27 ms). Supabase Pro is in place (database 491 MB of 8 GB).

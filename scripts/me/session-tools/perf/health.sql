@@ -22,7 +22,7 @@ begin
   t0 := clock_timestamp(); x := public.my_performance(null); insert into h values ('performance summary', extract(epoch from clock_timestamp()-t0)*1000, 300, 'ms');
   perform set_config('role', 'postgres', true);
 end $$;
-insert into h select 'database size', round(pg_database_size(current_database()) / 1024.0 / 1024), 400, 'MB';
+insert into h select 'database size', round(pg_database_size(current_database()) / 1024.0 / 1024), 6000, 'MB';  -- Pro plan (8 GB disk); was 400 on the Free plan
 insert into h select 'audit log size', round(pg_total_relation_size('public.audit_logs') / 1024.0 / 1024), 250, 'MB';
 insert into h select 'questions', count(*), 60000, 'rows' from public.questions;
 insert into h select 'student answers', count(*), 2000000, 'rows' from public.attempt_answers;
