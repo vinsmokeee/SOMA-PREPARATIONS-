@@ -38,7 +38,9 @@ for raw in open(src, encoding="utf-8"):
         if p: parts.setdefault(p, []).append(raw)
         continue
     if not seen_body and (raw.startswith("SET ") or raw.startswith("SELECT pg_catalog.set_config")):
-        header.append(raw)
+        # A newer pg_dump writes settings an older server does not know (e.g. transaction_timeout, PostgreSQL 17).
+        if not raw.startswith("SET transaction_timeout"):
+            header.append(raw)
 for p, lines in parts.items():
     if p == "_skip": continue
     with open(os.path.join(outdir, p + ".sql"), "w", encoding="utf-8") as f:
