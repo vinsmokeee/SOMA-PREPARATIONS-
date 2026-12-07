@@ -50,7 +50,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
         ...item("/admin/audit", "Audit log", "audit.read"),
       ],
     },
-    { items: [{ href: "/dashboard", label: "Student view" }] },
+    { items: [{ href: "/dashboard/security", label: "My security (two-step login)" }, { href: "/dashboard", label: "Student view" }] },
   ];
   const primaryRole = user.isSuperAdmin ? "super_admin" : (user.roles.find((r) => r !== "student") ?? "student");
   return (
