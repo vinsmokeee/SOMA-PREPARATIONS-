@@ -19,6 +19,20 @@ export function mergePatch(a: Patch, b: Patch): Patch {
 const RETRY_MS = [1500, 3000, 6000, 10000, 15000];
 
 /**
+ * Wait before retry number `attempt` (0-based): the backoff step with +/-50% random jitter, so that when the
+ * connection drops for a whole exam hall, the students' browsers do not all retry at the same instant.
+ */
+export function retryDelay(attempt: number, rand: () => number = Math.random): number {
+  const base = RETRY_MS[Math.min(Math.max(attempt, 0), RETRY_MS.length - 1)];
+  return Math.round(base * (0.5 + rand()));
+}
+
+/** Short random pause (0-1.5 s) before retrying after the browser comes back online, for the same reason. */
+export function onlineDelay(rand: () => number = Math.random): number {
+  return Math.round(rand() * 1500);
+}
+
+/**
  * A per-question save queue. Each question keeps at most one pending patch;
  * saves are sent one at a time and retried with backoff on failure. When the
  * server reports the attempt is closed, `onClosed` is called once.
@@ -72,7 +86,7 @@ export function useAutosave({
         pending.current.set(examQuestionId, newer ? mergePatch(patch, newer) : patch);
         setPendingCount(pending.current.size);
         setStatus("offline");
-        const wait = RETRY_MS[Math.min(retry.current, RETRY_MS.length - 1)];
+        const wait = retryDelay(retry.current);
         retry.current += 1;
         if (retryTimer.current) clearTimeout(retryTimer.current);
         retryTimer.current = setTimeout(() => void flush(), wait);
@@ -100,7 +114,8 @@ export function useAutosave({
   useEffect(() => {
     const online = () => {
       retry.current = 0;
-      void flush();
+      if (retryTimer.current) clearTimeout(retryTimer.current);
+      retryTimer.current = setTimeout(() => void flush(), onlineDelay());
     };
     window.addEventListener("online", online);
     return () => {

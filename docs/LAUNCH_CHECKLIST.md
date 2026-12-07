@@ -161,4 +161,4 @@ The Anthropic account is **"Jigme's Individual Org"** (the site's key `merit-gui
 
 - [ ] (After all ME work) General Knowledge section for ME students: ~500 notes, web-checked, editor-verified (see HANDOVER 5 Dec 2026). Dictionary section cancelled.
 
-- [ ] Speed: `my_training` (training plan) is 888 ms (5 Dec 2026, after Conservator; was 740) vs the 600 ms limit in perf/health.sql after the Nursing questions load; make it cheaper before launch (cache per-subject pool counts) and re-run health. Also Supabase Pro before the database passes 400 MB (now 392 MB).
+- [x] Speed: `my_training` (training plan) was 888-1,203 ms vs the 600 ms limit. FIXED 7 Dec 2026 (phase 7): the practice pool is built in one pass; live now 181 ms (practice menu 27 ms). Supabase Pro is in place (database 491 MB of 8 GB).

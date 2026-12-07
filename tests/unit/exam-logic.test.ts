@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergePatch } from "@/components/exam/use-autosave";
+import { mergePatch, onlineDelay, retryDelay } from "@/components/exam/use-autosave";
 import { breakdownBy, clockOffset, countWords, dueTimeWarnings, formatClock, formatDuration, remainingSeconds, revisionSuggestions, timerTone, timeWarningText } from "@/lib/exam/logic";
 import type { ResultQuestion } from "@/lib/exam/types";
 
@@ -107,5 +107,28 @@ describe("time warnings", () => {
     expect(timerTone(600)).toBe("warning");
     expect(timerTone(300)).toBe("danger");
     expect(timeWarningText(60)).toMatch(/submitted automatically/);
+  });
+});
+
+describe("autosave retry jitter (phase 7)", () => {
+  it("spreads each backoff step between 50% and 150% of its base", () => {
+    expect(retryDelay(0, () => 0)).toBe(750);
+    expect(retryDelay(0, () => 0.5)).toBe(1500);
+    expect(retryDelay(0, () => 0.999)).toBe(2249);
+    expect(retryDelay(2, () => 0.5)).toBe(6000);
+    expect(retryDelay(99, () => 0.5)).toBe(15000);
+    expect(retryDelay(-1, () => 0.5)).toBe(1500);
+  });
+  it("gives different waits for different students", () => {
+    const waits = new Set(Array.from({ length: 50 }, () => retryDelay(1)));
+    expect(waits.size).toBeGreaterThan(10);
+    for (const w of waits) {
+      expect(w).toBeGreaterThanOrEqual(1500);
+      expect(w).toBeLessThanOrEqual(4500);
+    }
+  });
+  it("waits at most 1.5 s after coming back online", () => {
+    expect(onlineDelay(() => 0)).toBe(0);
+    expect(onlineDelay(() => 0.999)).toBeLessThanOrEqual(1500);
   });
 });

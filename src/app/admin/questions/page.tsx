@@ -48,12 +48,12 @@ export default async function QuestionsPage({ searchParams }: PageProps<"/admin/
   if (q) query = query.ilike("stem", `%${q.replace(/[%_\\]/g, (m) => `\\${m}`)}%`);
   const [{ data, error, count }, counts, subjects] = await Promise.all([
     query,
-    db.from("questions").select("status"),
+    db.rpc("question_status_counts"),
     db.from("subjects").select("id, stage, name").eq("is_active", true).order("sort_order"),
   ]);
   const rows: ListRow[] = ((data ?? []) as unknown as (Omit<ListRow, "subject"> & { subjects: { name: string } | null })[]).map(({ subjects: s, ...r }) => ({ ...r, subject: s?.name ?? null }));
   const byStatus = new Map<string, number>();
-  for (const r of (counts.data ?? []) as { status: string }[]) byStatus.set(r.status, (byStatus.get(r.status) ?? 0) + 1);
+  for (const r of (counts.data ?? []) as { status: string; n: number }[]) byStatus.set(r.status, Number(r.n));
   const pages = Math.max(1, Math.ceil((count ?? 0) / PAGE_SIZE));
   const qs = (n: number) => {
     const sp = new URLSearchParams(Object.entries({ status, stage, type, difficulty, origin, subject, q }).filter(([, v]) => v) as [string, string][]);
