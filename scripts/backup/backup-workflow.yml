@@ -1,0 +1,73 @@
+# Nightly off-site backup with a restore drill (production phase 6).
+# Copy this file to the PRIVATE backup repository as .github/workflows/backup.yml. It needs four repository
+# secrets there (Settings > Secrets and variables > Actions):
+#   SUPABASE_DB_URL      Supabase > Connect > Session pooler URI (with the database password)
+#   SUPABASE_URL         https://<project>.supabase.co
+#   SUPABASE_SECRET_KEY  Supabase > Project Settings > API Keys > secret key
+#   BACKUP_PASSPHRASE    a long password kept ONLY in the founder's password manager (needed to open a backup)
+# Each run: backup -> restore drill into an empty database (every table and file compared) -> stored as a GitHub
+# release (last 14 kept) -> result recorded in the live database (Admin > Status; alert if none for 36 hours).
+# A failed run makes GitHub e-mail the repository owner.
+name: Nightly backup
+on:
+  schedule:
+    - cron: "40 20 * * *" # 02:40 Bhutan time
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: backup
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: vinsmokeee/SOMA-PREPARATIONS-
+          ref: main
+          path: app
+          persist-credentials: false
+      - name: PostgreSQL 17 client
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSo /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-17 > /dev/null
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+      - name: Back up
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          OUT: out
+        run: bash app/scripts/backup/backup.sh
+      - name: Restore drill
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: bash app/scripts/backup/verify.sh out/*.gpg postgresql://postgres:postgres@localhost:5432/postgres
+      - name: Store (keep the last 14)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=$(ls out/*.gpg); tag=$(basename "$f" .tar.gz.gpg)
+          gh release create "$tag" "$f" --repo "$GITHUB_REPOSITORY" --title "$tag" --notes-file out/summary.txt
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[14:][].tag_name' | while read -r old; do
+            gh release delete "$old" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag
+          done
+      - name: Record result in the site
+        if: always()
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          OK: ${{ job.status == 'success' }}
+        run: |
+          read -r NT NR NF < out/counts.txt 2>/dev/null || { NT=0; NR=0; NF=0; }
+          SIZE=$(stat -c %s out/*.gpg 2>/dev/null || echo 0)
+          psql "$SUPABASE_DB_URL" -X -q -v ON_ERROR_STOP=1 -c "select public.record_backup($OK, $NT, $NR, $NF, $SIZE, 'run $GITHUB_RUN_ID')"

@@ -24,4 +24,10 @@ for t in supabase/tests/*.sql; do
 done
 # Real concurrency checks (separate connections at the same moment).
 if [ -x scripts/db/parallel-tests.sh ]; then scripts/db/parallel-tests.sh || fail=1; fi
+# Backup -> restore drill on this database (phase 6): every table must come back identical.
+if bash scripts/backup/selftest.sh "$BASE_URL" "$DB" > /tmp/soma-backup-selftest.log 2>&1 && grep -q "RESTORE DRILL PASSED" /tmp/soma-backup-selftest.log; then
+  echo "✓ backup + restore drill ($(grep -h 'tables identical' /tmp/soma-backup-selftest.log | tr '\n' ' '))"
+else
+  echo "✗ backup + restore drill"; cat /tmp/soma-backup-selftest.log; fail=1
+fi
 exit $fail
