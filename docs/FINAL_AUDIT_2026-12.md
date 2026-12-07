@@ -27,7 +27,7 @@ error log works end to end; it is deleted automatically after 30 days.
 | Policies use the fast `(select ...)` form | VERIFIED: 0 bare calls (also enforced by test 99_perf_guard). |
 | Unverified-device sessions treated as signed out (actions, exports, pay return) | VERIFIED in code (`getActionUser`, phase 1). |
 | Access gate redirect safe; access cookie is an HMAC | VERIFIED in code (phase 1). |
-| Two-step login on super admin and staff | **NEEDS FOUNDER**: 1 staff account (the super admin), 0 with two-step login. |
+| Two-step login on super admin and staff | Built 7 Dec 2026 (Security page; database refuses staff powers without the code once on). **NEEDS FOUNDER** to switch it on: 1 staff account, 0 with two-step login at the time of the audit. |
 | Supabase Auth settings (email confirmation, password rules, leaked-password check, auth rate limits, JWT key type) | NOT VERIFIED (dashboard only). Email confirmation is planned for launch with the own email sender. |
 
 ## 2. Database and storage security

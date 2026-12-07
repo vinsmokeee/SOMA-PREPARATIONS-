@@ -153,6 +153,7 @@ The Anthropic account is **"Jigme's Individual Org"** (the site's key `merit-gui
 12. **Recovery and safety (before launch), see docs/RECOVERY_PLAN.md:**
     - [ ] Password manager set up; master password on paper in a safe place.
     - [ ] Two-step login and printed recovery codes for Apple ID, main e-mail, GitHub, Vercel, Supabase, Anthropic.
+    - [ ] Two-step login on the Merit Guide super-admin account (built 7 Dec 2026: Security page -> "Turn on two-step login"; codes in the iPhone Passwords app).
     - [ ] Apple ID Recovery Contact and a second recovery phone/e-mail.
     - [ ] A second trusted owner on GitHub, Vercel and Supabase.
     - [ ] Sealed envelope with where the codes are and who to call.

@@ -6,6 +6,7 @@ import { Field, Input, Label } from "@/components/ui/input";
 import { requireUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
+import { TwoStepCard } from "@/components/student/two-step-card";
 import { changePasswordAction, signOutOtherDevicesAction, signOutSessionAction } from "./actions";
 
 export const metadata: Metadata = { title: "Security" };
@@ -68,6 +69,8 @@ export default async function SecurityPage() {
             {(events ?? []).map((e) => <li key={e.id} className="flex justify-between gap-3"><span>{EVENT_LABELS[e.kind] ?? e.kind}{e.country ? ` · ${e.country}` : ""}</span><span className="text-muted-foreground">{formatDate(e.created_at)}</span></li>)}
           </ul>
         </section>
+
+        {user.isStaff || user.needsTwoStep ? <TwoStepCard /> : null}
 
         <section aria-labelledby="pw-h" className="max-w-md rounded-xl border border-border p-5">
           <h2 id="pw-h" className="text-lg font-semibold">Change password</h2>

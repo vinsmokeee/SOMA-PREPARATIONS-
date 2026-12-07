@@ -12,7 +12,7 @@ import { ACCESS_COOKIE, accessToken, isOpenPath, sameToken } from "@/lib/site-ac
  */
 const PROTECTED_PREFIXES = ["/dashboard", "/admin", "/exam"];
 // Paths that need the Supabase session refreshed here (others skip the auth call).
-const SESSION_PREFIXES = ["/dashboard", "/admin", "/exam", "/login", "/register", "/auth", "/reset-password", "/verify-device", "/pay"];
+const SESSION_PREFIXES = ["/dashboard", "/admin", "/exam", "/login", "/register", "/auth", "/reset-password", "/verify-device", "/two-step", "/pay"];
 
 export async function proxy(request: NextRequest) {
   // Private preview mode (SITE_ACCESS_CODE set): everything except /access and machine endpoints needs the code.
