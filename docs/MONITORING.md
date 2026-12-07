@@ -30,7 +30,7 @@ Thresholds are in the setting `monitoring.config` (change with SQL; defaults bel
 | `news_job_not_running` | `soma-current-affairs` has not succeeded for 4 hours | Same as above |
 | `database_unreachable` | Only from `/api/health`: the site could not reach the database | Supabase dashboard: project paused or down? Vercel env keys? |
 
-## Free uptime monitor (founder, 5 minutes, $0) - DONE 7 Dec 2026: UptimeRobot free account, test e-mail received (founder to confirm the address ends in /api/health)
+## Free uptime monitor (founder, 5 minutes, $0) - DONE 7 Dec 2026: UptimeRobot free account, test e-mail received (address confirmed by screenshot: https://soma-preparations.vercel.app/api/health, email alerts on, no delay)
 Any free uptime service that checks a web address every 5 minutes and e-mails when it fails (for example
 UptimeRobot's free plan). Monitor type HTTP(s), address `https://soma-preparations.vercel.app/api/health`,
 interval 5 minutes, alert by e-mail. It e-mails when the site is down (no answer) AND when the health check
