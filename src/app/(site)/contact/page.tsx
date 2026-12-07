@@ -25,7 +25,7 @@ export default function ContactPage() {
           </div>
           {siteConfig.contact.email ? (
             <p className="text-muted-foreground">
-              Email: <a className="font-medium text-primary" href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
+              Email us here: <a className="font-medium text-primary" href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
             </p>
           ) : null}
         </aside>
