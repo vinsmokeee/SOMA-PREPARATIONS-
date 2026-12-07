@@ -35,6 +35,7 @@ export function studentNav(isStaff: boolean): NavSection[] {
         { href: "/dashboard?choose=1", label: "Change exam (PE / ME)" },
         { href: "/dashboard/notifications", label: "Notifications" },
         { href: "/dashboard/security", label: "Security" },
+        { href: "/contact", label: "Contact & support" },
         ...(isStaff ? [{ href: "/admin", label: "Administration" }] : []),
       ],
     },
