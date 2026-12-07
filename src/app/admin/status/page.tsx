@@ -83,6 +83,14 @@ export default async function StatusPage() {
     : health.ok
       ? { label: "Health check", state: "ok", detail: `All fine: AI queue, scheduled jobs, error rate and database size (${health.details?.database_mb ?? "?"} MB). The same check answers at /api/health for an uptime monitor.` }
       : { label: "Health check", state: "warning", detail: `Problems: ${health.problems.map((p) => p.replace(/_/g, " ")).join(", ")}. Super admins get a notification once a day per problem.`, fix: "See docs/MONITORING.md for what each problem means and what to do." });
+  const { data: bk } = await (await createClient()).rpc("backup_status");
+  const backup = (bk ?? {}) as { finished_at?: string; ok?: boolean; tables?: number; table_rows?: number; files?: number; last_ok_at?: string | null };
+  const backupAgeH = backup.last_ok_at ? (requestTimeMs() - new Date(backup.last_ok_at).getTime()) / 3.6e6 : Infinity;
+  checks.push(!backup.finished_at
+    ? { label: "Off-site backup", state: "warning", detail: "Not set up yet. Supabase keeps 7 days of database backups, but not the uploaded files and not outside Supabase.", fix: "Create the private backup repository and its four secrets (docs/RESTORE_RUNBOOK.md, part A)." }
+    : backupAgeH <= 36
+      ? { label: "Off-site backup", state: "ok", detail: `Last good backup ${formatDate(backup.last_ok_at!)}: ${backup.tables} tables, ${backup.table_rows} rows, ${backup.files} files, restore drill passed.${backup.ok ? "" : " The latest run failed; see the backup repository's Actions tab."}` }
+      : { label: "Off-site backup", state: "warning", detail: `No good backup for ${Number.isFinite(backupAgeH) ? Math.round(backupAgeH) + " hours" : "ever"}.`, fix: "Open the backup repository on GitHub -> Actions and read the failed run." });
   const { data: errs } = await (await createClient()).rpc("app_errors_summary", { _days: 7 });
   const errors = (errs ?? { last_hour: 0, groups: [] }) as {
     last_hour: number;
