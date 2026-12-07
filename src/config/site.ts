@@ -23,7 +23,7 @@ export const siteConfig = {
     height: 256,
     alt: "Merit Guide",
   },
-  wordmark: { src: "/brand/merit-guide-wordmark.jpg", width: 1326, height: 371, alt: "Merit Guide" },
+  wordmark: { src: "/brand/merit-guide-wordmark-trim.jpg", width: 1262, height: 307, alt: "Merit Guide" },
   contact: {
     // Business mailbox (founder, 7 Dec 2026). NEXT_PUBLIC_SUPPORT_EMAIL overrides it (e.g. a domain address later).
     email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "meritguide.bt@gmail.com",
