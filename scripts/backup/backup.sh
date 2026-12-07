@@ -5,6 +5,7 @@
 #   schema-public.sql      the public schema as it is live (to spot drift from the migrations)
 #   schema-auth-storage.sql the auth and storage schemas (used by the restore drill)
 #   cron-jobs.tsv          the scheduled jobs (re-created by hand after a restore; no secrets inside)
+#   grants.sql             table/column permissions of anon, authenticated, service_role (re-applied by restore.sh)
 #   files/<bucket>/<path>  every uploaded file (answer sheets, payment proofs, site assets)
 #   manifest.json          row count + checksum per table and size + sha256 per file (checked by verify.sh)
 # Needs: SUPABASE_DB_URL, SUPABASE_URL, SUPABASE_SECRET_KEY, BACKUP_PASSPHRASE. Optional OUT (default ./out).
@@ -24,6 +25,7 @@ pg_dump "$SUPABASE_DB_URL" --data-only --no-owner --no-privileges \
   --exclude-table=public.rate_limit_hits -f "$D/data.sql"
 pg_dump "$SUPABASE_DB_URL" --schema-only --no-owner --no-privileges --schema=public -f "$D/schema-public.sql"
 pg_dump "$SUPABASE_DB_URL" --schema-only --no-owner --no-privileges --schema=auth --schema=storage -f "$D/schema-auth-storage.sql"
+psql "$SUPABASE_DB_URL" -X -At -v ON_ERROR_STOP=1 -f "$HERE/grants.sql" > "$D/grants.sql"
 psql "$SUPABASE_DB_URL" -X -At -F $'\t' -c "select jobname, schedule, command from cron.job order by jobid" > "$D/cron-jobs.tsv" 2>/dev/null || echo "(no cron schema)" > "$D/cron-jobs.tsv"
 
 echo "2/4 files"
