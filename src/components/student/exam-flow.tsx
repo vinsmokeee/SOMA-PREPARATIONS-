@@ -325,7 +325,7 @@ export function ExamArea({ d }: { d: AreaData }) {
   const paused = d.paused ?? 0;
   const pausedTile = { href: `/dashboard/paused?stage=${d.stage}`, label: "Paused exam", sub: paused ? `${paused} paused · tap to continue` : "Pause an exam and finish later", icon: Pause, tint: "from-slate-600 to-slate-400" };
   const notebookTile = { href: `/dashboard/notebook?stage=${d.stage}`, label: "Your notebook", sub: "All correct answers saved as notes", icon: BookMarked, tint: "from-[#7c4a2d] to-[#a8703f]" };
-  const currentAffairs = { href: "/dashboard/current-affairs", label: "Current affairs", sub: "News and the Question of the Day", icon: Newspaper, tint: "from-violet-600 to-purple-500" };
+  const currentAffairs = { href: "/dashboard/current-affairs", label: "Current affairs", sub: "Daily news and notes", icon: Newspaper, tint: "from-violet-600 to-purple-500" };
   // Order (founder, 22 Nov 2026): Paused exam and Current affairs swapped; Last-minute summary next to Your notebook.
   const tiles = pe
     ? [
