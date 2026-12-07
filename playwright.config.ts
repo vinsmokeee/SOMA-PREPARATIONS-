@@ -12,7 +12,11 @@ export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
   reporter: [["list"]],
-  use: { baseURL: `http://localhost:${PORT}` },
+  // PW_CHROMIUM_PATH lets a machine with a different pre-installed Chromium run the tests (e.g. /opt/pw-browsers/chromium).
+  use: {
+    baseURL: `http://localhost:${PORT}`,
+    ...(process.env.PW_CHROMIUM_PATH ? { launchOptions: { executablePath: process.env.PW_CHROMIUM_PATH } } : {}),
+  },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 7"] } },
