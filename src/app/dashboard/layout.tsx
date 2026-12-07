@@ -10,7 +10,7 @@ export const instant = false;
 
 export default async function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
   const user = await requireUser("/dashboard");
-  const sections = studentNav(user.isStaff);
+  const sections = studentNav(user.isStaff || user.needsTwoStep);
   const primaryRole = user.roles.find((r) => r !== "student") ?? "student";
   const db = await createClient();
   const [{ data: profile }, { count: unread }] = await Promise.all([

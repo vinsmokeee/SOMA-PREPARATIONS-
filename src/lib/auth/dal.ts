@@ -20,6 +20,8 @@ export type CurrentUser = {
   /** Account security: the session must be confirmed by e-mail before continuing. */
   needsVerification: boolean;
   sessionId: string | null;
+  /** Staff account with two-step login on, signed in with the password only: staff powers wait for the code. */
+  needsTwoStep: boolean;
 };
 
 export type SessionState = "ok" | "verify" | "revoked" | "restricted" | "none";
@@ -81,8 +83,20 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const state = await getSessionState(claims as unknown as Record<string, unknown>);
   if (state === "revoked" || state === "restricted") return null;
 
-  const roles = ((rolesRes.data ?? []) as { role: string }[]).map((r) => r.role).filter(isAppRole);
-  const permissions = new Set(((permsRes.data ?? []) as string[]).filter((p) => typeof p === "string"));
+  let roles = ((rolesRes.data ?? []) as { role: string }[]).map((r) => r.role).filter(isAppRole);
+  let permissions = new Set(((permsRes.data ?? []) as string[]).filter((p) => typeof p === "string"));
+  // Two-step login (7 Dec 2026): the database already refuses staff powers until the code is entered; the website
+  // mirrors that so it can ask for the code instead of showing empty admin pages.
+  let needsTwoStep = false;
+  if (roles.some((r) => r !== "student") && claims.aal !== "aal2") {
+    const { data: on, error: onError } = await supabase.rpc("my_two_step_on");
+    needsTwoStep = onError ? true : on === true; // if the check fails, staff powers wait (the database refuses anyway)
+    if (onError && onError.code === "PGRST202") needsTwoStep = false; // function not deployed yet
+  }
+  if (needsTwoStep) {
+    roles = roles.filter((r) => r === "student");
+    permissions = new Set();
+  }
 
   return {
     id: claims.sub,
@@ -94,6 +108,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     isSuperAdmin: roles.includes("super_admin"),
     needsVerification: state === "verify",
     sessionId: typeof claims.session_id === "string" ? claims.session_id : null,
+    needsTwoStep,
   };
 });
 
@@ -126,6 +141,7 @@ export function can(user: CurrentUser | null, permission: Permission): boolean {
 /** Use in pages: redirects non-holders to the student dashboard. */
 export async function requirePermission(permission: Permission, next = "/admin"): Promise<CurrentUser> {
   const user = await requireUser(next);
+  if (user.needsTwoStep) redirect(`/two-step?next=${encodeURIComponent(next)}`);
   if (!can(user, permission)) redirect("/dashboard?notice=forbidden");
   return user;
 }
@@ -153,6 +169,7 @@ export async function assertPermission(permission: Permission): Promise<CurrentU
   const user = await getCurrentUser();
   if (!user) throw new AuthorizationError("Your session has expired. Please sign in again.");
   if (user.needsVerification) throw new AuthorizationError("Please confirm this device first (check your e-mail), then try again.");
+  if (user.needsTwoStep) throw new AuthorizationError("Enter your two-step login code first (open any admin page).");
   if (!can(user, permission)) throw new AuthorizationError();
   return user;
 }
