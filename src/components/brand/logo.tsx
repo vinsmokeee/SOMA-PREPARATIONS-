@@ -22,7 +22,7 @@ export function Logo({ className, href = "/" }: { className?: string; href?: str
 export function Wordmark({ className }: { className?: string }) {
   const { wordmark } = siteConfig;
   return (
-    <div className={cn("overflow-hidden rounded-xl bg-white px-4 py-3 shadow-sm ring-1 ring-border", className)}>
+    <div className={cn("overflow-hidden rounded-xl bg-white px-3 py-2 shadow-sm ring-1 ring-border", className)}>
       <Image src={wordmark.src} alt={wordmark.alt} width={wordmark.width} height={wordmark.height} className="h-auto w-full" />
     </div>
   );

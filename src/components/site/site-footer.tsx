@@ -9,7 +9,7 @@ export async function SiteFooter() {
     <footer className="mt-auto border-t border-border bg-muted/60">
       <Container className="grid gap-10 py-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="max-w-sm">
-          <Wordmark className="max-w-[260px]" />
+          <Wordmark />
           <p className="mt-3 text-sm font-medium text-primary">{siteConfig.tagline}</p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
             An independent preparation platform for the Bhutan Civil Service Examination. Merit Guide is not affiliated with,
