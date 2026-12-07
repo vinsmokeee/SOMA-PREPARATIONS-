@@ -1,0 +1,114 @@
+# Load test on the THROW-AWAY project (never the live one). Run "Restore into test project" first.
+# Uses the same harness as the 1 Dec 2026 test (app repo: scripts/me/session-tools/loadtest/setup.sql):
+# 200 test accounts (@loadtest.invalid, no password), 10 database workers, real page-view calls as a student.
+# Results (numbers only) are committed to the branch "loadtest-results" as results/<run>.json.
+name: Load test on test project
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: load-test
+jobs:
+  load:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: vinsmokeee/SOMA-PREPARATIONS-
+          ref: main
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: bk
+          persist-credentials: false
+      - name: PostgreSQL 17 client
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSo /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-17 > /dev/null
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+      - name: Find the pooler address
+        id: pick
+        env:
+          U: ${{ secrets.DRILL_DB_URL }}
+        run: |
+          mkdir -p out
+          for h in "" aws-0 aws-1 aws-2; do
+            V="$U"; [ -n "$h" ] && V=$(printf '%s' "$U" | sed -E "s/@aws-[0-9]+-/@$h-/")
+            if psql "$V" -X -At -c "select 1" > /tmp/e 2>&1; then
+              echo "::add-mask::$V"; echo "DRILL_URL=$V" >> "$GITHUB_ENV"; echo "pooler ok (${h:-as given})" | tee -a out/load.log; exit 0; fi
+            echo "try ${h:-as given}: $(sed -E 's#postgres(ql)?://[^ ]*#***#g' /tmp/e | head -2 | tr '\n' ' ')" | tee -a out/load.log
+          done
+          echo "no pooler address worked" | tee -a out/load.log; psql "$U" -X -c "select 1" 2>&1 | sed -E 's#postgres(ql)?://[^ ]*#***#g' | tee -a out/load.log; exit 1
+      - name: Load test
+        run: |
+          set -euo pipefail
+          T="$DRILL_URL"
+          mkdir -p out
+          exec > >(tee -a out/load.log) 2>&1
+          case "$T" in *ihmyqurrogrodtodxfef*) echo "REFUSED: this is the live project"; exit 1;; esac
+          P=(psql -X -q -v ON_ERROR_STOP=1 "$T")
+          mkdir -p out
+          q() { "${P[@]}" -At -c "$1"; }
+          [ "$(q "select count(*) > 1000 from public.questions")" = "t" ] || { echo "REFUSED: restore the backup first"; exit 1; }
+          # evidence of the restore (part D): row counts of the main tables and files
+          q "select json_build_object('users',(select count(*) from auth.users),'profiles',(select count(*) from public.profiles),
+               'questions',(select count(*) from public.questions),'options',(select count(*) from public.question_options),
+               'attempts',(select count(*) from public.exam_attempts),'answers',(select count(*) from public.attempt_answers),
+               'orders',(select count(*) from public.orders),'files',(select count(*) from storage.objects),
+               'db_size_mb',pg_database_size(current_database())/1048576)" > out/restored.json
+          cat out/restored.json
+          # table permissions as on the live site (older backups do not carry them; see the runbook)
+          if [ -f bk/drill-grants.sql ]; then "${P[@]}" -1 -f bk/drill-grants.sql > /dev/null; echo "permissions applied: $(grep -c '^grant' bk/drill-grants.sql)"; fi
+          q "create extension if not exists pg_cron" || true
+          # start clean: results of an earlier run must not mix in
+          q "do \$\$ begin if to_regclass('loadtest.calls') is not null then delete from loadtest.calls; delete from loadtest.samples; end if; end \$\$"
+          "${P[@]}" -f app/scripts/me/session-tools/loadtest/setup.sql > /dev/null
+          "${P[@]}" -c "call loadtest.make_accounts(200)"
+          q "select count(*) from loadtest.accounts"
+          # warm-up so the first level is not measured cold
+          q "select loadtest.launch('warm', 10, 5, 30)"; sleep 45
+          for lv in "u100 6.7" "u250 16.7" "u500 33.3" "u1000 66.7"; do
+            set -- $lv; run=$1; rate=$2; secs=120
+            q "select loadtest.launch('$run', 10, $rate, $secs)"
+            sleep $(( secs + 20 ))
+            q "with c as (select * from loadtest.calls where run = '$run'),
+              pv as (select worker, count(*) filter (where call = 'touch_session') n from c group by 1)
+              select json_build_object('run','$run','target_rate',$rate,
+               'achieved_rate', round((select sum(n) from pv) / nullif(extract(epoch from max(started) - min(started)),0)::numeric, 1),
+               'calls', count(*), 'errors', count(*) filter (where not ok),
+               'avg_call_ms', round(avg(ms)::numeric, 1), 'p50_call_ms', round(percentile_cont(0.5) within group (order by ms)::numeric, 1),
+               'p95_call_ms', round(percentile_cont(0.95) within group (order by ms)::numeric, 1), 'max_call_ms', round(max(ms)::numeric),
+               'avg_queue_ms', round(avg(lag_ms) filter (where call = 'touch_session')::numeric),
+               'p95_queue_ms', round((percentile_cont(0.95) within group (order by lag_ms) filter (where call = 'touch_session'))::numeric),
+               'max_active_conns', (select max(active) from loadtest.samples where run = '$run'),
+               'max_total_conns', (select max(total) from loadtest.samples where run = '$run'),
+               'safety_stops', (select count(*) from c where page = 'STOP'),
+               'per_call_avg_ms', (select json_object_agg(call, ms) from (select call, round(avg(ms)::numeric, 1) ms from c where ok group by 1) z),
+               'errs', (select json_object_agg(e, n) from (select left(err, 80) e, count(*) n from c where not ok group by 1) z))
+              from c" | tee "out/$run.json"
+            # stop going higher once the database has clearly collapsed
+            if [ "$(q "select coalesce(percentile_cont(0.5) within group (order by lag_ms) > 30000, false) from loadtest.calls where run = '$run' and call = 'touch_session'")" = "t" ]; then
+              echo "stopping: pages queue over 30 s"; break; fi
+          done
+      - name: Save results (secrets removed)
+        if: always()
+        env:
+          S1: ${{ secrets.DRILL_DB_URL }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out; touch out/load.log
+          python3 -I -c 'import os,re,sys
+          for f in sys.argv[1:]:
+              t=open(f).read(); v=os.environ.get("S1") or ""
+              if len(v)>3: t=t.replace(v,"***")
+              t=re.sub(r"postgres(ql)?://[^\s]*","postgresql://***",t); open(f,"w").write(t)' out/*
+          d=$(date -u +%Y%m%d-%H%M)
+          git clone -q "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY" res
+          cd res
+          if git ls-remote --exit-code origin loadtest-results >/dev/null; then git checkout -q loadtest-results; else git checkout -q --orphan loadtest-results; git rm -rqf . >/dev/null; fi
+          mkdir -p "results/$d" && cp ../out/* "results/$d/"
+          git add results && git -c user.name=loadtest -c user.email=loadtest@users.noreply.github.com commit -qm "Load test $d" && git push -q origin loadtest-results

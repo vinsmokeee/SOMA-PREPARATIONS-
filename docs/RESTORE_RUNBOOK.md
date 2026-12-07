@@ -74,4 +74,10 @@ including Supabase's own auth and storage, end to end. Claude records the result
   3. Supabase's pooler ignores start-up options, so `session_replication_role=replica` via PGOPTIONS did nothing
      and foreign keys refused the rows. Fixed in `restore.sh` (set inside the session; public rows and logins load
      in one transaction, so a failure leaves nothing half-loaded).
+  4. **A new Supabase project does not give the API roles (anon, authenticated) the table permissions the live
+     project got from its default privileges**, so the restored site answered "permission denied for table
+     profiles" (found by the load test on the copy). Fixed: `backup.sh` now saves `grants.sql`
+     (`scripts/backup/grants.sql`) and `restore.sh` re-applies it (checked locally: identical permissions). A backup
+     made before this fix has no `grants.sql`: restore.sh then stops and asks for `GRANTS_FILE` (run
+     `scripts/backup/grants.sql` on the live project, or use `drill-grants.sql` in `Soma-Backups` from 7 Dec 2026).
   Scheduled jobs are NOT re-created by the restore (on purpose): a restored copy never calls the live website.

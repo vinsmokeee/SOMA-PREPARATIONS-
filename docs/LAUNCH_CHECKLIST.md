@@ -149,7 +149,7 @@ The Anthropic account is **"Jigme's Individual Org"** (the site's key `merit-gui
     file (as for the Dzongkha corrections). **Off-site nightly backup LIVE since 7 Dec 2026** (private repo
     `Soma-Backups`, database + logins + uploaded files, test-restored every night; docs/RESTORE_RUNBOOK.md). Keep the
     "Soma backup password" in the Passwords app forever: without it no backup can be opened. Never delete `Soma-Backups`.
-    Before launch, one full restore drill into a throw-away project with Claude (runbook part D).
+    Before launch, one full restore drill into a throw-away project with Claude (runbook part D). **DONE 7 Dec 2026: passed (all tables and files identical); 4 restore problems found and fixed.**
 12. **Recovery and safety (before launch), see docs/RECOVERY_PLAN.md:**
     - [ ] Password manager set up; master password on paper in a safe place.
     - [ ] Two-step login and printed recovery codes for Apple ID, main e-mail, GitHub, Vercel, Supabase, Anthropic.

@@ -1,4 +1,36 @@
-# Merit Guide load test and capacity report (1 Dec 2026)
+# Merit Guide load test and capacity report
+
+## Re-test on a copy (7 Dec 2026) - current result
+
+Run on a **throw-away Supabase project** (`soma-loadtest`, Micro: 2 shared cores, 1 GB, Tokyo, PostgreSQL 17),
+restored from the nightly backup (13 accounts, 41,980 questions, 116,102 options, 462 MB), never on the live site.
+Same harness and page mix as 1 Dec (section 1), 200 test accounts, 10 database workers, 2 minutes per level, run by
+the GitHub Action "Load test on test project" in `Soma-Backups` (copy: `scripts/backup/load-test-workflow.yml`).
+Raw numbers: `scripts/me/session-tools/loadtest/results/2026-12-07/`.
+
+| Students at once | Page views/s needed | Achieved | Errors | p95 call | Avg / p95 wait for a worker |
+|---|---|---|---|---|---|
+| 100 | 6.7 | 6.7 | 0 | 34 ms | 2 ms / 3 ms |
+| 250 | 16.7 | 16.7 | 0 | 15 ms | 1 ms / 2 ms |
+| **500** | 33.3 | **33.3** | 0 | 19 ms | **22 ms / 13 ms** |
+| 1,000 | 66.7 | **42.2 (limit)** | 1* | 65 ms | **16.8 s / 40.7 s** |
+
+\* "ATTEMPT_CLOSED": a test student submitted an exam that had just been closed; correct behaviour, not a fault.
+
+**Result: Micro now handles about 600 students active at the same moment** (limit about 42 page views per second,
+one page every 15 s per student). On 1 Dec it was about 300 (20.5/s): the phase 7 speed work (practice pool in one
+pass, cached summaries) doubled the capacity. 1,000 at once needs a bigger compute size (about Large/XL, then re-test).
+
+Limits of this test (honest): database level only (the same calls the server makes, as the student, through the
+security rules), not Vercel or Supabase Auth logins; the copy had no other traffic and no scheduled jobs (the live
+site's every-minute AI worker and 15-minute alerts are small). Results are for the current amount of content; re-run
+after big content loads or a compute change (the Action takes about 11 minutes, the copy costs about 1.4 US cents/hour).
+
+The same copy proved the full restore (docs/RESTORE_RUNBOOK.md, part D).
+
+---
+
+# Earlier test (1 Dec 2026)
 
 All numbers were measured on the live Supabase database on 1 Dec 2026, after the speed fixes in
 `docs/PERFORMANCE_AUDIT.md`. Raw results are in `scripts/me/session-tools/loadtest/results/` and the harness is in
@@ -144,7 +176,7 @@ before buying ([Compute and Disk](https://supabase.com/docs/guides/platform/comp
 
 | Size | Memory | CPU | Price/month (approx.) | Estimated active students* |
 |---|---|---|---|---|
-| Micro (now) | 1 GB | 2 shared | ~$10 | **~300 (measured)** |
+| Micro (now) | 1 GB | 2 shared | ~$10 | **~600 (measured 7 Dec; ~300 on 1 Dec)** |
 | Large | 4 GB | 2 dedicated | ~$110 | ~400–600 |
 | XL | 8 GB | 2–4 dedicated† | ~$210 | ~600–1,200 |
 | 2XL | 16 GB | 4–8 dedicated† | ~$410 | ~1,200–2,400 |

@@ -83,7 +83,7 @@ error log works end to end; it is deleted automatically after 30 days.
 | Autosave retry jitter, exam page in one round | VERIFIED: done in phase 7. |
 | Expired exams left open | VERIFIED: 28 on live. Left on purpose: they close safely when opened; a closing job would change streaks. |
 | ME home page makes about 14 data calls | POTENTIAL: fine at today's load; revisit with the load test. |
-| HTTP load test (many students at once) | NOT VERIFIED: needs a throwaway Supabase project (a few US dollars). **NEEDS FOUNDER** decision. It decides the compute size for launch. |
+| Load test (many students at once) | VERIFIED 7 Dec 2026 on a restored copy (database level, same calls as the site): Micro handles about **600 students at once** with 0 errors (500: p95 wait 13 ms); 1,000 queues (17 s). Not measured: Vercel and login service under load. docs/LOAD_TEST_REPORT.md |
 
 ## 8. Monitoring
 | Check | Result |
@@ -99,7 +99,7 @@ error log works end to end; it is deleted automatically after 30 days.
 |---|---|
 | Nightly off-site backup (database + uploaded files, encrypted) | VERIFIED live: first run 7 Dec 05:37 UTC ok, 117 tables, 435,926 rows, 8 files; restore drill inside the run passed. |
 | Restore brings back the needed records and files | VERIFIED by the drill (every table and file identical) on every test run. |
-| Restore into a real throwaway Supabase project (runbook part D) | NOT VERIFIED yet: before launch, with the founder (costs a few US dollars for a few hours). |
+| Restore into a real throwaway Supabase project (runbook part D) | VERIFIED 7 Dec 2026: 82 public + 26 auth tables identical, 8 of 8 files. Found and fixed 4 problems that would have broken a real restore (pooler host differs per project; file types refused; pooler ignores start-up options; **table permissions missing in a new project**). Not done: pointing a copy of the website at it. |
 | Supabase's own daily backups and point-in-time recovery | NOT VERIFIED (dashboard); point-in-time recovery is a launch item. |
 | Backup password kept safe; Soma-Backups repository never deleted | **NEEDS FOUNDER** (on the launch checklist). |
 

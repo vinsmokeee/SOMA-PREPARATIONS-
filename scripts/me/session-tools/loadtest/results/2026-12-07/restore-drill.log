@@ -1,0 +1,12 @@
+pooler ok (as given)
+total 56336
+-rw-r--r-- 1 runner runner 57686375 Dec  7 08:51 soma-backup-2026-12-07T0534Z.tar.gz.gpg
+parts: auth, public, storage_buckets, storage_objects
+2) files
+files uploaded: 8
+3) rows
+4) file ownership
+5) check
+public: 82 tables identical, 0 different
+auth: 26 tables identical, 0 different
+Scheduled jobs to re-create (see the runbook):
