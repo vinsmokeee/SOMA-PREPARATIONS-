@@ -1082,3 +1082,6 @@ Next (founder-driven, see docs/LAUNCH_CHECKLIST.md): Drungtsho check of all Trad
 
 ## 7 Dec 2026 - founder locked in an ME subject (fixed)
 Cause: the founder's session had two-step on but the code not yet entered (aal1), so the site treated them as a normal confirmed student (lock applies). Fix: /dashboard/me and /dashboard/welcome now send staff with two-step on to /two-step?next=... first; after the code the staff view (change entry, no lock) shows. Lock for all other students unchanged.
+
+## 7 Dec 2026 - Admin home launch checklist replaced
+The old hardcoded box (sample questions, logo, ...) now shows the real launch list in groups (Questions, Plans and money, Domain and e-mail, Payments, Legal, Launch day) in src/app/admin/page.tsx. Two items tick themselves (papers verified; all questions reviewed and published); the rest are manual flags in that file: when the founder finishes one, set `done: true` there and tick docs/LAUNCH_CHECKLIST.md too. Also: Last-minute summary tile is sky blue (PR #310).

@@ -39,15 +39,29 @@ export default async function AdminOverview() {
     ["Payments awaiting verification", counts?.orders_awaiting],
   ];
 
-  const checklist = [
-    { done: true, label: "BCSE 2026 structure recorded from the official RCSC announcement", href: "/admin/exam-structure" },
-    { done: (unverified.count ?? 0) === 0, label: "All examination papers verified against an RCSC source", href: "/admin/exam-structure" },
-    { done: (counts?.questions_published ?? 0) > 0, label: "Review and publish the sample questions", href: "/admin/questions?status=awaiting_review" },
-    { done: false, label: "Publish the sample examinations", href: "/admin/exams" },
-    { done: false, label: "Upload the official Merit Guide logo (see README → Branding)" },
-    { done: false, label: "Confirm package access periods before sales open", href: "/admin/packages" },
-    { done: false, label: "Approve the draft terms, privacy notice and disclaimer" },
+  // The real launch list (kept in step with docs/LAUNCH_CHECKLIST.md; Claude ticks the manual items when the founder finishes them).
+  const inReview = counts?.questions_in_review ?? 0;
+  const checklist: { done: boolean; label: string; href?: string; group: string }[] = [
+    { group: "Questions", done: (unverified.count ?? 0) === 0, label: "All examination papers verified against an RCSC source", href: "/admin/exam-structure" },
+    { group: "Questions", done: (counts?.questions_published ?? 0) > 0 && inReview === 0, label: `Every question reviewed and published (${inReview.toLocaleString("en")} still waiting)`, href: "/admin/questions?status=awaiting_review" },
+    { group: "Questions", done: false, label: "10 fresh mocks for every ME paper of every subject", href: "/admin/exams" },
+    { group: "Questions", done: false, label: "Publish the sample examinations", href: "/admin/exams" },
+    { group: "Plans and money", done: true, label: "Supabase Pro plan (daily backups, no pausing)" },
+    { group: "Plans and money", done: false, label: "Vercel Pro plan on launch day (before the first payment)" },
+    { group: "Plans and money", done: false, label: "Bigger Supabase compute size for launch, then repeat the load test" },
+    { group: "Plans and money", done: false, label: "AI: real answer test, spend limit raised, auto-reload ON at launch", href: "/admin/ai-spend" },
+    { group: "Domain and e-mail", done: false, label: "Buy the domain and connect it in Vercel" },
+    { group: "Domain and e-mail", done: false, label: "Own e-mail sender (Brevo or Resend) and test sign-up and password reset" },
+    { group: "Payments", done: false, label: "Payment gateway (after talking to the bank)" },
+    { group: "Payments", done: false, label: "Package prices and access periods confirmed", href: "/admin/packages" },
+    { group: "Payments", done: false, label: "One real QR payment tested from start to finish", href: "/admin/commerce" },
+    { group: "Legal", done: false, label: "Approve the terms, privacy notice and disclaimer" },
+    { group: "Launch day", done: false, label: "Test on an iPhone and an Android phone with a student account" },
+    { group: "Launch day", done: false, label: "Remove test accounts and test orders" },
+    { group: "Launch day", done: false, label: "Remove the private access code (SITE_ACCESS_CODE) to open the site" },
   ];
+  const doneCount = checklist.filter((c) => c.done).length;
+  const groups = [...new Set(checklist.map((c) => c.group))];
 
   return (
     <>
@@ -68,17 +82,22 @@ export default async function AdminOverview() {
       </div>
       <Card className="mt-8">
         <CardHeader>
-          <CardTitle>Launch checklist</CardTitle>
+          <CardTitle>Launch checklist ({doneCount} of {checklist.length} done)</CardTitle>
         </CardHeader>
         <CardContent>
-          <ul className="space-y-3">
-            {checklist.map((c) => (
-              <li key={c.label} className="flex items-start gap-3 text-[15px]">
-                {c.done ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" aria-label="Done" /> : <Circle className="mt-0.5 size-4 shrink-0 text-subtle" aria-label="To do" />}
-                {c.href ? <Link href={c.href} className="hover:text-primary">{c.label}</Link> : <span>{c.label}</span>}
-              </li>
-            ))}
-          </ul>
+          {groups.map((g) => (
+            <div key={g} className="mb-5 last:mb-0">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{g}</p>
+              <ul className="space-y-3">
+                {checklist.filter((c) => c.group === g).map((c) => (
+                  <li key={c.label} className="flex items-start gap-3 text-[15px]">
+                    {c.done ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" aria-label="Done" /> : <Circle className="mt-0.5 size-4 shrink-0 text-subtle" aria-label="To do" />}
+                    {c.href ? <Link href={c.href} className="hover:text-primary">{c.label}</Link> : <span>{c.label}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </CardContent>
       </Card>
     </>
