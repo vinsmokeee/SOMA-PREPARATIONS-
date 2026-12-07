@@ -1,6 +1,7 @@
 import "server-only";
 import { lookup } from "node:dns/promises";
 import { checkImportUrl, isPrivateAddress } from "@/lib/imports/url";
+import { readCapped } from "@/lib/file-checks";
 
 const MAX_FEED_BYTES = 5 * 1024 * 1024;
 
@@ -42,8 +43,8 @@ export async function fetchFeed(url: string): Promise<{ ok: true; text: string }
     if (!res.ok) return { ok: false, reason: `HTTP ${res.status}${res.status === 403 ? " (automated access refused)" : ""}` };
     const len = Number(res.headers.get("content-length") ?? 0);
     if (len > MAX_FEED_BYTES) return { ok: false, reason: "Feed too large" };
-    const buf = await res.arrayBuffer();
-    if (buf.byteLength > MAX_FEED_BYTES) return { ok: false, reason: "Feed too large" };
+    const buf = await readCapped(res.body, MAX_FEED_BYTES);
+    if (!buf) return { ok: false, reason: "Feed too large" };
     const text = new TextDecoder("utf-8").decode(buf);
     if (!/<(rss|feed|rdf:RDF)[\s>]/i.test(text.slice(0, 4000))) return { ok: false, reason: "Not an RSS or Atom feed" };
     return { ok: true, text };
