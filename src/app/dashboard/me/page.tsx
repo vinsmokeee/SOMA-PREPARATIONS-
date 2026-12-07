@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { EntryPicker, ExamArea, MeLocked } from "@/components/student/exam-flow";
 import { ConfirmSubject } from "@/components/student/confirm-subject";
 import { can, requireUser } from "@/lib/auth/dal";
@@ -19,6 +20,8 @@ const ERRORS: Record<string, string> = {
 /** ME: choose your entry; without ME Premium the papers are locked; with it, the ME area. */
 export default async function MePage({ searchParams }: PageProps<"/dashboard/me">) {
   const user = await requireUser("/dashboard/me");
+  // Staff with two-step login on must enter the code first; otherwise the site would treat them as a locked student.
+  if (user.needsTwoStep) redirect("/two-step?next=/dashboard/me");
   const sp = await searchParams;
   const state = await loadExamState(user.id);
   const changing = sp.change === "1";

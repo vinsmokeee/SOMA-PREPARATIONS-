@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { PageTitle } from "@/components/app/app-shell";
 import { can, requireUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
@@ -8,6 +9,8 @@ export const metadata: Metadata = { title: "About you" };
 
 export default async function WelcomePage() {
   const user = await requireUser("/dashboard/welcome");
+  // Staff with two-step login on must enter the code first; otherwise the site would treat them as a locked student.
+  if (user.needsTwoStep) redirect("/two-step?next=/dashboard/welcome");
   const db = await createClient();
   const [{ data: cats }, { data: specs }, { data: profile }, { data: meAccess }] = await Promise.all([
     db.from("exam_categories").select("id, name, public_group").eq("is_active", true).eq("is_offered", true).order("sort_order"),
