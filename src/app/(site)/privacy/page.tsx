@@ -31,7 +31,7 @@ export default function PrivacyPage() {
       <h2>Notifications</h2>
       <p>We send account, payment, subscription and security messages inside Merit Guide, and by e-mail where e-mail sending is set up.</p>
       <h2>How long we keep it</h2>
-      <p>We keep your account and learning data while you prepare for the examination year. We delete personal data and learning history 10 days after that year&apos;s examination. If you ask us to delete your account, we delete it at the same time. Payment records may be kept longer where we need them for accounting.</p>
+      <p>We keep your account and learning data while you prepare for the examination year. We delete personal data and learning history 10 days after that year&apos;s examination. If you ask us to delete your account, we delete it at the same time. We keep payment and accounting records, including the name and e-mail address linked to each payment and the number of students, for as long as tax and accounting rules require.</p>
       <h2>Your choices</h2>
       <p>You can update your profile at any time and ask us to delete your account through the contact page.</p>
     </LegalPage>

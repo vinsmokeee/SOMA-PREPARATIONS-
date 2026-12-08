@@ -13,6 +13,12 @@ import { formatPercent, toRoman } from "@/lib/utils";
 import { createSpecialisation, createSubjectGroup, deletePaperSection, saveCutoff, savePaperSection, updateCategory, updateCycle, updatePaper, updateSpecialisation, updateSubjectGroup } from "../actions";
 import { PARAMS_SOURCE_OPTIONS, PUBLIC_GROUP_LABELS } from "@/lib/exam/entry";
 
+/** The day student data for an exam year is due for deletion: 10 days after the last exam day (pure date maths, no time zones). */
+function deletionDate(meEnd: string): string {
+  const d = new Date(`${meEnd}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 10);
+  return d.toISOString().slice(0, 10);
+}
+
 export const metadata: Metadata = { title: "Examination structure" };
 
 const CYCLE_STATUSES = ["planned", "announced", "registration_open", "pe_completed", "me_completed", "closed"] as const;
@@ -95,6 +101,10 @@ export default async function ExamStructurePage() {
                   <TextField type="date" name="me_start_date" label="ME starts" defaultValue={c.me_start_date} />
                   <TextField type="date" name="me_end_date" label="ME ends" defaultValue={c.me_end_date} />
                 </div>
+                <p className="text-sm text-muted-foreground">
+                  Student data deletion date (10 days after &ldquo;ME ends&rdquo;, set by you, never by students&rsquo; own dates):{" "}
+                  <strong className="text-ink">{c.me_end_date ? deletionDate(c.me_end_date) : "not set - nothing will be deleted until you set \u201cME ends\u201d"}</strong>
+                </p>
                 <AreaField name="pe_cutoff_note" label="PE cut-off note (public)" defaultValue={c.pe_cutoff_note} />
                 <AreaField name="notes" label="Internal notes" defaultValue={c.notes} />
               </ActionForm>
