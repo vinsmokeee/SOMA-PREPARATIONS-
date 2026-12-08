@@ -46,8 +46,7 @@ export default async function AdminOverview() {
   const checklist: { done: boolean; label: string; href?: string; group: string }[] = [
     { group: "Questions", done: (unverified.count ?? 0) === 0, label: "All examination papers verified against an RCSC source", href: "/admin/exam-structure" },
     { group: "Questions", done: (counts?.questions_published ?? 0) > 0 && inReview === 0, label: `Every question reviewed and published (${inReview.toLocaleString("en")} still waiting)`, href: "/admin/questions?status=awaiting_review" },
-    { group: "Questions", done: false, label: "10 fresh mocks for every ME paper of every subject", href: "/admin/exams" },
-    { group: "Questions", done: false, label: "Publish the sample examinations", href: "/admin/exams" },
+    { group: "Questions", done: true, label: "10 fresh mocks for every ME paper of every subject (all written; editors still check them)", href: "/admin/exams" },
     { group: "Plans and money", done: true, label: "Supabase Pro plan (daily backups, no pausing)" },
     { group: "Plans and money", done: false, label: "Vercel Pro plan on launch day (before the first payment)" },
     { group: "Plans and money", done: false, label: "Bigger Supabase compute size for launch, then repeat the load test" },
