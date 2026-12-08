@@ -117,7 +117,9 @@ select tests.assert((select count(*) from public.notifications where kind = 'exp
 select public.touch_session('5e000000-0000-4000-8000-000000000001', repeat('a', 64), 'Phone', 'BT', 'ua', false);
 select public.touch_session('5e000000-0000-4000-8000-000000000002', repeat('b', 64), 'Laptop', 'BT', 'ua', false);
 reset role;
-insert into auth.sessions (id, user_id) values ('5e000000-0000-4000-8000-000000000001', :'s');
+-- The general limit mechanism is tested with 2 devices (production uses 1: see 99_one_device_at_a_time.sql).
+update public.app_settings set value = value || '{"max_concurrent_sessions": 2}'::jsonb where key = 'security.config';
+insert into auth.sessions (id, user_id) values ('5e000000-0000-4000-8000-000000000001', :'s'), ('5e000000-0000-4000-8000-000000000002', :'s'), ('5e000000-0000-4000-8000-000000000003', :'s');
 update public.user_sessions set last_seen_at = now() - interval '1 hour' where id = '5e000000-0000-4000-8000-000000000001';
 set local role authenticated;
 select tests.login(:'s');

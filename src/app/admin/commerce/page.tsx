@@ -415,7 +415,7 @@ async function Settings({ db, canEdit }: { db: Db; canEdit: boolean }) {
         <div className="grid gap-3 sm:grid-cols-3">
           <Field><Label htmlFor="exp">Unpaid order expires after (hours)</Label><Input id="exp" name="order_expiry_hours" type="number" defaultValue={c.order_expiry_hours ?? 72} className="h-10" /></Field>
           <Field><Label htmlFor="rem">Expiry reminders (days before)</Label><Input id="rem" name="expiry_reminder_days" defaultValue={(c.expiry_reminder_days ?? [7, 1]).join(", ")} className="h-10" /></Field>
-          <Field><Label htmlFor="ses">Devices signed in at once</Label><Input id="ses" name="max_concurrent_sessions" type="number" defaultValue={s.max_concurrent_sessions ?? 2} className="h-10" /></Field>
+          <Field><Label htmlFor="ses">Devices signed in at once (students; staff are exempt; 1 = one login per student)</Label><Input id="ses" name="max_concurrent_sessions" type="number" defaultValue={s.max_concurrent_sessions ?? 1} className="h-10" /></Field>
         </div>
       </ActionForm>
     </section>
