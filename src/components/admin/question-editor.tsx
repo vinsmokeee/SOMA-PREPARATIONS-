@@ -117,7 +117,7 @@ export function QuestionEditor({ initial, lookups, readOnlyReason }: { initial: 
         setResult({ tone: "danger", message: res.message, issues: res.issues });
         return;
       }
-      setResult({ tone: "success", message: "Question saved." });
+      setResult({ tone: "success", message: res.message ?? "Question saved." });
       if (!q.id) router.replace(`/admin/questions/${res.id}?saved=1`);
       else router.refresh();
     });

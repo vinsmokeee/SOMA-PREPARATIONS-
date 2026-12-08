@@ -4,11 +4,12 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { ActionState } from "@/components/app/action-form";
 import { assertPermission, AuthorizationError, can, getActionUser } from "@/lib/auth/dal";
+import { autoVerifyAfterSave, type ReviewClient } from "@/lib/editor/auto-verify";
 import { getMyDesks } from "@/lib/editor/desks";
 import { createClient } from "@/lib/supabase/server";
 import { questionPayloadSchema, REVIEW_ACTIONS, type QuestionPayload } from "@/lib/validation/question";
 
-export type SaveQuestionResult = { ok: true; id: string } | { ok: false; message: string; issues?: string[] };
+export type SaveQuestionResult = { ok: true; id: string; message?: string } | { ok: false; message: string; issues?: string[] };
 
 const DB_MESSAGES: [string, string][] = [
   ["questions_content_hash_uniq", "A question with exactly the same wording already exists."],
@@ -60,9 +61,17 @@ export async function saveQuestionAction(payload: QuestionPayload): Promise<Save
       return { ok: false, message: known?.[1] ?? "The question was saved, but its answer guide could not be saved." };
     }
   }
+  // A desk editor (not founder or reviewer staff) who edits an existing question sends it straight to the founder's Verified list.
+  let message: string | undefined;
+  if (payload.id) {
+    const actor = await getActionUser();
+    if (actor && !can(actor, "questions.create") && !can(actor, "questions.review") && (await getMyDesks()).length > 0) {
+      message = (await autoVerifyAfterSave(supabase as unknown as ReviewClient, data as string)).message;
+    }
+  }
   revalidatePath("/admin/questions");
   revalidatePath("/editor", "layout");
-  return { ok: true, id: data as string };
+  return { ok: true, id: data as string, message };
 }
 
 const REVIEW_MESSAGES: Record<string, string> = {
