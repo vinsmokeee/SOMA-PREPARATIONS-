@@ -1,9 +1,11 @@
 import { Alert } from "@/components/ui/alert";
+import { SiteBackButton } from "@/components/site/back-button";
 import { Container, PageHeader } from "@/components/ui/container";
 
 export function LegalPage({ title, updated, children }: { title: string; updated: string; children: React.ReactNode }) {
   return (
     <>
+      <Container className="pt-4"><SiteBackButton /></Container>
       <PageHeader eyebrow="Legal" title={title} description={`Last updated ${updated}`} />
       <Container className="max-w-3xl py-10 sm:py-14">
         <Alert tone="warning" title="Draft for legal review" className="mb-8">
