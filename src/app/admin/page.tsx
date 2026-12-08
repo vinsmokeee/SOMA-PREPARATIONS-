@@ -25,6 +25,9 @@ export default async function AdminOverview() {
     can(user, "ai.run") ? supabase.rpc("admin_ai_funds") : Promise.resolve({ data: null }),
     can(user, "users.manage") ? supabase.rpc("admin_editor_progress") : Promise.resolve({ data: null }),
   ]);
+  const { data: cycleRows } = await supabase.from("exam_cycles").select("name, pe_date, me_start_date, me_end_date").order("year", { ascending: false }).limit(1);
+  const cyc = cycleRows?.[0] ?? null;
+  const missingDates = cyc ? ([["PE date", cyc.pe_date], ["ME starts", cyc.me_start_date], ["ME ends", cyc.me_end_date]] as [string, string | null][]).filter(([, v]) => !v).map(([k]) => k) : [];
   const funds = fundsData ? computeFunds(fundsData as FundsData) : null;
   const live = (online ?? null) as { online_15m: number; today: number; week: number } | null;
   const sub = (subs ?? null) as { pe: number; me: number } | null;
@@ -46,6 +49,7 @@ export default async function AdminOverview() {
   // The real launch list (kept in step with docs/LAUNCH_CHECKLIST.md; Claude ticks the manual items when the founder finishes them).
   const inReview = counts?.questions_in_review ?? 0;
   const checklist: { done: boolean; label: string; href?: string; group: string }[] = [
+    { group: "Payments", done: Boolean(cyc && missingDates.length === 0), label: "Exam dates set: PE date, ME starts, ME ends (from the RCSC announcement)", href: "/admin/exam-structure" },
     { group: "Questions", done: (unverified.count ?? 0) === 0, label: "All examination papers verified against an RCSC source", href: "/admin/exam-structure" },
     { group: "Questions", done: (counts?.questions_published ?? 0) > 0 && inReview === 0, label: `Every question reviewed and published (${inReview.toLocaleString("en")} still waiting)`, href: "/admin/questions?status=awaiting_review" },
     { group: "Questions", done: true, label: "10 fresh mocks for every ME paper of every subject (all written; editors still check them)", href: "/admin/exams" },
@@ -70,6 +74,11 @@ export default async function AdminOverview() {
     <>
       <PageTitle title={`Good day${user.fullName ? `, ${user.fullName.split(" ")[0]}` : ""}`} description="Overview of the Merit Guide platform." />
       {error ? <Alert tone="danger" className="mb-6">Overview figures could not be loaded.</Alert> : null}
+      {cyc && missingDates.length ? (
+        <Alert tone="warning" className="mb-6">
+          <strong>{cyc.name}: exam dates not set</strong> ({missingDates.join(", ")}). Add them in <Link href="/admin/exam-structure" className="underline">Exam structure</Link> when RCSC announces them. The PE lock, package dates and the student data deletion date all depend on them.
+        </Alert>
+      ) : null}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {stats.slice(0, 1).map(([label, value, href]) => {
           const body = (
