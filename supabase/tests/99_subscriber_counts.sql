@@ -1,4 +1,4 @@
--- Admin home subscriber counts: PE and ME separately, active only, students only.
+-- Admin home subscriber totals: PE and ME separately, expired ones included, revoked ones not, students only.
 begin;
 select tests.create_user('sc-boss@test.bt', 'Boss') as boss \gset
 select tests.create_user('sc-a@test.bt', 'A') as a \gset
@@ -17,5 +17,10 @@ select tests.login(:'a');
 select tests.assert_fails($$select public.admin_subscriber_counts()$$, 'a student cannot read the counts');
 select tests.login(:'boss');
 select tests.assert((public.admin_subscriber_counts() ->> 'pe')::int = 2, 'two PE subscribers');
-select tests.assert((public.admin_subscriber_counts() ->> 'me')::int = 1, 'one ME subscriber (expired one not counted)');
+select tests.assert((public.admin_subscriber_counts() ->> 'me')::int = 2, 'two ME subscribers in total (the expired one still counts)');
+-- a revoked subscription does not count
+reset role;
+update public.entitlements set revoked_at = now() where user_id = :'c';
+set local role authenticated; select tests.login(:'boss');
+select tests.assert((public.admin_subscriber_counts() ->> 'me')::int = 1, 'a revoked subscription is not counted');
 rollback;

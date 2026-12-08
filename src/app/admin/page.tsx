@@ -31,7 +31,7 @@ export default async function AdminOverview() {
   const counts = (data ?? null) as Counts | null;
 
   const stats: [string, number | string | undefined, string?][] = [
-    ["Students", counts?.students, "/admin/users"],
+    ["Students (free and subscribed)", counts?.students, "/admin/users"],
     ["Students online now (last 15 min)", live?.online_15m],
     ...(can(user, "ai.run") ? ([["AI funds left (estimate)", funds ? formatUsd(Math.max(funds.remaining, 0)) : "Not recorded", "/admin/ai-spend"]] as [string, string | number | undefined, string?][]) : []),
     ["Students active in 24 hours", live?.today],
@@ -90,8 +90,7 @@ export default async function AdminOverview() {
               <CardHeader>
                 <p className="text-sm text-muted-foreground">{label}</p>
                 <p className="text-3xl font-semibold tabular-nums text-ink">{value ?? "—"}</p>
-                <p className="text-xs text-muted-foreground">active now</p>
-              </CardHeader>
+                              </CardHeader>
             </Card>
           </Link>
         ))}
