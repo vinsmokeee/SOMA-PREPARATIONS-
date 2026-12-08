@@ -32,8 +32,6 @@ export default async function AdminOverview() {
 
   const stats: [string, number | string | undefined, string?][] = [
     ["Students", counts?.students, "/admin/users"],
-    ["PE subscribers (active now)", sub?.pe, "/admin/commerce?tab=subscriptions"],
-    ["ME subscribers (active now)", sub?.me, "/admin/commerce?tab=subscriptions"],
     ["Students online now (last 15 min)", live?.online_15m],
     ...(can(user, "ai.run") ? ([["AI funds left (estimate)", funds ? formatUsd(Math.max(funds.remaining, 0)) : "Not recorded", "/admin/ai-spend"]] as [string, string | number | undefined, string?][]) : []),
     ["Students active in 24 hours", live?.today],
@@ -73,7 +71,33 @@ export default async function AdminOverview() {
       <PageTitle title={`Good day${user.fullName ? `, ${user.fullName.split(" ")[0]}` : ""}`} description="Overview of the Merit Guide platform." />
       {error ? <Alert tone="danger" className="mb-6">Overview figures could not be loaded.</Alert> : null}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {stats.map(([label, value, href]) => {
+        {stats.slice(0, 1).map(([label, value, href]) => {
+          const body = (
+            <Card className="h-full transition-colors hover:border-border-strong">
+              <CardHeader>
+                <p className="text-sm text-muted-foreground">{label}</p>
+                <p className="text-3xl font-semibold tabular-nums text-ink">{value ?? "—"}</p>
+              </CardHeader>
+            </Card>
+          );
+          return href ? <Link key={label} href={href}>{body}</Link> : <div key={label}>{body}</div>;
+        })}
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-3">
+        {([["PE subscribers", sub?.pe], ["ME subscribers", sub?.me]] as [string, number | undefined][]).map(([label, value]) => (
+          <Link key={label} href="/admin/commerce?tab=subscriptions">
+            <Card className="h-full transition-colors hover:border-border-strong">
+              <CardHeader>
+                <p className="text-sm text-muted-foreground">{label}</p>
+                <p className="text-3xl font-semibold tabular-nums text-ink">{value ?? "—"}</p>
+                <p className="text-xs text-muted-foreground">active now</p>
+              </CardHeader>
+            </Card>
+          </Link>
+        ))}
+      </div>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {stats.slice(1).map(([label, value, href]) => {
           const body = (
             <Card className="h-full transition-colors hover:border-border-strong">
               <CardHeader>
