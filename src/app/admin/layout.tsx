@@ -48,6 +48,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
         ...item("/admin/security", "Account security", "users.manage"),
         ...item("/admin/messages", "Support messages", "support.manage"),
         ...item("/admin/audit", "Audit log", "audit.read"),
+        ...(user.isSuperAdmin ? [{ href: "/admin/retention", label: "Student data deletion" }] : []),
       ],
     },
     { items: [{ href: "/dashboard/security", label: "My security (two-step login)" }, { href: "/dashboard", label: "Student view" }] },
