@@ -1174,4 +1174,4 @@ BEFORE LAUNCH (not built, destructive, needs founder go-ahead): (1) the automati
 
 ## 8 Dec 2026 - checklist updated (founder: "Yes do the checklist, deletion later")
 - Admin launch checklist: "10 fresh mocks..." ticked (all written; editors still check); "Publish the sample examinations" REMOVED (not needed; the 2 old sample drafts stay drafts). docs/LAUNCH_CHECKLIST.md matches.
-- **Auto-deletion job: founder said LATER.** Not built; do not start until he asks. Rule is recorded above (ME ends + 10 days; keep orders/payments/e-mail/student counts; preview first; off until he arms it).
+- **Auto-deletion job: BUILT 8 Dec 2026, SWITCHED OFF** (migration 20261231005400, Admin > Student data deletion, super admin only). Live: switch off, no ME dates set so nothing is due. Details in docs/DATABASE.md. Never run it live without the founder's explicit OK; after the first real run check Supabase auth (closed users) and tell the lawyer the retained copy holds name/e-mail/phone/district for tax. Anonymous history copy = counts only (recommendation, founder to confirm at preview time).
