@@ -17,19 +17,23 @@ type Counts = Record<"students" | "staff" | "questions_published" | "questions_i
 export default async function AdminOverview() {
   const user = await requirePermission("admin.access");
   const supabase = await createClient();
-  const [{ data, error }, unverified, { data: online }, { data: fundsData }, { data: progressData }] = await Promise.all([
+  const [{ data, error }, unverified, { data: online }, { data: subs }, { data: fundsData }, { data: progressData }] = await Promise.all([
     supabase.rpc("admin_overview_counts"),
     supabase.from("exam_papers").select("id", { count: "exact", head: true }).eq("verification_status", "unverified"),
     supabase.rpc("admin_online_now"),
+    supabase.rpc("admin_subscriber_counts"),
     can(user, "ai.run") ? supabase.rpc("admin_ai_funds") : Promise.resolve({ data: null }),
     can(user, "users.manage") ? supabase.rpc("admin_editor_progress") : Promise.resolve({ data: null }),
   ]);
   const funds = fundsData ? computeFunds(fundsData as FundsData) : null;
   const live = (online ?? null) as { online_15m: number; today: number; week: number } | null;
+  const sub = (subs ?? null) as { pe: number; me: number } | null;
   const counts = (data ?? null) as Counts | null;
 
   const stats: [string, number | string | undefined, string?][] = [
     ["Students", counts?.students, "/admin/users"],
+    ["PE subscribers (active now)", sub?.pe, "/admin/commerce?tab=subscriptions"],
+    ["ME subscribers (active now)", sub?.me, "/admin/commerce?tab=subscriptions"],
     ["Students online now (last 15 min)", live?.online_15m],
     ...(can(user, "ai.run") ? ([["AI funds left (estimate)", funds ? formatUsd(Math.max(funds.remaining, 0)) : "Not recorded", "/admin/ai-spend"]] as [string, string | number | undefined, string?][]) : []),
     ["Students active in 24 hours", live?.today],
