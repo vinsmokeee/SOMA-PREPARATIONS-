@@ -116,7 +116,7 @@ The Anthropic account is **"Jigme's Individual Org"** (the site's key `merit-gui
 ### 6. Facts and legal
 - [ ] **RCSC facts confirmed** against the official announcement: paper marks and times, PE exemptions, Paper II
       groups (Admin → Examination structure; unknown values stay empty, never guessed).
-- [ ] Approve the **terms, privacy notice and disclaimer** (fill the blanks; a legal check is advised).
+- [x] Approve the **terms, privacy notice and disclaimer** (fill the blanks; a legal check is advised).
 - [ ] RCSC papers: keep using them as practice material with their source recorded; never upload RCSC PDFs to the
       public code (they are not there now).
 

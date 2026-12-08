@@ -4,7 +4,6 @@ test("policy pages are published and linked from the footer", async ({ page }) =
   for (const [path, heading] of [["/subscription-terms", "Subscription terms"], ["/account-policy", "Account-sharing policy"]] as const) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
-    await expect(page.getByText("Draft for legal review")).toBeVisible();
   }
   await page.goto("/");
   await expect(page.getByRole("link", { name: "Subscription terms" })).toBeVisible();

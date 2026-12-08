@@ -1117,3 +1117,5 @@ BEFORE LAUNCH (not built, destructive, needs founder go-ahead): (1) the automati
 ## 8 Dec 2026 - Student dashboard menu (My account) now has 'Terms of use' and 'Privacy'; legal pages have a Back button.
 
 ## 8 Dec 2026 - 'No guarantee of results' section REMOVED from Terms of use and Subscription terms (founder: it lowers students' confidence; 'people already know'). Still said elsewhere (founder not asked): Disclaimer page (not official marks), Home tagline 'No guaranteed results', Packages 'No guarantees of selection', About 'Honest about results', FAQ 'Can Merit Guide guarantee that I will pass?'. Mention to the lawyer: the no-guarantee clause normally protects the business.
+
+## 8 Dec 2026 - Founder: 'Remove from all' + lawyer friend 'Approved': removed ALL no-guarantee wording (Packages card, Home tagline + estimates line, About, FAQ entry) and the 'Draft for legal review' banner on legal pages. Launch-checklist item 'lawyer review' is DONE.
