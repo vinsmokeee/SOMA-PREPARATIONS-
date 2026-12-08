@@ -220,6 +220,7 @@ Or paste each migration, in order, into the Supabase SQL editor.
   risk rules; `security_flags` are created for admin review — never automatic suspension.
 - **One phone + one computer (8 Dec 2026, migration 20261231004800):** `device_kind(user_agent)` = phone (iPhone/iPad/Android) or computer (Windows/Mac/Linux); `touch_session()` signs out the account's older session of the same kind first, then applies the overall `max_concurrent_sessions` backstop. Unknown user agents only count towards the backstop. Switch off with `security.config.one_per_device_kind = false`.
 - **Outage extension (8 Dec 2026, migration 20261231004900):** `admin_extend_all_preview(_since)` and `admin_extend_all(_days, _since, _note, _expected)` (payments.verify): +N days (1-30) for every active, not-revoked subscription ending on/after the outage start; one history row (`detail.bulk = true`) and one notice each; double-click and changed-count guards. Admin > Orders & payments > Subscriptions.
+- **PE lock (migration 20261231005000):** `has_stage_access('PE')` closes the day after `exam_cycles.pe_date`; `pe_is_over()` drives the notice.
 - See `docs/PAYMENT_INTEGRATION_GUIDE.md` for adding a bank gateway.
 
 ## Examination architecture (master plan Phase 1)
