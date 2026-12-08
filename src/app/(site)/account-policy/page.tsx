@@ -9,8 +9,8 @@ export default function AccountPolicyPage() {
       <p><b>One Merit Guide subscription is for one student.</b> Sharing an account with friends is unfair to students who pay and makes Merit Guide harder to sustain.</p>
       <h2>Using your own devices</h2>
       <ul>
-        <li>You can use Merit Guide on your phone, laptop and other personal devices.</li>
-        <li>Your account can be signed in on one phone and one laptop or computer at the same time. Signing in on a second phone (or a second computer) signs out the older one of that kind.</li>
+        <li>You can use Merit Guide on your phone or your laptop, but your account can be signed in on <b>one device at a time</b>.</li>
+        <li>When you sign in on another device, you are signed out on the first one automatically. For example, if you sign in on your phone and later on your laptop, the phone is signed out.</li>
         <li>You can see your devices and recent sign-ins, and sign out other devices, on your Security page.</li>
       </ul>
       <h2>Unusual activity</h2>
