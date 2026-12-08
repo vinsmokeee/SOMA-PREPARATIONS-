@@ -57,7 +57,7 @@ export default async function AdminOverview() {
     { group: "Payments", done: false, label: "Payment gateway (after talking to the bank)" },
     { group: "Payments", done: false, label: "Package prices and access periods confirmed", href: "/admin/packages" },
     { group: "Payments", done: false, label: "One real QR payment tested from start to finish", href: "/admin/commerce" },
-    { group: "Legal", done: false, label: "Approve the terms, privacy notice and disclaimer" },
+    { group: "Legal", done: true, label: "Approve the terms, privacy notice and disclaimer" },
     { group: "Launch day", done: false, label: "Test on an iPhone and an Android phone with a student account" },
     { group: "Launch day", done: false, label: "Remove test accounts and test orders" },
     { group: "Launch day", done: false, label: "Remove the private access code (SITE_ACCESS_CODE) to open the site" },

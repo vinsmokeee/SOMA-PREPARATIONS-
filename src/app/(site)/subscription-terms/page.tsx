@@ -24,8 +24,6 @@ export default function SubscriptionTermsPage() {
       <p>Codes have their own conditions (validity dates, packages and number of uses) and cannot be exchanged for cash.</p>
       <h2>Suspension</h2>
       <p>Merit Guide may pause access while investigating misuse such as account sharing or payment problems, and will tell you why. See the <a href="/account-policy">account-sharing policy</a>.</p>
-      <h2>No guarantee of results</h2>
-      <p>Merit Guide helps you prepare but cannot guarantee success or selection in the BCSE. AI marks and readiness estimates are indicative, not RCSC assessments.</p>
     </LegalPage>
   );
 }

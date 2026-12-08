@@ -38,7 +38,7 @@ export default function AboutPage() {
           {[
             ["Accuracy first", "Official information is sourced from RCSC documents and cited. Questions are reviewed before publication. If we are not sure, we say so."],
             ["Original content", "We write our own questions and study notes. Historical papers are studied for patterns and only reproduced where permitted."],
-            ["Honest about results", "Merit Guide estimates are not RCSC assessments. We never promise selection or guaranteed success."],
+            ["Honest about results", "Merit Guide estimates are not RCSC assessments."],
             ["Built in Bhutan, for Bhutan", "Over time we aim to work with Bhutanese graduates and subject specialists as researchers, question writers and evaluators."],
           ].map(([title, body]) => (
             <div key={title} className="border-l-2 border-primary pl-5">

@@ -61,7 +61,7 @@ function Hero() {
             </Button>
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
-            {siteConfig.tagline} · Independent of the RCSC · No guaranteed results — just better preparation.
+            {siteConfig.tagline} · Independent of the RCSC · Just better preparation.
           </p>
         </div>
         <ExamPreview />
@@ -304,7 +304,7 @@ function Trust() {
             ["Sourced official information", "Examination structure, papers and weightages are taken from official RCSC documents, and every page cites its source."],
             ["Human-verified content", "Every question is reviewed before publication. AI may assist with drafting, but nothing reaches students unverified."],
             ["Original practice questions", "Merit Guide writes its own questions. Historical papers are used for research and only reproduced where permitted."],
-            ["Honest estimates", "Readiness indicators are Merit Guide estimates, never official assessments or guarantees of selection."],
+            ["Honest estimates", "Readiness indicators are Merit Guide estimates, not official assessments."],
           ].map(([title, body]) => (
             <li key={title} className="border-t border-white/15 pt-4">
               <p className="flex items-center gap-2 font-semibold text-white">
