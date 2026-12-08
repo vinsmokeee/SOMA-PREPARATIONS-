@@ -37,6 +37,8 @@ export function studentNav(isStaff: boolean): NavSection[] {
         { href: "/dashboard/notifications", label: "Notifications" },
         { href: "/dashboard/security", label: "Security" },
         { href: "/contact", label: "Contact & support" },
+        { href: "/terms", label: "Terms of use" },
+        { href: "/privacy", label: "Privacy" },
         ...(isStaff ? [{ href: "/admin", label: "Administration" }] : []),
       ],
     },
