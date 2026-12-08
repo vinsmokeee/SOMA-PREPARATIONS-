@@ -169,7 +169,7 @@ without the previous chat. Keep it up to date at the end of every working sessio
   accounts were used and fully removed (before/after counts and checksums identical). Precomputed student summaries
   LIVE (migrations 20261231002800 + 002900: my_me_progress / practice_options cached with user + content version
   stamps; test 99_student_summaries.sql; undo script scripts/me/session-tools/perf/undo_student_summaries.sql).
-  Founder decides the compute size (recommendation: Large/XL before launch, 4XL-8XL for 5,000 simultaneous; re-test
+  Founder decides the compute size (UPDATED 8 Dec 2026: skip Large, launch on Micro, XL when online-now nears 400 and for exam weeks; 4XL-8XL for 5,000 simultaneous; re-test
   after any upgrade with scripts/me/session-tools/loadtest/). Next code step: make my_training cheaper (28% of DB time).
   The founder said: do not resume 2021 papers until this report is reviewed.
 

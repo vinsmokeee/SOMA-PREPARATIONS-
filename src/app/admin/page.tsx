@@ -55,7 +55,7 @@ export default async function AdminOverview() {
     { group: "Questions", done: true, label: "10 fresh mocks for every ME paper of every subject (all written; editors still check them)", href: "/admin/exams" },
     { group: "Plans and money", done: true, label: "Supabase Pro plan (daily backups, no pausing)" },
     { group: "Plans and money", done: false, label: "Vercel Pro plan on launch day (before the first payment)" },
-    { group: "Plans and money", done: false, label: "Bigger Supabase compute size for launch, then repeat the load test" },
+    { group: "Plans and money", done: false, label: "Supabase size: stay on Micro, go straight to XL when online-now nears 400 or before the exam weeks, then repeat the load test" },
     { group: "Plans and money", done: false, label: "AI: real answer test, spend limit raised, auto-reload ON at launch", href: "/admin/ai-spend" },
     { group: "Domain and e-mail", done: false, label: "Buy the domain and connect it in Vercel" },
     { group: "Domain and e-mail", done: false, label: "Own e-mail sender (Brevo or Resend) and test sign-up and password reset" },
