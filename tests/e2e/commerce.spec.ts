@@ -1,13 +1,13 @@
 import { expect, test } from "@playwright/test";
 
 test("policy pages are published and linked from the footer", async ({ page }) => {
-  for (const [path, heading] of [["/refunds", "Refund and cancellation policy"], ["/subscription-terms", "Subscription terms"], ["/account-policy", "Account-sharing policy"]] as const) {
+  for (const [path, heading] of [["/subscription-terms", "Subscription terms"], ["/account-policy", "Account-sharing policy"]] as const) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
     await expect(page.getByText("Draft for legal review")).toBeVisible();
   }
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "Refunds" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Subscription terms" })).toBeVisible();
 });
 
 test("payment endpoints refuse unauthenticated or unknown callers", async ({ request }) => {

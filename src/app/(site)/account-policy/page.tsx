@@ -5,12 +5,12 @@ export const metadata: Metadata = { title: "Account-sharing policy" };
 
 export default function AccountPolicyPage() {
   return (
-    <LegalPage title="Account-sharing policy" updated="16 November 2026">
+    <LegalPage title="Account-sharing policy" updated="8 December 2026">
       <p><b>One Merit Guide subscription is for one student.</b> Sharing an account with friends is unfair to students who pay and makes Merit Guide harder to sustain.</p>
       <h2>Using your own devices</h2>
       <ul>
         <li>You can use Merit Guide on your phone, laptop and other personal devices.</li>
-        <li>Your account can be signed in on a limited number of devices at the same time (currently two). Signing in on another device signs out the oldest one.</li>
+        <li>Your account can be signed in on one phone and one laptop or computer at the same time. Signing in on another device signs out the oldest one.</li>
         <li>You can see your devices and recent sign-ins, and sign out other devices, on your Security page.</li>
       </ul>
       <h2>Unusual activity</h2>

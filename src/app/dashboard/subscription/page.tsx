@@ -100,7 +100,7 @@ export default async function SubscriptionPage() {
             <ul className="mt-2 space-y-1 text-sm">{past.map((e) => <li key={e.id}>{e.packages?.name} · {formatDate(e.starts_at)} – {e.ends_at ? formatDate(e.ends_at) : "—"} · <span className="text-muted-foreground">{e.status === "active" ? "expired" : e.status}{e.status_reason ? ` (${e.status_reason})` : ""}</span></li>)}</ul>
           </section>
         ) : null}
-        <p className="text-xs text-muted-foreground">Questions about a payment? <Link href="/contact" className="underline">Contact Merit Guide</Link> with your order number. See the <Link href="/refunds" className="underline">refund policy</Link>.</p>
+        <p className="text-xs text-muted-foreground">Questions about a payment? <Link href="/contact" className="underline">Contact Merit Guide</Link> with your order number.</p>
       </div>
     </>
   );
