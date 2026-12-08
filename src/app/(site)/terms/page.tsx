@@ -22,8 +22,6 @@ export default function TermsPage() {
       <p>Merit Guide&apos;s questions, explanations and notes are protected. You may use them for your own preparation but may not copy, resell or redistribute them.</p>
       <h2>Governing law</h2>
       <p>These terms are governed by the laws of Bhutan.</p>
-      <h2>No guarantee of results</h2>
-      <p>Merit Guide helps you prepare but cannot guarantee success or selection in the BCSE.</p>
     </LegalPage>
   );
 }
