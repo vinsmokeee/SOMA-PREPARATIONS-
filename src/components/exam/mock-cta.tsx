@@ -12,7 +12,7 @@ export function FreeLimitNote({ title = "You have used today's free practice" }:
       <Crown className="size-6 shrink-0 text-yellow-700" aria-hidden />
       <span className="text-sm">
         <span className="block font-bold">{title}</span>
-        Free accounts get one 25-question test a day. Join PE Premium for full 100-question mock tests and unlimited practice, with new questions every time. Or come back tomorrow.
+        Free accounts get one 25-question test a day, and a new free test every Sunday. Join PE Premium for full 100-question mock tests and unlimited practice, with new questions every time. Or come back tomorrow.
       </span>
     </Link>
   );
@@ -28,7 +28,7 @@ export function MockCta({ premium }: { premium: boolean }) {
     return (
       <form action={action} className="rounded-3xl bg-gradient-to-br from-amber-400 via-orange-500 to-orange-700 p-5 text-white shadow-xl">
         <p className="flex items-center gap-2 text-lg font-extrabold"><Sparkles className="size-5 text-yellow-200" aria-hidden /> Today’s free test</p>
-        <p className="mt-1 text-sm text-white/90">25 BCSE-style questions (real past-paper questions and new ones like them), about 6 from each section, timed like the real exam (about 38 minutes). One free test a day. Premium: full 100-question mock tests, unlimited.</p>
+        <p className="mt-1 text-sm text-white/90">25 BCSE-style questions (real past-paper questions and new ones like them), about 6 from each section, timed like the real exam (about 38 minutes). One free test a day, with a new free test every Sunday. Premium: full 100-question mock tests with new questions every time.</p>
         <StartButton pending={pending} label="Start today’s free test" />
         {state.error ? <p role="alert" className="mt-2 text-sm font-medium">{state.error}</p> : null}
       </form>
