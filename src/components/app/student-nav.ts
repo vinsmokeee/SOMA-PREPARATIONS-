@@ -17,7 +17,6 @@ export function studentNav(isStaff: boolean): NavSection[] {
         { href: "/dashboard/written", label: "Written answers & AI marking" },
         { href: "/dashboard/history", label: "Your coach (test results)" },
         { href: "/dashboard/current-affairs", label: "Current affairs" },
-        { href: "/dashboard/general-knowledge", label: "General knowledge" },
         { href: "/dashboard/quotes", label: "Quotes" },
         { href: "/dashboard/papers", label: "Past papers" },
       ],
