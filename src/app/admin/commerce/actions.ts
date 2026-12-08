@@ -19,6 +19,7 @@ const fail = (e: { message: string } | null, fallback: string): ActionState => {
   const map: Record<string, string> = {
     ALREADY_REVIEWED: "This payment was already reviewed.", NOTE_REQUIRED: "Add a short reason.", INVALID_AMOUNT: "Check the refund amount.",
     ORDER_NOT_REFUNDABLE: "Only paid orders can be refunded.", INVALID_INPUT: "Check the values.", INVALID_DAYS: "Days must be between 1 and 1000.",
+    ALREADY_DONE: "This exact extension was just done. Nothing was changed.", COUNT_CHANGED: "The list changed while you were checking. Check the number again.",
   };
   return { status: "error", message: Object.entries(map).find(([k]) => e?.message.includes(k))?.[1] ?? fallback };
 };
@@ -69,6 +70,20 @@ export async function grantAction(_prev: ActionState, formData: FormData): Promi
   const { error } = await db.rpc("admin_grant_subscription", { _user: u.id, _package_id: p.data.package, _days: p.data.days, _source: p.data.source, _note: p.data.note });
   if (error) return fail(error, "Could not grant access.");
   return ok(`Access granted to ${p.data.email}.`);
+}
+
+/** Outage: extend every active subscription by the same number of days (preview first; the count must match). */
+export async function extendAllAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const d = await guard("payments.verify"); if (d) return d;
+  const p = z.object({
+    days: z.coerce.number().int().min(1).max(30), since: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), note: z.string().trim().min(3, "Add a short reason.").max(300),
+    expected: z.coerce.number().int().min(0),
+  }).safeParse(Object.fromEntries(formData));
+  if (!p.success) return { status: "error", message: p.error.issues[0]?.message ?? "Check the fields." };
+  const db = await createClient();
+  const { data, error } = await db.rpc("admin_extend_all", { _days: p.data.days, _since: `${p.data.since}T00:00:00+06:00`, _note: p.data.note, _expected: p.data.expected });
+  if (error) return fail(error, "Could not extend access.");
+  return ok(`Done. ${data ?? 0} students now have ${p.data.days} more days, and each was told.`);
 }
 
 export async function subscriptionAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

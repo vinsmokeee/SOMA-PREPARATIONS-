@@ -10,7 +10,7 @@ export default function AccountPolicyPage() {
       <h2>Using your own devices</h2>
       <ul>
         <li>You can use Merit Guide on your phone, laptop and other personal devices.</li>
-        <li>Your account can be signed in on one phone and one laptop or computer at the same time. Signing in on another device signs out the oldest one.</li>
+        <li>Your account can be signed in on one phone and one laptop or computer at the same time. Signing in on a second phone (or a second computer) signs out the older one of that kind.</li>
         <li>You can see your devices and recent sign-ins, and sign out other devices, on your Security page.</li>
       </ul>
       <h2>Unusual activity</h2>

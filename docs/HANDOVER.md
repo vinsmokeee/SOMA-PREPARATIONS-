@@ -1121,3 +1121,9 @@ BEFORE LAUNCH (not built, destructive, needs founder go-ahead): (1) the automati
 ## 8 Dec 2026 - Founder: 'Remove from all' + lawyer friend 'Approved': removed ALL no-guarantee wording (Packages card, Home tagline + estimates line, About, FAQ entry) and the 'Draft for legal review' banner on legal pages. Launch-checklist item 'lawyer review' is DONE.
 
 ## 8 Dec 2026 - Founder: keep the no-guarantee wording ONLY in the FAQ (entry restored). Removed everywhere else (Terms, Subscription terms, Packages, Home, About).
+
+## 8 Dec 2026 - device rule + outage extension (founder: "Go ahead"; also "check first, then tell me")
+- **Verified before building:** live `touch_session` matched the repo; it allowed ANY 2 devices (two phones OK). Live ME fresh-mock gap = 0 (mock_gap.sql, 221 rows); the old "~9,900 to write" line above is DONE (Round 22).
+- **One phone + one computer:** migration `20261231004800` (APPLIED LIVE + recorded in schema_migrations). A new phone/tablet session signs out the older phone session; same for computers; overall limit 2 stays as backstop. Test `99_one_phone_one_computer.sql`. Account-policy page text updated. Note: two browsers on the same laptop count as one computer slot (the newer one signs the older out).
+- **Outage extension:** migration `20261231004900` (APPLIED LIVE + recorded), Admin > Orders & payments > Subscriptions > "Website was down? Give everyone extra days" (check count first, then confirm). Test `99_outage_extension.sql`. Not browser-tested (admin pages need login); DB logic tested, lint/types pass. Live check: 5 subscriptions would be reached by a 3-day-old outage today.
+- **NEXT:** auto-delete 10 days after the exam (destructive: preview first, ask what exactly is deleted); General Knowledge section (~500 notes); sample exams; remove test accounts etc. at launch.

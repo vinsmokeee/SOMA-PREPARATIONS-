@@ -9,7 +9,7 @@ import { listProviders } from "@/lib/payments/registry";
 import { createClient } from "@/lib/supabase/server";
 import { cn, formatDate, formatNu, requestTimeMs } from "@/lib/utils";
 import {
-  addQrMethodAction, createCouponAction, grantAction, refundAction, removeMethodAction, reviewPaymentAction, savePaymentSettingsAction, subscriptionAction, toggleCouponAction,
+  addQrMethodAction, createCouponAction, extendAllAction, grantAction, refundAction, removeMethodAction, reviewPaymentAction, savePaymentSettingsAction, subscriptionAction, toggleCouponAction,
 } from "./actions";
 
 export const metadata: Metadata = { title: "Orders & payments" };
@@ -35,7 +35,7 @@ export default async function CommercePage({ searchParams }: PageProps<"/admin/c
       {tab === "overview" ? <Overview db={db} days={Number(sp.days) || 30} /> : null}
       {tab === "approvals" ? <Approvals db={db} /> : null}
       {tab === "orders" ? <Orders db={db} q={typeof sp.q === "string" ? sp.q : ""} status={typeof sp.status === "string" ? sp.status : ""} /> : null}
-      {tab === "subscriptions" ? <Subscriptions db={db} q={typeof sp.q === "string" ? sp.q : ""} /> : null}
+      {tab === "subscriptions" ? <Subscriptions db={db} q={typeof sp.q === "string" ? sp.q : ""} ext={{ days: String(sp.ext_days ?? ""), since: String(sp.ext_since ?? ""), note: String(sp.ext_note ?? "") }} /> : null}
       {tab === "coupons" ? <Coupons db={db} canEdit={can(user, "packages.manage")} /> : null}
       {tab === "reconcile" ? <Reconcile db={db} /> : null}
       {tab === "settings" ? <Settings db={db} canEdit={can(user, "settings.manage")} /> : null}
@@ -191,7 +191,7 @@ async function Orders({ db, q, status }: { db: Db; q: string; status: string }) 
 
 type SubRow = { id: string; user_id: string; status: string; source: string; starts_at: string; ends_at: string | null; status_reason: string | null; packages: { name: string } | null };
 
-async function Subscriptions({ db, q }: { db: Db; q: string }) {
+async function Subscriptions({ db, q, ext }: { db: Db; q: string; ext: { days: string; since: string; note: string } }) {
   const [{ data: subs }, { data: pkgs }, { data: users }] = await Promise.all([
     db.from("entitlements").select("id, user_id, status, source, starts_at, ends_at, status_reason, packages(name)").order("created_at", { ascending: false }).limit(200),
     db.from("packages").select("id, name").order("sort_order"),
@@ -200,8 +200,38 @@ async function Subscriptions({ db, q }: { db: Db; q: string }) {
   const u = (users ?? []) as { id: string; email: string; full_name: string }[];
   const rows = ((subs ?? []) as unknown as SubRow[]).filter((s) => !q || u.some((x) => x.id === s.user_id));
   const now = requestTimeMs();
+  const extDays = Number(ext.days); const extOk = Number.isInteger(extDays) && extDays >= 1 && extDays <= 30 && /^\d{4}-\d{2}-\d{2}$/.test(ext.since) && ext.note.trim().length >= 3;
+  let extCount: number | null = null; let extError = "";
+  if (extOk) {
+    const { data, error } = await db.rpc("admin_extend_all_preview", { _since: `${ext.since}T00:00:00+06:00` });
+    if (error) extError = "Check the date: it must be within the last 60 days and not in the future."; else extCount = Number(data ?? 0);
+  }
   return (
     <div className="space-y-6">
+      <section className="max-w-2xl rounded-xl border border-border p-5">
+        <h2 className="font-semibold text-ink">Website was down? Give everyone extra days</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Step 1: check how many students this reaches. Nothing changes yet. Only active, paid subscriptions that end on or after the day the problem started are included.</p>
+        <form className="mt-3 space-y-3" method="get">
+          <input type="hidden" name="tab" value="subscriptions" />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field><Label htmlFor="x-days">Extra days (1 to 30)</Label><Input id="x-days" name="ext_days" type="number" min={1} max={30} defaultValue={ext.days || 2} className="h-10" /></Field>
+            <Field><Label htmlFor="x-since">Problem started on</Label><Input id="x-since" name="ext_since" type="date" defaultValue={ext.since} className="h-10" /></Field>
+          </div>
+          <Field><Label htmlFor="x-note">Message students will see</Label><Input id="x-note" name="ext_note" defaultValue={ext.note || "The website was unavailable, so we added extra days to your access."} className="h-10" /></Field>
+          <button type="submit" className="h-10 rounded-md border border-border-strong px-4 text-sm font-medium">Check how many students</button>
+        </form>
+        {extError ? <p role="alert" className="mt-3 text-sm font-medium text-danger">{extError}</p> : null}
+        {extCount !== null ? (
+          <div className="mt-4 rounded-lg border border-border bg-muted p-4">
+            <p className="text-sm text-ink"><strong>{extCount}</strong> {extCount === 1 ? "subscription" : "subscriptions"} will get <strong>{extDays}</strong> more {extDays === 1 ? "day" : "days"}. Each student gets a notice with your message.</p>
+            {extCount > 0 ? (
+              <ActionForm action={extendAllAction} submitLabel={`Give ${extDays} extra ${extDays === 1 ? "day" : "days"} to ${extCount}`} variant="danger" className="mt-3" confirm={`Give ${extDays} extra days to ${extCount} subscriptions? This tells each student.`}>
+                <input type="hidden" name="days" value={extDays} /><input type="hidden" name="since" value={ext.since} /><input type="hidden" name="note" value={ext.note} /><input type="hidden" name="expected" value={extCount} />
+              </ActionForm>
+            ) : null}
+          </div>
+        ) : null}
+      </section>
       <section className="max-w-2xl rounded-xl border border-border p-5">
         <h2 className="font-semibold text-ink">Give access (complimentary, promotional or manual)</h2>
         <ActionForm action={grantAction} submitLabel="Grant access" className="mt-3">
