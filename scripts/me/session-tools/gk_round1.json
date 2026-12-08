@@ -1,0 +1,912 @@
+[
+ {
+  "scope": "Bhutan",
+  "topic": "history",
+  "fact": "The Drukpa monk Zhabdrung Ngawang Namgyal arrived in Bhutan in 1616 after leaving Tibet, and began building a unified state.",
+  "explanation": "He fled rivalry with the Tibetan Gelug school and became the founder of Bhutan as a single religious and political country.",
+  "source_title": "Bhutan Table of Contents (Library of Congress Country Studies)",
+  "source_url": "https://countrystudies.us/bhutan/6.htm",
+  "confidence": "medium",
+  "note": "Arrival year 1616 consistent across search results; some say 1616/17"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "history",
+  "fact": "Simtokha Dzong, near Thimphu, was founded in 1629 by Zhabdrung Ngawang Namgyal as his first dzong in Bhutan.",
+  "explanation": "It is the oldest surviving dzong of the Zhabdrung era and set the model for the dzong system that combined monastery and government office.",
+  "source_title": "Simtokha Dzong (Lonely Planet)",
+  "source_url": "https://www.lonelyplanet.com/pois/1538283",
+  "confidence": "medium",
+  "note": "1629 given by most sources; a few say 1628 or 1631"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "history",
+  "fact": "The Treaty of Sinchula was signed on 11 November 1865 and ended the Duar War between Bhutan and British India.",
+  "explanation": "Bhutan gave up the Duars and received an annual payment from the British, which was the start of British influence over Bhutan.",
+  "source_title": "Duar War (Wikipedia)",
+  "source_url": "https://en.wikipedia.org/wiki/Duar_War",
+  "confidence": "medium",
+  "note": "Date 11 Nov 1865 consistent across several results; payment amount varies so not stated"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "history",
+  "fact": "Ugyen Wangchuck, the Penlop of Trongsa, was elected the first hereditary king of Bhutan on 17 December 1907.",
+  "explanation": "This ended the era of the Desi and Je Khenpo dual rule and began the Wangchuck dynasty; 17 December is Bhutan's National Day.",
+  "source_title": "History of Bhutan (Britannica)",
+  "source_url": "https://www.britannica.com/place/Bhutan/History",
+  "confidence": "high",
+  "note": "Britannica confirms election as hereditary king in 1907; 17 Dec date from Ugyen Wangchuck article and National Day"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "history",
+  "fact": "The Treaty of Punakha was signed on 8 January 1910 by Ugyen Wangchuck and the British representative Charles Bell.",
+  "explanation": "It amended the Treaty of Sinchula: Bhutan agreed to be guided by Britain in external relations, and the annual subsidy rose to 100,000 rupees.",
+  "source_title": "Friendship and international relations in the Himalayas: Bhutan, Britain and the 1910 Treaty of Punakha (Itinerario, Cambridge)",
+  "source_url": "https://www.cambridge.org/core/journals/itinerario/article/friendship-and-international-relations-in-the-himalayas-bhutan-britain-and-the-1910-treaty-of-punakha/84B58A6909F14A5B6D609B825777A0D1",
+  "confidence": "medium",
+  "note": "Date and subsidy from search results of Treaty of Punakha sources; scholars debate how much control it gave Britain"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "history",
+  "fact": "Bhutan and India signed the Treaty of Perpetual Peace and Friendship at Darjeeling on 8 August 1949.",
+  "explanation": "India agreed not to interfere in Bhutan's internal affairs, while Bhutan agreed to be guided by India on foreign relations.",
+  "source_title": "Treaty of Perpetual Peace and Friendship between India and Bhutan, 1949 (Refworld)",
+  "source_url": "https://www.refworld.org/legal/agreements/natlegbod/1949/en/97188",
+  "confidence": "high",
+  "note": "Treaty text states Darjeeling, 8 August 1949"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "history",
+  "fact": "The Tshogdu, Bhutan's National Assembly, was set up in 1953 by the Third King, Jigme Dorji Wangchuck.",
+  "explanation": "It gave representatives of the people a forum to debate national issues, and was the start of Bhutan's parliamentary democracy.",
+  "source_title": "History of Parliament (Parliament of Bhutan)",
+  "source_url": "https://parliament.bt/history",
+  "confidence": "high",
+  "note": "Official parliament website dates beginnings of Parliament to 1953"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "history",
+  "fact": "Bhutan became a member of the United Nations on 21 September 1971, as its 128th member.",
+  "explanation": "Membership was a major step in Bhutan's international recognition as a sovereign state.",
+  "source_title": "Bhutan and the UN (Ministry of Foreign Affairs, Bhutan)",
+  "source_url": "https://www.mfa.gov.bt/pmbny/bhutan-and-the-un-2/",
+  "confidence": "high",
+  "note": "General Assembly resolution 2751 (XXVI); MFA page confirms 128th member"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "history",
+  "fact": "India and Bhutan signed a revised Friendship Treaty in New Delhi on 8 February 2007, replacing the 1949 treaty.",
+  "explanation": "The new treaty dropped the requirement that Bhutan be guided by India on foreign policy, confirming Bhutan's full independence in external affairs.",
+  "source_title": "India-Bhutan Friendship Treaty (IDSA)",
+  "source_url": "https://idsa.in/documents/india-bhutan-friendship-treaty",
+  "confidence": "medium",
+  "note": "Signing 8 Feb 2007, in force 2 March 2007; IDSA and MEA text in results"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "history",
+  "fact": "The Constitution of Bhutan was adopted on 18 July 2008 and signed by the Fifth King, Jigme Khesar Namgyel Wangchuck.",
+  "explanation": "It made Bhutan a democratic constitutional monarchy with a two-house Parliament.",
+  "source_title": "Constitution of the Kingdom of Bhutan, 2008 (Constitute Project)",
+  "source_url": "https://www.constituteproject.org/constitution/Bhutan_2008.html",
+  "confidence": "high",
+  "note": "Constitution dated 18 July 2008; Britannica also gives this date"
+ },
+ {
+  "scope": "World",
+  "topic": "history",
+  "fact": "King John of England sealed Magna Carta at Runnymede on 15 June 1215.",
+  "explanation": "It limited the king's power and is seen as an early step toward the rule of law and constitutional government.",
+  "source_title": "Magna Carta, 1215 (The National Archives, UK)",
+  "source_url": "https://www.nationalarchives.gov.uk/education/resources/magna-carta/british-library-magna-carta-1215-runnymede/",
+  "confidence": "high",
+  "note": "National Archives gives 15 June 1215 at Runnymede"
+ },
+ {
+  "scope": "World",
+  "topic": "history",
+  "fact": "Constantinople fell to the Ottoman Sultan Mehmed II on 29 May 1453, ending the Byzantine Empire.",
+  "explanation": "The conquest made the city the Ottoman capital and is often used to mark the end of the Middle Ages.",
+  "source_title": "Fall of Constantinople (Britannica)",
+  "source_url": "https://www.britannica.com/event/Fall-of-Constantinople-1453",
+  "confidence": "high",
+  "note": "Date consistent across sources; siege start dates vary so not stated"
+ },
+ {
+  "scope": "World",
+  "topic": "history",
+  "fact": "The Peace of Westphalia in 1648 ended the Thirty Years War in Europe.",
+  "explanation": "It recognised the sovereignty of states and is often seen as the base of the modern state system.",
+  "source_title": "Peace of Westphalia (Britannica)",
+  "source_url": "https://britannica.com/event/Peace-of-Westphalia",
+  "confidence": "high",
+  "note": "Britannica: treaties of Munster and Osnabruck, 1648"
+ },
+ {
+  "scope": "World",
+  "topic": "history",
+  "fact": "The Battle of Plassey was fought on 23 June 1757 between the British East India Company under Robert Clive and Siraj ud-Daulah, Nawab of Bengal.",
+  "explanation": "The Company's victory, helped by Mir Jafar's betrayal of the Nawab, began its political control of Bengal and later much of India.",
+  "source_title": "Battle of Plassey (Britannica)",
+  "source_url": "https://britannica.com/event/Battle-of-Plassey",
+  "confidence": "high",
+  "note": "Britannica quick facts give 23 June 1757"
+ },
+ {
+  "scope": "World",
+  "topic": "history",
+  "fact": "The storming of the Bastille in Paris took place on 14 July 1789 and is seen as the start of the French Revolution.",
+  "explanation": "The fortress-prison was a symbol of royal power, and 14 July is now France's national day.",
+  "source_title": "Storming of the Bastille (Britannica)",
+  "source_url": "https://www.britannica.com/print/article/2214626",
+  "confidence": "medium",
+  "note": "Date and significance consistent across several sources; Britannica page appeared in results"
+ },
+ {
+  "scope": "World",
+  "topic": "history",
+  "fact": "The armistice that ended fighting in World War I on the Western Front took effect at 11 a.m. on 11 November 1918.",
+  "explanation": "It was signed in a railway carriage at Compiegne, France, and the formal peace came later with the Treaty of Versailles in 1919.",
+  "source_title": "Milestones to Peace: the Armistice of Compiegne (The National Archives, UK)",
+  "source_url": "https://blog.nationalarchives.gov.uk/blog/milestones-to-peace-armistice-compiegne",
+  "confidence": "high",
+  "note": "Signing near Compiegne, effect 11:00 on 11 Nov 1918"
+ },
+ {
+  "scope": "World",
+  "topic": "history",
+  "fact": "India became independent on 15 August 1947 under the Indian Independence Act, which created the two states of India and Pakistan.",
+  "explanation": "The British Parliament passed the Act in July 1947, and it divided British India, including the provinces of Bengal and Punjab.",
+  "source_title": "Indian Independence Act (Britannica)",
+  "source_url": "https://www.britannica.com/topic/Indian-Independence-Act",
+  "confidence": "high",
+  "note": "Britannica: Act took effect 15 Aug 1947"
+ },
+ {
+  "scope": "World",
+  "topic": "history",
+  "fact": "Germany was formally reunified on 3 October 1990, less than a year after the Berlin Wall opened on 9 November 1989.",
+  "explanation": "East Germany joined the Federal Republic, ending the division of Germany that began after World War II.",
+  "source_title": "The fall of the Wall and reunification (berlin.de)",
+  "source_url": "https://berlin.de/en/history/8482223-8619314-the-fall-of-the-wall-and-reunification.en.html",
+  "confidence": "high",
+  "note": "Both dates consistent across several search results"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "government",
+  "fact": "The National Council has 25 members: 20 elected by the people, one from each dzongkhag, and 5 eminent persons nominated by the Druk Gyalpo.",
+  "explanation": "It is the upper house of Parliament, set up under Article 11 of the Constitution as a house of review.",
+  "source_title": "National Council of Bhutan - composition and functions",
+  "source_url": "https://nationalcouncil.bt/page/composition-and-functions",
+  "confidence": "high",
+  "note": "Official NC site via search summary"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "government",
+  "fact": "National Council members and candidates cannot belong to any political party.",
+  "explanation": "This keeps the upper house non-partisan so it can review laws independently of party politics.",
+  "source_title": "National Council of Bhutan - composition and functions",
+  "source_url": "https://nationalcouncil.bt/page/composition-and-functions",
+  "confidence": "medium",
+  "note": "Consistent across several search results"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "government",
+  "fact": "The Constitution allows the National Assembly a maximum of 55 elected members, chosen from constituencies in proportion to population.",
+  "explanation": "The Assembly is the lower house; its seat count can be adjusted within this ceiling as constituencies are drawn.",
+  "source_title": "National Assembly of Bhutan - About",
+  "source_url": "https://nab.gov.bt/page/about",
+  "confidence": "high",
+  "note": "Official NAB site via search summary"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "government",
+  "fact": "National Assembly elections have two rounds: a primary round among all registered parties, then a general round between the top two parties.",
+  "explanation": "This design keeps the Assembly to a government party and an opposition party.",
+  "source_title": "National Assembly of Bhutan - Elections",
+  "source_url": "https://nab.gov.bt/page/elections",
+  "confidence": "high",
+  "note": "Official NAB site via search summary"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "government",
+  "fact": "The Election Commission of Bhutan is a constitutional body under Article 24, headed by the Chief Election Commissioner with two other Election Commissioners.",
+  "explanation": "It is meant to be independent and conducts and oversees elections to Parliament, local governments and other offices.",
+  "source_title": "Election Commission (International IDEA)",
+  "source_url": "https://www.idea.int/node/7085",
+  "confidence": "medium",
+  "note": "Three members confirmed in search; age limit dropped due to conflicting sources"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "government",
+  "fact": "The Royal Audit Authority is a constitutional body under Article 25 of the Constitution of Bhutan.",
+  "explanation": "It audits how public money and resources are used for economy, efficiency and effectiveness, and reports to Parliament and the King.",
+  "source_title": "Royal Audit Authority - RAA declared a Constitutional Body under Article 25",
+  "source_url": "https://www.bhutanaudit.gov.bt/cool_timeline/raa-was-declared-as-a-constitutional-body/",
+  "confidence": "high",
+  "note": "Official RAA site"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "government",
+  "fact": "The Anti-Corruption Commission is listed in the Constitution as Article 27, an independent constitutional body.",
+  "explanation": "Its job is to fight corruption in the public and private sectors under the Anti-Corruption Act.",
+  "source_title": "Constitution of Bhutan (WIPO Lex)",
+  "source_url": "https://www.wipo.int/wipolex/es/text/490652",
+  "confidence": "medium",
+  "note": "Article number from the Constitution contents list seen in search"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "government",
+  "fact": "The Royal Civil Service Commission is a constitutional body under Article 26, made up of a Chairperson and four other members.",
+  "explanation": "It exists to promote and ensure an independent and apolitical civil service, which is why BCSE is run by it.",
+  "source_title": "Royal Civil Service Commission, Bhutan",
+  "source_url": "https://rcsc.gov.bt/",
+  "confidence": "medium",
+  "note": "Composition seen in search summary of RCSC pages"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "government",
+  "fact": "Under Article 20, executive power is vested in the Lhengye Zhungtshog (the Cabinet), which consists of ministers headed by the Prime Minister.",
+  "explanation": "It advises the Druk Gyalpo, and the King may ask it to reconsider its advice.",
+  "source_title": "Constitution of Bhutan (WIPO Lex)",
+  "source_url": "https://www.wipo.int/wipolex/es/text/490652",
+  "confidence": "medium",
+  "note": "Article 20 wording confirmed in a search quote"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "government",
+  "fact": "Article 5 requires that at least 60 percent of Bhutan's total land be kept under forest cover for all time.",
+  "explanation": "This binding rule shows the importance Bhutan gives to environmental conservation.",
+  "source_title": "Constitution of Bhutan: a quantitative environmental standard (Cambridge)",
+  "source_url": "https://www.cambridge.org/core/books/environmental-rights/constitution-of-bhutan-a-quantitative-environmental-standard/A2BD4626CC13A6E0F4C7AF2DC0FEE82A",
+  "confidence": "high",
+  "note": "Cambridge and UN report agree"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "government",
+  "fact": "Local government has two main tiers: the Dzongkhag Tshogdu in each of the 20 dzongkhags and the Gewog Tshogde in each gewog, with Thromde councils for municipalities.",
+  "explanation": "This decentralises decision-making so communities plan and manage local development.",
+  "source_title": "Local Government Act of Bhutan 2009 (FAOLEX)",
+  "source_url": "https://faolex.fao.org/en/documents/LEX-FAOC220038/local-government-act-of-bhutan-2009-btn-2009",
+  "confidence": "medium",
+  "note": "Structure consistent across several sources"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "government",
+  "fact": "Under Article 2, the Druk Gyalpo steps down at age 65 and hands the throne to the heir apparent.",
+  "explanation": "This rule sets a fixed retirement age for the Head of State.",
+  "source_title": "Bhutan 2008 (Constitute Project)",
+  "source_url": "https://www.constituteproject.org/constitution/Bhutan_2008",
+  "confidence": "medium",
+  "note": "Rule seen in summaries of Article 2; exact wording not opened"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "government",
+  "fact": "Article 9 of the Constitution directs the State to promote the conditions that enable the pursuit of Gross National Happiness.",
+  "explanation": "It makes GNH a guiding principle of state policy rather than only a slogan.",
+  "source_title": "Bhutan 2008 (Constitute Project)",
+  "source_url": "https://www.constituteproject.org/constitution/Bhutan_2008",
+  "confidence": "medium",
+  "note": "Article 9 clause quoted in search result"
+ },
+ {
+  "scope": "World",
+  "topic": "government",
+  "fact": "Montesquieu first set out the modern doctrine of separation of powers in The Spirit of Laws (1748).",
+  "explanation": "It divides government into legislative, executive and judicial branches so no single body holds all power.",
+  "source_title": "Separation of powers (Britannica)",
+  "source_url": "https://britannica.com/topic/separation-of-powers",
+  "confidence": "high",
+  "note": "Britannica text via search"
+ },
+ {
+  "scope": "World",
+  "topic": "government",
+  "fact": "The United Nations has six principal organs: General Assembly, Security Council, ECOSOC, Trusteeship Council, International Court of Justice and Secretariat.",
+  "explanation": "The Trusteeship Council suspended operations in 1994 but remains a listed organ.",
+  "source_title": "Main Bodies (United Nations)",
+  "source_url": "https://www.un.org/about-us/main-bodies",
+  "confidence": "high",
+  "note": "UN site via search"
+ },
+ {
+  "scope": "World",
+  "topic": "government",
+  "fact": "The UN Security Council has 15 members: five permanent with veto power and ten elected for two-year terms.",
+  "explanation": "Decisions need at least nine votes, and any permanent member's no vote blocks a resolution.",
+  "source_title": "Permanent and non-permanent members (UN Security Council)",
+  "source_url": "https://un.org/securitycouncil/en/content/current-members",
+  "confidence": "high",
+  "note": "UN site via search"
+ },
+ {
+  "scope": "World",
+  "topic": "government",
+  "fact": "The US Constitution divides government into Congress (Article I), the President (Article II) and the federal courts (Article III).",
+  "explanation": "This three-branch layout is a classic example of separation of powers with checks and balances.",
+  "source_title": "What does the Constitution say? (US National Archives)",
+  "source_url": "https://www.archives.gov/founding-docs/constitution/what-does-it-say",
+  "confidence": "high",
+  "note": "Archives page via search"
+ },
+ {
+  "scope": "World",
+  "topic": "government",
+  "fact": "In a parliamentary system the executive is drawn from the legislature and can be removed by a no-confidence vote, while a presidential executive has its own fixed term.",
+  "explanation": "This is the key difference used to classify democratic systems of government.",
+  "source_title": "Parliamentary systems (Britannica)",
+  "source_url": "https://www.Britannica.com/topic/constitutional-law/Parliamentary-systems",
+  "confidence": "medium",
+  "note": "Cross-checked with OpenStax summary"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "geography",
+  "fact": "Gangkhar Puensum, at about 7,570 m, is generally given as the highest mountain in Bhutan.",
+  "explanation": "It lies on the Bhutan-China border in the north-west. Climbing is banned in Bhutan, so it is often called the highest unclimbed mountain.",
+  "source_title": "Gangkhar Puensum",
+  "source_url": "https://en.wikipedia.org/wiki/Gangkhar_Puensum",
+  "confidence": "medium",
+  "note": "Height 7,570-7,571 m depending on source"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "geography",
+  "fact": "Bhutan is a landlocked country lying between only two neighbours, China to the north and India to the west, south and east.",
+  "explanation": "With no coastline, Bhutan depends on routes through India for sea trade.",
+  "source_title": "CIA World Factbook: Bhutan",
+  "source_url": "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/bhutan",
+  "confidence": "high",
+  "note": "Location and landlocked status checked"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "geography",
+  "fact": "Bhutan's total area is given as 38,394 square kilometres.",
+  "explanation": "This is the Factbook figure; older sources used about 47,000 km2, so check which source a question uses.",
+  "source_title": "CIA World Factbook: Bhutan",
+  "source_url": "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/bhutan",
+  "confidence": "medium",
+  "note": "Older editions differ"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "geography",
+  "fact": "Wangchuck Centennial National Park, about 4,914 km2, is the largest of Bhutan's national parks.",
+  "explanation": "It was declared in 2008 and is one of the 10 protected areas managed by the Department of Forests and Park Services.",
+  "source_title": "Introduction - Wangchuck Centennial National Park (DoFPS)",
+  "source_url": "https://www.dofps.gov.bt/introduction-wangchuck-centennial-national-park/",
+  "confidence": "high",
+  "note": "Area from DoFPS; year 2008 consistent"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "geography",
+  "fact": "Bhutan's protected areas and biological corridors together cover about 51 percent of the country.",
+  "explanation": "The network has 10 protected areas, one botanical park and biological corridors that link them so wildlife can move between parks.",
+  "source_title": "Assessing the effectiveness of a protected area network: a case study of Bhutan (Oryx)",
+  "source_url": "https://cambridge.org/core/journals/oryx/article/assessing-the-effectiveness-of-a-protected-area-network-a-case-study-of-bhutan/D8A3E495A456BAE88F0375F3E172DC22",
+  "confidence": "medium",
+  "note": "51.44 percent per Oryx; split varies by source"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "geography",
+  "fact": "Bhutan is divided into 20 dzongkhags (districts).",
+  "explanation": "Each dzongkhag is further divided into gewogs (blocks); some also have dungkhags (sub-districts).",
+  "source_title": "Districts of Bhutan",
+  "source_url": "https://en.wikipedia.org/wiki/Districts_of_Bhutan",
+  "confidence": "medium",
+  "note": "Count of 20 consistent across sources"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "geography",
+  "fact": "Thimphu, the capital of Bhutan, stands at roughly 2,320 m on the bank of the Wang Chhu river.",
+  "explanation": "Its high altitude makes it one of the highest capital cities in the world; the Wang Chhu flows on into India.",
+  "source_title": "Thimphu",
+  "source_url": "https://en.wikipedia.org/wiki/Thimphu",
+  "confidence": "medium",
+  "note": "Height 2,300-2,350 m by source"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "geography",
+  "fact": "Bhutan's land rises from roughly 97 m in the southern foothills to about 7,570 m in the north.",
+  "explanation": "This huge range in height within a small country is why climate and vegetation change so quickly from south to north.",
+  "source_title": "CIA World Factbook: Bhutan",
+  "source_url": "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/bhutan",
+  "confidence": "medium",
+  "note": "Lowest point per Factbook (Drangme Chhu); another source places it elsewhere"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "geography",
+  "fact": "Bhutan has three main climate regions: hot humid subtropical in the south, cooler temperate in the central valleys, and cold alpine in the high Himalaya of the north.",
+  "explanation": "Altitude, not distance, drives the change in climate across the country.",
+  "source_title": "Climate of Bhutan (Britannica)",
+  "source_url": "https://www.britannica.com/place/Bhutan/Climate",
+  "confidence": "medium",
+  "note": "Three-zone picture agreed by several sources"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "geography",
+  "fact": "All the major rivers of Bhutan flow south and eventually drain into the Brahmaputra in India.",
+  "explanation": "The main systems include the Amo Chhu, Wang Chhu, Puna Tsang Chhu, Mangde Chhu and Drangme Chhu, which are known by other names such as Torsa, Raidak and Sankosh in India.",
+  "source_title": "List of rivers of Bhutan",
+  "source_url": "https://en.wikipedia.org/wiki/List_of_rivers_of_Bhutan",
+  "confidence": "medium",
+  "note": "Drainage to Brahmaputra consistent; Indian names noted"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "geography",
+  "fact": "Bhutan's northern border is with the Tibet region of China, and its western, southern and eastern borders touch the Indian states of Sikkim, West Bengal, Assam and Arunachal Pradesh.",
+  "explanation": "Bhutan therefore shares borders with China and India only, and has no direct border with Nepal or Bangladesh.",
+  "source_title": "Borders of Bhutan",
+  "source_url": "https://en.wikipedia.org/wiki/Borders_of_Bhutan",
+  "confidence": "medium",
+  "note": "Four Indian states listed consistently"
+ },
+ {
+  "scope": "World",
+  "topic": "geography",
+  "fact": "Mount Everest, on the Nepal-China border, is officially 8,848.86 m high.",
+  "explanation": "Nepal and China jointly announced this new figure in December 2020 after fresh surveys.",
+  "source_title": "The height of Everest (Britannica)",
+  "source_url": "https://www.britannica.com/place/Mount-Everest/The-height-of-Everest",
+  "confidence": "high",
+  "note": "Joint announcement Dec 2020"
+ },
+ {
+  "scope": "World",
+  "topic": "geography",
+  "fact": "The Pacific Ocean is the largest and deepest ocean basin on Earth.",
+  "explanation": "It covers more than 155 million square kilometres, with an average depth of about 4,000 m.",
+  "source_title": "NOAA Ocean Explorer: Pacific Ocean size",
+  "source_url": "https://oceanexplorer.noaa.gov/facts/pacific-size.html",
+  "confidence": "high",
+  "note": "Size and depth from NOAA"
+ },
+ {
+  "scope": "World",
+  "topic": "geography",
+  "fact": "The deepest known point in the ocean is the Challenger Deep, at the southern end of the Mariana Trench in the western Pacific.",
+  "explanation": "Its depth is almost 11 km; published figures vary by about 100 m depending on survey.",
+  "source_title": "NOAA National Ocean Service: ocean depth",
+  "source_url": "https://oceanservice.noaa.gov/facts/oceandepth.html",
+  "confidence": "high",
+  "note": "NOAA gives about 10,935 m"
+ },
+ {
+  "scope": "World",
+  "topic": "geography",
+  "fact": "Russia is the largest country in the world by area, at roughly 17 million square kilometres.",
+  "explanation": "It stretches across both eastern Europe and northern Asia.",
+  "source_title": "Britannica: largest countries by area",
+  "source_url": "https://britannica.com/topic/list-of-the-total-areas-of-the-worlds-countries-dependencies-and-territories-2130540",
+  "confidence": "high",
+  "note": "Exact figure differs slightly by source"
+ },
+ {
+  "scope": "World",
+  "topic": "geography",
+  "fact": "Vatican City is the smallest country in the world, covering only about 0.44 square kilometres.",
+  "explanation": "It is an enclave inside the city of Rome, Italy.",
+  "source_title": "Britannica: countries by area",
+  "source_url": "https://britannica.com/topic/list-of-the-total-areas-of-the-worlds-countries-dependencies-and-territories-2130540",
+  "confidence": "high",
+  "note": "Smallest country per Britannica"
+ },
+ {
+  "scope": "World",
+  "topic": "geography",
+  "fact": "Asia is the largest of the seven continents, and Africa is the second largest.",
+  "explanation": "Asia covers about 44.6 million km2, roughly 30 percent of Earth's land.",
+  "source_title": "National Geographic Education: Continent",
+  "source_url": "https://education.nationalgeographic.org/resource/Continent/5th-grade/",
+  "confidence": "medium",
+  "note": "Ranking consistent across sources"
+ },
+ {
+  "scope": "World",
+  "topic": "geography",
+  "fact": "SAARC has eight member states: Afghanistan, Bangladesh, Bhutan, India, Maldives, Nepal, Pakistan and Sri Lanka.",
+  "explanation": "Founded in 1985 with seven members, it added Afghanistan in 2007; its secretariat is in Kathmandu.",
+  "source_title": "Nepal and SAARC (Ministry of Foreign Affairs, Nepal)",
+  "source_url": "https://www.mofa.gov.np/pages/nepal-and-saarc-5/",
+  "confidence": "high",
+  "note": "Member list confirmed"
+ },
+ {
+  "scope": "World",
+  "topic": "geography",
+  "fact": "The Brahmaputra flows from Tibet (as the Yarlung Tsangpo) through India's Arunachal Pradesh and Assam into Bangladesh.",
+  "explanation": "Bhutan's rivers join it in India, so it is the main river system draining the country.",
+  "source_title": "Brahmaputra River (Britannica)",
+  "source_url": "https://www.britannica.com/place/Brahmaputra-River",
+  "confidence": "high",
+  "note": "Course through three countries confirmed"
+ },
+ {
+  "scope": "World",
+  "topic": "world_affairs",
+  "fact": "The United Nations officially came into existence on 24 October 1945, when its Charter entered into force.",
+  "explanation": "The Charter was signed in San Francisco on 26 June 1945 but took effect only after China, France, the USSR, the UK, the US and most other signatories ratified it. UN Day is marked on 24 October.",
+  "source_title": "UN Charter (UN Treaty Collection) / UN Day",
+  "source_url": "https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20I/I-1.en.pdf",
+  "confidence": "high",
+  "note": "UN Treaty Collection and un.org UN Day agree"
+ },
+ {
+  "scope": "World",
+  "topic": "world_affairs",
+  "fact": "The UN Security Council has five permanent members: China, France, Russia, the United Kingdom and the United States.",
+  "explanation": "Each permanent member can veto a substantive resolution. The other ten members are elected by the General Assembly for two-year terms.",
+  "source_title": "UN Security Council - Voting System",
+  "source_url": "https://www.un.org/securitycouncil/content/voting-system",
+  "confidence": "high",
+  "note": "un.org voting-system page"
+ },
+ {
+  "scope": "World",
+  "topic": "world_affairs",
+  "fact": "The World Health Organization's constitution came into force on 7 April 1948, a date now observed as World Health Day.",
+  "explanation": "The constitution was adopted in 1946 and took effect once 26 of the 61 signatory states had ratified it. WHO is the UN's specialised agency for health.",
+  "source_title": "History of WHO",
+  "source_url": "https://www.who.int/about/history",
+  "confidence": "high",
+  "note": "who.int history page"
+ },
+ {
+  "scope": "World",
+  "topic": "world_affairs",
+  "fact": "The World Trade Organization began operating on 1 January 1995 and replaced the GATT as the body governing world trade rules.",
+  "explanation": "It was created by the Marrakesh Agreement at the end of the Uruguay Round. Its headquarters is in Geneva.",
+  "source_title": "Understanding the WTO: Basics",
+  "source_url": "https://www.wto.org/english/thewto_e/whatis_e/tif_e/fact4_e.htm",
+  "confidence": "high",
+  "note": "wto.org, Britannica (Geneva)"
+ },
+ {
+  "scope": "World",
+  "topic": "world_affairs",
+  "fact": "The International Monetary Fund's Articles of Agreement were drawn up at the Bretton Woods conference in 1944 and entered into force on 27 December 1945.",
+  "explanation": "The IMF was designed to promote monetary cooperation and exchange stability after the Second World War. It began financial operations in 1947.",
+  "source_title": "IMF Articles of Agreement",
+  "source_url": "https://www.imf.org/en/Publications/Articles-of-Agreement/Issues/2016/12/30/Articles-of-Agreement-of-the-International-Monetary-Fund-Adopted-at-the-United-Nations-357",
+  "confidence": "high",
+  "note": "IMF Articles and history page"
+ },
+ {
+  "scope": "World",
+  "topic": "world_affairs",
+  "fact": "The World Bank's first institution, the International Bank for Reconstruction and Development (IBRD), was planned at Bretton Woods in 1944 and has its headquarters in Washington, DC.",
+  "explanation": "It was first set up to finance the rebuilding of countries damaged by the Second World War, and later turned to development lending.",
+  "source_title": "World Bank - Bretton Woods and the Birth of the World Bank",
+  "source_url": "https://www.worldbank.org/en/archive/history/exhibits/Bretton-Woods-and-the-Birth-of-the-World-Bank",
+  "confidence": "high",
+  "note": "worldbank.org history page"
+ },
+ {
+  "scope": "World",
+  "topic": "world_affairs",
+  "fact": "SAARC was established on 8 December 1985 when its Charter was adopted at Dhaka, and its Secretariat is in Kathmandu.",
+  "explanation": "The seven founding members were Bangladesh, Bhutan, India, the Maldives, Nepal, Pakistan and Sri Lanka. Afghanistan joined as the eighth member in 2007.",
+  "source_title": "Regional Engagements, Ministry of Foreign Affairs Bhutan; Britannica",
+  "source_url": "https://www.mfa.gov.bt/regional-engagements/",
+  "confidence": "high",
+  "note": "Founding and members checked on mfa.gov.bt and Britannica; Kathmandu seat from MEA India"
+ },
+ {
+  "scope": "World",
+  "topic": "world_affairs",
+  "fact": "BIMSTEC was launched on 6 June 1997 through the Bangkok Declaration by Bangladesh, India, Sri Lanka and Thailand, and its permanent Secretariat is in Dhaka.",
+  "explanation": "It began as a four-nation grouping and later added Myanmar, then Nepal and Bhutan. It links South Asia with Southeast Asia around the Bay of Bengal.",
+  "source_title": "BIMSTEC - History",
+  "source_url": "https://bimstec.org/history",
+  "confidence": "high",
+  "note": "bimstec.org history; Dhaka secretariat from MEA India"
+ },
+ {
+  "scope": "World",
+  "topic": "world_affairs",
+  "fact": "ASEAN was founded on 8 August 1967 in Bangkok by Indonesia, Malaysia, the Philippines, Singapore and Thailand.",
+  "explanation": "The Bangkok Declaration created the group; a permanent Secretariat was later agreed for Jakarta in 1976. 8 August is ASEAN Day.",
+  "source_title": "ASEAN - The Founding of ASEAN",
+  "source_url": "https://asean.org/the-founding-of-asean/",
+  "confidence": "high",
+  "note": "asean.org founding page"
+ },
+ {
+  "scope": "World",
+  "topic": "world_affairs",
+  "fact": "The G20 was formed in 1999 as a forum of finance ministers and central bank governors after the Asian financial crisis.",
+  "explanation": "Its first meeting of national leaders took place in Washington, DC, in November 2008, in response to the global financial crisis.",
+  "source_title": "G20 Information Centre - What is the G20",
+  "source_url": "https://g20.utoronto.ca/g20whatisit.html",
+  "confidence": "medium",
+  "note": "University of Toronto G20 Research Group; consistent with other sources, no official g20.org page opened"
+ },
+ {
+  "scope": "World",
+  "topic": "world_affairs",
+  "fact": "The modern Commonwealth of Nations dates from the London Declaration of 26 April 1949.",
+  "explanation": "The declaration allowed India to become a republic and stay in the Commonwealth, accepting the monarch as a symbolic head of the association. This opened the way for other republics to remain members.",
+  "source_title": "The Commonwealth - London Declaration",
+  "source_url": "https://www.thecommonwealth.org/london-declaration-1949",
+  "confidence": "high",
+  "note": "thecommonwealth.org"
+ },
+ {
+  "scope": "World",
+  "topic": "world_affairs",
+  "fact": "The Non-Aligned Movement held its first summit in Belgrade, Yugoslavia, in September 1961.",
+  "explanation": "It was led by Tito, Nasser, Nehru, Nkrumah and Sukarno, and gave newly independent states a path outside the Cold War blocs.",
+  "source_title": "Non-Aligned Movement - Britannica",
+  "source_url": "https://www.britannica.com/topic/NonAligned-Movement",
+  "confidence": "high",
+  "note": "Britannica; Serbian MFA page consistent"
+ },
+ {
+  "scope": "World",
+  "topic": "world_affairs",
+  "fact": "The Universal Declaration of Human Rights was adopted by the UN General Assembly in Paris on 10 December 1948.",
+  "explanation": "That date is observed every year as Human Rights Day. The Declaration is not a treaty, but it inspired many later human rights treaties.",
+  "source_title": "UN - Universal Declaration of Human Rights",
+  "source_url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+  "confidence": "high",
+  "note": "un.org and legal.un.org"
+ },
+ {
+  "scope": "World",
+  "topic": "world_affairs",
+  "fact": "The Paris Agreement on climate change was adopted at COP21 in Paris on 12 December 2015.",
+  "explanation": "It aims to keep global warming well below 2 degrees Celsius above pre-industrial levels while pursuing efforts to stay within 1.5 degrees.",
+  "source_title": "UNFCCC - Key aspects of the Paris Agreement",
+  "source_url": "https://unfccc.int/node/16983",
+  "confidence": "high",
+  "note": "unfccc.int"
+ },
+ {
+  "scope": "World",
+  "topic": "world_affairs",
+  "fact": "The International Court of Justice, the principal judicial organ of the UN, sits at the Peace Palace in The Hague and has 15 judges.",
+  "explanation": "It is the only one of the six principal UN organs not located in New York. Judges are elected for nine-year terms by the General Assembly and Security Council.",
+  "source_title": "International Court of Justice - The Court",
+  "source_url": "https://www.icj-cij.org/en/court",
+  "confidence": "high",
+  "note": "icj-cij.org"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "world_affairs",
+  "fact": "Bhutan is a founding member of SAARC, which was established in 1985.",
+  "explanation": "Bhutan was among the seven states that adopted the SAARC Charter at Dhaka, and it hosted the 16th SAARC Summit in Thimphu in 2010.",
+  "source_title": "Regional Engagements, Ministry of Foreign Affairs Bhutan",
+  "source_url": "https://www.mfa.gov.bt/regional-engagements/",
+  "confidence": "high",
+  "note": "mfa.gov.bt and Britannica"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "world_affairs",
+  "fact": "Bhutan became a member of the World Health Organization on 8 March 1982.",
+  "explanation": "It belongs to WHO's South-East Asia Region, and a WHO country office was set up in Thimphu soon after.",
+  "source_title": "WHO Bhutan - About us",
+  "source_url": "https://www.who.int/bhutan/about-us",
+  "confidence": "high",
+  "note": "who.int Bhutan page; date matches WHO regional history"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "world_affairs",
+  "fact": "Bhutan joined BIMSTEC in 2004, together with Nepal.",
+  "explanation": "The two countries were admitted at the BIMSTEC ministerial meeting of February 2004, which widened the group to seven members.",
+  "source_title": "BIMSTEC - History",
+  "source_url": "https://bimstec.org/history",
+  "confidence": "medium",
+  "note": "Year confirmed (Nepal foreign ministry, India MEA); month varies between sources, so only the year is stated."
+ },
+ {
+  "scope": "World",
+  "topic": "science",
+  "fact": "The speed of light in a vacuum is exactly 299,792,458 metres per second, roughly 300,000 km/s.",
+  "explanation": "Since 1983 the metre has been defined using this value, so it is fixed by definition and not a measured number.",
+  "source_title": "NIST Reference on Constants, Units and Uncertainty: speed of light in vacuum",
+  "source_url": "https://physics.nist.gov/cuu/Constants/Value/c.html",
+  "confidence": "high",
+  "note": "NIST CODATA value confirmed via search"
+ },
+ {
+  "scope": "World",
+  "topic": "science",
+  "fact": "The SI unit of force is the newton (N), and the SI unit of pressure is the pascal (Pa).",
+  "explanation": "One newton gives a 1 kg mass an acceleration of 1 m/s squared, and one pascal is one newton acting over one square metre.",
+  "source_title": "NIST: pascal and newton explainer",
+  "source_url": "https://www.nist.gov/node/429931",
+  "confidence": "medium",
+  "note": "pascal=N/m2 confirmed; newton definition via NPL/MIT"
+ },
+ {
+  "scope": "World",
+  "topic": "science",
+  "fact": "During photosynthesis, green plants take in carbon dioxide and water, use sunlight to make food, and release oxygen.",
+  "explanation": "This process removes carbon dioxide from the air and supplies the oxygen that most living things breathe.",
+  "source_title": "NASA Science: plants and carbon dioxide",
+  "source_url": "https://science.nasa.gov/earth/earth-observatory/a-global-garden-plants-storing-carbon-51289/",
+  "confidence": "high",
+  "note": "NASA description confirmed via search"
+ },
+ {
+  "scope": "World",
+  "topic": "science",
+  "fact": "Severe lack of vitamin C in the diet causes scurvy.",
+  "explanation": "Vitamin C is needed to make healthy connective tissue, so deficiency leads to bleeding gums, bruising and slow wound healing. Citrus fruits and guava are good sources.",
+  "source_title": "MSD Manual: Vitamin C Deficiency",
+  "source_url": "https://www.msdmanuals.com/home/disorders-of-nutrition/vitamins/vitamin-c-deficiency",
+  "confidence": "medium",
+  "note": "Clinical reference; NIH page not reachable"
+ },
+ {
+  "scope": "World",
+  "topic": "science",
+  "fact": "An adult human skeleton normally has 206 bones.",
+  "explanation": "Babies are born with around 270 bones, and many of them fuse together as the child grows.",
+  "source_title": "Harvard BioNumbers: Number of bones in adult",
+  "source_url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=102383",
+  "confidence": "medium",
+  "note": "Standard textbook count; several sources agree"
+ },
+ {
+  "scope": "World",
+  "topic": "science",
+  "fact": "The ozone layer lies in the stratosphere and absorbs most of the Sun's harmful ultraviolet radiation.",
+  "explanation": "About 90 percent of atmospheric ozone is found roughly 10 to 50 km up, where it shields living things from the most damaging UV-B and UV-C rays.",
+  "source_title": "NASA Ozone Watch: ozone facts",
+  "source_url": "https://ozonewatch.gsfc.nasa.gov/facts/",
+  "confidence": "high",
+  "note": "NASA Ozone Watch confirmed via search"
+ },
+ {
+  "scope": "World",
+  "topic": "science",
+  "fact": "Dry air is about 78 percent nitrogen and about 21 percent oxygen by volume.",
+  "explanation": "Argon is the third most common gas at under 1 percent, and carbon dioxide is only a trace gas.",
+  "source_title": "NOAA JetStream: Introduction to the Atmosphere",
+  "source_url": "https://www.noaa.gov/jetstream/atmosphere",
+  "confidence": "high",
+  "note": "NOAA 78.084% N2, 20.946% O2"
+ },
+ {
+  "scope": "World",
+  "topic": "science",
+  "fact": "Alexander Fleming discovered penicillin in 1928.",
+  "explanation": "He noticed that a mould contaminating a bacteria dish stopped the bacteria growing. He shared the 1945 Nobel Prize in Medicine with Howard Florey and Ernst Chain.",
+  "source_title": "Nobel Prize: Sir Alexander Fleming",
+  "source_url": "https://www.nobelprize.org/prizes/medicine/1945/fleming/",
+  "confidence": "high",
+  "note": "Nobel record and Science History Institute"
+ },
+ {
+  "scope": "World",
+  "topic": "science",
+  "fact": "Gravity on the Moon's surface is about one-sixth of gravity on Earth.",
+  "explanation": "The Moon has much less mass than Earth, so a person weighs about one-sixth as much there, though their mass stays the same.",
+  "source_title": "Smithsonian: How Things Fly, Moon gravity",
+  "source_url": "https://howthingsfly.si.edu/node/423",
+  "confidence": "medium",
+  "note": "Ratio ~1.62 vs 9.8 m/s2 across sources"
+ },
+ {
+  "scope": "World",
+  "topic": "science",
+  "fact": "On the pH scale, 7 is neutral, values below 7 are acidic and values above 7 are basic (alkaline).",
+  "explanation": "Pure water has a pH of 7. The scale is logarithmic, so each step is a tenfold change in acidity.",
+  "source_title": "USGS Water Science School: pH and Water",
+  "source_url": "https://www.usgs.gov/water-science-school/science/ph-and-water",
+  "confidence": "high",
+  "note": "USGS confirmed via search"
+ },
+ {
+  "scope": "World",
+  "topic": "science",
+  "fact": "Lack of iodine in the diet causes goitre, a swelling of the thyroid gland in the neck.",
+  "explanation": "The thyroid needs iodine to make its hormones. Using iodised salt is the standard way to prevent iodine deficiency disorders.",
+  "source_title": "WHO: Iodine deficiency (Nutrition Landscape Information System)",
+  "source_url": "https://www.who.int/data/nutrition/nlis/info/iodine-deficiency",
+  "confidence": "high",
+  "note": "WHO material on goitre and iodised salt"
+ },
+ {
+  "scope": "World",
+  "topic": "science",
+  "fact": "Jupiter is the largest planet in the solar system.",
+  "explanation": "It is a gas giant made mostly of hydrogen and helium, and it is more than twice as massive as all the other planets combined.",
+  "source_title": "NASA Science: Jupiter",
+  "source_url": "https://science.nasa.gov/jupiter/",
+  "confidence": "high",
+  "note": "NASA statement confirmed via search"
+ },
+ {
+  "scope": "World",
+  "topic": "science",
+  "fact": "Light from the Sun takes about 8 minutes (roughly 8 minutes 20 seconds) to reach Earth.",
+  "explanation": "The Sun is about 150 million km away and light travels about 300,000 km every second.",
+  "source_title": "Smithsonian: How long does light take to get from the Sun to Earth",
+  "source_url": "https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth",
+  "confidence": "medium",
+  "note": "Distance/speed check; sources agree"
+ },
+ {
+  "scope": "World",
+  "topic": "science",
+  "fact": "The main greenhouse gases are carbon dioxide, methane and nitrous oxide.",
+  "explanation": "These gases trap heat in the atmosphere. Carbon dioxide mainly comes from burning fossil fuels, methane from fossil fuel supply and livestock, and nitrous oxide mainly from fertiliser use.",
+  "source_title": "US EPA: Overview of Greenhouse Gases",
+  "source_url": "https://www.epa.gov/ghgemissions/overview-greenhouse-gases",
+  "confidence": "high",
+  "note": "EPA overview confirmed via search"
+ },
+ {
+  "scope": "World",
+  "topic": "science",
+  "fact": "Edward Jenner developed the first smallpox vaccine in 1796, using material from cowpox.",
+  "explanation": "He showed that a boy given cowpox did not catch smallpox later. The word vaccine comes from the Latin word vacca, meaning cow.",
+  "source_title": "US National Library of Medicine: Smallpox vaccination",
+  "source_url": "https://nlm.nih.gov/exhibition/smallpox/sp_vaccination.html",
+  "confidence": "high",
+  "note": "NLM and Britannica agree"
+ },
+ {
+  "scope": "World",
+  "topic": "science",
+  "fact": "Iron deficiency is the most common cause of anaemia, a shortage of haemoglobin in the blood.",
+  "explanation": "Haemoglobin in red blood cells carries oxygen and needs iron to be made, so poor iron intake leaves people tired and pale.",
+  "source_title": "WHO: Anaemia fact sheet",
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/anaemia",
+  "confidence": "high",
+  "note": "WHO wording confirmed via search"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "science",
+  "fact": "Bhutan is described by UNDP as a carbon-negative country, because its forests absorb more carbon dioxide than the country emits.",
+  "explanation": "The forests act as a carbon sink, though experts note rising emissions could threaten this status if forest cover is not maintained.",
+  "source_title": "UNDP Bhutan: What tiny Bhutan can teach the world about being carbon negative",
+  "source_url": "https://www.undp.org/bhutan/news/what-tiny-bhutan-can-teach-world-about-being-carbon-negative",
+  "confidence": "high",
+  "note": "UNDP statement confirmed; numbers vary so omitted"
+ },
+ {
+  "scope": "Bhutan",
+  "topic": "science",
+  "fact": "The Phobjikha valley in central Bhutan is one of the places where the black-necked crane spends the winter.",
+  "explanation": "The cranes arrive in autumn from the Tibetan plateau, and the Royal Society for Protection of Nature leads their conservation. The valley is also Bhutan's largest Ramsar wetland site.",
+  "source_title": "Royal Society for Protection of Nature: Black-necked Crane",
+  "source_url": "https://rspnbhutan.org/nature-conservation/black-necked-crane/",
+  "confidence": "medium",
+  "note": "Wording softened: the valley is a well-known winter home, not proven to be 'the main' one."
+ }
+]

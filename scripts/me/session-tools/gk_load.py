@@ -27,7 +27,7 @@ def main(out, files):
             if fact.lower() in seen: probs.append("duplicate")
             if probs: bad.append((tag, probs)); continue
             seen.add(fact.lower())
-            review = json.dumps({"confidence": n["confidence"], "note": (n.get("note") or "").strip(), "written_by": "Claude (AI), facts web-checked; needs a person's check"})
+            review = json.dumps({"confidence": n["confidence"], "note": (n.get("note") or "").strip(), "written_by": "Claude (AI). Facts checked through web search results (source pages could not be opened); needs a person's check"})
             rows.append(f"({q(n['scope'])},{q(n['topic'])},{q(fact)},{q(expl)},{q(n['source_title'].strip())},{q(src)},'draft',{q(review)}::jsonb)")
     sql = ("insert into public.gk_notes (scope, topic, fact, explanation, source_title, source_url, status, ai_review) values\n" + ",\n".join(rows) +
            "\non conflict do nothing;\nselect count(*) as total_notes from public.gk_notes;\n") if rows else "select 'nothing to load';\n"
