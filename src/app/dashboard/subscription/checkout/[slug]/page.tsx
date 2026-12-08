@@ -34,7 +34,7 @@ export default async function CheckoutPage({ params }: PageProps<"/dashboard/sub
           </p>
           {p.terms ? <p className="mt-2 text-sm text-muted-foreground">{p.terms}</p> : null}
           <div className="mt-6"><CheckoutForm packageId={p.id} price={price} /></div>
-          <p className="mt-4 text-xs text-muted-foreground">By continuing you agree to the <Link href="/terms" className="underline">Terms</Link>, the <Link href="/refunds" className="underline">refund policy</Link> and that one subscription is for one student.</p>
+          <p className="mt-4 text-xs text-muted-foreground">By continuing you agree to the <Link href="/terms" className="underline">Terms</Link> and that one subscription is for one student.</p>
         </>
       )}
     </div>

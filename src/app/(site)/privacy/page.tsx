@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Privacy" };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy" updated="15 November 2026">
+    <LegalPage title="Privacy" updated="8 December 2026">
       <p>This notice explains what personal information Merit Guide collects and how it is used.</p>
       <h2>What we collect</h2>
       <ul>
@@ -22,12 +22,16 @@ export default function PrivacyPage() {
       </ul>
       <h2>Who can see it</h2>
       <p>Your learning data is visible to you and to authorised Merit Guide staff who need it to operate the service (for example, an evaluator marking a written answer you submitted). We do not sell personal information.</p>
+      <h2>AI marking and our service providers</h2>
+      <p>When you submit a written answer, its text (or a reading of your handwritten page) is sent to an artificial-intelligence service, Anthropic, so that it can suggest marks and feedback. Merit Guide stores your data with our database provider, Supabase, on servers in Tokyo, Japan, outside Bhutan. We use these providers only to run Merit Guide and do not sell your information.</p>
       <h2>Payments and subscriptions</h2>
       <p>For purchases we keep your orders, the amount paid, transaction references, any payment screenshot you upload and subscription history. Screenshots are stored privately and seen only by staff who verify payments. Card or bank-login details are handled by the bank or payment provider, never stored by Merit Guide.</p>
       <h2>Account security</h2>
       <p>To protect your account and enforce the <a href="/account-policy">account-sharing policy</a>, we record the devices you use (browser and system type, a random device identifier), approximate country from your internet connection, and sign-in times. We do not use GPS location.</p>
       <h2>Notifications</h2>
       <p>We send account, payment, subscription and security messages inside Merit Guide, and by e-mail where e-mail sending is set up.</p>
+      <h2>How long we keep it</h2>
+      <p>We keep your account and learning data while you prepare for the examination year. We delete personal data and learning history 10 days after that year&apos;s examination. If you ask us to delete your account, we delete it at the same time. Payment records may be kept longer where we need them for accounting.</p>
       <h2>Your choices</h2>
       <p>You can update your profile at any time and ask us to delete your account through the contact page.</p>
     </LegalPage>
