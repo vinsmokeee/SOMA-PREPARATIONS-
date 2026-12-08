@@ -15,9 +15,10 @@ export default async function PracticePage({ searchParams }: PageProps<"/dashboa
   const sp = await searchParams;
   const stage = sp.stage === "ME" ? "ME" : "PE";
   const supabase = await createClient();
-  const [{ data, error }, { data: access }] = await Promise.all([
+  const [{ data, error }, { data: access }, { data: peOver }] = await Promise.all([
     supabase.rpc("practice_options", { _stage: stage }),
     supabase.rpc("has_stage_access", { _stage: "PE" }),
+    supabase.rpc("pe_is_over"),
   ]);
   const options = data as PracticeOptions | null;
 
@@ -31,7 +32,12 @@ export default async function PracticePage({ searchParams }: PageProps<"/dashboa
           </Link>
         ))}
       </nav>
-      {stage === "PE" && !access ? (
+      {stage === "PE" && peOver ? (
+        <Alert tone="info" className="mb-6">
+          The PE for this year is over, so PE Premium is now closed. Your results and history are kept. Continue with the ME.
+        </Alert>
+      ) : null}
+      {stage === "PE" && !access && !peOver ? (
         <Alert tone="info" className="mb-6">
           Free accounts get <b>one 25-question test a day</b> in BCSE style.{" "}
           <Link href="/dashboard/exams?stage=PE" className="font-semibold underline">Take today’s free test</Link>.

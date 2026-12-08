@@ -18,9 +18,10 @@ export default async function ExamsPage({ searchParams }: PageProps<"/dashboard/
   const params = await searchParams;
   const supabase = await createClient();
   const stage = await pageStage(supabase, user.id, params.stage);
-  const [{ data, error }, { data: peAccess }] = await Promise.all([
+  const [{ data, error }, { data: peAccess }, { data: peOver }] = await Promise.all([
     supabase.rpc("exam_catalogue", { _stage: stage }),
     supabase.rpc("has_stage_access", { _stage: "PE" }),
+    supabase.rpc("pe_is_over"),
   ]);
   const exams = (data ?? []) as CatalogueExam[];
 
@@ -31,6 +32,7 @@ export default async function ExamsPage({ searchParams }: PageProps<"/dashboard/
         description="Timed practice examinations in Merit Guide's examination environment. These are Merit Guide simulations, not official RCSC papers."
       />
       {stage !== "PE" ? <EntrySummary userId={user.id} compact /> : null}
+      {stage === "PE" && peOver ? <Alert tone="info" className="mb-6">The PE for this year is over, so PE Premium is now closed. Your results and history are kept. Continue with the ME.</Alert> : null}
       {stage !== "ME" ? <div className="mb-6"><MockCta premium={Boolean(peAccess)} /></div> : null}
       {error ? <Alert tone="danger">Examinations could not be loaded. Please try again.</Alert> : null}
       {/* PE always has today's free test or the mock test above, so the empty note only shows for ME. */}
