@@ -125,8 +125,8 @@ add(A, "Letter series", "foundation", "Which pair of letters comes next in the s
     "The first letter moves back one (Y, X, W, V) and the second moves forward two (A, C, E, G): VG.", parent=(2011, "What is the missing letter in this series?\n\nb  e  h"))
 add(A, "Number series", "standard", "Which number comes next in the series?\n\n6, 7, 10, 15, 22, ?", ["31", "29", "30", "33"], 0,
     "The gaps are the odd numbers 1, 3, 5, 7, so the next gap is 9: 22 + 9 = 31.", parent=(2010, "Which number comes next in the series?"))
-add(A, "Number patterns", "advanced", "If:\n3, 1 = 10\n5, 2 = 27\n4, 3 = 19\nthen 6, 5 = ?", ["41", "36", "30", "47"], 0,
-    "Rule: square the first number and add the second. 9 + 1 = 10, 25 + 2 = 27, 16 + 3 = 19, so 36 + 5 = 41.", parent=(2011, "If:\n2, 3 = 10"))
+add(A, "Number patterns", "advanced", "If:\n3, 1 = 10\n5, 2 = 27\n4, 3 = 19\nthen 7, 4 = ?", ["53", "49", "45", "60"], 0,
+    "Rule: square the first number and add the second. 9 + 1 = 10, 25 + 2 = 27, 16 + 3 = 19, so 49 + 4 = 53.", parent=(2011, "If:\n2, 3 = 10"))
 add(A, "Analogies", "foundation", "Which choice makes the best comparison?\n\nArchitect is to building as author is to:", ["Book", "Pen", "Library", "Reader"], 0,
     "An architect creates a building; an author creates a book.", parent=(2011, "Which choice makes the best comparison?\n\nFingers"))
 add(A, "Analogies", "foundation", "Which choice makes the best comparison?\n\nMinute is to hour as hour is to:", ["Day", "Second", "Clock", "Watch"], 0,
@@ -288,7 +288,7 @@ add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འ�
     ["ཀྱི", "གྱི", "གི", "འི"], 0, "The genitive particle is written ཀྱི after བ, ད and ས. “ཤར་ཕྱོགས” ends in ས, so: ཤར་ཕྱོགས་ཀྱི་ལམ། (The Grammar of Dzongkha, p. 103).")
 add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལྷན་ཁག་______་ ཟམ་པ་ བཟོ་ཡི།\n\n(Choose the correct ergative particle: “The ministry built the bridge.”)",
     ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གིས after ག and ང. “ལྷན་ཁག” ends in ག, so: ལྷན་ཁག་གིས་ (The Grammar of Dzongkha, pp. 103 and 169; ལྷན་ཁག = ministry, DDC Dictionary p. 1076).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཡུལ་______་མི་ཚུ།\n\n(Choose the correct genitive particle: “the people of the village”.)",
+add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཡུལ་______་མི་ཚུ།\n\n(Choose the correct genitive particle: “the people of the village (ཡུལ)”.)",
     ["གྱི", "གི", "ཀྱི", "འི"], 0, "The genitive particle is written གྱི after ན, མ, ར and ལ. “ཡུལ” ends in ལ, so: ཡུལ་གྱི་མི་ཚུ། (The Grammar of Dzongkha, p. 103; ཡུལ = village, DDC Dictionary p. 886).")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “date” is correct?)", ["ཚེས་གྲངས", "ཚེ་གྲངས", "ཚེས་གྲང", "ཚེས་གྲམས"], 0,
     "Date is spelt ཚེས་གྲངས. Source: DDC Dzongkha-English Dictionary, p. 767.")
@@ -333,7 +333,7 @@ def check_batch38():
     assert 52 - 19 + 1 == 34 and .35 * 240 == 84 and (800 - 680) / 800 * 100 == 15 and 1350 / 45 == 30 and 5000 * 6 * 3 / 100 == 900
     assert [ord(c) - 64 for c in "YVRMG"] == [25, 22, 18, 13, 7] and [chr(89 - i) + chr(65 + 2 * i) for i in range(4)] == ["YA", "XC", "WE", "VG"]
     assert [6 + (n - 1) ** 2 for n in range(1, 7)] == [6, 7, 10, 15, 22, 31]
-    assert [a * a + b for a, b in [(3, 1), (5, 2), (4, 3), (6, 5)]] == [10, 27, 19, 41]
+    assert [a * a + b for a, b in [(3, 1), (5, 2), (4, 3), (7, 4)]] == [10, 27, 19, 53]
     assert sorted("PLMEET") == sorted("TEMPLE") and ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][45 % 7] == "Wed"
     import itertools; assert len(list(itertools.permutations("357", 2))) == 6 and F(2, 5) + F(1, 4) == F(13, 20) and 1800 // 9 * 5 == 1000 and .30 * 50 == .50 * 30 == 15
     assert (6 ** 2 + 8 ** 2) ** .5 == 10 and mins("10:45", "14:20") == 3 * 60 + 35
