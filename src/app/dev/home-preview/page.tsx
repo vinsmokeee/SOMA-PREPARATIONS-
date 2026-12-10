@@ -9,6 +9,7 @@ import { ScoresHint } from "@/components/student/scores-hint";
 import { LastMinuteSummary } from "@/components/student/last-minute-summary";
 import { CoachCard } from "@/components/exam/coach-card";
 import { MockCta } from "@/components/exam/mock-cta";
+import { priceView } from "@/lib/commerce/launch-offer";
 import { ChooserInfo } from "@/components/student/exam-info";
 import { CaPracticeBox } from "@/components/student/ca-practice-box";
 import { coach } from "@/lib/exam/coach";
@@ -48,6 +49,8 @@ export default async function FlowPreviewPage({ searchParams }: PageProps<"/dev/
     features: ["Every practice question in all four sections (English, Dzongkha, Aptitude, Data Interpretation)", "All timed mock tests, like the real PE", "Your daily plan with revision of your mistakes", "Explanations for every answer", "Scores and progress for every section", "Current affairs: daily news and quizzes"] };
   const mePkg = { slug: "me-premium", name: "ME Premium", price: 799, accessDays: 45, available: true,
     features: ["Written questions and papers for your entry", "100 AI-marked answers: type your answer (Dzongkha answers can also be handwritten and uploaded)", "AI feedback: strengths, missing points and an improved answer", "Model answers and marking guides", "Current affairs: daily Bhutan and world news", "Scores and progress"] };
+  const pv = { price: 1199, promo_price: 999, promo_seats: 100, promo_starts_at: null, promo_ends_at: null };
+  const mk = (base: typeof pePkg, normal: number, promo: number, left: number) => ({ ...base, price: promo, view: priceView({ ...pv, price: normal, promo_price: promo }, { promoPrice: promo, seats: 100, left }, new Date()) });
   const area = (over: Partial<AreaData>): AreaData => ({
     stage: "PE", entryLabel: null, premium: "Premium until 30 Jan 2027", openAttempt: { id: id(7), title: "Mock test: PE paper 1" },
     training, answered: 64, accuracy: 72, written: 0, freeUsedUp: false, aiMarks: null, premiumSlug: "pe-premium", ...over,
@@ -85,6 +88,9 @@ export default async function FlowPreviewPage({ searchParams }: PageProps<"/dev/
   };
   const content = {
     choose: <><ExamChooser firstName="Pema" status={{ PE: null, ME: null }} /><ChooserInfo packages={{ PE: pePkg, ME: mePkg }} /></>,
+    "ui-home": <><ExamChooser firstName="Pema" status={{ PE: null, ME: null }} /><ChooserInfo packages={{ PE: mk(pePkg, 1199, 999, 100), ME: mk(mePkg, 2399, 1999, 63) }} /></>,
+    "ui-pe": <PackageChoice stage="PE" pkg={mk(pePkg, 1199, 999, 100)} free={FREE_POINTS.PE} />,
+    "ui-me": <MeLocked entryLabel="Technical Service · Civil Engineering · Engineering" papers={mePapers} pkg={mk(mePkg, 2399, 1999, 63)} />,
     "pe-packages": <PackageChoice stage="PE" pkg={pePkg} free={FREE_POINTS.PE} />,
     "pe-upgrade": <PackageChoice stage="PE" pkg={pePkg} free={FREE_POINTS.PE} onFree />,
     "me-paper": <PaperHome p={meProgress[2]} />,
