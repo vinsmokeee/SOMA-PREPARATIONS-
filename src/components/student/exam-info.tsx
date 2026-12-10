@@ -59,6 +59,25 @@ function Grid({ items, stage }: { items: Benefit[]; stage?: Stage }) {
   );
 }
 
+/** One calm line under each exam heading: the Premium price, and the launch seats while there are some. */
+function PremiumPrice({ stage, pkg }: { stage: Stage; pkg: NonNullable<PackageInfo> }) {
+  const launch = pkg.view?.launch ?? null;
+  return (
+    <div className={cn("flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-2xl px-4 py-3", stage === "PE" ? "bg-amber-50 ring-1 ring-amber-200" : "bg-rose-50 ring-1 ring-rose-200")}>
+      <p className="flex items-baseline gap-2">
+        <span className="text-sm font-semibold text-muted-foreground">Premium</span>
+        <span className="text-xl font-black text-ink">Nu {pkg.price.toLocaleString("en-IN")}</span>
+        {launch && pkg.view ? <span className="text-sm font-medium text-muted-foreground line-through">Nu {pkg.view.normal.toLocaleString("en-IN")}</span> : null}
+      </p>
+      {launch ? (
+        <span className={cn("rounded-full px-3 py-1 text-xs font-bold", stage === "PE" ? "bg-amber-100 text-amber-900" : "bg-rose-100 text-rose-900")}>
+          {launch.left >= launch.seats ? `${launch.seats} launch seats` : `${launch.left} launch seats left`}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
 /** Below the PE / ME boxes: what each exam includes, and about Merit Guide. */
 export function ChooserInfo({ packages }: { packages: Record<Stage, PackageInfo> }) {
   return (
@@ -74,10 +93,8 @@ export function ChooserInfo({ packages }: { packages: Record<Stage, PackageInfo>
       </section>
       {(["PE", "ME"] as const).map((s) => (
         <section key={s} aria-labelledby={`info-${s}`} className="space-y-3">
-          <div className="flex items-baseline justify-between gap-3">
-            <h3 id={`info-${s}`} className="text-lg font-extrabold text-ink">{s === "PE" ? "PE · Preliminary Examination" : "ME · Main Examination"}</h3>
-            {packages[s] ? <span className="shrink-0 text-sm font-bold text-ink">Premium Nu {packages[s]!.price.toLocaleString("en-IN")}{packages[s]!.view?.launch ? ` · ${packages[s]!.view!.launch!.left} launch seats left` : ""}</span> : null}
-          </div>
+          <h3 id={`info-${s}`} className="text-lg font-extrabold text-ink">{s === "PE" ? "PE · Preliminary Examination" : "ME · Main Examination"}</h3>
+          {packages[s] ? <PremiumPrice stage={s} pkg={packages[s]!} /> : null}
           <Grid items={BENEFITS[s]} stage={s} />
         </section>
       ))}
