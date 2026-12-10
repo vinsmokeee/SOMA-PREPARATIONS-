@@ -5,6 +5,7 @@ import { PageTitle } from "@/components/app/app-shell";
 import { DraftReviewQueue, type ReviewDraft } from "@/components/admin/draft-review-queue";
 import { PublishBatch } from "@/components/admin/publish-batch";
 import { cn } from "@/lib/utils";
+import { reviewQueueQuery } from "@/lib/editor/next-question";
 import { can, requirePermission } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 
@@ -91,7 +92,7 @@ export default async function AiReviewPage({ searchParams }: PageProps<"/admin/a
   let q = db.from("questions")
     .select("id, status, stem, question_type, origin, variation_type, difficulty, explanation, model_answer, ai_review, parent_question_id, subjects(name), question_options(body, is_correct, position)", { count: "exact" })
     .or(DRAFTS).in("status", WAITING)
-    .order("created_at", { ascending: true }).limit(400);
+    .order("created_at", { ascending: true }).order("id", { ascending: true }).limit(400);
   if (isOther) q = q.is("ai_review->>batch", null);
   else if (onlyBatch) q = q.eq("ai_review->>batch", onlyBatch);
   else if (sectionIsBatch) q = q.eq("ai_review->>batch", section);
@@ -155,7 +156,7 @@ export default async function AiReviewPage({ searchParams }: PageProps<"/admin/a
       {drafts.length === 0 ? (
         <p className="rounded-xl border border-dashed border-border-strong p-8 text-center text-sm text-muted-foreground">No drafts waiting in this section.</p>
       ) : (
-        <DraftReviewQueue drafts={drafts} canPublish={can(user, "questions.publish")} />
+        <DraftReviewQueue drafts={drafts} canPublish={can(user, "questions.publish")} openQuery={reviewQueueQuery(section, onlyBatch, filter)} />
       )}
     </>
   );

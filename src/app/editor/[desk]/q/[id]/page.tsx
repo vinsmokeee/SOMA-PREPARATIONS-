@@ -9,7 +9,8 @@ import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/input";
 import { can, requireUser } from "@/lib/auth/dal";
 import { loadQuestionLookups, STATUS_LABELS, STATUS_TONES } from "@/lib/admin/question-lookups";
-import { deskName, getMyDesks, isDesk } from "@/lib/editor/desks";
+import { deskName, getMyDesks, isDesk, isTab } from "@/lib/editor/desks";
+import { Alert } from "@/components/ui/alert";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
 import { reviewQuestionAction } from "@/app/admin/questions/actions";
@@ -79,6 +80,7 @@ export default async function EditorQuestionPage({ params, searchParams }: PageP
           </span>
         } />
       </div>
+      {sp.next === "1" ? <Alert tone="success" className="mb-4">Saved. It is now waiting for the founder to publish. This is the next question.</Alert> : null}
       {q.image_url ? (
         <figure className="mb-6">
           {/* eslint-disable-next-line @next/next/no-img-element -- static past-paper image */}
@@ -86,7 +88,7 @@ export default async function EditorQuestionPage({ params, searchParams }: PageP
         </figure>
       ) : null}
       <div className="grid gap-8 xl:grid-cols-[1fr_320px]">
-        <QuestionEditor key={q.updated_at} initial={initial} lookups={lookups} />
+        <QuestionEditor key={q.updated_at} initial={initial} lookups={lookups} queue={{ kind: "desk", desk, tab: isTab(sp.tab) ? sp.tab : "flagged" }} />
         <aside className="space-y-6 xl:sticky xl:top-8 xl:self-start">
           <section className={q.flagged ? "rounded-xl border border-warning/40 bg-warning-soft/40 p-4 text-sm" : "rounded-xl border border-border p-4 text-sm"}>
             <h2 className="font-semibold text-ink">{q.flagged ? "Flagged: please check" : "Not flagged"}</h2>

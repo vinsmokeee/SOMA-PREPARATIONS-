@@ -6,10 +6,11 @@ import type { ActionState } from "@/components/app/action-form";
 import { assertPermission, AuthorizationError, can, getActionUser } from "@/lib/auth/dal";
 import { autoVerifyAfterSave, type ReviewClient } from "@/lib/editor/auto-verify";
 import { getMyDesks } from "@/lib/editor/desks";
+import { nextTarget, queueSchema, type NextTarget } from "@/lib/editor/next-question";
 import { createClient } from "@/lib/supabase/server";
 import { questionPayloadSchema, REVIEW_ACTIONS, type QuestionPayload } from "@/lib/validation/question";
 
-export type SaveQuestionResult = { ok: true; id: string; message?: string } | { ok: false; message: string; issues?: string[] };
+export type SaveQuestionResult = { ok: true; id: string; message?: string; next?: NextTarget } | { ok: false; message: string; issues?: string[] };
 
 const DB_MESSAGES: [string, string][] = [
   ["questions_content_hash_uniq", "A question with exactly the same wording already exists."],
@@ -17,7 +18,7 @@ const DB_MESSAGES: [string, string][] = [
   ["QUESTION_NOT_FOUND", "This question no longer exists."],
 ];
 
-export async function saveQuestionAction(payload: QuestionPayload): Promise<SaveQuestionResult> {
+export async function saveQuestionAction(payload: QuestionPayload, queue?: unknown): Promise<SaveQuestionResult> {
   try {
     await assertPermission("questions.create");
   } catch (e) {
@@ -30,6 +31,10 @@ export async function saveQuestionAction(payload: QuestionPayload): Promise<Save
   if (!parsed.success) return { ok: false, message: "Please correct the following:", issues: [...new Set(parsed.error.issues.map((i) => i.message))] };
   const { id, options, rubric, references, key_points, alternative_answers, specialisation_id, subject_group_id, source_year, source_page, ...q } = parsed.data;
   const supabase = await createClient();
+  // The question that comes next in the list this one was opened from, looked up before saving (the saved question
+  // may leave the list once it is verified).
+  const parsedQueue = queueSchema.safeParse(queue);
+  const next = id && parsedQueue.success ? await nextTarget(parsedQueue.data, id) : undefined;
   if (q.paper_id) {
     const { data: paper } = await supabase.from("exam_papers").select("bank_scope").eq("id", q.paper_id).maybeSingle();
     if (paper?.bank_scope === "specialisation" && !specialisation_id) return { ok: false, message: "Questions for this paper belong to one specialisation. Choose the specialisation." };
@@ -62,16 +67,16 @@ export async function saveQuestionAction(payload: QuestionPayload): Promise<Save
     }
   }
   // A desk editor (not founder or reviewer staff) who edits an existing question sends it straight to the founder's Verified list.
+  // Founder, 10 Dec 2026: whoever edits and saves an existing question (an editor or the founder) has checked it, so it
+  // goes straight to the founder's "ready to publish" list and nobody has to open it again.
   let message: string | undefined;
   if (payload.id) {
     const actor = await getActionUser();
-    if (actor && !can(actor, "questions.create") && !can(actor, "questions.review") && (await getMyDesks()).length > 0) {
-      message = (await autoVerifyAfterSave(supabase as unknown as ReviewClient, data as string)).message;
-    }
+    if (actor) message = (await autoVerifyAfterSave(supabase as unknown as ReviewClient, data as string)).message;
   }
   revalidatePath("/admin/questions");
   revalidatePath("/editor", "layout");
-  return { ok: true, id: data as string, message };
+  return { ok: true, id: data as string, message, next };
 }
 
 const REVIEW_MESSAGES: Record<string, string> = {

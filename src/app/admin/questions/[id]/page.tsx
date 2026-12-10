@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { PageTitle } from "@/components/app/app-shell";
 import { ActionForm } from "@/components/app/action-form";
-import { QuestionEditor, type EditorQuestion } from "@/components/admin/question-editor";
+import { QuestionEditor, type EditorQuestion, type EditorQueue } from "@/components/admin/question-editor";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/input";
@@ -82,6 +82,11 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
   };
   const locked = ["verified", "published"].includes(q.status) && !can(user, "questions.review");
   const actions = (TRANSITIONS[q.status] ?? []).filter((a) => can(user, a.permission));
+  // Opened from the review queue: after Save the next draft of that same list opens.
+  const str = (v: unknown) => (typeof v === "string" ? v : "");
+  const queue: EditorQueue | undefined = sp.queue === "review" && str(sp.section)
+    ? { kind: "review", section: str(sp.section).slice(0, 120), batch: str(sp.batch).slice(0, 120) || null, show: sp.show === "flagged" || sp.show === "passed" ? sp.show : "all" }
+    : undefined;
   const exams = ((usage ?? []) as unknown as { exams: { title: string; status: string } | null }[]).map((u) => u.exams).filter(Boolean);
 
   return (
@@ -101,6 +106,7 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
         />
       </div>
       {sp.saved === "1" ? <Alert tone="success" className="mb-6">Question created as a draft.</Alert> : null}
+      {sp.next === "1" ? <Alert tone="success" className="mb-6">Saved and approved. This is the next question.</Alert> : null}
       {["verified", "published"].includes(q.status) && can(user, "ai.run") ? (
         <p className="mb-6 text-sm">
           <Link href={`/admin/ai/variations?source=${q.id}`} className="font-medium text-primary hover:underline">Create AI variations of this question</Link>
@@ -124,6 +130,7 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
           key={q.updated_at}
           initial={initial}
           lookups={lookups}
+          queue={queue}
           readOnlyReason={locked ? "This question has been verified. Only reviewers can change its content." : undefined}
         />
         <aside className="space-y-6 xl:sticky xl:top-8 xl:self-start">
