@@ -57,8 +57,8 @@ for i, (s, o, a, e) in enumerate(PQ, 1):
     add(ENG, "Comprehension", "standard", PASSAGE + s, o, a, e, passage="soma-b33-english", pos=i,
         parent=(2011, "Read the passage and answer the question."), kind="same_objective")
 
-add(ENG, "Grammar", "standard", FILL + "Each of the herders ______ his own tent.", ["has", "have", "are", "were"], 0,
-    "“Each” is singular, so it takes the singular verb “has”.",
+add(ENG, "Grammar", "standard", FILL + "The yaks, along with their calves, ______ grazing near the lake.", ["are", "is", "has", "was"], 0,
+    "Words added with “along with” do not change the subject. The subject “the yaks” is plural, so the verb is “are”.",
     parent=(2010, "Choose the word or phrase that will correctly complete the sentence.\n\nI asked the children"))
 add(ENG, "Grammar", "standard", FILL + "By the time we reached the pasture, the yaks ______ to the next valley.", ["had already moved", "have already moved", "already move", "will already move"], 0,
     "An action finished before another past action takes the past perfect: “had already moved”.",
@@ -89,8 +89,8 @@ add(ENG, "Vocabulary", "foundation", "Choose one word for: “a place where bees
 for sent, right, wrong, exp in [
     ("The path to the summer pasture is RUGGED.", "rough and uneven", ["smooth", "short", "busy"], "Rugged ground is rough, rocky and uneven."),
     ("A SOLITARY hut stood on the hillside.", "single and alone", ["crowded", "brightly painted", "ruined"], "Solitary means alone, with no others nearby."),
-    ("Grass is SPARSE at the top of the pass.", "thinly scattered", ["thick", "green", "tall"], "Sparse means small in amount and spread thinly."),
-    ("There was only SPORADIC rain in March.", "occasional", ["heavy", "steady", "warm"], "Sporadic means happening now and then, not regularly."),
+    ("The old herder is still VIGOROUS at seventy.", "strong and energetic", ["tired", "forgetful", "unkind"], "Vigorous means full of strength and energy."),
+    ("She is a FERVENT supporter of the school football team.", "passionate", ["lazy", "former", "silent"], "Fervent means having or showing very strong feeling."),
     ("As a NOVICE, he made many mistakes.", "beginner", ["expert", "leader", "judge"], "A novice is a person new to an activity."),
 ]:
     add(ENG, "Synonyms", "standard", CW + sent, [right] + wrong, 0, exp, parent=(2011, "Choose the word closest in meaning to the word in capitals."))
@@ -98,10 +98,10 @@ for w, right, wrong, exp in [
     ("opaque", "transparent", ["dark", "solid", "cloudy"], "Opaque means light cannot pass through; transparent means it can."),
     ("barren", "fertile", ["empty", "dry", "bare"], "Barren land produces nothing; fertile land produces plenty."),
     ("adjacent", "distant", ["nearby", "next", "beside"], "Adjacent means next to; distant means far away."),
-    ("frail", "strong", ["weak", "thin", "old"], "Frail means weak and delicate."),
+    ("obscure", "well known", ["hidden", "unclear", "remote"], "Obscure means not well known; its opposite is well known (famous)."),
     ("thrive", "wither", ["flourish", "prosper", "grow"], "To thrive is to grow well; to wither is to dry up and die."),
 ]:
-    add(ENG, "Antonyms", "foundation" if w in ("barren", "frail") else "standard", f"Which of the following words has the opposite meaning of “{w}”?", [right] + wrong, 0, exp,
+    add(ENG, "Antonyms", "foundation" if w in ("barren",) else "standard", f"Which of the following words has the opposite meaning of “{w}”?", [right] + wrong, 0, exp,
         parent=(2011, "Which of the following words has the opposite meaning of “presumptuous”?"))
 
 # ======================= APTITUDE (25) =======================
@@ -148,8 +148,8 @@ add(A, "Quantitative comparison", "standard", "Compare Column A and Column B.\n\
     "3/5 of 40 = 24 and 40% of 60 = 24.", parent=(2010, "Compare Column A and Column B.\n\nColumn A: 27"))
 add(A, "Directions", "standard", "Ugyen walks 5 km north and then 12 km east. How far is he from his starting point in a straight line?", ["13 km", "17 km", "7 km", "12 km"], 0,
     "√(5² + 12²) = √169 = 13 km.", parent=(2010, "Which two statements are needed"))
-add(A, "Time and calendars", "foundation", "A bus leaves at 10:45 a.m. and the trip takes 3 hours 50 minutes. When does it arrive?", ["2:35 p.m.", "1:35 p.m.", "2:15 p.m.", "2:45 p.m."], 0,
-    "10:45 + 3 h = 1:45 p.m.; + 50 min = 2:35 p.m.", parent=(2010, "I am a time of the day"))
+add(A, "Time and calendars", "foundation", "A bus leaves at 9:35 a.m. and the trip takes 4 hours 40 minutes. When does it arrive?", ["2:15 p.m.", "1:15 p.m.", "2:05 p.m.", "1:55 p.m."], 0,
+    "9:35 + 4 h = 1:35 p.m.; + 40 min = 2:15 p.m.", parent=(2010, "I am a time of the day"))
 add(A, "Time and calendars", "standard", "In a year that is not a leap year, 1 March is a Monday. What day is 1 April?", ["Thursday", "Wednesday", "Friday", "Monday"], 0,
     "March has 31 days = 4 weeks + 3 days, so 1 April is 3 days after Monday: Thursday.")
 add(A, "General awareness", "foundation", "On which date is Bhutan’s National Day celebrated?", ["17 December", "21 February", "2 June", "11 November"], 0,
@@ -158,9 +158,9 @@ add(A, "General awareness", "foundation", "On which date is Bhutan’s National 
 add(A, "General awareness", "standard", "Gangkhar Puensum is Bhutan’s highest mountain. About how high is it?", ["7,570 m", "8,848 m", "6,190 m", "5,050 m"], 0,
     "Gangkhar Puensum is about 7,570 m high and has never been climbed; 8,848 m is Mount Everest.",
     parent=(2010, "Which of the following best describes the difference between Gross Domestic Product"))
-add(A, "Figure series", "foundation", "Study the figures and answer the question.\n\nEach figure is a row of squares made of matchsticks. How many matchsticks will Figure 5 need?",
-    ["16", "20", "15", "17"], 0,
-    "4, 7, 10, 13: three more each time, so Figure 5 needs 16 (3 × 5 + 1).", image="/papers/soma/b33-match.png",
+add(A, "Figure series", "foundation", "Study the figures and answer the question.\n\nEach figure is a square floor of small tiles. How many tiles will Figure 5 have?",
+    ["25", "20", "16", "24"], 0,
+    "1, 4, 9, 16 are the square numbers 1², 2², 3², 4², so Figure 5 has 5² = 25 tiles.", image="/papers/soma/b33-tiles.png",
     parent=(2010, "Which spiral figure completes the series?"))
 
 # ======================= DATA INTERPRETATION (25) =======================
@@ -234,26 +234,26 @@ for i, (s, en, o, a, exp, diff) in enumerate([
 for w, syn, wrong, en, pg in [
     ("བཀག་ཆ", "བཀག་དམ", ["རོགས་རམ", "ཞུ་ཡིག", "ལེགས་སྐྱེས"], "prohibition, restriction", "p. 12"),
     ("དྲན་གསོ", "དྲན་སྐུལ", ["ཉེས་ཆད", "ལེགས་བཤད", "དྲི་བ"], "reminder", "p. 418"),
-    ("བློ་བདེ", "སེམས་བདེ", ["སེམས་ཕམ", "ཁོང་ཁྲོ", "ངལ་བ"], "at ease, relaxed", "p. 622"),
-    ("ལོ་ཙཱ་བ", "སྐད་སྒྱུར་པ", ["ཚོང་པ", "ཞིང་པ", "རྫོང་བདག"], "translator", "p. 968"),
+    ("མི་འབོར", "མི་རློབས", ["སེམས་ཕམ", "ཁོང་ཁྲོ", "ངལ་བ"], "population", "p. 678"),
+    ("ཟས་སྟོན", "ལྟོ་ཁ", ["ཚོང་པ", "ཞིང་པ", "རྫོང་བདག"], "feast, party", "p. 837"),
     ("འོས་འཚམས", "འོས་འབབ", ["ཉེས་ཆད", "ཞན་པ", "སེམས་ཕམ"], "suitable, appropriate", "p. 867"),
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning (DDC Dzongkha-English Dictionary, {pg}).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཉིམ་ དྲོ་པ་ ཤར་ཡི། ______ ནུབ་ཡི།\n\n(Fill the blank with the opposite: “The sun rose in the MORNING. It set in the ___.”)",
-    ["ཕྱི་རུ", "དྲོ་པ", "ཉིན་ཕྱེད", "ད་རིས"], 0, "The opposite of དྲོ་པ (morning) is ཕྱི་རུ (evening) (DDC Dzongkha-English Dictionary, p. 578).")
-add(DZ, "Antonyms", "standard", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་ རི་ལུ་ ཡར་ འཛེགས་ཡི། ཕྱི་རུ་ མར་ ______ ཡི།\n\n(Fill the blank with the opposite: “He CLIMBED up the hill. In the evening he ___ down.”)",
-    ["བབས", "འཛེགས", "ཉལ", "ཟ"], 0, "The opposite of འཛེག་པ (climb) is འབབ་པ (descend), past tense བབས (DDC Dzongkha-English Dictionary, pp. 794 and 638).")
+add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nང་ ན་ཧིང་ བུམ་ཐང་ལུ་ སོང་ཡི། ______ ལྷུན་རྩེ་ལུ་ འགྱོ་འོང་།\n\n(Fill the blank with the opposite: “LAST YEAR I went to Bumthang. ___ I will go to Lhuentse.”)",
+    ["སང་ཕོད", "ན་ཧིང", "ད་རིས", "ཁ་ཙ"], 0, "The opposite of ན་ཧིང (last year) is སང་ཕོད (next year) (DDC Dzongkha-English Dictionary, p. 478).")
+add(DZ, "Antonyms", "standard", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nགཡག་ཚུ་ ལམ་ ཁ་ཡར་ འགྱོ་ཡི། བྱི་ཚུ་ ལམ་ ______ འགྱོ་ཡི།\n\n(Fill the blank with the opposite: “The yaks went UP the path. The goats went ___ the path.”)",
+    ["ཁ་མར", "ཁ་ཡར", "ནང་ན", "གཡས་ཁ"], 0, "The opposite of ཁ་ཡར (upward) is ཁ་མར (downward) (DDC Dzongkha-English Dictionary, pp. 63 and 61).")
 for w, o, wrong, en, pg in [
-    ("ཁེ", "གྱོང", ["ཚོང", "དངུལ", "གོང་ཚད"], "profit / loss", "p. 71"),
-    ("སྲོག་ཅན", "སྲོག་མེད", ["སེམས་ཅན", "ཞིང་པ", "གསར་པ"], "living / lifeless", "pp. 1033–1034"),
-    ("གཏམ་བཟང", "གཏམ་ངན", ["གསར་འགྱུར", "ལེགས་བཤད", "གཏམ་རྒྱུད"], "good news / bad news", "p. 322"),
+    ("ཚེ་སྔ་མ", "ཚེ་ཕྱི་མ", ["ཚེ་རིང", "ལོ་རྒྱུས", "དུས་ཚོད"], "past life / next life", "p. 765"),
+    ("ཡ་མཆུ", "མ་མཆུ", ["ཡ་སོ", "ཁ", "ལྕེ"], "upper lip / lower lip", "pp. 869 and 661"),
+    ("དཀྱུས་རིང", "དཀྱུས་ཐུང", ["ཞེང་ཆེ", "མཐོ་ཚད", "སྦོམ"], "long / short in length", "p. 11"),
 ]:
     add(DZ, "Antonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ འགལ་ཟླ་ ག་ཅི་སྨོ?\n\n(Which word is the opposite of “{w}”?)", [o] + wrong, 0,
         f"“{w}” and “{o}” are opposites ({en}) (DDC Dzongkha-English Dictionary, {pg}).")
 for s, en, o, exp in [
-    ("བླམ་གྱི་ ______ བུམ་ཐང་ ཨིན།", "The lama's ___ (birthplace) is Bumthang.", ["འཁྲུངས་ཡུལ", "སྐྱེ་ཡུལ", "ཞབས་སྐོར", "གསུང་འཕྲིན"],
-     "For a lama the honorific of སྐྱེ་ཡུལ (birthplace) is འཁྲུངས་ཡུལ (DDC Dzongkha-English Dictionary, pp. 43 and 100)."),
+    ("བླམ་གྱིས་ དཔེ་དེབ་ལུ་ ______ བཀོད་གནང་ཡི།", "The lama put his ___ (signature, hand print) on the book.", ["ཕྱག་རྗེས", "ལག་རྗེས", "ཕྱག་འཁར", "བཞེས་ཕོར"],
+     "For a lama the honorific of ལག་རྗེས (signature, hand print) is ཕྱག་རྗེས (DDC Dzongkha-English Dictionary, p. 943)."),
     ("ང་གི་ ______ ཀྲོང་གསར་ ཨིན།", "My ___ (birthplace) is Trongsa.", ["སྐྱེ་ཡུལ", "འཁྲུངས་ཡུལ", "ཞབས་སྐོར", "ལྟ་བཤལ"],
      "Honorific words are never used for oneself, so the plain word སྐྱེ་ཡུལ is correct (DDC Dzongkha-English Dictionary, p. 43)."),
     ("བླམ་གྱི་ ______ ཆག་སོ་ཡི།", "The lama's ___ (walking stick) broke.", ["ཕྱག་འཁར", "འཁརཝ", "བཞེས་ཕོར", "ཞིབ་ལྟ"],
@@ -309,7 +309,7 @@ def check_batch33():
     assert sum(h) / 6 == 44 and round((h[3] - h[0]) / h[0] * 100) == 30 and sum(v > 44 for v in h) == 3
     assert 8 / 2 == 4 and (17 - 8) / (6 - 3) == 3 and round(17 / 6, 1) == 2.8
     s = sorted([12, 7, 3, 14, 9, 10]); assert (s[2] + s[3]) / 2 == 9.5 and 5 * 18 - 4 * 16 == 26
-    assert [a * b + 1 for a, b in [(2, 3), (4, 5), (6, 2)]] == [7, 21, 13] and [3 * k + 1 for k in range(1, 6)] == [4, 7, 10, 13, 16]
+    assert [a * b + 1 for a, b in [(2, 3), (4, 5), (6, 2)]] == [7, 21, 13] and [k * k for k in range(1, 6)] == [1, 4, 9, 16, 25]
     # aptitude
     assert 41 - 17 + 1 == 25 and 80 - 80 * 15 // 100 == 68 and (460 - 400) / 400 * 100 == 15 and 6 * 550 == 3300 and 4 * 6 / 3 == 8
     assert [ord(c) - 64 for c in "BDGKP"] == [2, 4, 7, 11, 16] and 28 + 11 == 39 and [3 * 4 ** k for k in range(5)] == [3, 12, 48, 192, 768]
@@ -317,7 +317,7 @@ def check_batch33():
     assert ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][(2 + 4) % 7] == "Sunday"  # today Wed (index 2)
     assert [n for n in range(10, 100) if n // 10 + n % 10 == 7] == [16, 25, 34, 43, 52, 61, 70]
     assert F(2, 3) * F(3, 4) * 96 == 48 and 72 // 9 * 7 == 56 and F(3, 5) * 40 == F(40, 100) * 60 == 24 and math.hypot(5, 12) == 13
-    assert (10 * 60 + 45 + 3 * 60 + 50) == 14 * 60 + 35 and 31 % 7 == 3
+    assert (9 * 60 + 35 + 4 * 60 + 40) == 14 * 60 + 15 and 31 % 7 == 3
     # layout
     assert len(Q) == 100 and all(len(set(x["opts"])) == 4 for x in Q) and len({x["stem"] for x in Q}) == 100
     assert Counter(x["sec"] for x in Q) == {ENG: 25, APT: 25, DI: 25, DZ: 25}, Counter(x["sec"] for x in Q)

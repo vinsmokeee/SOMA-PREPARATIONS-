@@ -251,7 +251,7 @@ for i, (s, en, o, a, exp, diff) in enumerate([
     ("ས་ཁར་ སོན་ བཞག་མི་ ག་སྨོ?", "Who put the seed on the ground?", ["བྱ", "གླང་པོ་ཆེ", "སྤྲེའུ", "རི་བོང"], 0,
      "The bird ate a fruit and left the seed (སོན, DDC p. 1025) on the ground, so the tree grew from it.", "standard"),
     ("སྒྲུང་འདི་ལས་ ག་ཅི་ སློབ་ཚུགས་ག?", "What lesson does the story teach?", ["རྒན་ཤོས་ལུ་ གུས་ཞབས་ འབད་དགོ", "ཤིང་ཏོག་ ཟ་མི་ཆོག", "ནགས་ཚལ་ནང་ སྡོད་མི་ཆོག", "ཆ་རོགས་ མ་དགོ"], 0,
-     "The friends showed respect (གུས་ཞབས, DDC p. 108) to the eldest: we should respect our elders.", "standard"),
+     "The friends showed respect (གུས་ཞབས, DDC p. 109) to the eldest: we should respect our elders.", "standard"),
 ], 1):
     add(DZ, "Comprehension", diff, DZP + s + f"\n\n({en})", o, a, exp, passage="soma-b34-dzongkha", pos=i,
         parent=(2011, "Read the passage and the question in the picture"), kind="same_objective")
@@ -267,8 +267,8 @@ for w, syn, wrong, en, src in [
 for w, o, wrong, en, src in [
     ("གཏམ་བཟང", "གཏམ་ངན", ["གསར་འགྱུར", "གཏམ་རྒྱུད", "སྒྲུང"], "good news / bad news", "DDC p. 322"),
     ("བཟང་སྤྱོད", "ངན་སྤྱོད", ["གུས་ཞབས", "ཆོས་གཏམ", "བཟང་རྟགས"], "good conduct / bad conduct", "DDC p. 203"),
-    ("དཀྱུས་རིང", "དཀྱུས་ཐུང", ["རིངམོ", "སྦོམ་དྲགས", "དཀྱུས་ཆེ"], "long / short in length", "DDC p. 11"),
-    ("དགའ་གླུ", "སྐྱོ་གླུ", ["གླུ་གཞས", "ཞབས་བྲོ", "དགའ་སྤྱོ"], "happy song / sad song", "DDC p. 46"),
+    ("དཀྱུས་རིང", "དཀྱུས་ཐུང", ["རིངམོ", "སྦོམ་དྲགས", "སྒོར་སྒོརམ"], "long / short in length", "DDC p. 11"),
+    ("དགའ་གླུ", "སྐྱོ་གླུ", ["གླུ་གཞས", "གཏམ་རྒྱུད", "དགའ་སྤྱོ"], "happy song / sad song", "DDC p. 46"),
     ("སྲོག་ཅན", "སྲོག་མེད", ["སྲོག་ཆགས", "གསོན་པོ", "སྐྱེ་བོ"], "living / lifeless", "DDC p. 1033"),
 ]:
     add(DZ, "Antonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ འགལ་ཟླ་ ག་ཅི་སྨོ?\n\n(Which word is the opposite of “{w}”?)", [o] + wrong, 0,

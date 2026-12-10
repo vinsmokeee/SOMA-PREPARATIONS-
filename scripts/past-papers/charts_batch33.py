@@ -60,17 +60,16 @@ def trek():
     ax.set_title("A Herder's Walk to the Summer Pasture", fontweight="bold"); save(fig, "b33-trek")
 
 
-def match():
-    fig, axs = plt.subplots(1, 5, figsize=(11, 2.6))
+def tiles():
+    fig, axs = plt.subplots(1, 5, figsize=(11, 2.9))
     for k, ax in enumerate(axs):
-        ax.set_xlim(-.4, 5.4); ax.set_ylim(-.6, 1.6); ax.set_aspect("equal"); ax.axis("off"); ax.set_title(f"Figure {k + 1}", fontsize=10)
+        ax.set_xlim(-.3, 5.3); ax.set_ylim(-.3, 5.3); ax.set_aspect("equal"); ax.axis("off"); ax.set_title(f"Figure {k + 1}", fontsize=10)
         if k == 4:
-            ax.text(2.5, .5, "?", ha="center", va="center", fontsize=30, fontweight="bold"); continue
-        n = k + 1
-        sticks = [((i, 0), (i + 1, 0)) for i in range(n)] + [((i, 1), (i + 1, 1)) for i in range(n)] + [((i, 0), (i, 1)) for i in range(n + 1)]
-        for (x0, y0), (x1, y1) in sticks:
-            ax.plot([x0 + (.08 if x1 > x0 else 0), x1 - (.08 if x1 > x0 else 0)], [y0 + (.08 if y1 > y0 else 0), y1 - (.08 if y1 > y0 else 0)], color=GOLD, linewidth=4, solid_capstyle="round")
-    fig.suptitle("How many matchsticks will Figure 5 need?", fontweight="bold"); save(fig, "b33-match")
+            ax.text(2.5, 2.5, "?", ha="center", va="center", fontsize=30, fontweight="bold"); continue
+        for i in range(k + 1):
+            for j in range(k + 1):
+                ax.add_patch(Rectangle((i, j), 1, 1, facecolor=GREEN, edgecolor="black"))
+    fig.suptitle("How many tiles will Figure 5 have?", fontweight="bold"); save(fig, "b33-tiles")
 
 
 def grid():
@@ -83,5 +82,5 @@ def grid():
     ax.set_title("Find the missing number.", fontweight="bold"); save(fig, "b33-grid")
 
 
-for f in (schools, enrol, herd, trek, match, grid):
+for f in (schools, enrol, herd, trek, tiles, grid):
     f()

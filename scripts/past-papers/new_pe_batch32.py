@@ -64,7 +64,7 @@ add(ENG, "Grammar", "standard", FILL + "By the time we reached the hall, the pri
     "An action finished before another past action takes the past perfect: “had ended”.", parent=(2011, "Choose the word or phrase that correctly completes the sentence.\n\nThe government"))
 add(ENG, "Grammar", "standard", FILL + "Herders in the high valleys are used to ______ in very cold weather.", ["working", "work", "worked", "be work"], 0,
     "“Be used to” (be accustomed to) is followed by the -ing form.")
-add(ENG, "Grammar", "foundation", FILL + "The cranes arrived ______ the end of October.", ["at", "in", "on", "by the"], 0,
+add(ENG, "Grammar", "foundation", FILL + "The cranes arrived ______ the end of October.", ["at", "in", "on", "to"], 0,
     "The fixed phrase is “at the end of”.")
 
 add(ENG, "Vocabulary", "standard", "Which of the following makes a correct distinction between “eligible” and “legible”?",
