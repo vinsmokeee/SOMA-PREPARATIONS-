@@ -78,12 +78,14 @@ def tiller():
 def dots():
     fig, axs = plt.subplots(1, 5, figsize=(11, 2.8))
     for k, ax in enumerate(axs):
-        ax.set_xlim(-.8, 5.8); ax.set_ylim(-.8, 4.4); ax.set_aspect("equal"); ax.axis("off"); ax.set_title(f"Figure {k + 1}", fontsize=10)
+        ax.set_xlim(-.8, 5.8); ax.set_ylim(-.8, 5.8); ax.set_aspect("equal"); ax.axis("off"); ax.set_title(f"Figure {k + 1}", fontsize=10)
         if k == 4:
             ax.text(2.5, 1.8, "?", ha="center", va="center", fontsize=30, fontweight="bold"); continue
-        for r in range(k + 1):  # figure n: n rows of n + 1 dots
-            for c in range(k + 2):
-                ax.add_patch(Circle((c, r), .32, facecolor=GOLD, edgecolor="black"))
+        n = k + 2  # figure k + 1: outline of a square with k + 2 dots on each side
+        for r in range(n):
+            for c in range(n):
+                if r in (0, n - 1) or c in (0, n - 1):
+                    ax.add_patch(Circle((c, r), .32, facecolor=GOLD, edgecolor="black"))
     fig.suptitle("How many dots will Figure 5 have?", fontweight="bold"); save(fig, "b36-dots")
 
 

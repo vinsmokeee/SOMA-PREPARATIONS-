@@ -98,7 +98,7 @@ for sent, right, wrong, exp in [
 for w, right, wrong, exp, diff in [
     ("demolish", "build", ["destroy", "flatten", "wreck"], "To demolish is to pull a building down; to build is to put one up.", "standard"),
     ("sparse", "dense", ["thin", "scattered", "scanty"], "Sparse means thinly spread; dense means closely packed.", "standard"),
-    ("vacant", "occupied", ["empty", "unused", "available"], "A vacant seat or house has no one in it; an occupied one is in use.", "standard"),
+    ("nomadic", "settled", ["wandering", "roaming", "travelling"], "Nomadic people move from place to place; settled people live in one place.", "standard"),
     ("optional", "compulsory", ["voluntary", "elective", "free"], "Optional means left to one’s choice; compulsory means required.", "foundation"),
     ("immense", "tiny", ["huge", "vast", "enormous"], "Immense means extremely large; tiny means very small.", "foundation"),
 ]:
@@ -107,8 +107,8 @@ for w, right, wrong, exp, diff in [
 
 # ======================= APTITUDE (25) =======================
 A = APT
-add(A, "Ordering and ranking", "foundation", "In a line of 52 students, Phurba is 19th from the front. What is his position from the back?", ["34th", "33rd", "35th", "32nd"], 0,
-    "52 − 19 + 1 = 34th.", parent=(2011, "In a horse race"))
+add(A, "Ordering and ranking", "foundation", "In a row of 63 chairs, Phurba sits on the 28th chair from the left. Which chair is it from the right?", ["36th", "35th", "37th", "34th"], 0,
+    "63 − 28 + 1 = 36th.", parent=(2011, "In a horse race"))
 add(A, "Ordering and ranking", "standard", "Building K is taller than L but shorter than M. N is shorter than L. O is taller than M. Which building is the shortest?", ["N", "L", "K", "O"], 0,
     "O > M > K > L > N, so N is the shortest.", parent=(2010, "Karma is heavier than Sonam"))
 add(A, "Percentages", "foundation", "What is 35% of 240?", ["84", "72", "96", "80"], 0,
@@ -140,8 +140,8 @@ add(A, "Logical puzzles", "standard", "Statements: All dzongs have courtyards. S
     "II repeats the first statement. I does not follow: the courtyards with prayer wheels need not be in dzongs.")
 add(A, "Time and calendars", "standard", "If today is Sunday, what day of the week will it be 45 days from today?", ["Wednesday", "Tuesday", "Thursday", "Monday"], 0,
     "45 = 6 weeks + 3 days. Three days after Sunday is Wednesday.", parent=(2011, "Pema Dorji and Kesang Choden are two children"))
-add(A, "Counting", "standard", "How many two-digit numbers can be made from the digits 3, 5 and 7 if no digit is used twice in the same number?", ["6", "9", "3", "12"], 0,
-    "3 choices for the tens digit × 2 for the units digit = 6: 35, 37, 53, 57, 73, 75.", parent=(2010, "Five teams from Thimphu"))
+add(A, "Counting", "standard", "A square floor is covered by 3 rows of 3 tiles. How many squares of any size can be traced along the tile edges?", ["14", "9", "10", "13"], 0,
+    "Nine 1 × 1 squares, four 2 × 2 squares and one 3 × 3 square: 9 + 4 + 1 = 14.", parent=(2010, "Five teams from Thimphu"))
 add(A, "Fractions", "foundation", "What is 2/5 + 1/4?", ["13/20", "3/9", "3/20", "7/20"], 0,
     "2/5 = 8/20 and 1/4 = 5/20; 8/20 + 5/20 = 13/20.", parent=(2010, "Sonam and Pema were each given an apple pie"))
 add(A, "Ratio and proportion", "foundation", "Nu. 1,800 is shared between Tandin and Wangmo in the ratio 4 : 5. How much does Wangmo get?", ["Nu. 1,000", "Nu. 800", "Nu. 900", "Nu. 1,125"], 0,
@@ -263,11 +263,11 @@ for w, syn, wrong, en, pg in [
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning. Source: DDC Dzongkha-English Dictionary, {pg} (marked as synonyms).")
 for w, o, wrong, en, pg, diff in [
-    ("ཡན་ཆད", "མན་ཆད", ["ཁ་ཙ", "ཉིནམ", "ཚེས་གྲངས"], "above, onwards / below, under", "pp. 872 and 702", "standard"),
-    ("སྒུལ་ཅན", "སྒུལ་མེད", ["གསརཔ", "རྙིངམ", "ཐུང་ཀུ"], "movable / immovable", "p. 185", "standard"),
-    ("ངན་རྟགས", "བཟང་རྟགས", ["ཁེ་འབབ", "ཚེས་གྲངས", "ལས་རིམ"], "bad sign, ill omen / good omen", "pp. 203 and 851", "standard"),
     ("གྲོལ", "བཅིང", ["འགོར", "ཉལ", "ཚུགས"], "free, untie / bind, tie", "p. 126", "standard"),
-    ("ཡར་ངོ", "མར་ངོ", ["ཉིནམ", "ཚེས་གྲངས", "ཟླ་འོད"], "waxing (bright) half of the month / waning (dark) half", "pp. 874 and 671", "advanced"),
+    ("བརྐྱང", "བསྐུམ", ["ཁ་ཕྱེ", "ཚུགས", "ཉལ"], "stretch out / draw in, contract", "p. 50", "standard"),
+    ("སྲ་ཀྲག་ཀྲ", "མཉེན་ཏོང་ཏོ", ["གསརཔ", "རྙིངམ", "རིངམོ"], "hard / soft, flexible", "pp. 1027 and 308", "standard"),
+    ("དགའ་གླུ", "སྐྱོ་གླུ", ["ལས་རིམ", "ཚེས་གྲངས", "ཕན་ཐོགས"], "happy (love) song / sad song", "pp. 139 and 46", "foundation"),
+    ("དཀྱུས་རིང", "དཀྱུས་ཐུང", ["རིངམོ", "གསརཔ", "རྙིངམ"], "long in length / short in length", "p. 11", "standard"),
 ]:
     add(DZ, "Antonyms", diff, f"“{w}” ཟེར་བའི་ཚིག་གི་ འགལ་ཟླ་ ག་ཅི་སྨོ?\n\n(Which word is the opposite of “{w}”?)", [o] + wrong, 0,
         f"“{w}” and “{o}” are opposites ({en}). Source: DDC Dzongkha-English Dictionary, {pg} (marked as opposites).")
@@ -284,8 +284,8 @@ for s, en, o, exp in [
      "Honorific words are never used for one's own work, so the plain word ལག་རྩལ is correct. Source: DDC Dzongkha-English Dictionary, p. 945."),
 ]:
     add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཤར་ཕྱོགས་______་ལམ།\n\n(Choose the correct genitive particle: “the road of the east”.)",
-    ["ཀྱི", "གྱི", "གི", "འི"], 0, "The genitive particle is written ཀྱི after བ, ད and ས. “ཤར་ཕྱོགས” ends in ས, so: ཤར་ཕྱོགས་ཀྱི་ལམ། (The Grammar of Dzongkha, p. 103).")
+add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཕུན་ཚོགས་______་ ལོ་ཐོག་ བཙོང་ཡི།\n\n(Choose the correct ergative particle: “Phuntsho sold the crops.”)",
+    ["ཀྱིས", "གྱིས", "གིས", "ཡིས"], 0, "The ergative particle is written ཀྱིས after བ, ད and ས. “ཕུན་ཚོགས” ends in ས, so: ཕུན་ཚོགས་ཀྱིས་ (The Grammar of Dzongkha, pp. 103 and 169).")
 add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལྷན་ཁག་______་ ཟམ་པ་ བཟོ་ཡི།\n\n(Choose the correct ergative particle: “The ministry built the bridge.”)",
     ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གིས after ག and ང. “ལྷན་ཁག” ends in ག, so: ལྷན་ཁག་གིས་ (The Grammar of Dzongkha, pp. 103 and 169; ལྷན་ཁག = ministry, DDC Dictionary p. 1076).")
 add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཡུལ་______་མི་ཚུ།\n\n(Choose the correct genitive particle: “the people of the village (ཡུལ)”.)",
@@ -330,12 +330,12 @@ def check_batch38():
     assert 400 * .25 == 100 and 360 * .20 == 72 and 1.5 - 1 == .5 and (140 - 50) / 1.5 == 60
     s = sorted([12, 7, 19, 3, 15, 9]); assert (s[2] + s[3]) / 2 == 10.5 and max([48, 31, 66, 52, 27]) - min([48, 31, 66, 52, 27]) == 39
     assert 3 * 2 * 5 == 30 and 2 * 3 * 4 == 24 and 1 * 5 * 3 == 15 and [n * n - (n - 2) ** 2 for n in range(3, 8)] == [8, 12, 16, 20, 24]
-    assert 52 - 19 + 1 == 34 and .35 * 240 == 84 and (800 - 680) / 800 * 100 == 15 and 1350 / 45 == 30 and 5000 * 6 * 3 / 100 == 900
+    assert 63 - 28 + 1 == 36 and .35 * 240 == 84 and (800 - 680) / 800 * 100 == 15 and 1350 / 45 == 30 and 5000 * 6 * 3 / 100 == 900
     assert [ord(c) - 64 for c in "YVRMG"] == [25, 22, 18, 13, 7] and [chr(89 - i) + chr(65 + 2 * i) for i in range(4)] == ["YA", "XC", "WE", "VG"]
     assert [6 + (n - 1) ** 2 for n in range(1, 7)] == [6, 7, 10, 15, 22, 31]
     assert [a * a + b for a, b in [(3, 1), (5, 2), (4, 3), (8, 6)]] == [10, 27, 19, 70]
     assert sorted("PLMEET") == sorted("TEMPLE") and ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][45 % 7] == "Wed"
-    import itertools; assert len(list(itertools.permutations("357", 2))) == 6 and F(2, 5) + F(1, 4) == F(13, 20) and 1800 // 9 * 5 == 1000 and .30 * 50 == .50 * 30 == 15
+    assert sum((3 - k + 1) ** 2 for k in range(1, 4)) == 14 and F(2, 5) + F(1, 4) == F(13, 20) and 1800 // 9 * 5 == 1000 and .30 * 50 == .50 * 30 == 15
     assert (6 ** 2 + 8 ** 2) ** .5 == 10 and mins("10:45", "14:20") == 3 * 60 + 35
     assert len(Q) == 100 and all(len(set(x["opts"])) == 4 for x in Q) and len({x["stem"] for x in Q}) == 100
     assert Counter(x["sec"] for x in Q) == {ENG: 25, APT: 25, DI: 25, DZ: 25}, Counter(x["sec"] for x in Q)

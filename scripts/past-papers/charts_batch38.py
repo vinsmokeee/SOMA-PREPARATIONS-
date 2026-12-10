@@ -84,7 +84,7 @@ def frames():
             for j in range(n):
                 if i in (0, n - 1) or j in (0, n - 1):
                     ax.add_patch(Rectangle((i, j), 1, 1, facecolor=BLUE, edgecolor="black"))
-    fig.suptitle("How many squares will Figure 5 have?", fontweight="bold"); save(fig, "b38-frames")
+    fig.suptitle("How many small squares will Figure 5 have?", fontweight="bold"); save(fig, "b38-frames")
 
 
 def triangles():

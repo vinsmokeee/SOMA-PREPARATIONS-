@@ -160,9 +160,9 @@ add(A, "General awareness", "foundation", "What is the narrow cloth that Bhutane
 add(A, "General awareness", "foundation", "In which town is the Royal Textile Academy of Bhutan?", ["Thimphu", "Paro", "Punakha", "Trongsa"], 0,
     "The Royal Textile Academy, with its textile museum, is in Thimphu (Royal Textile Academy of Bhutan, Chubachu, Thimphu: https://www.rtabhutan.org).",
     parent=(2010, "Which of the following best describes the difference between Gross Domestic Product"))
-add(A, "Figure series", "foundation", "Study the figures and answer the question.\n\nEach figure is a rectangle of dots. How many dots will Figure 5 have?",
-    ["30", "25", "24", "36"], 0,
-    "Figure n has n rows of n + 1 dots: 1 × 2 = 2, 2 × 3 = 6, 3 × 4 = 12, 4 × 5 = 20, so Figure 5 has 5 × 6 = 30.", image="/papers/soma/b36-dots.png",
+add(A, "Figure series", "foundation", "Study the figures and answer the question.\n\nEach figure is the outline of a square made of dots. How many dots will Figure 5 have?",
+    ["20", "25", "24", "36"], 0,
+    "The outlines have 4, 8, 12 and 16 dots: 4 more each time (one more on each side), so Figure 5 has 20 (a square with 6 dots on each side: 4 × 6 − 4 = 20).", image="/papers/soma/b36-dots.png",
     parent=(2010, "Which spiral figure completes the series?"))
 
 # ======================= DATA INTERPRETATION (25) =======================
@@ -265,12 +265,12 @@ for w, syn, wrong, en, pg in [
         f"“{w}” ({en}) and “{syn}” have the same meaning (DDC Dzongkha-English Dictionary, {pg}, marked as synonyms).")
 add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀི་ར་འདི་གི་ སྟོད་ཆ་ དམརཔོ་ ཨིན། ______ སྔོནམ་ ཨིན།\n\n(Fill the blank with the opposite: “The UPPER PART of this kira is red. The ___ is blue.”)",
     ["སྨད་ཆ", "སྟོད་ཆ", "ཁ་དོག", "ཐགས་ཤིང"], 0, "The opposite of སྟོད་ཆ (upper part) is སྨད་ཆ (lower part) (DDC Dzongkha-English Dictionary, pp. 342, 714).")
-add(DZ, "Antonyms", "standard", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཡར་ངོ་ལུ་ ཟླཝ་ སྦོམ་ འགྱོཝ་ཨིན། ______ ལུ་ ཟླཝ་ ཆུང་ཀུ་ འགྱོཝ་ཨིན།\n\n(Fill the blank with the opposite: “In the WAXING half of the month the moon grows bigger. In the ___ half it grows smaller.”)",
-    ["མར་ངོ", "ཡར་ངོ", "ཉི་མ", "ལོ་ངོ"], 0, "The opposite of ཡར་ངོ (waxing, bright half of the month) is མར་ངོ (waning, dark half of the month) (DDC Dzongkha-English Dictionary, pp. 671, 874).")
+add(DZ, "Antonyms", "standard", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀི་ར་འདི་ འཇམ་ཅུག་ཅུ་ ཨིན། ཐགས་ཤིང་འདི་ ______ ཨིན།\n\n(Fill the blank with the opposite: “This kira is SOFT. This loom is ___.”)",
+    ["སྲ་ཀྲག་ཀྲ", "འཇམ་ཅུག་ཅུ", "ལེགས་ཤོམ", "གསརཔ"], 0, "The opposite of འཇམ་ཅུག་ཅུ (soft, smooth) is སྲ་ཀྲག་ཀྲ (hard) (DDC Dzongkha-English Dictionary, pp. 270, 1027).")
 for w, o, wrong, en, pg in [
-    ("བཟང་སེམས", "ངན་སེམས", ["དགའ་བ", "བློ་བདེ", "ཡིད་ཆེས"], "good heart / ill will", "pp. 204, 852"),
-    ("རང་ལུགས", "གཞན་ལུགས", ["ལམ་ལུགས", "སྲོལ་རྒྱུན", "ལོ་རྒྱུས"], "one's own tradition / others' tradition", "p. 820"),
-    ("ཡན་ཆད", "མན་ཆད", ["ཕར", "ནང", "བར"], "above, onwards / below, under", "pp. 702, 872"),
+    ("སྐ་པག་པ", "ལྷ་སི་སི", ["མངར་ཏོང་ཏོ", "དམརཔོ", "ཚ་ཏོམ"], "thick (of a liquid) / thin, dilute", "pp. 26, 1074"),
+    ("དོག་དྲགས", "ཡང་དྲགས", ["ཁག་དྲགས", "དམ་དྲགས", "འཇམ་དྲགས"], "cramped, narrow / airy, spacious", "pp. 403, 871"),
+    ("བརྐྱང", "བསྐུམ", ["ཟ", "ལྷག", "འཐག"], "stretch out / pull in, shrink", "p. 50"),
 ]:
     add(DZ, "Antonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ འགལ་ཟླ་ ག་ཅི་སྨོ?\n\n(Which word is the opposite of “{w}”?)", [o] + wrong, 0,
         f"“{w}” and “{o}” are opposites ({en}) (DDC Dzongkha-English Dictionary, {pg}).")
@@ -343,7 +343,7 @@ def check_batch36():
     assert [(a + b) * a for a, b in [(2, 5), (3, 4), (4, 6), (5, 7)]] == [14, 21, 40, 60]
     assert sorted("NOINO") == sorted("ONION") and len({10 * a + b for a in (1, 4, 7) for b in (1, 4, 7) if a != b}) == 6 and 1 - F(2, 5) - F(1, 3) == F(4, 15) and 40 // 5 * 3 == 24
     assert F(3, 8) * 64 == 24 and F(5, 6) * 30 == 25 and isqrt(8 ** 2 + 15 ** 2) == 17 and 8 ** 2 + 15 ** 2 == 289
-    assert (10 * 60 + 50 + 2 * 60 + 35) == 13 * 60 + 25 and [n * (n + 1) for n in range(1, 6)] == [2, 6, 12, 20, 30]
+    assert (10 * 60 + 50 + 2 * 60 + 35) == 13 * 60 + 25 and [4 * (n + 1) - 4 for n in range(1, 6)] == [4, 8, 12, 16, 20]
     # Kinley first; Pem < Lhaden < Choden < Dechen -> only one order
     from itertools import permutations
     ok = [o for o in permutations(["Kinley", "Pem", "Lhaden", "Choden", "Dechen"]) if o[0] == "Kinley"
