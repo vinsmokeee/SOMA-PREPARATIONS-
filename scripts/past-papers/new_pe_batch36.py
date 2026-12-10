@@ -1,0 +1,363 @@
+# PE batch 36 (written by Claude, 10 Dec 2026) — ONE complete PE paper in the real RCSC layout (founder rule 30 Nov:
+# follow the RCSC PE format, style and marking; see "PE format (RCSC)" in docs/HANDOVER.md): 100 MCQs, 1 mark each,
+# English 25, Aptitude 25, Data Interpretation 25, Dzongkha 25 (all in Dzongkha: 5 comprehension on a short ESSAY (རྩོམ),
+# 5 synonyms, 5 antonyms, 5 word usage, 5 grammar and spelling; needs a Dzongkha speaker's check).
+# DI: AGRICULTURE. REAL published figures (founder rule 30 Nov 2026), each with its source named:
+#   - livestock numbers 2024 (bar chart) and the 2023-2024 change table: Integrated Agriculture and Livestock Census of
+#     Bhutan 2025 (NSB), MoAL press release https://www.moal.gov.bt/press-release-integrated-agriculture-and-livestock-census-of-bhutan-2025/
+#     and IALC 2023 summary https://nsb.gov.bt/?p=13094 (2023: pigs 29,625, goats 60,798, sheep 9,411, equine 10,117,
+#     poultry 819,335; 2024: cattle 218,438, yak 29,432, equine 10,499, pigs 34,059, poultry 924,488, sheep 9,176,
+#     goats 55,803; the release's own changes, goats -8%, pigs +14-15%, poultry +13%, agree with these numbers);
+#   - cardamom 2020 vs 2024 (production 2,175 t -> 1,122 t; harvested area 5,543 ha -> 2,547 ha; ginger 3,386 t in 2024):
+#     IALC 2025, as reported by Kuensel and FreshPlaza https://www.freshplaza.com/asia/article/9774447/bhutan-reports-higher-vegetable-production-in-2024
+#   All other charts are illustrative.
+# English passage (own words) facts checked: kishuthara is woven on a backstrap loom with extra coloured weft added by hand
+#   (FAO Mountain Partnership Products, "Kishuthara" https://www.fao.org/mountain-partnership/projects/mountain-partnership-products-initiative/kishuthara/en);
+#   Khoma village, Lhuentse, is its home and most household spending there is met by selling it (Lhuentse Dzongkhag,
+#   "Kishuthara" https://lhuentse.gov.bt/?p=14090; The Bhutanese, "Khoma" https://thebhutanese.bt/?p=21623).
+# Dzongkha: every word pair from the DDC Dzongkha-English Dictionary (2013) and every particle rule from The Grammar of
+#   Dzongkha (2019); printed pages cited in the explanations.
+# parent = (year, stem prefix) of the real BCSE question a twin is based on.
+BATCH = "pe-batch-36"
+ENG, APT, DI, DZ = "english", "aptitude", "data", "dzongkha"
+FILL = "Choose the word or phrase that correctly completes the sentence.\n\n"
+CW = "Choose the word or phrase closest in meaning to the word in capitals.\n\n"
+Q = []
+
+
+def add(sec, topic, diff, stem, opts, ans, exp, parent=None, kind=None, **extra):
+    d = dict(sec=sec, topic=topic, diff=diff, stem=stem, opts=opts, ans=ans, exp=exp, **extra)
+    if parent:
+        d["parent"], d["kind"] = parent, kind or "same_objective"
+    Q.append(d)
+
+
+# ======================= ENGLISH (25): passage 5, grammar 5, vocabulary 5, synonyms 5, antonyms 5 =======================
+PASSAGE = ("Read the passage and answer the question.\n\n"
+           "Weaving is one of the oldest and most respected crafts in Bhutan, and the national dress itself comes from "
+           "the loom. Men wear the gho, a robe tied at the waist with a belt so that it reaches the knees, while women "
+           "wear the kira, a large rectangle of cloth wrapped around the body and fastened at the shoulders.\n\n"
+           "Most weaving is done by women at home, and many still use the simple backstrap loom. One end of the long "
+           "threads is tied to a post or a beam, and the other end is held by a strap that passes around the weaver’s "
+           "waist. By leaning back or forward, she makes the threads tighter or looser.\n\n"
+           "The most admired kira is the kishuthara, a silk dress covered in small, bright patterns. Its home is Khoma, a "
+           "village in Lhuentse, where each pattern is added by hand with extra coloured threads. Because the work is so "
+           "slow, a single kishuthara can take several months to finish, and in Khoma the sale of these dresses pays for "
+           "much of what families spend.\n\n")
+PQ = [
+    ("According to the passage, who does most of the weaving?", ["Women, at home", "Men, in workshops", "Monks, in monasteries", "Children, at school"], 0,
+     "“Most weaving is done by women at home.”"),
+    ("How does a weaver on a backstrap loom make the threads tighter or looser?", ["By leaning back or forward", "By turning a wheel", "By pressing a foot pedal", "By wetting the threads"], 0,
+     "“By leaning back or forward, she makes the threads tighter or looser.”"),
+    ("Where is the home of the kishuthara?", ["Khoma, a village in Lhuentse", "Thimphu town", "Paro valley", "Bumthang"], 0,
+     "“Its home is Khoma, a village in Lhuentse.”"),
+    ("The word “admired” in the third paragraph most nearly means", ["highly regarded", "rarely seen", "cheaply made", "newly invented"], 0,
+     "To admire something is to think highly of it."),
+    ("Why can a kishuthara take several months to finish?", ["Each pattern is added by hand, so the work is slow", "Silk can only be bought once a year", "The loom must be rebuilt for each dress", "Weavers work on it only in winter"], 0,
+     "“Each pattern is added by hand with extra coloured threads. Because the work is so slow …”"),
+]
+for i, (s, o, a, e) in enumerate(PQ, 1):
+    add(ENG, "Comprehension", "standard", PASSAGE + s, o, a, e, passage="soma-b36-english", pos=i,
+        parent=(2011, "Read the passage and answer the question."), kind="same_objective")
+
+add(ENG, "Grammar", "standard", FILL + "Neither the teacher nor the students ______ ready for the trip.", ["were", "was", "is", "has been"], 0,
+    "With “neither … nor”, the verb agrees with the nearer subject: “the students” is plural, so “were”.",
+    parent=(2010, "Choose the word or phrase that will correctly complete the sentence.\n\nI asked the children"))
+add(ENG, "Grammar", "foundation", FILL + "She has been weaving since she ______ ten years old.", ["was", "is", "has been", "will be"], 0,
+    "“Since” points back to a finished past time, so the simple past “was” is used.",
+    parent=(2010, "Choose the word or phrase that will correctly complete the sentence.\n\nThe poverty rates"))
+add(ENG, "Grammar", "foundation", FILL + "This scarf was woven ______ hand, not by machine.", ["by", "with", "from", "on"], 0,
+    "The fixed phrase is “by hand” (made by a person, not a machine).",
+    parent=(2011, "Choose the word or phrase that correctly completes the sentence.\n\nThe government"))
+add(ENG, "Grammar", "advanced", FILL + "Hardly had we reached the field ______ it started to rain.", ["when", "than", "then", "while"], 0,
+    "The pattern is “hardly … when” (as soon as).")
+add(ENG, "Grammar", "standard", FILL + "By next June, Ugyen ______ at the weaving centre for ten years.", ["will have worked", "works", "has worked", "is working"], 0,
+    "An action continuing up to a point in the future takes the future perfect “will have worked”.")
+
+add(ENG, "Vocabulary", "standard", "Which of the following makes a correct distinction between “dyeing” and “dying”?",
+    ["Dyeing is colouring cloth or thread; dying is coming to the end of life.", "Dyeing is coming to the end of life; dying is colouring cloth.", "Both mean colouring cloth.", "Both mean coming to the end of life."], 0,
+    "She was dyeing the wool red. The old tree is dying.", parent=(2011, "Which of the following makes a correct distinction between “adverse” and “averse”?"))
+add(ENG, "Vocabulary", "standard", "Which of the following usages of the word “threadbare” is correct?",
+    ["His old gho was threadbare at the elbows.", "She threadbare the needle quickly.", "The threadbare river flowed fast.", "They ate a threadbare meal of rice and curry with joy."], 0,
+    "Threadbare means worn thin from long use.", parent=(2010, "Which of the following usages of the word “tortuous” is correct?"))
+add(ENG, "Vocabulary", "standard", "What does “artisan” mean?", ["A skilled worker who makes things by hand", "A person who paints portraits only", "A seller of farm produce", "A teacher of history"], 0,
+    "An artisan is a craftsperson, such as a weaver or a carpenter.", parent=(2011, "What does “equestrian” mean?"))
+add(ENG, "Vocabulary", "foundation", FILL + "She bought two metres of ______ to make a new gho.", ["fabric", "fibre", "fabrication", "fable"], 0,
+    "Fabric is cloth; fibre is a single thread-like strand.", parent=(2010, "Choose the word that will correctly complete the sentence.\n\nCultivation is"))
+add(ENG, "Vocabulary", "standard", "Choose one word for: “a rich cloth woven with raised patterns, often in gold or silver thread”.", ["Brocade", "Denim", "Muslin", "Flannel"], 0,
+    "Brocade is a heavy cloth with a raised woven design; denim, muslin and flannel are plain cloths.")
+
+for sent, right, wrong, exp in [
+    ("The border of the kira had an INTRICATE design.", "detailed and complicated", ["plain", "faded", "torn"], "Intricate means having many small, complex parts."),
+    ("Yak-hair tents are very DURABLE.", "long-lasting", ["light", "cheap", "colourful"], "Durable means able to last a long time."),
+    ("The weaver showed us an EXQUISITE silk scarf.", "extremely beautiful", ["ordinary", "heavy", "unfinished"], "Exquisite means extremely beautiful and delicate."),
+    ("He was SCRUPULOUS in counting every thread.", "very careful", ["careless", "slow", "angry"], "Scrupulous means very careful and exact."),
+    ("The lake high in the mountains was PRISTINE.", "clean and unspoilt", ["frozen", "dirty", "shallow"], "Pristine means still in its original, perfect condition."),
+]:
+    add(ENG, "Synonyms", "standard", CW + sent, [right] + wrong, 0, exp, parent=(2011, "Choose the word closest in meaning to the word in capitals."))
+for w, right, wrong, exp in [
+    ("coarse", "fine", ["rough", "harsh", "grainy"], "Coarse cloth has thick, rough threads; fine cloth has thin, smooth ones."),
+    ("diminish", "increase", ["reduce", "lessen", "shrink"], "To diminish is to become smaller; to increase is to become larger."),
+    ("concave", "convex", ["hollow", "sunken", "curved inward"], "A concave surface curves inward; a convex one curves outward."),
+    ("wealthy", "poor", ["rich", "affluent", "prosperous"], "Wealthy and poor are opposites."),
+    ("loosen", "tighten", ["untie", "release", "slacken"], "To loosen is to make less tight; to tighten is the opposite."),
+]:
+    add(ENG, "Antonyms", "foundation" if w in ("wealthy", "loosen") else "standard", f"Which of the following words has the opposite meaning of “{w}”?", [right] + wrong, 0, exp,
+        parent=(2011, "Which of the following words has the opposite meaning of “presumptuous”?"))
+
+# ======================= APTITUDE (25) =======================
+A = APT
+add(A, "Ordering and ranking", "foundation", "In a queue of 41 people, Yeshey is 17th from the front. What is her position from the back?", ["25th", "24th", "26th", "23rd"], 0,
+    "41 − 17 + 1 = 25th.", parent=(2011, "In a horse race"))
+add(A, "Ordering and ranking", "standard", "Five weavers finished their kiras one after another. Kinley finished first. Lhaden finished after Pem but before Choden. Dechen finished after Choden. Who finished third?",
+    ["Lhaden", "Pem", "Choden", "Dechen"], 0,
+    "Kinley is first; the rest must go Pem, Lhaden, Choden, Dechen. So the order is Kinley, Pem, Lhaden, Choden, Dechen, and Lhaden is third.",
+    parent=(2010, "Karma is heavier than Sonam"))
+add(A, "Percentages", "standard", "A weaver sells a kira for Nu. 18,000 and makes a profit of 20% on what it cost her. What did it cost her?", ["Nu. 15,000", "Nu. 14,400", "Nu. 14,000", "Nu. 16,000"], 0,
+    "Selling price = 120% of cost, so cost = 18,000 ÷ 1.2 = Nu. 15,000.", parent=(2011, "3 is 80% of what number?"))
+add(A, "Percentages", "foundation", "The price of a bag of rice rises from Nu. 1,250 to Nu. 1,400. What is the percentage increase?", ["12%", "15%", "10.7%", "11%"], 0,
+    "Rise = 150; 150 ÷ 1,250 × 100 = 12%.", parent=(2011, "A number increases from 20 to 30"))
+add(A, "Rates and cost", "foundation", "A weaver completes 15 cm of cloth a day. How many days will she take to weave a 3-metre length?", ["20", "15", "45", "30"], 0,
+    "3 m = 300 cm; 300 ÷ 15 = 20 days.")
+add(A, "Letter series", "standard", "Which letter comes next in the series?\n\nD  G  K  P  ?", ["V", "U", "W", "T"], 0,
+    "The gaps grow by one: +3, +4, +5, +6. P (16) + 6 = V (22).", parent=(2011, "What is the missing letter in this series?\n\na  z  b"))
+add(A, "Letter series", "foundation", "Which pair of letters comes next in the series?\n\nAZ  BY  CX  ?", ["DW", "DV", "EW", "CW"], 0,
+    "The first letter moves forward (A, B, C, D) and the second moves back (Z, Y, X, W): DW.", parent=(2011, "What is the missing letter in this series?\n\nb  e  h"))
+add(A, "Number series", "standard", "Which number comes next in the series?\n\n6, 11, 21, 36, 56, ?", ["81", "76", "86", "80"], 0,
+    "The gaps are 5, 10, 15, 20, so the next gap is 25: 56 + 25 = 81.", parent=(2010, "Which number comes next in the series?"))
+add(A, "Number series", "standard", "Which number comes next in the series?\n\n4, 9, 25, 49, 121, ?", ["169", "144", "196", "125"], 0,
+    "These are the squares of the prime numbers 2, 3, 5, 7, 11; the next prime is 13 and 13² = 169.", parent=(2010, "Which number comes next in the series?"))
+add(A, "Number patterns", "advanced", "If:\n3, 4 = 25\n5, 12 = 169\n6, 8 = 100\nthen 8, 15 = ?", ["289", "23", "529", "120"], 0,
+    "Rule: add the squares of the two numbers. 9 + 16 = 25, 25 + 144 = 169, 36 + 64 = 100, so 64 + 225 = 289.", parent=(2011, "If:\n2, 3 = 10"))
+add(A, "Analogies", "standard", "Which choice makes the best comparison?\n\nLoom is to weaver as kiln is to:", ["Potter", "Carpenter", "Tailor", "Farmer"], 0,
+    "A weaver works with a loom; a potter fires pots in a kiln.", parent=(2011, "Which choice makes the best comparison?\n\nFingers"))
+add(A, "Analogies", "foundation", "Which choice makes the best comparison?\n\nThread is to cloth as brick is to:", ["Wall", "Clay", "Mason", "Cement"], 0,
+    "Cloth is made of threads; a wall is made of bricks.", parent=(2011, "Which choice makes the best comparison?\n\nFingers"))
+add(A, "Word puzzles", "foundation", "If you unscramble the letters NOINO, you get the name of a:", ["Vegetable", "Insect", "River", "Musical instrument"], 0,
+    "NOINO unscrambles to ONION.", parent=(2011, "If you unscramble the letters YKANE"))
+add(A, "Odd one out", "standard", "Which is the odd one out: silk, wool, cotton, nylon?", ["Nylon", "Silk", "Wool", "Cotton"], 0,
+    "Silk, wool and cotton come from animals or plants; nylon is man-made.", parent=(2010, "Which letter combination is the odd one out?"))
+add(A, "Logical puzzles", "standard", "Statements: All looms are made of wood. Some wooden things are old.\n\nConclusions:\nI. Some looms are old.\nII. All looms are wooden things.",
+    ["Only conclusion II follows", "Only conclusion I follows", "Both follow", "Neither follows"], 0,
+    "Every loom is wooden, so II follows. The old wooden things need not include any loom, so I does not follow.")
+add(A, "Logical puzzles", "standard", "If tomorrow is Sunday, what day was it three days before yesterday?", ["Tuesday", "Wednesday", "Monday", "Thursday"], 0,
+    "Today is Saturday, yesterday was Friday, and three days before Friday is Tuesday.", parent=(2011, "Pema Dorji and Kesang Choden are two children"))
+add(A, "Counting", "standard", "Seven people meet and each shakes hands once with every other person. How many handshakes are there?", ["21", "42", "49", "14"], 0,
+    "7 × 6 ÷ 2 = 21.", parent=(2010, "Five teams from Thimphu"))
+add(A, "Fractions", "standard", "Rinzin weaves 2/5 of a kira in May and 1/3 of it in June. What fraction is still left to weave?", ["4/15", "1/15", "3/8", "2/15"], 0,
+    "2/5 + 1/3 = 6/15 + 5/15 = 11/15; 1 − 11/15 = 4/15.", parent=(2010, "Sonam and Pema were each given an apple pie"))
+add(A, "Ratio and proportion", "foundation", "Red and yellow threads are used in the ratio 5 : 3. If 40 m of red thread is used, how much yellow thread is used?", ["24 m", "15 m", "64 m", "30 m"], 0,
+    "40 ÷ 5 = 8 m per part; 3 × 8 = 24 m.", parent=(2011, "There are 24 students in a class"))
+add(A, "Quantitative comparison", "standard", "Compare Column A and Column B.\n\nColumn A: 3/8 of 64\nColumn B: 5/6 of 30", ["Column B is greater", "Column A is greater", "The two quantities are equal", "The relationship cannot be determined"], 0,
+    "3/8 of 64 = 24 and 5/6 of 30 = 25.", parent=(2010, "Compare Column A and Column B.\n\nColumn A: 27"))
+add(A, "Directions", "standard", "Jigme walks 6 km north and then 8 km east. How far is he from his starting point in a straight line?", ["10 km", "14 km", "2 km", "12 km"], 0,
+    "√(6² + 8²) = √100 = 10 km.", parent=(2010, "Which two statements are needed"))
+add(A, "Time and calendars", "foundation", "A weaving class starts at 9:45 a.m. and lasts 2 hours 40 minutes. When does it end?", ["12:25 p.m.", "12:05 p.m.", "11:25 a.m.", "12:45 p.m."], 0,
+    "9:45 + 2 h = 11:45; + 40 min = 12:25 p.m.", parent=(2010, "I am a time of the day"))
+add(A, "General awareness", "foundation", "What is the narrow cloth that Bhutanese women wear over the left shoulder, on top of the kira, on formal occasions?", ["Rachu", "Kabney", "Tego", "Kera"], 0,
+    "Women wear the rachu; men wear the kabney with the gho; the tego is a jacket and the kera a belt (Daily Bhutan, “The different types of ceremonial scarves in Bhutan”, https://www.dailybhutan.com/article/the-different-types-of-ceremonial-scarves-in-bhutan).",
+    parent=(2010, "Which of the following best describes the difference between Gross Domestic Product"))
+add(A, "General awareness", "foundation", "In which town is the Royal Textile Academy of Bhutan?", ["Thimphu", "Paro", "Punakha", "Trongsa"], 0,
+    "The Royal Textile Academy, with its textile museum, is in Thimphu (Royal Textile Academy of Bhutan, Chubachu, Thimphu: https://www.rtabhutan.org).",
+    parent=(2010, "Which of the following best describes the difference between Gross Domestic Product"))
+add(A, "Figure series", "foundation", "Study the figures and answer the question.\n\nEach figure is a triangle of dots. How many dots will Figure 5 have?",
+    ["15", "14", "16", "12"], 0,
+    "1, 3, 6, 10: each figure adds a new bottom row one dot longer (+2, +3, +4), so Figure 5 has 10 + 5 = 15.", image="/papers/soma/b36-dots.png",
+    parent=(2010, "Which spiral figure completes the series?"))
+
+# ======================= DATA INTERPRETATION (25) =======================
+G = "Study the bar chart (real figures; source: National Statistics Bureau, Integrated Agriculture and Livestock Census of Bhutan 2025) and answer the question.\n\n"
+IMG = "/papers/soma/b36-livestock.png"
+SRC = " Source: National Statistics Bureau, Integrated Agriculture and Livestock Census of Bhutan 2025 (Ministry of Agriculture and Livestock press release)."
+add(DI, "Bar charts", "foundation", G + "Which animal ranks third in number?", ["Pigs", "Yak", "Goats", "Equine"], 0,
+    "In order: cattle 218,438, goats 55,803, pigs 34,059, yak 29,432 … Pigs are third." + SRC, image=IMG)
+add(DI, "Bar charts", "foundation", G + "How many more cattle than goats were there in 2024?", ["162,635", "172,635", "162,365", "274,241"], 0,
+    "218,438 − 55,803 = 162,635." + SRC, image=IMG)
+add(DI, "Bar charts", "standard", G + "The number of cattle was about how many times the number of yak?", ["About 7.4 times", "About 4.7 times", "About 9.6 times", "About 5.2 times"], 0,
+    "218,438 ÷ 29,432 ≈ 7.4." + SRC, image=IMG)
+add(DI, "Bar charts", "foundation", G + "What was the total number of yak, equine and sheep?", ["49,107", "48,107", "39,931", "50,107"], 0,
+    "29,432 + 10,499 + 9,176 = 49,107." + SRC, image=IMG)
+T = ("Study the table (real figures; source: National Statistics Bureau, Integrated Agriculture and Livestock Census 2023 and 2025) and answer the question.\n\n"
+     "Number of animals in Bhutan\n\n| Animal | 2023 | 2024 |\n|---|---|---|\n| Pigs | 29,625 | 34,059 |\n| Goats | 60,798 | 55,803 |\n"
+     "| Sheep | 9,411 | 9,176 |\n| Equine | 10,117 | 10,499 |\n| Poultry | 819,335 | 924,488 |\n\n")
+SRC = " Source: National Statistics Bureau, Integrated Agriculture and Livestock Census of Bhutan 2023 and 2025."
+add(DI, "Tables", "foundation", T + "Which animals fell in number from 2023 to 2024?", ["Goats and sheep", "Pigs and poultry", "Goats only", "Sheep and equine"], 0,
+    "Goats 60,798 → 55,803 and sheep 9,411 → 9,176 fell; pigs, equine and poultry rose." + SRC)
+add(DI, "Tables", "standard", T + "By about what percentage did the number of pigs rise from 2023 to 2024?", ["About 15%", "About 13%", "About 4%", "About 30%"], 0,
+    "34,059 − 29,625 = 4,434; 4,434 ÷ 29,625 × 100 ≈ 15%." + SRC)
+add(DI, "Tables", "foundation", T + "By how many did the number of poultry rise from 2023 to 2024?", ["105,153", "150,153", "105,513", "95,153"], 0,
+    "924,488 − 819,335 = 105,153." + SRC)
+add(DI, "Tables", "foundation", T + "By how many did the number of goats fall from 2023 to 2024?", ["4,995", "5,995", "4,959", "5,005"], 0,
+    "60,798 − 55,803 = 4,995." + SRC)
+C = "Study the bar charts (real figures; source: National Statistics Bureau, Integrated Agriculture and Livestock Census of Bhutan 2025) and answer the question.\n\n"
+IMG = "/papers/soma/b36-cardamom.png"
+SRC = " Source: National Statistics Bureau, Integrated Agriculture and Livestock Census of Bhutan 2025 (reported by Kuensel and FreshPlaza)."
+add(DI, "Bar charts", "foundation", C + "By how many tonnes did cardamom production fall from 2020 to 2024?", ["1,053 tonnes", "1,153 tonnes", "1,035 tonnes", "3,297 tonnes"], 0,
+    "2,175 − 1,122 = 1,053 tonnes." + SRC, image=IMG)
+add(DI, "Bar charts", "standard", C + "By about what percentage did cardamom production fall from 2020 to 2024?", ["About 48%", "About 52%", "About 94%", "About 38%"], 0,
+    "1,053 ÷ 2,175 × 100 ≈ 48%." + SRC, image=IMG)
+add(DI, "Bar charts", "advanced", C + "What happened to the production per hectare (yield) of cardamom between 2020 and 2024?",
+    ["It rose, from about 0.39 to about 0.44 tonnes per hectare", "It fell, from about 0.44 to about 0.39 tonnes per hectare", "It stayed exactly the same", "It doubled"], 0,
+    "2020: 2,175 ÷ 5,543 ≈ 0.39 t/ha. 2024: 1,122 ÷ 2,547 ≈ 0.44 t/ha. The area fell faster than production, so the yield rose." + SRC, image=IMG)
+L = "Study the line graph (illustrative figures) and answer the question.\n\n"
+IMG = "/papers/soma/b36-milk.png"
+add(DI, "Line graphs", "foundation", L + "In which month was less milk collected than in the month before?", ["March", "February", "May", "June"], 0,
+    "February 15 → March 14 is the only fall.", image=IMG)
+add(DI, "Line graphs", "standard", L + "Between which two months was the rise in milk collected the largest?", ["March and April", "January and February", "April and May", "May and June"], 0,
+    "Rises: Jan–Feb +3, Mar–Apr +4, Apr–May +3, May–Jun +3. The largest is March to April.", image=IMG)
+add(DI, "Line graphs", "foundation", L + "How much milk was collected from January to June altogether?", ["104 thousand litres", "100 thousand litres", "94 thousand litres", "124 thousand litres"], 0,
+    "12 + 15 + 14 + 18 + 21 + 24 = 104 thousand litres.", image=IMG)
+add(DI, "Line graphs", "standard", L + "What was the mean amount of milk collected per month?", ["About 17.3 thousand litres", "About 18 thousand litres", "About 16 thousand litres", "About 20.8 thousand litres"], 0,
+    "104 ÷ 6 ≈ 17.3 thousand litres.", image=IMG)
+add(DI, "Line graphs", "foundation", L + "By what percentage did the milk collected rise from January to June?", ["100%", "50%", "12%", "200%"], 0,
+    "24 − 12 = 12; 12 ÷ 12 × 100 = 100% (it doubled).", image=IMG)
+P = "Study the pie chart (illustrative figures) and answer the question.\n\n"
+IMG = "/papers/soma/b36-income.png"
+add(DI, "Pie charts", "foundation", P + "How much does the household earn from dairy?", ["Nu. 60,000", "Nu. 25,000", "Nu. 48,000", "Nu. 84,000"], 0,
+    "25% of 240,000 = Nu. 60,000.", image=IMG)
+add(DI, "Pie charts", "foundation", P + "What angle at the centre does the Weaving slice make?", ["36°", "10°", "24°", "72°"], 0,
+    "10% of 360° = 36°.", image=IMG)
+add(DI, "Pie charts", "standard", P + "How much more does the household earn from vegetables than from its orchard?", ["Nu. 36,000", "Nu. 15,000", "Nu. 48,000", "Nu. 84,000"], 0,
+    "35% − 20% = 15%; 15% of 240,000 = Nu. 36,000.", image=IMG)
+D = "Study the distance–time graph (illustrative figures) and answer the question.\n\n"
+IMG = "/papers/soma/b36-tiller.png"
+add(DI, "Distance–time graphs", "foundation", D + "For how long did the power tiller stop on the way?", ["30 minutes", "1 hour", "15 minutes", "1 hour 30 minutes"], 0,
+    "The line is flat from 1 hour to 1.5 hours: a stop of 30 minutes.", image=IMG)
+add(DI, "Distance–time graphs", "standard", D + "What was the average speed for the whole trip of 2.5 hours, including the stop?", ["12 km/h", "15 km/h", "18 km/h", "10 km/h"], 0,
+    "30 km ÷ 2.5 h = 12 km/h.", image=IMG)
+add(DI, "Statistics basics", "standard", "What is the median of 12, 7, 19, 3, 15 and 10?", ["11", "10", "12", "11.5"], 0,
+    "In order: 3, 7, 10, 12, 15, 19. With six values the median is the mean of the middle two: (10 + 12) ÷ 2 = 11.",
+    parent=(2011, "Dechen took a quiz with five friends"))
+add(DI, "Averages", "standard", "The mean weight of 5 sacks of maize is 48 kg. When a sixth sack is added, the mean becomes 50 kg. How heavy is the sixth sack?", ["60 kg", "50 kg", "52 kg", "58 kg"], 0,
+    "6 × 50 − 5 × 48 = 300 − 240 = 60 kg.", parent=(2011, "A participant in Druk Super Star"))
+add(DI, "Choosing graphs", "foundation", "Which type of graph best shows what share of a farm’s total land is used for each crop?", ["Pie chart", "Line graph", "Distance–time graph", "Scatter graph"], 0,
+    "Parts of a whole are best shown by a pie chart.", parent=(2011, "Which type of graph would you use"))
+add(DI, "Figure series", "standard", "Study the figure and answer the question.\n\nEach triangle uses the same rule to get the number in its middle. What is the missing number?", ["18", "8", "12", "27"], 0,
+    "Multiply the three corner numbers: 2 × 3 × 4 = 24, 1 × 4 × 7 = 28, so 3 × 3 × 2 = 18.", image="/papers/soma/b36-triangles.png",
+    parent=(2011, "Which flag figure completes the series?"))
+
+# ======================= DZONGKHA (25) — all in Dzongkha (English in brackets for reviewers only) =======================
+# Real-paper mix: 5 comprehension (a short ESSAY, རྩོམ), 5 synonyms, 5 antonyms, 5 word usage,
+# 5 grammar and spelling. A Dzongkha speaker must check every item before publishing.
+DZP = ("རྩོམ་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།\n\n(Read the essay and answer the question.)\n\n"
+       "ཐགས་འཐག་ནི།\n"
+       "འབྲུག་ལུ་ ཐགས་འཐག་ནི་འདི་ ལོ་ངོ་ ལེ་ཤ་ཅིག་ལས་ ཡོད་པའི་ ལག་བཟོ་ཅིག་ཨིན། ཐགས་ ལེ་ཤ་ཅིག་ ཨམ་སྲུ་ཚུ་གིས་ "
+       "ཁྱིམ་ནང་ ཐགས་ཤིང་གུ་ འཐགཔ་ཨིན། ཀི་ར་ཅིག་ འཐག་ནི་ལུ་ ཟླཝ་ ལེ་ཤ་ཅིག་ གོཝ་ཨིན། ཐགས་ཚུ་ནང་ ཁ་དོག་ "
+       "སྣ་ཚོགས་དང་ བཀོད་རིས་ ལེགས་ཤོམ་ ཡོདཔ་ཨིན། ཐགས་ ཚོང་སྟེ་ ཁེ་འབབ་ཡང་ ཐོབ་ཨིན། དེ་འབདཝ་ལས་ ང་བཅས་ཀྱིས་ "
+       "ལག་བཟོ་འདི་ སྲུང་སྐྱོབ་ འབད་དགོ།\n\n")
+for i, (s, en, o, a, exp, diff) in enumerate([
+    ("རྩོམ་འདི་ ག་ཅི་གི་ སྐོར་ལས་ ཨིན་ན?", "What is the essay about?", ["ཐགས་འཐག་ནི", "ཞིང་ལཱ", "ལམ་འགྲུལ", "སློབ་སྦྱོང"], 0, "Weaving (ཐགས་འཐག་ནི), the title of the essay.", "foundation"),
+    ("ཐགས་ ལེ་ཤ་ཅིག་ ག་གིས་ འཐགཔ་ཨིན་ན?", "Who weaves most of the cloth?", ["ཨམ་སྲུ་ཚུ", "ཕོ་སྐྱེས་ཚུ", "ཨ་ལོ་ཚུ", "སློབ་དཔོན་ཚུ"], 0, "Women (ཨམ་སྲུ་ཚུ), at home on the loom.", "foundation"),
+    ("ཀི་ར་ཅིག་ འཐག་ནི་ལུ་ དུས་ཡུན་ ག་དེམ་ཅིག་ གོཝ་སྨོ?", "How long does it take to weave one kira?", ["ཟླཝ་ ལེ་ཤ་ཅིག", "ཉིནམ་ གཅིག", "བདུན་ཕྲག་ གཅིག", "ལོ་ ༡༠"], 0, "Many months (ཟླཝ་ ལེ་ཤ་ཅིག).", "standard"),
+    ("ཐགས་ ཚོང་སྟེ་ ག་ཅི་ ཐོབ་ཨིན་ན?", "What do people get by selling cloth?", ["ཁེ་འབབ", "ལོ་ཐོག", "ཤེས་ཡོན", "ཐགས་ཤིང"], 0, "Income, profit (ཁེ་འབབ).", "standard"),
+    ("རྩོམ་འདི་ནང་ ང་བཅས་ཀྱིས་ ག་ཅི་ འབད་དགོ་ཟེར་ སླབ་ཨིན་ན?", "What does the essay say we must do?", ["ལག་བཟོ་འདི་ སྲུང་སྐྱོབ་ འབད་དགོ", "ཐགས་ཤིང་ བཀོ་དགོ", "ཀི་ར་ ཉོ་མི་དགོ", "ཐགས་ ཚོང་མི་དགོ"], 0, "Protect (preserve) this craft.", "standard"),
+], 1):
+    add(DZ, "Comprehension", diff, DZP + s + f"\n\n({en})", o, a, exp, passage="soma-b36-dzongkha", pos=i,
+        parent=(2011, "Read the passage and the question in the picture"), kind="same_objective")
+for w, syn, wrong, en, pg in [
+    ("ཆོ་འཕྲུལ", "རྫུ་འཕྲུལ", ["ཟམ་པ", "ཆུ་ཡུར", "ལོ་ཐོག"], "miracle", "p. 258"),
+    ("གོ་རྟོགས", "ཤེས་རྟོགས", ["ཉལ་ས", "དྲི་བ", "ཟླཝ"], "understanding", "p. 110"),
+    ("སྐད་སྒྱུར་པ", "ལོ་ཙཱ་བ", ["སློབ་དཔོན", "ཚོང་པ", "ཞིང་པ"], "translator, interpreter", "pp. 27, 968"),
+    ("གཞུང་ལམ", "རྒྱ་ལམ", ["ཟམ་པ", "ཆུ་ཡུར", "རྫོང"], "main road, highway", "p. 827"),
+    ("བག་ཟོན", "དོགས་ཟོན", ["ངལ་གསོ", "ཁོང་ཁྲོ", "དགའ་བ"], "caution, care", "pp. 404, 598"),
+]:
+    add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
+        f"“{w}” ({en}) and “{syn}” have the same meaning (DDC Dzongkha-English Dictionary, {pg}, marked as synonyms).")
+add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཞིང་པ་ཚུ་ ཉི་ཤར་ལུ་ ཞིང་ཁར་ འགྱོཝ་ཨིན། ______ ལུ་ ཁྱིམ་ནང་ ལོག་འོངམ་ཨིན།\n\n(Fill the blank with the opposite: “Farmers go to the field at SUNRISE. They come home at ___.”)",
+    ["ཉི་ནུབ", "ཉི་ཤར", "ཉིན་གུང", "ནངས་པ"], 0, "The opposite of ཉི་ཤར (sunrise) is ཉི་ནུབ (sunset) (DDC Dzongkha-English Dictionary, p. 288).")
+add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཨ་ལོ་ཚུ་ ནངས་པ་ རི་ལུ་ འཛེགས་ཡི། ཕྱི་ཁ་ རི་ལས་ ______ ཡི།\n\n(Fill the blank with the opposite: “The children CLIMBED the hill in the morning. In the afternoon they ___ from the hill.”)",
+    ["བབས", "འཛེགས", "བཙུགས", "བཏབ"], 0, "The opposite of འཛེག་པ (climb; past འཛེགས) is འབབ་པ (come down; past བབས) (DDC Dzongkha-English Dictionary, pp. 638, 794).")
+for w, o, wrong, en, pg in [
+    ("གཤིན་པོ", "གསོན་པོ", ["ནད་པ", "རྒན་པོ", "ཕྲུ་གུ"], "dead / alive", "p. 994"),
+    ("དགའ་གླུ", "སྐྱོ་གླུ", ["གར", "རོལ་མོ", "སྨོན་ལམ"], "happy (love) song / sad song", "pp. 46, 139"),
+    ("མུན་པ", "སྣང་བ", ["ནུབམོ", "གནམ", "རླུང"], "darkness / light", "pp. 519, 691"),
+]:
+    add(DZ, "Antonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ འགལ་ཟླ་ ག་ཅི་སྨོ?\n\n(Which word is the opposite of “{w}”?)", [o] + wrong, 0,
+        f"“{w}” and “{o}” are opposites ({en}) (DDC Dzongkha-English Dictionary, {pg}).")
+for s, en, o, exp in [
+    ("རྒྱལ་པོའི་ ______ ལུ་ ང་བཅས་ཀྱིས་ དུས་ཆེན་ བརྩི་ཨིན།", "We celebrate the King's ___ (birthday).", ["འཁྲུངས་ཚེས", "སྐྱེས་ཚེས", "སྐྱེས་ལོ", "ཞབས་རྗེས"],
+     "The King's birthday is called འཁྲུངས་ཚེས, the honorific of སྐྱེས་ཚེས (DDC Dzongkha-English Dictionary, p. 45)."),
+    ("ང་གི་ ______ ནངས་པ་ ཨིན།", "My ___ (birthday) is tomorrow.", ["སྐྱེས་ཚེས", "འཁྲུངས་ཚེས", "འཁྲུངས་ཡུལ", "ཞབས་རྗེས"],
+     "Honorific words are never used for oneself, so the plain word སྐྱེས་ཚེས is correct (DDC Dzongkha-English Dictionary, p. 45)."),
+    ("གུ་རུ་རིན་པོ་ཆེའི་ ______ བྲག་ཅིག་གུ་ ཡོདཔ་ཨིན།", "Guru Rinpoche's ___ (footprint) is on a rock.", ["ཞབས་རྗེས", "རྐང་རྗེས", "ལག་རྗེས", "ཞབས་སྐོར"],
+     "For Guru Rinpoche the honorific of རྐང་རྗེས (footprint) is ཞབས་རྗེས (DDC Dzongkha-English Dictionary, pp. 21, 806)."),
+    ("སློབ་དཔོན་ཚུ་ སྤ་རོ་ལུ་ ______ ལུ་ ཕེབས་ཡི།", "The teachers went to Paro on a ___ (tour).", ["ཞབས་སྐོར", "ལྟ་བཤལ", "ཞབས་རྗེས", "འཁྲུངས་ཡུལ"],
+     "With the honorific verb ཕེབས, the honorific of ལྟ་བཤལ (tour) is used: ཞབས་སྐོར (DDC Dzongkha-English Dictionary, p. 334)."),
+    ("བླམ་གྱི་ ______ དགོན་པ་ནང་ ཨིན།", "The lama's ___ (residence) is in the monastery.", ["བཞུགས་ས", "སྡོད་ས", "ཁྱིམ", "ཉལ་ས"],
+     "For a lama the honorific of སྡོད་ས (dwelling place) is བཞུགས་ས (DDC Dzongkha-English Dictionary, pp. 470, 830)."),
+]:
+    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལས་______་འབྲས་བུ།\n\n(Choose the correct genitive particle: “the fruit (result) of one's actions”.)",
+    ["ཀྱི", "གྱི", "གི", "འི"], 0, "The genitive particle is written ཀྱི after ད, བ and ས. “ལས” ends in ས, so: ལས་ཀྱི་འབྲས་བུ། (The Grammar of Dzongkha, ch. 4, p. 103).")
+add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཀུན་བཟང་______་ ཀི་ར་ཅིག་ འཐག་ཡི།\n\n(Choose the correct ergative particle: “Kunzang wove a kira.”)",
+    ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གིས after ག and ང. “ཀུན་བཟང” ends in ང, so: ཀུན་བཟང་གིས་ (The Grammar of Dzongkha, ch. 5, p. 169).")
+add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཨ་པ་ ཨ་མ་______ རྒས།\n\n(Choose the correct word: “Father is older THAN mother.”)",
+    ["བ", "གིས", "ལུ", "གི"], 0, "“Than” is shown by the postposition བ after the noun compared, e.g. ཁྱོད་ཀྱི་ཕོ་རྒནམ་བ་རྒས། (The Grammar of Dzongkha, ch. 4, pp. 125-126).")
+add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “loom” is correct?)", ["ཐགས་ཤིང", "ཐག་ཤིང", "ཐགས་ཤིན", "ཐབས་ཤིང"], 0,
+    "Loom is spelt ཐགས་ཤིང (DDC Dzongkha-English Dictionary, p. 351).")
+add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “colour” is correct?)", ["ཁ་དོག", "ཁ་དོགས", "ཁ་ཏོག", "ཁ་དྲོག"], 0,
+    "Colour is spelt ཁ་དོག (DDC Dzongkha-English Dictionary, p. 59).")
+
+
+# ---- correct answer at a random place in each question (seeded; no A-B-C-D pattern)
+def _balance():
+    import random
+    for k, x in enumerate(Q):
+        rng = random.Random(f"{BATCH}-{k}-{x['stem'][:40]}")
+        right = x["opts"][x["ans"]]
+        rng.shuffle(x["opts"])
+        x["ans"] = x["opts"].index(right)
+
+
+_balance()
+
+
+def check_batch36():
+    from collections import Counter
+    from fractions import Fraction as F
+    from math import comb, isqrt
+    # REAL livestock 2024 (IALC 2025)
+    lv = {"Cattle": 218438, "Goats": 55803, "Pigs": 34059, "Yak": 29432, "Equine": 10499, "Sheep": 9176}
+    assert sorted(lv, key=lv.get, reverse=True)[2] == "Pigs" and lv["Cattle"] - lv["Goats"] == 162635
+    assert round(lv["Cattle"] / lv["Yak"], 1) == 7.4 and lv["Yak"] + lv["Equine"] + lv["Sheep"] == 49107
+    # REAL livestock 2023 vs 2024 (IALC 2023, 2025)
+    t = {"Pigs": (29625, 34059), "Goats": (60798, 55803), "Sheep": (9411, 9176), "Equine": (10117, 10499), "Poultry": (819335, 924488)}
+    assert {k for k, (a, b) in t.items() if b < a} == {"Goats", "Sheep"} and t["Pigs"][1] == lv["Pigs"] and t["Goats"][1] == lv["Goats"]
+    assert round((34059 - 29625) / 29625 * 100) == 15 and 924488 - 819335 == 105153 and 60798 - 55803 == 4995
+    assert round((60798 - 55803) / 60798 * 100) == 8 and round((924488 - 819335) / 819335 * 100) == 13  # agree with the release
+    # REAL cardamom (IALC 2025)
+    p20, p24, a20, a24 = 2175, 1122, 5543, 2547
+    assert p20 - p24 == 1053 and round((p20 - p24) / p20 * 100) == 48 and round(p20 / a20, 2) == .39 and round(p24 / a24, 2) == .44
+    # illustrative charts
+    milk = [12, 15, 14, 18, 21, 24]; rises = [b - a for a, b in zip(milk, milk[1:])]
+    assert [i for i, r in enumerate(rises) if r < 0] == [1] and rises.index(max(rises)) == 2 and rises.count(max(rises)) == 1
+    assert sum(milk) == 104 and round(sum(milk) / 6, 1) == 17.3 and (milk[-1] - milk[0]) / milk[0] * 100 == 100
+    assert 240000 * .25 == 60000 and 360 * .10 == 36 and round(240000 * (.35 - .20)) == 36000
+    assert 1.5 - 1 == .5 and 30 / 2.5 == 12
+    s = sorted([12, 7, 19, 3, 15, 10]); assert (s[2] + s[3]) / 2 == 11
+    assert 6 * 50 - 5 * 48 == 60 and [2 * 3 * 4, 1 * 4 * 7, 3 * 3 * 2] == [24, 28, 18]
+    # aptitude
+    assert 41 - 17 + 1 == 25 and 18000 / 1.2 == 15000 and (1400 - 1250) / 1250 * 100 == 12 and 300 / 15 == 20
+    assert chr(ord("P") + 6) == "V" and [ord(c) - 64 for c in "DGKPV"] == [4, 7, 11, 16, 22]
+    assert [6 + 5 * k * (k + 1) // 2 for k in range(6)] == [6, 11, 21, 36, 56, 81] and [p * p for p in (2, 3, 5, 7, 11, 13)] == [4, 9, 25, 49, 121, 169]
+    assert [a * a + b * b for a, b in [(3, 4), (5, 12), (6, 8), (8, 15)]] == [25, 169, 100, 289]
+    assert sorted("NOINO") == sorted("ONION") and comb(7, 2) == 21 and 1 - F(2, 5) - F(1, 3) == F(4, 15) and 40 // 5 * 3 == 24
+    assert F(3, 8) * 64 == 24 and F(5, 6) * 30 == 25 and isqrt(6 ** 2 + 8 ** 2) == 10 and 6 ** 2 + 8 ** 2 == 100
+    assert (9 * 60 + 45 + 2 * 60 + 40) == 12 * 60 + 25 and [n * (n + 1) // 2 for n in range(1, 6)] == [1, 3, 6, 10, 15]
+    # Kinley first; Pem < Lhaden < Choden < Dechen -> only one order
+    from itertools import permutations
+    ok = [o for o in permutations(["Kinley", "Pem", "Lhaden", "Choden", "Dechen"]) if o[0] == "Kinley"
+          and o.index("Pem") < o.index("Lhaden") < o.index("Choden") < o.index("Dechen")]
+    assert len(ok) == 1 and ok[0][2] == "Lhaden"
+    # structure
+    assert len(Q) == 100 and all(len(set(x["opts"])) == 4 for x in Q) and len({x["stem"] for x in Q}) == 100
+    assert Counter(x["sec"] for x in Q) == {ENG: 25, APT: 25, DI: 25, DZ: 25}, Counter(x["sec"] for x in Q)
+    dz = Counter(x["topic"] for x in Q if x["sec"] == DZ)
+    assert dz == {"Comprehension": 5, "Synonyms": 5, "Antonyms": 5, "Word usage": 5, "Grammar and spelling": 5}, dz
+    en_t = Counter(x["topic"] for x in Q if x["sec"] == ENG)
+    assert en_t == {"Comprehension": 5, "Grammar": 5, "Vocabulary": 5, "Synonyms": 5, "Antonyms": 5}, en_t
+    assert sum("real figures" in x["stem"] for x in Q) == 11
+    assert all(x["exp"] and x["topic"] and x["diff"] in ("foundation", "standard", "advanced") for x in Q)
+
+
+check_batch36()
