@@ -257,41 +257,41 @@ for i, (s, en, o, a, exp, diff) in enumerate([
 for w, syn, wrong, en, pg in [
     ("ཆོ་འཕྲུལ", "རྫུ་འཕྲུལ", ["ཟམ་པ", "ཆུ་ཡུར", "ལོ་ཐོག"], "miracle", "p. 258"),
     ("གོ་རྟོགས", "ཤེས་རྟོགས", ["ཉལ་ས", "དྲི་བ", "ཟླཝ"], "understanding", "p. 110"),
-    ("སྐད་སྒྱུར་པ", "ལོ་ཙཱ་བ", ["སློབ་དཔོན", "ཚོང་པ", "ཞིང་པ"], "translator, interpreter", "pp. 27, 968"),
-    ("གཞུང་ལམ", "རྒྱ་ལམ", ["ཟམ་པ", "ཆུ་ཡུར", "རྫོང"], "main road, highway", "p. 827"),
+    ("ཁང་གཉེར", "ཁྱིམ་སྲུངཔ", ["ཚོང་པ", "སློབ་དཔོན", "ཞིང་པ"], "caretaker, housekeeper", "pp. 66, 80"),
+    ("གོ་ཆོདཔ", "ཕན་ཐོགསཔ", ["བཙོག་པ", "གསརཔ", "དམའ་བ"], "useful", "p. 110"),
     ("བག་ཟོན", "དོགས་ཟོན", ["ངལ་གསོ", "ཁོང་ཁྲོ", "དགའ་བ"], "caution, care", "pp. 404, 598"),
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning (DDC Dzongkha-English Dictionary, {pg}, marked as synonyms).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཞིང་པ་ཚུ་ ཉི་ཤར་ལུ་ ཞིང་ཁར་ འགྱོཝ་ཨིན། ______ ལུ་ ཁྱིམ་ནང་ ལོག་འོངམ་ཨིན།\n\n(Fill the blank with the opposite: “Farmers go to the field at SUNRISE. They come home at ___.”)",
-    ["ཉི་ནུབ", "ཉི་ཤར", "ཉིན་གུང", "ནངས་པ"], 0, "The opposite of ཉི་ཤར (sunrise) is ཉི་ནུབ (sunset) (DDC Dzongkha-English Dictionary, p. 288).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཨ་ལོ་ཚུ་ ནངས་པ་ རི་ལུ་ འཛེགས་ཡི། ཕྱི་ཁ་ རི་ལས་ ______ ཡི།\n\n(Fill the blank with the opposite: “The children CLIMBED the hill in the morning. In the afternoon they ___ from the hill.”)",
-    ["བབས", "འཛེགས", "བཙུགས", "བཏབ"], 0, "The opposite of འཛེག་པ (climb; past འཛེགས) is འབབ་པ (come down; past བབས) (DDC Dzongkha-English Dictionary, pp. 638, 794).")
+add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀི་ར་འདི་གི་ སྟོད་ཆ་ དམརཔོ་ ཨིན། ______ སྔོནམ་ ཨིན།\n\n(Fill the blank with the opposite: “The UPPER PART of this kira is red. The ___ is blue.”)",
+    ["སྨད་ཆ", "སྟོད་ཆ", "ཁ་དོག", "ཐགས་ཤིང"], 0, "The opposite of སྟོད་ཆ (upper part) is སྨད་ཆ (lower part) (DDC Dzongkha-English Dictionary, pp. 342, 714).")
+add(DZ, "Antonyms", "standard", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཡར་ངོ་ལུ་ ཟླཝ་ སྦོམ་ འགྱོཝ་ཨིན། ______ ལུ་ ཟླཝ་ ཆུང་ཀུ་ འགྱོཝ་ཨིན།\n\n(Fill the blank with the opposite: “In the WAXING half of the month the moon grows bigger. In the ___ half it grows smaller.”)",
+    ["མར་ངོ", "ཡར་ངོ", "ཉི་མ", "ལོ་ངོ"], 0, "The opposite of ཡར་ངོ (waxing, bright half of the month) is མར་ངོ (waning, dark half of the month) (DDC Dzongkha-English Dictionary, pp. 671, 874).")
 for w, o, wrong, en, pg in [
-    ("གཤིན་པོ", "གསོན་པོ", ["ནད་པ", "རྒན་པོ", "ཕྲུ་གུ"], "dead / alive", "p. 994"),
-    ("དགའ་གླུ", "སྐྱོ་གླུ", ["གར", "རོལ་མོ", "སྨོན་ལམ"], "happy (love) song / sad song", "pp. 46, 139"),
-    ("མུན་པ", "སྣང་བ", ["ནུབམོ", "གནམ", "རླུང"], "darkness / light", "pp. 519, 691"),
+    ("བཟང་སེམས", "ངན་སེམས", ["དགའ་བ", "བློ་བདེ", "ཡིད་ཆེས"], "good heart / ill will", "pp. 204, 852"),
+    ("རང་ལུགས", "གཞན་ལུགས", ["ལམ་ལུགས", "སྲོལ་རྒྱུན", "ལོ་རྒྱུས"], "one's own tradition / others' tradition", "p. 820"),
+    ("ཡན་ཆད", "མན་ཆད", ["ཕར", "ནང", "བར"], "above, onwards / below, under", "pp. 702, 872"),
 ]:
     add(DZ, "Antonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ འགལ་ཟླ་ ག་ཅི་སྨོ?\n\n(Which word is the opposite of “{w}”?)", [o] + wrong, 0,
         f"“{w}” and “{o}” are opposites ({en}) (DDC Dzongkha-English Dictionary, {pg}).")
 for s, en, o, exp in [
-    ("རྒྱལ་པོའི་ ______ ལུ་ ང་བཅས་ཀྱིས་ དུས་ཆེན་ བརྩི་ཨིན།", "We celebrate the King's ___ (birthday).", ["འཁྲུངས་ཚེས", "སྐྱེས་ཚེས", "སྐྱེས་ལོ", "ཞབས་རྗེས"],
-     "The King's birthday is called འཁྲུངས་ཚེས, the honorific of སྐྱེས་ཚེས (DDC Dzongkha-English Dictionary, p. 45)."),
-    ("ང་གི་ ______ ནངས་པ་ ཨིན།", "My ___ (birthday) is tomorrow.", ["སྐྱེས་ཚེས", "འཁྲུངས་ཚེས", "འཁྲུངས་ཡུལ", "ཞབས་རྗེས"],
-     "Honorific words are never used for oneself, so the plain word སྐྱེས་ཚེས is correct (DDC Dzongkha-English Dictionary, p. 45)."),
-    ("གུ་རུ་རིན་པོ་ཆེའི་ ______ བྲག་ཅིག་གུ་ ཡོདཔ་ཨིན།", "Guru Rinpoche's ___ (footprint) is on a rock.", ["ཞབས་རྗེས", "རྐང་རྗེས", "ལག་རྗེས", "ཞབས་སྐོར"],
-     "For Guru Rinpoche the honorific of རྐང་རྗེས (footprint) is ཞབས་རྗེས (DDC Dzongkha-English Dictionary, pp. 21, 806)."),
-    ("སློབ་དཔོན་ཚུ་ སྤ་རོ་ལུ་ ______ ལུ་ ཕེབས་ཡི།", "The teachers went to Paro on a ___ (tour).", ["ཞབས་སྐོར", "ལྟ་བཤལ", "ཞབས་རྗེས", "འཁྲུངས་ཡུལ"],
-     "With the honorific verb ཕེབས, the honorific of ལྟ་བཤལ (tour) is used: ཞབས་སྐོར (DDC Dzongkha-English Dictionary, p. 334)."),
-    ("བླམ་གྱི་ ______ དགོན་པ་ནང་ ཨིན།", "The lama's ___ (residence) is in the monastery.", ["བཞུགས་ས", "སྡོད་ས", "ཁྱིམ", "ཉལ་ས"],
-     "For a lama the honorific of སྡོད་ས (dwelling place) is བཞུགས་ས (DDC Dzongkha-English Dictionary, pp. 470, 830)."),
+    ("བླམ་གྱི་ ______ ལྷ་ཁང་ནང་ ཡོད།", "The lama's ___ (bell) is in the temple.", ["ཕྱག་དྲིལ", "དྲིལ་བུ", "གཟིམ་ཆས", "དབུ་གུར"],
+     "For a lama the honorific of དྲིལ་བུ (bell) is ཕྱག་དྲིལ (DDC Dzongkha-English Dictionary, pp. 422, 573)."),
+    ("བླམ་གྱི་ ______ ཐང་ཁར་ ཕུབ་ཡི།", "The lama's ___ (tent) was put up on the open ground.", ["དབུ་གུར", "གུར", "ཕྱག་དྲིལ", "གཟིམ་ཆས"],
+     "For a lama the honorific of གུར (tent) is དབུ་གུར (DDC Dzongkha-English Dictionary, p. 108)."),
+    ("ང་བཅས་ཀྱིས་ ______ ཆུ་ཁ་ལུ་ ཕུབ་ཡི།", "We put up our ___ (tent) by the river.", ["གུར", "དབུ་གུར", "ཕྱག་དྲིལ", "གཟིམ་ཆས"],
+     "Honorific words are never used for oneself, so the plain word གུར is correct (DDC Dzongkha-English Dictionary, p. 108)."),
+    ("བླམ་གྱི་ ______ དཀརཔོ་ ཨིན།", "The lama's ___ (bedding) is white.", ["གཟིམ་ཆས", "ཉལ་ཆས", "དབུ་གུར", "ཕྱག་དྲིལ"],
+     "For a lama the honorific of ཉལ་ཆས (bedding) is གཟིམ་ཆས (DDC Dzongkha-English Dictionary, pp. 287, 847)."),
+    ("ང་གི་ ______ ཉལ་ཁྲི་གུ་ ཡོད།", "My ___ (bedding) is on the bed.", ["ཉལ་ཆས", "གཟིམ་ཆས", "དབུ་གུར", "ཕྱག་དྲིལ"],
+     "Honorific words are never used for oneself, so the plain word ཉལ་ཆས is correct (DDC Dzongkha-English Dictionary, p. 287)."),
 ]:
     add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལས་______་འབྲས་བུ།\n\n(Choose the correct genitive particle: “the fruit (result) of one's actions”.)",
-    ["ཀྱི", "གྱི", "གི", "འི"], 0, "The genitive particle is written ཀྱི after ད, བ and ས. “ལས” ends in ས, so: ལས་ཀྱི་འབྲས་བུ། (The Grammar of Dzongkha, ch. 4, p. 103).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཀུན་བཟང་______་ ཀི་ར་ཅིག་ འཐག་ཡི།\n\n(Choose the correct ergative particle: “Kunzang wove a kira.”)",
-    ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གིས after ག and ང. “ཀུན་བཟང” ends in ང, so: ཀུན་བཟང་གིས་ (The Grammar of Dzongkha, ch. 5, p. 169).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཨ་པ་ ཨ་མ་______ རྒས།\n\n(Choose the correct word: “Father is older THAN mother.”)",
+add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལོ་རྒྱུས་______་དཔེ་དེབ།\n\n(Choose the correct genitive particle: “a history book (a book of history)”.)",
+    ["ཀྱི", "གྱི", "གི", "འི"], 0, "The genitive particle is written ཀྱི after ད, བ and ས. “ལོ་རྒྱུས” ends in ས, so: ལོ་རྒྱུས་ཀྱི་དཔེ་དེབ། (The Grammar of Dzongkha, ch. 4, p. 103).")
+add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདགེ་སློང་______་ དཔེ་ཆ་ ལྷག་ཡི།\n\n(Choose the correct ergative particle: “The monk read the scripture.”)",
+    ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གིས after ག and ང. “དགེ་སློང” ends in ང, so: དགེ་སློང་གིས་ (The Grammar of Dzongkha, ch. 5, p. 169).")
+add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཨ་ཞང་ ཨ་པ་______ རྒས།\n\n(Choose the correct word: “Uncle is older THAN father.”)",
     ["བ", "གིས", "ལུ", "གི"], 0, "“Than” is shown by the postposition བ after the noun compared, e.g. ཁྱོད་ཀྱི་ཕོ་རྒནམ་བ་རྒས། (The Grammar of Dzongkha, ch. 4, pp. 125-126).")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “loom” is correct?)", ["ཐགས་ཤིང", "ཐག་ཤིང", "ཐགས་ཤིན", "ཐབས་ཤིང"], 0,
     "Loom is spelt ཐགས་ཤིང (DDC Dzongkha-English Dictionary, p. 351).")

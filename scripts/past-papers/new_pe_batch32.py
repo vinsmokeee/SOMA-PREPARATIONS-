@@ -60,6 +60,8 @@ add(ENG, "Grammar", "standard", FILL + "Neither the nurse nor the doctors ______
     "With “neither … nor”, the verb agrees with the nearer subject, “the doctors”, which is plural.", parent=(2010, "Choose the word or phrase that will correctly complete the sentence.\n\nI asked the children"))
 add(ENG, "Grammar", "foundation", FILL + "Karma has worked at the district hospital ______ 2019.", ["since", "for", "from", "by"], 0,
     "“Since” is used with a point in time (2019); “for” is used with a length of time.", parent=(2010, "Choose the word or phrase that will correctly complete the sentence.\n\nThe poverty rates"))
+add(ENG, "Vocabulary", "standard", "What does “migratory” mean?", ["Moving from one region to another with the seasons", "Living in one place all its life", "Hunting only at night", "Feeding only on fish"], 0,
+    "Migratory birds, such as the black-necked crane, move between regions with the seasons.", parent=(2011, "What does “equestrian” mean?"))
 add(ENG, "Grammar", "standard", FILL + "By the time we reached the hall, the prize-giving ______.", ["had already ended", "has already ended", "already ends", "was already end"], 0,
     "An action finished before another past action takes the past perfect: “had ended”.", parent=(2011, "Choose the word or phrase that correctly completes the sentence.\n\nThe government"))
 add(ENG, "Grammar", "standard", FILL + "Herders in the high valleys are used to ______ in very cold weather.", ["working", "work", "worked", "be work"], 0,
@@ -73,8 +75,6 @@ add(ENG, "Vocabulary", "standard", "Which of the following makes a correct disti
 add(ENG, "Vocabulary", "standard", "Which of the following usages of the word “hibernate” is correct?",
     ["Some bears hibernate in caves through the winter.", "The bus hibernated quickly down the hill.", "She hibernated her friend with a gift.", "The hibernate river flooded the fields."], 0,
     "To hibernate is to spend the winter in a deep sleep or rest.", parent=(2010, "Which of the following usages of the word “tortuous” is correct?"))
-add(ENG, "Vocabulary", "standard", "What does “migratory” mean?", ["Moving from one region to another with the seasons", "Living in one place all its life", "Hunting only at night", "Feeding only on fish"], 0,
-    "Migratory birds, such as the black-necked crane, move between regions with the seasons.", parent=(2011, "What does “equestrian” mean?"))
 add(ENG, "Vocabulary", "standard", FILL + "The selection board will ______ every application closely before choosing the candidates.", ["scrutinise", "scatter", "scribble", "scorch"], 0,
     "To scrutinise is to examine something carefully and in detail.", parent=(2010, "Choose the word that will correctly complete the sentence.\n\nCultivation is"))
 add(ENG, "Vocabulary", "foundation", "Choose one word for: “a doctor who treats diseases of the skin”.", ["Dermatologist", "Cardiologist", "Dentist", "Optician"], 0,
@@ -112,6 +112,8 @@ add(A, "Rates and cost", "foundation", "A health assistant gives 18 vaccinations
     "18 × 6.5 = 117.")
 add(A, "Letter series", "standard", "Which letter comes next in the series?\n\nD  G  K  P  ?", ["V", "U", "W", "T"], 0,
     "The gaps grow by one: +3, +4, +5, +6. P (16) + 6 = V (22).", parent=(2011, "What is the missing letter in this series?\n\na  z  b"))
+add(A, "Counting", "standard", "Seven health workers meet, and each shakes hands once with every other. How many handshakes are there?", ["21", "42", "14", "49"], 0,
+    "7 × 6 ÷ 2 = 21.", parent=(2010, "Five teams from Thimphu"))
 add(A, "Letter series", "foundation", "Which pair of letters comes next in the series?\n\nAZ  BY  CX  ?", ["DW", "DV", "EW", "XD"], 0,
     "The first letter moves forward (A, B, C, D) and the second moves back from the end (Z, Y, X, W): DW.", parent=(2011, "What is the missing letter in this series?\n\nb  e  h"))
 add(A, "Number series", "standard", "Which number comes next in the series?\n\n2, 7, 14, 23, 34, ?", ["47", "45", "46", "49"], 0,
@@ -133,8 +135,6 @@ add(A, "Logical puzzles", "standard", "Statements: All nurses at the hospital we
     "Others besides nurses may wear white, so I does not follow; since the nurses wear white, some people in white are nurses, so II follows.")
 add(A, "Logical puzzles", "foundation", "If three days after tomorrow is Sunday, what day was yesterday?", ["Tuesday", "Wednesday", "Monday", "Thursday"], 0,
     "Three days after tomorrow is four days from today, so today is Wednesday and yesterday was Tuesday.", parent=(2011, "Pema Dorji and Kesang Choden are two children"))
-add(A, "Counting", "standard", "Seven health workers meet, and each shakes hands once with every other. How many handshakes are there?", ["21", "42", "14", "49"], 0,
-    "7 × 6 ÷ 2 = 21.", parent=(2010, "Five teams from Thimphu"))
 add(A, "Fractions", "foundation", "What is 2/5 of 3/4 of 200?", ["60", "80", "150", "75"], 0,
     "3/4 of 200 = 150; 2/5 of 150 = 60.", parent=(2010, "Sonam and Pema were each given an apple pie"))
 add(A, "Ratio and proportion", "foundation", "Nu. 4,500 is shared between Dawa and Choden in the ratio 4 : 5. How much does Choden get?", ["Nu. 2,500", "Nu. 2,000", "Nu. 2,250", "Nu. 900"], 0,

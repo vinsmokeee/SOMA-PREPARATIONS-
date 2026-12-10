@@ -92,38 +92,38 @@ for sent, right, wrong, exp in [
     ("The mood in the room was SOMBRE after the sad news.", "dark and serious", ["cheerful", "noisy", "careless"], "Sombre means dark, serious or gloomy."),
     ("From the LOFTY pass we could see the whole valley.", "very high", ["low", "narrow", "muddy"], "Lofty means very high."),
     ("The VALIANT soldiers defended the fort.", "brave", ["cowardly", "tired", "cruel"], "Valiant means showing courage."),
-    ("The lake was PLACID in the early morning.", "calm and still", ["stormy", "muddy", "frozen"], "Placid means calm and not easily disturbed."),
+    ("The ZEALOUS volunteers worked through the night.", "eager and enthusiastic", ["lazy", "unwilling", "sleepy"], "Zealous means full of eager energy for a cause or task."),
 ]:
     add(ENG, "Synonyms", "standard", CW + sent, [right] + wrong, 0, exp, parent=(2011, "Choose the word closest in meaning to the word in capitals."))
 for w, right, wrong, exp in [
     ("advance", "retreat", ["progress", "proceed", "approach"], "To advance is to move forward; to retreat is to move back."),
-    ("censure", "praise", ["blame", "criticise", "condemn"], "To censure is to criticise strongly; to praise is the opposite."),
+    ("lengthen", "shorten", ["extend", "stretch", "prolong"], "To lengthen is to make longer; to shorten is to make shorter."),
     ("sincere", "insincere", ["honest", "genuine", "earnest"], "Sincere means honest and meant; insincere means not truly meant."),
     ("arrival", "departure", ["coming", "entry", "landing"], "Arrival is coming in; departure is going away."),
-    ("rural", "urban", ["rustic", "pastoral", "countryside"], "Rural means of the countryside; urban means of the town or city."),
+    ("tame", "wild", ["gentle", "trained", "domesticated"], "A tame animal is used to people; a wild one lives free in nature."),
 ]:
-    add(ENG, "Antonyms", "foundation" if w in ("arrival", "rural") else "standard", f"Which of the following words has the opposite meaning of “{w}”?", [right] + wrong, 0, exp,
+    add(ENG, "Antonyms", "foundation" if w in ("arrival", "tame") else "standard", f"Which of the following words has the opposite meaning of “{w}”?", [right] + wrong, 0, exp,
         parent=(2011, "Which of the following words has the opposite meaning of “presumptuous”?"))
 
 # ======================= APTITUDE (25) =======================
 A = APT
-add(A, "Ordering and ranking", "foundation", "In a queue of 41 people, Tshering is 17th from the front. What is his position from the back?", ["25th", "24th", "26th", "23rd"], 0,
-    "41 − 17 + 1 = 25th.", parent=(2011, "In a horse race"))
+add(A, "Ordering and ranking", "foundation", "In a row of 52 students, Choden is 19th from the left. What is her position from the right?", ["34th", "33rd", "35th", "32nd"], 0,
+    "52 − 19 + 1 = 34th.", parent=(2011, "In a horse race"))
 add(A, "Ordering and ranking", "foundation", "In an archery match, Ugyen scored more than Kezang. Kezang scored more than Lhamo. Dawa scored more than Ugyen. Lhamo scored more than Nima. Who scored the least?", ["Nima", "Lhamo", "Kezang", "Dawa"], 0,
     "Dawa > Ugyen > Kezang > Lhamo > Nima, so Nima scored the least.", parent=(2010, "Karma is heavier than Sonam"))
-add(A, "Percentages", "foundation", "What is 45% of 360?", ["162", "144", "180", "172"], 0,
-    "0.45 × 360 = 162.", parent=(2011, "A number increases from 20 to 30"))
-add(A, "Percentages", "standard", "The price of a jacket falls from Nu. 800 to Nu. 680. What is the percentage decrease?", ["15%", "12%", "18%", "20%"], 0,
-    "Fall = 800 − 680 = 120. 120 ÷ 800 × 100 = 15%.", parent=(2011, "3 is 80% of what number?"))
-add(A, "Rates and cost", "foundation", "A printer prints 45 pages a minute. How long does it take to print 1,350 pages?", ["30 minutes", "25 minutes", "35 minutes", "45 minutes"], 0,
-    "1,350 ÷ 45 = 30 minutes.")
+add(A, "Percentages", "foundation", "What is 35% of 460?", ["161", "151", "171", "138"], 0,
+    "0.35 × 460 = 161.", parent=(2011, "A number increases from 20 to 30"))
+add(A, "Percentages", "standard", "A pair of boots priced at Nu. 1,250 is sold for Nu. 1,050 in a sale. What is the percentage discount?", ["16%", "20%", "19%", "12%"], 0,
+    "Discount = 1,250 − 1,050 = 200. 200 ÷ 1,250 × 100 = 16%.", parent=(2011, "3 is 80% of what number?"))
+add(A, "Rates and cost", "foundation", "A machine fills 36 bottles a minute. How long does it take to fill 1,260 bottles?", ["35 minutes", "30 minutes", "40 minutes", "45 minutes"], 0,
+    "1,260 ÷ 36 = 35 minutes.")
 add(A, "General awareness", "foundation", "In which year did Bhutan first take part in the Summer Olympic Games?", ["1984", "1971", "1999", "2008"], 0,
     "Bhutan sent archers to the 1984 Los Angeles Games and has taken part in every Summer Olympics since. Source: Wikipedia, “Archery in Bhutan”; Bhutan Olympic Committee founded 1983.",
     parent=(2010, "Which of the following best describes the difference between Gross Domestic Product"))
-add(A, "Letter series", "standard", "Which letter comes next in the series?\n\nD  G  K  P  ?", ["V", "U", "W", "T"], 0,
-    "The gaps grow by one: +3, +4, +5, +6. P (16) + 6 = V (22).", parent=(2011, "What is the missing letter in this series?\n\na  z  b"))
-add(A, "Letter series", "foundation", "Which pair of letters comes next in the series?\n\nAZ  BY  CX  ?", ["DW", "DV", "EW", "CW"], 0,
-    "The first letter moves forward (A, B, C, D) and the second moves backward (Z, Y, X, W): DW.", parent=(2011, "What is the missing letter in this series?\n\nb  e  h"))
+add(A, "Letter series", "standard", "Which letter comes next in the series?\n\nZ  W  S  N  ?", ["H", "I", "G", "J"], 0,
+    "The letters move back by 3, 4, 5, then 6. N (14) − 6 = H (8).", parent=(2011, "What is the missing letter in this series?\n\na  z  b"))
+add(A, "Letter series", "foundation", "Which pair of letters comes next in the series?\n\nBY  DW  FU  ?", ["HS", "GT", "HT", "IS"], 0,
+    "The first letter moves forward two places (B, D, F, H) and the second moves back two places (Y, W, U, S): HS.", parent=(2011, "What is the missing letter in this series?\n\nb  e  h"))
 add(A, "Number series", "standard", "Which number comes next in the series?\n\n3, 8, 18, 33, 53, ?", ["78", "73", "83", "68"], 0,
     "The differences are 5, 10, 15, 20, so the next difference is 25: 53 + 25 = 78.", parent=(2010, "Which number comes next in the series?"))
 add(A, "Number series", "foundation", "Which number comes next in the series?\n\n625, 125, 25, 5, ?", ["1", "0", "1/5", "2"], 0,
@@ -147,14 +147,14 @@ add(A, "Counting", "standard", "Seven teams play in a league. Each team plays ev
     "Each of the 7 teams meets 6 others: 7 × 6 = 42, but each match is counted twice, so 42 ÷ 2 = 21.", parent=(2010, "Five teams from Thimphu"))
 add(A, "Fractions", "standard", "What is 3/5 of 5/6 of 240?", ["120", "144", "200", "100"], 0,
     "5/6 of 240 = 200; 3/5 of 200 = 120.", parent=(2010, "Sonam and Pema were each given an apple pie"))
-add(A, "Ratio and proportion", "foundation", "Nu. 2,700 is shared between Pema and Sonam in the ratio 4 : 5. How much does Sonam get?", ["Nu. 1,500", "Nu. 1,200", "Nu. 1,350", "Nu. 1,800"], 0,
-    "4 + 5 = 9 parts; one part = 2,700 ÷ 9 = 300; Sonam gets 5 × 300 = Nu. 1,500.", parent=(2011, "There are 24 students in a class"))
-add(A, "Quantitative comparison", "standard", "Compare Column A and Column B.\n\nColumn A: 3/5 of 50\nColumn B: 5/8 of 48", ["The two quantities are equal", "Column A is greater", "Column B is greater", "The relationship cannot be determined"], 0,
-    "3/5 × 50 = 30 and 5/8 × 48 = 30.", parent=(2010, "Compare Column A and Column B.\n\nColumn A: 27"))
+add(A, "Ratio and proportion", "foundation", "Nu. 3,600 is shared between Pema and Sonam in the ratio 5 : 7. How much does Sonam get?", ["Nu. 2,100", "Nu. 1,500", "Nu. 2,400", "Nu. 1,800"], 0,
+    "5 + 7 = 12 parts; one part = 3,600 ÷ 12 = 300; Sonam gets 7 × 300 = Nu. 2,100.", parent=(2011, "There are 24 students in a class"))
+add(A, "Quantitative comparison", "standard", "Compare Column A and Column B.\n\nColumn A: 4/5 of 35\nColumn B: 7/9 of 36", ["The two quantities are equal", "Column A is greater", "Column B is greater", "The relationship cannot be determined"], 0,
+    "4/5 × 35 = 28 and 7/9 × 36 = 28.", parent=(2010, "Compare Column A and Column B.\n\nColumn A: 27"))
 add(A, "Directions", "standard", "Yeshi walks 9 km west and then 12 km north. How far is she from her starting point in a straight line?", ["15 km", "21 km", "3 km", "18 km"], 0,
     "The two walks are at right angles: √(9² + 12²) = √(81 + 144) = √225 = 15 km.", parent=(2010, "Which two statements are needed"))
-add(A, "Time and calendars", "foundation", "A bus leaves Thimphu at 10:45 a.m. and reaches its stop at 2:20 p.m. How long is the journey?", ["3 hours 35 minutes", "3 hours 25 minutes", "4 hours 35 minutes", "3 hours 45 minutes"], 0,
-    "10:45 to 1:45 is 3 hours; 1:45 to 2:20 is 35 minutes. Total 3 h 35 min.", parent=(2010, "I am a time of the day"))
+add(A, "Time and calendars", "foundation", "A flight leaves at 11:50 a.m. and lands at 4:05 p.m. the same day. How long is the flight?", ["4 hours 15 minutes", "4 hours 45 minutes", "3 hours 15 minutes", "4 hours 5 minutes"], 0,
+    "11:50 to 3:50 is 4 hours; 3:50 to 4:05 is 15 minutes. Total 4 h 15 min.", parent=(2010, "I am a time of the day"))
 add(A, "General awareness", "foundation", "Which planet is nearest to the Sun?", ["Mercury", "Venus", "Mars", "Earth"], 0,
     "The order from the Sun is Mercury, Venus, Earth, Mars.")
 add(A, "Figure series", "standard", "Study the figures and answer the question.\n\nEach figure is a block of dots arranged in rows. How many dots will Figure 5 have?",
@@ -214,16 +214,16 @@ add(DI, "Line charts", "foundation", L + "The guest house has 40 rooms. How many
 add(DI, "Line charts", "standard", L + "By about what percentage did occupancy fall from April to June?", ["53%", "45%", "47%", "113%"], 0,
     "Fall = 85 − 40 = 45 points. 45 ÷ 85 × 100 ≈ 52.9% ≈ 53%.", image=IMG)
 
-add(DI, "Statistics basics", "standard", "What is the median of 12, 7, 3, 9, 15 and 10?", ["9.5", "9", "10", "9.3"], 0,
-    "In order: 3, 7, 9, 10, 12, 15. With six values the median is the mean of the middle two: (9 + 10) ÷ 2 = 9.5.", parent=(2011, "Dechen took a quiz with five friends"))
+add(DI, "Statistics basics", "standard", "What is the median of 14, 6, 21, 8, 17 and 11?", ["12.5", "11", "14", "12.8"], 0,
+    "In order: 6, 8, 11, 14, 17, 21. With six values the median is the mean of the middle two: (11 + 14) ÷ 2 = 12.5.", parent=(2011, "Dechen took a quiz with five friends"))
 add(DI, "Statistics basics", "foundation", "What is the range of 18, 4, 27, 11 and 9?", ["23", "14", "27", "13.8"], 0,
     "Range = largest − smallest = 27 − 4 = 23.", parent=(2011, "Dechen took a quiz with five friends"))
-add(DI, "Averages", "standard", "The average of five numbers is 24. When one number is removed, the average of the other four is 22. Which number was removed?", ["32", "24", "2", "26"], 0,
-    "Sum of five = 5 × 24 = 120; sum of four = 4 × 22 = 88; removed number = 120 − 88 = 32.", parent=(2011, "A participant in Druk Super Star"))
+add(DI, "Averages", "standard", "The average age of six friends is 21 years. When a seventh friend joins them, the average becomes 22 years. How old is the new friend?", ["28", "22", "23", "25"], 0,
+    "Sum of six = 6 × 21 = 126; sum of seven = 7 × 22 = 154; new friend = 154 − 126 = 28 years.", parent=(2011, "A participant in Druk Super Star"))
 add(DI, "Choosing graphs", "foundation", "Which type of graph best shows how far a bus has travelled at each moment of a journey, including its stops?", ["Distance–time graph", "Pie chart", "Venn diagram", "Pictogram"], 0,
     "A distance–time graph shows distance against time; a stop appears as a flat part of the line.", parent=(2011, "Which type of graph would you use"))
-add(DI, "Choosing graphs", "standard", "Which type of graph best compares the rainfall of two towns in each of the twelve months of a year?", ["Double (grouped) bar chart", "Single pie chart", "Scatter graph", "Venn diagram"], 0,
-    "A grouped bar chart puts the two towns side by side for each month, so they are easy to compare.", parent=(2011, "Which type of graph would you use"))
+add(DI, "Choosing graphs", "standard", "Which type of graph best compares the number of tourists arriving by air and by road in each of five years?", ["Double (grouped) bar chart", "Single pie chart", "Scatter graph", "Venn diagram"], 0,
+    "A grouped bar chart puts the two kinds of arrival side by side for each year, so they are easy to compare.", parent=(2011, "Which type of graph would you use"))
 add(DI, "Figure series", "standard", "Study the figure and answer the question.\n\nEach triangle uses the same rule to get the number in the middle. What is the missing number?", ["42", "12", "36", "21"], 0,
     "The middle number is the product of the three corners: 2 × 3 × 4 = 24, 1 × 5 × 6 = 30, so 3 × 2 × 7 = 42.", image="/papers/soma/b34-triangle.png",
     parent=(2011, "Which flag figure completes the series?"))
@@ -256,7 +256,7 @@ for i, (s, en, o, a, exp, diff) in enumerate([
     add(DZ, "Comprehension", diff, DZP + s + f"\n\n({en})", o, a, exp, passage="soma-b34-dzongkha", pos=i,
         parent=(2011, "Read the passage and the question in the picture"), kind="same_objective")
 for w, syn, wrong, en, src in [
-    ("གྲུ་གསུམ", "ཟུར་གསུམ", ["ཟུར་བཞིམ", "སྒོར་སྒོརམ", "ཟུར་ལྔའི་དབྱིབས"], "triangle", "DDC p. 123, marked as synonyms"),
+    ("ཉིམ་ལྡེབ", "ཉིམ་བསྲོ་བ", ["ཉལ", "ཟ་བ", "བཏབ"], "to bask in the sun", "DDC p. 290, marked as synonyms"),
     ("རྫ་མཁནམ", "རྫམ་བཟོ་མི", ["ཤིང་བཟོ་བོ", "མགརཝ", "ཚེམ་པ"], "potter", "DDC p. 796, marked as synonyms"),
     ("མངར་ཏོང་ཏོ", "མངརམོ", ["ཁག་ཏེག་ཏེ", "སྐྱུརཔོ", "ཁ་ཚ"], "sweet", "DDC p. 218, marked as synonyms"),
     ("འགྲན་ཟླ", "དོ་ཟླ", ["ཆ་རོགས", "སློབ་དཔོན", "ཁྱིམ་ཚང"], "opponent, rival", "DDC p. 160 and p. 402: both mean opponent, rival"),
@@ -265,33 +265,33 @@ for w, syn, wrong, en, src in [
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” and “{syn}” both mean {en} ({src}).")
 for w, o, wrong, en, src in [
-    ("གཏམ་བཟང", "གཏམ་ངན", ["གསར་འགྱུར", "གཏམ་རྒྱུད", "སྒྲུང"], "good news / bad news", "DDC p. 322"),
-    ("བཟང་སྤྱོད", "ངན་སྤྱོད", ["གུས་ཞབས", "ཆོས་གཏམ", "བཟང་རྟགས"], "good conduct / bad conduct", "DDC p. 203"),
-    ("དཀྱུས་རིང", "དཀྱུས་ཐུང", ["རིངམོ", "སྦོམ་དྲགས", "སྒོར་སྒོརམ"], "long / short in length", "DDC p. 11"),
-    ("དགའ་གླུ", "སྐྱོ་གླུ", ["གླུ་གཞས", "གཏམ་རྒྱུད", "དགའ་སྤྱོ"], "happy song / sad song", "DDC p. 46"),
-    ("སྲོག་ཅན", "སྲོག་མེད", ["སྲོག་ཆགས", "གསོན་པོ", "སྐྱེ་བོ"], "living / lifeless", "DDC p. 1033"),
+    ("ངན་སེམས", "བཟང་སེམས", ["ཞན་སེམས", "གུས་ཞབས", "བློ་འདོད"], "ill-will / good will", "DDC p. 204 and p. 852"),
+    ("ཚ་ཏོམ", "ཁོདམ", ["ཚ་ཏོག་ཏོ", "མངརམོ", "སྐྱུརཔོ"], "piping hot / cold", "DDC p. 750 and p. 75"),
+    ("སྒུལ་ཅན", "སྒུལ་མེད", ["སྒོར་སྒོརམ", "ཕན་ཚུན", "ཆུང་བ"], "movable / immovable", "DDC p. 185"),
+    ("ངན་རྟགས", "བཟང་རྟགས", ["དྲི་རྟགས", "ཐིག་ཁྲམ", "གཏམ་རྒྱུད"], "bad sign / good sign", "DDC p. 203 and p. 851"),
+    ("གཞན་ལུགས", "རང་ལུགས", ["ལུགས་སྲོལ", "གཏམ་རྒྱུད", "ཕན་ཚུན"], "the others' tradition / one's own tradition", "DDC p. 820"),
 ]:
     add(DZ, "Antonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ འགལ་ཟླ་ ག་ཅི་སྨོ?\n\n(Which word is the opposite of “{w}”?)", [o] + wrong, 0,
         f"“{w}” and “{o}” are opposites ({en}; {src}, marked as opposites).")
 for s, en, o, exp in [
-    ("བླམ་གྱིས་ ང་གི་ དྲི་བ་ལུ་ ______ གནང་ཡི།", "The lama gave a ___ (reply) to my question.", ["གསུང་ལན", "ཁ་ལན", "དྲི་བ", "གཟིམ་གདན"],
-     "For a lama the honorific of ཁ་ལན (reply) is used: གསུང་ལན (DDC p. 63)."),
-    ("བླམ་གྱི་ ______ འདི་ སྔོན་པོ་ཨིན།", "The lama's ___ (mattress) is blue.", ["གཟིམ་གདན", "ཉལ་གདན", "གསུང་ལན", "མགོ་རས"],
+    ("བླམ་གྱི་ ______ འདི་ ཐུང་ཀུ་ཨིན།", "The lama's ___ (arrow) is short.", ["ཕྱག་མདའ", "མདའ", "ཉལ་གདན", "མགོ་རས"],
+     "For a lama the honorific of མདའ (arrow) is used: ཕྱག་མདའ (DDC p. 444; p. 573)."),
+    ("བླམ་གྱི་ ______ འདི་ སྔོན་པོ་ཨིན།", "The lama's ___ (mattress) is blue.", ["གཟིམ་གདན", "ཉལ་གདན", "མདའ", "མགོ་རས"],
      "For a lama the honorific of ཉལ་གདན (mattress) is used: གཟིམ་གདན (DDC p. 287)."),
-    ("ང་གི་ ______ འདི་ དམརཔོ་ཨིན།", "My ___ (mattress) is red.", ["ཉལ་གདན", "གཟིམ་གདན", "དབུ་རས", "གསུང་ལན"],
+    ("ང་གི་ ______ འདི་ དམརཔོ་ཨིན།", "My ___ (mattress) is red.", ["ཉལ་གདན", "གཟིམ་གདན", "དབུ་རས", "ཕྱག་མདའ"],
      "Honorific words are never used for oneself, so the plain word ཉལ་གདན is correct (DDC p. 287)."),
-    ("ང་གི་ ______ འདི་ སེརཔོ་ཨིན།", "My ___ (headscarf) is yellow.", ["མགོ་རས", "དབུ་རས", "གཟིམ་གདན", "ཁ་ལན"],
+    ("ང་གི་ ______ འདི་ སེརཔོ་ཨིན།", "My ___ (headscarf) is yellow.", ["མགོ་རས", "དབུ་རས", "གཟིམ་གདན", "ཕྱག་གྲི"],
      "Honorific words are never used for oneself, so the plain word མགོ་རས is correct; དབུ་རས is its honorific (DDC p. 150)."),
-    ("ང་གིས་ ཆ་རོགས་ལུ་ ______ བྱིན་ཡི།", "I gave my friend a ___ (reply).", ["ཁ་ལན", "གསུང་ལན", "དབུ་རས", "གཟིམ་གདན"],
-     "Honorific words are not used for one's own speech, so the plain word ཁ་ལན is correct (DDC p. 63)."),
+    ("ང་གི་ ______ འདི་ རིངམོ་ཨིན།", "My ___ (arrow) is long.", ["མདའ", "ཕྱག་མདའ", "ཕྱག་གྲི", "དབུ་རས"],
+     "Honorific words are never used for oneself, so the plain word མདའ is correct; ཕྱག་མདའ is its honorific (DDC p. 444)."),
 ]:
     add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
 add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nནགས་ཚལ་______་ནང་ སྤྲེའུ་ཚུ་ ཡོད།\n\n(Choose the correct genitive particle: “There are monkeys in the forest.”)",
     ["གྱི", "གི", "ཀྱི", "འི"], 0, "The genitive particle is written གྱི after ན, མ, ར and ལ. “ནགས་ཚལ” ends in ལ, so: ནགས་ཚལ་གྱི་ནང་ (The Grammar of Dzongkha, p. 103).")
 add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nབཀྲ་ཤིས་______་ མདའ་ རྐྱབ་ཡི།\n\n(Choose the correct ergative particle: “Tashi shot an arrow.”)",
     ["ཀྱིས", "གྱིས", "གིས", "ཡིས"], 0, "The ergative particle is written ཀྱིས after ད, བ and ས. “བཀྲ་ཤིས” ends in ས, so: བཀྲ་ཤིས་ཀྱིས་ (The Grammar of Dzongkha, p. 169).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nམདའ་རྩེད་འདི་ རྒྱལ་ཁབ་______་ རྩེད་མོ་ཨིན།\n\n(Choose the correct genitive particle: “Archery is the national game (the game of the country).”)",
-    ["ཀྱི", "གྱི", "གི", "འི"], 0, "The genitive particle is written ཀྱི after ད, བ and ས. “རྒྱལ་ཁབ” ends in བ, so: རྒྱལ་ཁབ་ཀྱི་ (The Grammar of Dzongkha, p. 103).")
+add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཤར་ཕྱོགས་______་ མདའ་རྩེདཔ་ཚུ་ ལྷོད་ཡི།\n\n(Choose the correct genitive particle: “The archers of the east have arrived.”)",
+    ["ཀྱི", "གྱི", "གི", "འི"], 0, "The genitive particle is written ཀྱི after ད, བ and ས. “ཤར་ཕྱོགས” ends in ས, so: ཤར་ཕྱོགས་ཀྱི་ (The Grammar of Dzongkha, p. 103; ཤར་ཕྱོགས east, མདའ་རྩེདཔ archer: DDC p. 979, p. 444).")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “dew” is correct?)", ["ཟིལ་པ", "ཟིལ་བ", "ཟི་ལ་པ", "ཟིལ་ཕ"], 0,
     "Dew is spelt ཟིལ་པ (DDC p. 838).")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “monkey” is correct?)", ["སྤྲེའུ", "སྤྲེའོ", "སྤྲེ་འུ", "སྤྲིའུ"], 0,
@@ -334,15 +334,15 @@ def check_batch34():
     occ = [30, 45, 70, 85, 60, 40]
     assert occ.index(max(occ)) == 3 and max(range(5), key=lambda i: occ[i + 1] - occ[i]) == 1 and sum(occ) / 6 == 55 and 40 * occ[4] / 100 == 24
     assert round((occ[3] - occ[5]) / occ[3] * 100) == 53
-    s = sorted([12, 7, 3, 9, 15, 10]); assert (s[2] + s[3]) / 2 == 9.5
-    v = [18, 4, 27, 11, 9]; assert max(v) - min(v) == 23 and sum(v) / 5 == 13.8 and 5 * 24 - 4 * 22 == 32
+    s = sorted([14, 6, 21, 8, 17, 11]); assert (s[2] + s[3]) / 2 == 12.5 and round(sum(s) / 6, 1) == 12.8
+    v = [18, 4, 27, 11, 9]; assert max(v) - min(v) == 23 and sum(v) / 5 == 13.8
     assert 2 * 3 * 4 == 24 and 1 * 5 * 6 == 30 and 3 * 2 * 7 == 42 and [n * (n + 1) for n in range(1, 6)] == [2, 6, 12, 20, 30]
-    assert 41 - 17 + 1 == 25 and .45 * 360 == 162 and (800 - 680) / 800 * 100 == 15 and 1350 / 45 == 30
-    assert chr(ord("P") + 6) == "V" and [ord(c) for c in "DGKP"] == [68, 71, 75, 80] and 53 + 25 == 78 and [b - a for a, b in zip([3, 8, 18, 33, 53], [8, 18, 33, 53])] == [5, 10, 15, 20]
+    assert 52 - 19 + 1 == 34 and round(.35 * 460, 6) == 161 and (1250 - 1050) / 1250 * 100 == 16 and 1260 / 36 == 35
+    assert chr(ord("N") - 6) == "H" and [ord(c) for c in "ZWSN"] == [90, 87, 83, 78] and [chr(66 + 2 * k) + chr(89 - 2 * k) for k in range(4)] == ["BY", "DW", "FU", "HS"] and 53 + 25 == 78 and [b - a for a, b in zip([3, 8, 18, 33, 53], [8, 18, 33, 53])] == [5, 10, 15, 20]
     assert [a * b + a for a, b in [(2, 3), (4, 5), (6, 2), (9, 4)]] == [8, 24, 18, 45] and [625 // 5 ** k for k in range(5)] == [625, 125, 25, 5, 1] and sorted("LGEAE") == sorted("EAGLE")
-    assert 60 % 7 == 4 and ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][(4 + 60) % 7] == "Tue" and 7 * 6 // 2 == 21
-    assert F(3, 5) * F(5, 6) * 240 == 120 and 2700 // 9 * 5 == 1500 and F(3, 5) * 50 == F(5, 8) * 48 == 30 and hypot(9, 12) == 15
-    assert (14 * 60 + 20) - (10 * 60 + 45) == 3 * 60 + 35
+    assert 60 % 7 == 4 and ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][(4 + 60) % 7] == "Tue" and 7 * 6 // 2 == 21 and 7 * 22 - 6 * 21 == 28
+    assert F(3, 5) * F(5, 6) * 240 == 120 and 3600 // 12 * 7 == 2100 and F(4, 5) * 35 == F(7, 9) * 36 == 28 and hypot(9, 12) == 15
+    assert (16 * 60 + 5) - (11 * 60 + 50) == 4 * 60 + 15
     assert len(Q) == 100 and all(len(set(x["opts"])) == 4 for x in Q) and len({x["stem"] for x in Q}) == 100
     assert Counter(x["sec"] for x in Q) == {ENG: 25, APT: 25, DI: 25, DZ: 25}, Counter(x["sec"] for x in Q)
     dz = Counter(x["topic"] for x in Q if x["sec"] == DZ)
