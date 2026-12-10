@@ -4,6 +4,7 @@ import type { MeProgressPaper } from "@/components/student/paper-home";
 import { accuracy } from "@/lib/analytics";
 import { loadLearningData } from "@/lib/analytics-server";
 import { createClient } from "@/lib/supabase/server";
+import { priceView } from "@/lib/commerce/launch-offer";
 import type { TrainingData } from "@/lib/training/model";
 import type { ExamState, Stage } from "./exam-state";
 
@@ -12,10 +13,16 @@ const PACKAGE_SLUG: Record<Stage, string> = { PE: "pe-premium", ME: "me-premium"
 /** The Premium package for an exam, as shown on the Free / Premium choice. */
 export async function loadPackage(stage: Stage): Promise<PackageInfo> {
   const db = await createClient();
-  const { data } = await db.from("packages").select("slug, name, price, access_days, features, status").eq("slug", PACKAGE_SLUG[stage]).maybeSingle();
+  const [{ data }, { data: offerRows }] = await Promise.all([
+    db.from("packages").select("slug, name, price, promo_price, promo_seats, promo_starts_at, promo_ends_at, access_days, features, status").eq("slug", PACKAGE_SLUG[stage]).maybeSingle(),
+    db.rpc("packages_launch_offers"),
+  ]);
   if (!data || !["available", "coming_soon"].includes(data.status)) return null;
+  const row = ((offerRows ?? []) as { slug: string; promo_price: number | null; promo_seats: number | null; seats_left: number | null }[]).find((o) => o.slug === data.slug);
+  const offer = row && row.promo_price !== null && row.promo_seats !== null ? { promoPrice: Number(row.promo_price), seats: row.promo_seats, left: row.seats_left ?? 0 } : undefined;
+  const view = priceView({ ...data, price: Number(data.price), promo_price: data.promo_price === null ? null : Number(data.promo_price) }, offer, new Date());
   return {
-    slug: data.slug, name: data.name, price: Number(data.price), accessDays: data.access_days,
+    slug: data.slug, name: data.name, price: view.price, view, accessDays: data.access_days,
     features: Array.isArray(data.features) ? (data.features as string[]) : [], available: data.status === "available",
   };
 }

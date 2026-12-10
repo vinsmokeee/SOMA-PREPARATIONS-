@@ -7,6 +7,8 @@ import type { TrainingData } from "@/lib/training/model";
 import { cn } from "@/lib/utils";
 import { WhyPremium } from "./exam-info";
 import { FreeLimitNote, MockCta } from "@/components/exam/mock-cta";
+import { LaunchPrice } from "@/components/commerce/launch-price";
+import type { PriceView } from "@/lib/commerce/launch-offer";
 import { MeOverall, type MeProgressPaper } from "./paper-home";
 
 type Stage = "PE" | "ME";
@@ -52,7 +54,7 @@ export function ExamChooser({ firstName, status }: { firstName: string; status: 
 // ---------------------------------------------------------------------------
 // 2. Choose Free or Premium
 // ---------------------------------------------------------------------------
-export type PackageInfo = { slug: string; name: string; price: number; accessDays: number | null; features: string[]; available: boolean } | null;
+export type PackageInfo = { slug: string; name: string; price: number; accessDays: number | null; features: string[]; available: boolean; view?: PriceView } | null;
 
 export function PackageChoice({ stage, entryLabel, pkg, free, onFree = false }: {
   stage: Stage; entryLabel?: string | null; pkg: PackageInfo; free: string[];
@@ -85,7 +87,7 @@ export function PackageChoice({ stage, entryLabel, pkg, free, onFree = false }: 
         <p className="relative flex items-center gap-2 text-lg font-extrabold"><Crown className="size-5 text-yellow-200" aria-hidden /> Premium</p>
         {pkg ? (
           <>
-            <p className="relative mt-1 text-3xl font-black">Nu {Number(pkg.price).toLocaleString("en-IN")}</p>
+            {pkg.view ? <div className="relative mt-1"><LaunchPrice view={pkg.view} tone="dark" /></div> : <p className="relative mt-1 text-3xl font-black">Nu {Number(pkg.price).toLocaleString("en-IN")}</p>}
             <p className="relative text-sm text-white/85">{pkg.accessDays ? `${pkg.accessDays} days of full access` : "Full access"}</p>
             <ul className="relative mt-3 space-y-1.5 text-sm">
               {pkg.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-yellow-200" aria-hidden />{f}</li>)}
@@ -161,7 +163,7 @@ export function MeLocked({ entryLabel, papers, pkg }: { entryLabel: string | nul
         <p className="relative flex items-center gap-2 text-lg font-extrabold"><Crown className="size-5 text-yellow-200" aria-hidden /> ME Premium</p>
         {pkg ? (
           <>
-            <p className="relative mt-1 text-3xl font-black">Nu {Number(pkg.price).toLocaleString("en-IN")}</p>
+            {pkg.view ? <div className="relative mt-1"><LaunchPrice view={pkg.view} tone="dark" /></div> : <p className="relative mt-1 text-3xl font-black">Nu {Number(pkg.price).toLocaleString("en-IN")}</p>}
             <p className="relative text-sm text-white/85">{pkg.accessDays ? `${pkg.accessDays} days of full access` : "Full access"}</p>
             <ul className="relative mt-3 space-y-1.5 text-sm">
               {pkg.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-yellow-200" aria-hidden />{f}</li>)}

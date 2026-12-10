@@ -65,7 +65,8 @@ export default async function AdminPackagesPage() {
                 <AreaField name="description" label="Description" defaultValue={p.description} />
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   <TextField type="number" step="0.01" name="price" label="Price (Nu.)" defaultValue={p.price} required />
-                  <TextField type="number" step="0.01" name="promo_price" label="Promotional price (Nu.)" defaultValue={p.promo_price} />
+                  <TextField type="number" step="0.01" name="promo_price" label="Promotional / launch price (Nu.)" defaultValue={p.promo_price} />
+                  <TextField type="number" name="promo_seats" label="Launch price for the first (students)" defaultValue={p.promo_seats} hint="Empty = by dates only. Set 100 and the normal price returns by itself after 100 buyers (an unpaid order holds its seat until it expires)." />
                   <TextField type="date" name="promo_starts_at" label="Promotion starts" defaultValue={day(p.promo_starts_at)} />
                   <TextField type="date" name="promo_ends_at" label="Promotion ends" defaultValue={day(p.promo_ends_at)} />
                   <TextField type="number" name="access_days" label="Access (days)" defaultValue={p.access_days} hint="Or set an end date" />

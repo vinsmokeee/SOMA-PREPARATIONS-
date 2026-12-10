@@ -56,6 +56,12 @@ describe("admin validation", () => {
   it("refuses a promotional price that is not lower", () => {
     expect(packageUpdateSchema.safeParse({ ...pkg, promo_price: "600" }).success).toBe(false);
   });
+  it("launch seats need a launch price and stay empty when not set", () => {
+    expect(packageUpdateSchema.parse(pkg).promo_seats).toBeNull();
+    expect(packageUpdateSchema.safeParse({ ...pkg, promo_seats: "100" }).success).toBe(false);
+    const ok = packageUpdateSchema.parse({ ...pkg, promo_price: "399", promo_seats: "100" });
+    expect(ok.promo_seats).toBe(100);
+  });
   it("keeps unknown official values empty rather than zero", () => {
     const r = paperUpdateSchema.parse({ id: uuid, title: "Preliminary Examination", description: "", weightage_percent: "", duration_minutes: "", question_count: "", max_marks: "", verification_status: "official_verified" });
     expect(r.duration_minutes).toBeNull();

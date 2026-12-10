@@ -4,6 +4,8 @@ import { PageTitle } from "@/components/app/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { requireUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
+import { LaunchPrice } from "@/components/commerce/launch-price";
+import { priceView } from "@/lib/commerce/launch-offer";
 import { formatDate, formatNu, requestTimeMs } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "My subscription" };
@@ -17,10 +19,11 @@ const SOURCE_LABEL: Record<string, string> = { purchase: "Purchased", renewal: "
 export default async function SubscriptionPage() {
   await requireUser("/dashboard/subscription");
   const db = await createClient();
-  const [{ data: ents }, { data: orders }, { data: pkgs }] = await Promise.all([
+  const [{ data: ents }, { data: orders }, { data: pkgs }, { data: offerRows }] = await Promise.all([
     db.from("entitlements").select("id, starts_at, ends_at, status, source, status_reason, packages(name, slug, renewable, includes_pe, includes_me)").order("ends_at", { ascending: false, nullsFirst: true }),
     db.from("orders").select("id, reference, amount, discount, status, kind, created_at, paid_at, packages(name), coupons(code)").order("created_at", { ascending: false }).limit(30),
-    db.from("packages").select("id, slug, name, tagline, price, status").eq("status", "available").order("sort_order"),
+    db.from("packages").select("id, slug, name, tagline, price, promo_price, promo_seats, promo_starts_at, promo_ends_at, status").eq("status", "available").order("sort_order"),
+    db.rpc("packages_launch_offers"),
   ]);
   const now = requestTimeMs();
   const entitlements = (ents ?? []) as unknown as Ent[];
@@ -65,13 +68,19 @@ export default async function SubscriptionPage() {
           <section aria-labelledby="buy-h">
             <h2 id="buy-h" className="text-lg font-semibold">Packages</h2>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-              {(pkgs ?? []).map((p) => (
+              {(pkgs ?? []).map((p) => {
+                const row = ((offerRows ?? []) as { slug: string; promo_price: number | null; promo_seats: number | null; seats_left: number | null }[]).find((o) => o.slug === p.slug);
+                const offer = row && row.promo_price !== null && row.promo_seats !== null ? { promoPrice: Number(row.promo_price), seats: row.promo_seats, left: row.seats_left ?? 0 } : undefined;
+                const view = priceView({ ...p, price: Number(p.price), promo_price: p.promo_price === null ? null : Number(p.promo_price) }, offer, new Date());
+                return (
                 <li key={p.id} className="rounded-xl border border-border p-4">
-                  <p className="font-semibold text-ink">{p.name} <span className="font-normal text-muted-foreground">· {formatNu(p.price)}</span></p>
+                  <p className="font-semibold text-ink">{p.name}</p>
+                  <LaunchPrice view={view} size="text-lg" />
                   {p.tagline ? <p className="text-sm text-muted-foreground">{p.tagline}</p> : null}
                   <Link href={`/dashboard/subscription/checkout/${p.slug}`} className="mt-2 inline-block text-sm font-medium text-primary hover:underline">Choose</Link>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </section>
         ) : null}

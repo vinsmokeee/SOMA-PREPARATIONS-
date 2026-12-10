@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createPublicClient } from "@/lib/supabase/public";
 import { publicDataSource } from "./source";
+import type { LaunchOffer } from "@/lib/commerce/launch-offer";
 import type { Cycle, DataResult, ExamStructure, PackageSummary } from "./types";
 
 export const CACHE_TAGS = {
@@ -116,7 +117,7 @@ export async function getPublicPackages(): Promise<DataResult<PackageSummary[]>>
     const db = createPublicClient();
     const { data, error } = await db
       .from("packages")
-      .select("id, slug, name, tagline, description, price, promo_price, promo_starts_at, promo_ends_at, features, includes_pe, includes_me, status, access_days, access_ends_at, terms, sort_order, exam_cycles(name)")
+      .select("id, slug, name, tagline, description, price, promo_price, promo_seats, promo_starts_at, promo_ends_at, features, includes_pe, includes_me, status, access_days, access_ends_at, terms, sort_order, exam_cycles(name)")
       .in("status", ["available", "coming_soon"])
       .order("sort_order");
     if (error) throw error;
@@ -137,6 +138,30 @@ export async function getPublicPackages(): Promise<DataResult<PackageSummary[]>>
   } catch (e) {
     console.error("getPublicPackages failed", e);
     return { ok: false, reason: "error", message: "Packages could not be loaded. Please try again shortly." };
+  }
+}
+
+/**
+ * Launch offers of the packages on sale (seats left), by package slug. Short cache: the count moves with every order,
+ * but the price actually charged is always decided by the database at checkout.
+ */
+export async function getLaunchOffers(): Promise<Record<string, LaunchOffer>> {
+  "use cache";
+  cacheTag(CACHE_TAGS.packages);
+  cacheLife("minutes");
+  if (publicDataSource() !== "database") return {};
+  try {
+    const { data, error } = await createPublicClient().rpc("packages_launch_offers");
+    if (error) throw error;
+    const out: Record<string, LaunchOffer> = {};
+    for (const r of data ?? []) {
+      if (r.promo_price === null || r.promo_seats === null) continue;
+      out[r.slug] = { promoPrice: Number(r.promo_price), seats: r.promo_seats, left: r.seats_left ?? 0 };
+    }
+    return out;
+  } catch (e) {
+    console.error("getLaunchOffers failed", e);
+    return {};
   }
 }
 

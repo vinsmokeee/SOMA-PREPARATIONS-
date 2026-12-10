@@ -5,7 +5,9 @@ import { Check, Crown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container, PageHeader } from "@/components/ui/container";
 import { DataUnavailable, FixtureDataNotice } from "@/components/site/official";
-import { getPublicPackages } from "@/lib/data/public";
+import { getLaunchOffers, getPublicPackages } from "@/lib/data/public";
+import { LaunchPrice } from "@/components/commerce/launch-price";
+import { priceView, type LaunchOffer } from "@/lib/commerce/launch-offer";
 import type { PackageSummary } from "@/lib/data/types";
 import { cn, formatDate, formatNu } from "@/lib/utils";
 
@@ -15,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PackagesPage() {
-  const result = await getPublicPackages();
+  const [result, offers] = await Promise.all([getPublicPackages(), getLaunchOffers()]);
   return (
     <>
       <PageHeader
@@ -32,7 +34,7 @@ export default async function PackagesPage() {
             <div className="grid gap-6 lg:grid-cols-3">
               <FreeTier />
               {result.data.map((p) => (
-                <PackageCard key={p.id} pkg={p} />
+                <PackageCard key={p.id} pkg={p} offer={offers[p.slug]} />
               ))}
             </div>
           </div>
@@ -75,7 +77,8 @@ function FreeTier() {
   );
 }
 
-function PackageCard({ pkg }: { pkg: PackageSummary }) {
+function PackageCard({ pkg, offer }: { pkg: PackageSummary; offer?: LaunchOffer }) {
+  const view = priceView(pkg, offer, null);
   const comingSoon = pkg.status === "coming_soon";
   const me = pkg.includes_me && !pkg.includes_pe;
   return (
@@ -87,8 +90,8 @@ function PackageCard({ pkg }: { pkg: PackageSummary }) {
         {comingSoon ? <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-bold">Coming soon</span> : null}
       </div>
       {pkg.tagline ? <p className="relative mt-1 text-sm text-white/85">{pkg.tagline}</p> : null}
-      <p className="relative mt-5 text-4xl font-black tracking-tight">{formatNu(pkg.price)}</p>
-      {pkg.promo_price !== null ? (
+      <div className="relative mt-5"><LaunchPrice view={view} tone="dark" size="text-4xl" /></div>
+      {pkg.promo_price !== null && pkg.promo_seats == null ? (
         <p className="relative mt-1 text-sm font-semibold text-yellow-100">
           Promotional price {formatNu(pkg.promo_price)}
           {pkg.promo_starts_at || pkg.promo_ends_at
