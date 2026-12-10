@@ -72,7 +72,7 @@ Without a domain the e-mails would come from a free address and often land in sp
 - [ ] Buy the **domain** and connect it in Vercel (Claude can guide step by step).
 - [ ] Remove the **private access code** (Vercel env `SITE_ACCESS_CODE`) only on launch day; this also lets search
       engines index the site.
-- [ ] Upload the **official logo**.
+- [x] **Official logo** (founder confirmed 10 Dec 2026 that the logo already on the site is the final one; replace only if a designer sends a new version).
 - [ ] Rename the Supabase project from "Soma Preparation" (optional; only you see it).
 
 ### 5. Questions: review and publish (the biggest job)
