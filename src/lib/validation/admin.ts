@@ -145,6 +145,7 @@ export const packageUpdateSchema = z
     description: optText(2000),
     price: z.coerce.number().min(0).max(1000000),
     promo_price: optNum(0, 1000000),
+    promo_seats: z.preprocess((v) => (v === undefined ? null : emptyToNull(v)), z.coerce.number().int().min(1).max(100000).nullable()),
     promo_starts_at: optDate,
     promo_ends_at: optDate,
     access_days: optInt(1, 3650),
@@ -162,6 +163,7 @@ export const packageUpdateSchema = z
     feature_keys: z.array(z.string().regex(/^[a-z_]{2,40}$/)).max(20).default([]),
   })
   .refine((p) => p.promo_price === null || p.promo_price < p.price, { path: ["promo_price"], message: "Promotional price must be lower than the regular price." })
+  .refine((p) => p.promo_seats === null || p.promo_price !== null, { path: ["promo_seats"], message: "Set the launch price first, then the number of students." })
   .refine((p) => p.status !== "available" || p.access_days !== null || p.access_ends_at !== null, {
     path: ["access_days"],
     message: "Set an access period (days or end date) before making a package available.",

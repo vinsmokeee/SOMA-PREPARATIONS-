@@ -17,8 +17,10 @@ import {
 import { Button } from "@/components/ui/button";
 import { Container, Eyebrow } from "@/components/ui/container";
 import { siteConfig } from "@/config/site";
-import { getPublicPackages } from "@/lib/data/public";
-import { formatNu } from "@/lib/utils";
+import { getLaunchOffers, getPublicPackages } from "@/lib/data/public";
+import { LaunchPrice } from "@/components/commerce/launch-price";
+import { priceView } from "@/lib/commerce/launch-offer";
+
 
 export default function HomePage() {
   return (
@@ -320,7 +322,7 @@ function Trust() {
 }
 
 async function PackagesTeaser() {
-  const result = await getPublicPackages();
+  const [result, offers] = await Promise.all([getPublicPackages(), getLaunchOffers()]);
   if (!result.ok || result.data.length === 0) return null;
   return (
     <section className="py-16 sm:py-20">
@@ -346,7 +348,7 @@ async function PackagesTeaser() {
                   <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">Coming soon</span>
                 ) : null}
               </div>
-              <p className="mt-5 text-3xl font-semibold tracking-tight text-ink">{formatNu(p.price)}</p>
+              <div className="mt-5"><LaunchPrice view={priceView(p, offers[p.slug], null)} size="text-3xl" /></div>
             </div>
           ))}
         </div>

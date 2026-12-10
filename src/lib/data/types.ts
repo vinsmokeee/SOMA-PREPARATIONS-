@@ -116,6 +116,7 @@ export type PackageSummary = {
   description: string | null;
   price: number;
   promo_price: number | null;
+  promo_seats?: number | null;
   promo_starts_at: string | null;
   promo_ends_at: string | null;
   features: string[];

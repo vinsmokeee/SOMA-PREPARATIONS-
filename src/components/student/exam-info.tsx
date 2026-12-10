@@ -76,7 +76,7 @@ export function ChooserInfo({ packages }: { packages: Record<Stage, PackageInfo>
         <section key={s} aria-labelledby={`info-${s}`} className="space-y-3">
           <div className="flex items-baseline justify-between gap-3">
             <h3 id={`info-${s}`} className="text-lg font-extrabold text-ink">{s === "PE" ? "PE · Preliminary Examination" : "ME · Main Examination"}</h3>
-            {packages[s] ? <span className="shrink-0 text-sm font-bold text-ink">Premium Nu {packages[s]!.price.toLocaleString("en-IN")}</span> : null}
+            {packages[s] ? <span className="shrink-0 text-sm font-bold text-ink">Premium Nu {packages[s]!.price.toLocaleString("en-IN")}{packages[s]!.view?.launch ? ` · ${packages[s]!.view!.launch!.left} launch seats left` : ""}</span> : null}
           </div>
           <Grid items={BENEFITS[s]} stage={s} />
         </section>
