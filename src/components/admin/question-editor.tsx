@@ -84,11 +84,23 @@ export function emptyQuestion(stage: "PE" | "ME" = "PE"): EditorQuestion {
   };
 }
 
+// After a save the page reloads the question and this editor is rebuilt (its key is the question's
+// updated time), which used to wipe the "saved" message: staff thought nothing had happened and pressed
+// Save again. The message is kept here, outside the component, and shown again after the rebuild.
+let savedFlash: { id: string; message: string } | null = null;
+
 export function QuestionEditor({ initial, lookups, readOnlyReason }: { initial: EditorQuestion; lookups: EditorLookups; readOnlyReason?: string }) {
   const router = useRouter();
   const [q, setQ] = useState<EditorQuestion>(initial);
   const [pending, start] = useTransition();
-  const [result, setResult] = useState<{ tone: "success" | "danger"; message: string; issues?: string[] } | null>(null);
+  const [result, setResult] = useState<{ tone: "success" | "danger"; message: string; issues?: string[] } | null>(() => {
+    if (savedFlash && savedFlash.id === initial.id) {
+      const m = savedFlash.message;
+      savedFlash = null;
+      return { tone: "success", message: m };
+    }
+    return null;
+  });
   const [similar, setSimilar] = useState<SimilarQuestion[] | null>(null);
 
   const set = <K extends keyof EditorQuestion>(key: K, value: EditorQuestion[K]) => setQ((s) => ({ ...s, [key]: value }));
@@ -117,9 +129,13 @@ export function QuestionEditor({ initial, lookups, readOnlyReason }: { initial: 
         setResult({ tone: "danger", message: res.message, issues: res.issues });
         return;
       }
-      setResult({ tone: "success", message: res.message ?? "Question saved." });
+      const message = res.message ?? "Changes saved.";
+      setResult({ tone: "success", message });
       if (!q.id) router.replace(`/admin/questions/${res.id}?saved=1`);
-      else router.refresh();
+      else {
+        savedFlash = { id: q.id, message };
+        router.refresh();
+      }
     });
   };
 
