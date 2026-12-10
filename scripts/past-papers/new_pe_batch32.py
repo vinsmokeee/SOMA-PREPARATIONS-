@@ -310,3 +310,7 @@ def check_batch32():
 
 
 check_batch32()
+
+NOTE = ("Written by Claude (10 Dec 2026); every answer worked out twice and the calculations re-checked by a script. "
+        "Charts marked real figures: the numbers were confirmed from web-search extracts of the named official sources (the official sites could not be opened from the session), so check each against the named report before publishing. "
+        "Dzongkha items: a fluent Dzongkha speaker must check every item. Please review before publishing.")

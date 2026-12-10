@@ -140,8 +140,8 @@ add(A, "Odd one out", "standard", "Which is the odd one out: silk, wool, cotton,
 add(A, "Logical puzzles", "standard", "Statements: All looms are made of wood. Some wooden things are old.\n\nConclusions:\nI. Some looms are old.\nII. All looms are wooden things.",
     ["Only conclusion II follows", "Only conclusion I follows", "Both follow", "Neither follows"], 0,
     "Every loom is wooden, so II follows. The old wooden things need not include any loom, so I does not follow.")
-add(A, "Logical puzzles", "standard", "If tomorrow is Sunday, what day was it three days before yesterday?", ["Tuesday", "Wednesday", "Monday", "Thursday"], 0,
-    "Today is Saturday, yesterday was Friday, and three days before Friday is Tuesday.", parent=(2011, "Pema Dorji and Kesang Choden are two children"))
+add(A, "Logical puzzles", "standard", "If tomorrow is Sunday, what day was it four days before yesterday?", ["Monday", "Tuesday", "Sunday", "Wednesday"], 0,
+    "Today is Saturday, yesterday was Friday, and four days before Friday is Monday.", parent=(2011, "Pema Dorji and Kesang Choden are two children"))
 add(A, "Counting", "standard", "How many different two-digit numbers can be made from the digits 1, 4 and 7 if no digit is used twice in the same number?", ["6", "9", "3", "12"], 0,
     "3 choices for the tens digit × 2 for the units digit = 6 (14, 17, 41, 47, 71, 74).", parent=(2010, "Five teams from Thimphu"))
 add(A, "Fractions", "standard", "Rinzin weaves 2/5 of a kira in May and 1/3 of it in June. What fraction is still left to weave?", ["4/15", "1/15", "3/8", "2/15"], 0,
@@ -152,8 +152,8 @@ add(A, "Quantitative comparison", "standard", "Compare Column A and Column B.\n\
     "3/8 of 64 = 24 and 5/6 of 30 = 25.", parent=(2010, "Compare Column A and Column B.\n\nColumn A: 27"))
 add(A, "Directions", "standard", "Jigme walks 8 km west and then 15 km north. How far is he from his starting point in a straight line?", ["17 km", "23 km", "7 km", "19 km"], 0,
     "√(8² + 15²) = √289 = 17 km.", parent=(2010, "Which two statements are needed"))
-add(A, "Time and calendars", "foundation", "A weaving class starts at 10:50 a.m. and lasts 2 hours 35 minutes. When does it end?", ["1:25 p.m.", "12:25 p.m.", "1:15 p.m.", "1:35 p.m."], 0,
-    "10:50 + 2 h = 12:50; + 35 min = 1:25 p.m.", parent=(2010, "I am a time of the day"))
+add(A, "Time and calendars", "foundation", "A weaving class starts at 10:50 a.m. and lasts 2 hours 50 minutes. When does it end?", ["1:40 p.m.", "12:40 p.m.", "1:30 p.m.", "1:50 p.m."], 0,
+    "10:50 + 2 h = 12:50; + 50 min = 1:40 p.m.", parent=(2010, "I am a time of the day"))
 add(A, "General awareness", "foundation", "What is the narrow cloth that Bhutanese women wear over the left shoulder, on top of the kira, on formal occasions?", ["Rachu", "Kabney", "Tego", "Kera"], 0,
     "Women wear the rachu; men wear the kabney with the gho; the tego is a jacket and the kera a belt (Daily Bhutan, “The different types of ceremonial scarves in Bhutan”, https://www.dailybhutan.com/article/the-different-types-of-ceremonial-scarves-in-bhutan).",
     parent=(2010, "Which of the following best describes the difference between Gross Domestic Product"))
@@ -270,7 +270,7 @@ add(DZ, "Antonyms", "standard", "སྟོང་ས་ནང་ འགལ་ཟ�
 for w, o, wrong, en, pg in [
     ("སྐ་པག་པ", "ལྷ་སི་སི", ["མངར་ཏོང་ཏོ", "དམརཔོ", "ཚ་ཏོམ"], "thick (of a liquid) / thin, dilute", "pp. 26, 1074"),
     ("དོག་དྲགས", "ཡང་དྲགས", ["ཁག་དྲགས", "དམ་དྲགས", "འཇམ་དྲགས"], "cramped, narrow / airy, spacious", "pp. 403, 871"),
-    ("བརྐྱང", "བསྐུམ", ["ཟ", "ལྷག", "འཐག"], "stretch out / pull in, shrink", "p. 50"),
+    ("ཁ་བསྡོམ", "ཁ་བྲལ", ["ཟ", "ལྷག", "འཐག"], "join, unite / separate, part", "pp. 60, 61"),
 ]:
     add(DZ, "Antonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ འགལ་ཟླ་ ག་ཅི་སྨོ?\n\n(Which word is the opposite of “{w}”?)", [o] + wrong, 0,
         f"“{w}” and “{o}” are opposites ({en}) (DDC Dzongkha-English Dictionary, {pg}).")
@@ -343,7 +343,7 @@ def check_batch36():
     assert [(a + b) * a for a, b in [(2, 5), (3, 4), (4, 6), (5, 7)]] == [14, 21, 40, 60]
     assert sorted("NOINO") == sorted("ONION") and len({10 * a + b for a in (1, 4, 7) for b in (1, 4, 7) if a != b}) == 6 and 1 - F(2, 5) - F(1, 3) == F(4, 15) and 40 // 5 * 3 == 24
     assert F(3, 8) * 64 == 24 and F(5, 6) * 30 == 25 and isqrt(8 ** 2 + 15 ** 2) == 17 and 8 ** 2 + 15 ** 2 == 289
-    assert (10 * 60 + 50 + 2 * 60 + 35) == 13 * 60 + 25 and [4 * (n + 1) - 4 for n in range(1, 6)] == [4, 8, 12, 16, 20]
+    assert (10 * 60 + 50 + 2 * 60 + 50) == 13 * 60 + 40 and ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][(4 - 4) % 7] == "Mon" and [4 * (n + 1) - 4 for n in range(1, 6)] == [4, 8, 12, 16, 20]
     # Kinley first; Pem < Lhaden < Choden < Dechen -> only one order
     from itertools import permutations
     ok = [o for o in permutations(["Kinley", "Pem", "Lhaden", "Choden", "Dechen"]) if o[0] == "Kinley"
@@ -361,3 +361,7 @@ def check_batch36():
 
 
 check_batch36()
+
+NOTE = ("Written by Claude (10 Dec 2026); every answer worked out twice and the calculations re-checked by a script. "
+        "Charts marked real figures: the numbers were confirmed from web-search extracts of the named official sources (the official sites could not be opened from the session), so check each against the named report before publishing. "
+        "Dzongkha items: a fluent Dzongkha speaker must check every item. Please review before publishing.")

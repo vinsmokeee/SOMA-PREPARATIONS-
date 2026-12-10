@@ -90,11 +90,11 @@ for sent, right, wrong, exp in [
 for w, right, wrong, exp in [
     ("arid", "wet", ["dry", "parched", "barren"], "Arid land gets very little rain; the opposite is wet."),
     ("sturdy", "fragile", ["strong", "solid", "robust"], "Sturdy means strong and firmly built; fragile means easily broken."),
-    ("visible", "hidden", ["clear", "seen", "obvious"], "Visible means able to be seen; hidden means kept out of sight."),
-    ("frequent", "rare", ["regular", "common", "habitual"], "Frequent means happening often; rare means seldom happening."),
+    ("transparent", "opaque", ["clear", "see-through", "glassy"], "Transparent means light passes through so you can see through it; opaque means light cannot pass through."),
+    ("reckless", "careful", ["rash", "hasty", "wild"], "Reckless means acting without thinking of the danger; careful means taking care to avoid harm."),
     ("import", "export", ["purchase", "trade", "receive"], "To import is to bring goods into a country; to export is to send them out."),
 ]:
-    add(ENG, "Antonyms", "foundation" if w in ("visible", "import") else "standard", f"Which of the following words has the opposite meaning of “{w}”?", [right] + wrong, 0, exp,
+    add(ENG, "Antonyms", "foundation" if w in ("transparent", "import") else "standard", f"Which of the following words has the opposite meaning of “{w}”?", [right] + wrong, 0, exp,
         parent=(2011, "Which of the following words has the opposite meaning of “presumptuous”?"))
 
 # ======================= APTITUDE (25) =======================
@@ -111,8 +111,8 @@ add(A, "Rates and cost", "foundation", "A pump fills a 2,160-litre water tank in
     "2,160 ÷ 36 = 60 litres a minute.")
 add(A, "Rates and cost", "foundation", "One umbrella costs Nu. 275. How much do 12 umbrellas cost?", ["Nu. 3,300", "Nu. 3,250", "Nu. 2,750", "Nu. 3,030"], 0,
     "275 × 12 = 3,300.")
-add(A, "Letter series", "standard", "Which letter comes next in the series?\n\nD  G  K  P  ?", ["V", "U", "W", "T"], 0,
-    "The gaps grow by one: +3, +4, +5, +6. P (16) + 6 = V (22).", parent=(2011, "What is the missing letter in this series?\n\na  z  b"))
+add(A, "Letter series", "standard", "Which letter comes next in the series?\n\nG  J  N  S  ?", ["Y", "X", "Z", "W"], 0,
+    "The gaps grow by one: +3, +4, +5, +6. S (19) + 6 = Y (25).", parent=(2011, "What is the missing letter in this series?\n\na  z  b"))
 add(A, "Letter series", "standard", "Which pair of letters comes next in the series?\n\nBY  DW  FU  ?", ["HS", "GT", "HT", "IS"], 0,
     "The first letter moves forward two (B, D, F, H) and the second moves back two (Y, W, U, S): HS.", parent=(2011, "What is the missing letter in this series?\n\nb  e  h"))
 add(A, "Number series", "standard", "Which number comes next in the series?\n\n4, 5, 7, 11, 19, ?", ["35", "27", "31", "38"], 0,
@@ -193,8 +193,8 @@ add(DI, "Statistics basics", "foundation", "What is the median of 9, 3, 12, 7, 4
     "In order: 3, 4, 7, 9, 10, 12. With six values the median is the mean of the middle two: (7 + 9) ÷ 2 = 8.", parent=(2011, "Dechen took a quiz with five friends"))
 add(DI, "Statistics basics", "foundation", "Five night temperatures were −4, 2, −1, 5 and 3 °C. What is the range?", ["9 °C", "5 °C", "1 °C", "8 °C"], 0,
     "Range = highest − lowest = 5 − (−4) = 9 °C.", parent=(2011, "Dechen took a quiz with five friends"))
-add(DI, "Averages", "standard", "The average of five numbers is 18. When one number is removed, the average of the other four is 16. Which number was removed?", ["26", "2", "18", "34"], 0,
-    "5 × 18 − 4 × 16 = 90 − 64 = 26.", parent=(2011, "A participant in Druk Super Star"))
+add(DI, "Averages", "standard", "The average of six numbers is 20. When one number is removed, the average of the other five is 17. Which number was removed?", ["35", "3", "20", "37"], 0,
+    "6 × 20 − 5 × 17 = 120 − 85 = 35.", parent=(2011, "A participant in Druk Super Star"))
 add(DI, "Averages", "standard", "A family’s electricity bill averaged Nu. 450 a month from January to April and Nu. 600 a month in May and June. What was the average monthly bill over the six months?", ["Nu. 500", "Nu. 525", "Nu. 475", "Nu. 550"], 0,
     "(4 × 450 + 2 × 600) ÷ 6 = (1,800 + 1,200) ÷ 6 = 3,000 ÷ 6 = Nu. 500.", parent=(2011, "A participant in Druk Super Star"))
 add(DI, "Choosing graphs", "foundation", "Which type of graph best shows what share of a household’s monthly budget goes to each item?", ["Pie chart", "Line graph", "Scatter graph", "Distance–time graph"], 0,
@@ -232,10 +232,10 @@ for i, (s, en, o, a, exp, diff) in enumerate([
     add(DZ, "Comprehension", diff, DZP + s + f"\n\n({en})", o, a, exp, passage="soma-b37-dzongkha", pos=i,
         parent=(2011, "Read the passage and the question in the picture"), kind="same_objective")
 for w, syn, wrong, en, pg in [
-    ("ཉི་ཟེར", "ཉི་འོད", ["ཟླ་འོད", "མུན་པ", "སྐར་མ"], "sunshine, sun rays", "p. 288"),
+    ("མགྲོན་འབོད", "མགྲོན་བརྡ", ["ཟླ་འོད", "མུན་པ", "སྐར་མ"], "invitation", "p. 152"),
     ("གློ་བུར", "ཧང་ཏོམ", ["ཡང་བསྐྱར", "མཉམ་དུ", "རེ་རེ"], "sudden, abrupt", "p. 131"),
-    ("ངོ་ཚ", "སྐྱེངས", ["དགའ་བ", "སྤོབས་པ", "ཕན་ཐོགས"], "shame, shyness", "p. 209"),
-    ("དམ་བཅའ", "ཁས་བླངས", ["དྲི་བ", "གཏམ་རྒྱུད", "ཞུ་ལན"], "promise, oath", "p. 427"),
+    ("སྐད་སྒྱུར་པ", "ལོ་ཙཱ་བ", ["སློབ་དཔོན", "ཞིང་པ", "ཚོང་པ"], "translator, interpreter", "p. 27"),
+    ("ཁེ་ཕམ", "ཁེ་རྒུད", ["དྲི་བ", "གཏམ་རྒྱུད", "ཞུ་ལན"], "profit and loss", "p. 72"),
     ("བློ་བདེ", "སེམས་བདེ", ["སེམས་ཁྲལ", "ངོ་ཚ", "དོན་ཚན"], "at ease, relaxed", "p. 622"),
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
@@ -306,10 +306,10 @@ def check_batch37():
     assert 240 * .55 == 132 and 360 * .05 == 18 and round(240 * (.55 - .25)) == 72
     assert (140 - 80) / (4 - 2.5) == 40
     s = sorted([9, 3, 12, 7, 4, 10]); assert (s[2] + s[3]) / 2 == 8 and 5 - (-4) == 9
-    assert 5 * 18 - 4 * 16 == 26 and (4 * 450 + 2 * 600) / 6 == 500
+    assert 6 * 20 - 5 * 17 == 35 and (4 * 450 + 2 * 600) / 6 == 500
     assert [k * (k + 1) // 2 for k in range(1, 6)] == [1, 3, 6, 10, 15] and [3 * k + 1 for k in (1, 2, 3, 4, 6)] == [4, 7, 10, 13, 19]
     assert 41 - 17 + 1 == 25 and .35 * 260 == 91 and (1600 - 1360) / 1600 == .15 and 2160 / 36 == 60 and 275 * 12 == 3300
-    assert chr(ord("P") + 6) == "V" and [ord(c) for c in "DGKP"] == [68, 71, 75, 80] and chr(ord("F") + 2) + chr(ord("U") - 2) == "HS"
+    assert chr(ord("P") + 6) == "V" and [ord(c) for c in "GJNS"] == [71, 74, 78, 83] and chr(ord("S") + 6) == "Y" and chr(ord("F") + 2) + chr(ord("U") - 2) == "HS"
     assert 19 + 16 == 35 and [a * b + a * a for a, b in [(2, 5), (3, 6), (4, 7), (5, 8)]] == [14, 27, 44, 65]
     assert sorted("DOOLF") == sorted("FLOOD") and 52 % 7 == 3 and len([n for n in range(1, 101) if n % 4 == 0 and n % 6 == 0]) == 8
     assert F(3, 5) * F(2, 3) * 75 == 30 and 3600 // 12 * 7 == 2100 and .15 * 80 == .8 * 15 == 12 and math.hypot(9, 12) == 15
@@ -325,3 +325,7 @@ def check_batch37():
 
 
 check_batch37()
+
+NOTE = ("Written by Claude (10 Dec 2026); every answer worked out twice and the calculations re-checked by a script. "
+        "Charts marked real figures: the numbers were confirmed from web-search extracts of the named official sources (the official sites could not be opened from the session), so check each against the named report before publishing. "
+        "Dzongkha items: a fluent Dzongkha speaker must check every item. Please review before publishing.")
