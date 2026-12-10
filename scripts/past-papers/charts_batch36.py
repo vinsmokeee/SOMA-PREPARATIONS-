@@ -67,37 +67,37 @@ def income():
 
 
 def tiller():
-    t, d = [0, 1, 1.5, 2.5], [0, 12, 12, 30]
+    t, d = [0, 1.25, 2, 3], [0, 20, 20, 36]
     fig, ax = plt.subplots(figsize=(6.5, 4.2)); ax.plot(t, d, color=RED, linewidth=2, marker="o")
-    ax.set_xlim(0, 3); ax.set_ylim(0, 35); ax.set_xticks([0, .5, 1, 1.5, 2, 2.5, 3]); ax.grid(alpha=.4)
-    ax.set_xlabel("Time (hours)", fontweight="bold"); ax.set_ylabel("Distance from home (km)", fontweight="bold")
+    ax.set_xlim(0, 3.25); ax.set_ylim(0, 40); ax.set_xticks([k / 4 for k in range(14)])
+    ax.set_xticklabels(["0", "", "", "", "1", "", "", "", "2", "", "", "", "3", ""]); ax.grid(alpha=.4)
+    ax.set_xlabel("Time (hours; each small step is 15 minutes)", fontweight="bold"); ax.set_ylabel("Distance from home (km)", fontweight="bold")
     ax.set_title("A Power Tiller's Trip to the Market", fontweight="bold"); save(fig, "b36-tiller")
 
 
 def dots():
     fig, axs = plt.subplots(1, 5, figsize=(11, 2.8))
     for k, ax in enumerate(axs):
-        ax.set_xlim(-3, 3); ax.set_ylim(-.6, 4.4); ax.set_aspect("equal"); ax.axis("off"); ax.set_title(f"Figure {k + 1}", fontsize=10)
+        ax.set_xlim(-.8, 5.8); ax.set_ylim(-.8, 4.4); ax.set_aspect("equal"); ax.axis("off"); ax.set_title(f"Figure {k + 1}", fontsize=10)
         if k == 4:
-            ax.text(0, 2, "?", ha="center", va="center", fontsize=30, fontweight="bold"); continue
-        for row in range(k + 1):  # row r (from the top) has r + 1 dots
-            for j in range(row + 1):
-                ax.add_patch(Circle((j - row / 2, k - row), .32, facecolor=GOLD, edgecolor="black"))
+            ax.text(2.5, 1.8, "?", ha="center", va="center", fontsize=30, fontweight="bold"); continue
+        for r in range(k + 1):  # figure n: n rows of n + 1 dots
+            for c in range(k + 2):
+                ax.add_patch(Circle((c, r), .32, facecolor=GOLD, edgecolor="black"))
     fig.suptitle("How many dots will Figure 5 have?", fontweight="bold"); save(fig, "b36-dots")
 
 
-def triangles():
-    data = [((2, 3, 4), "24"), ((1, 4, 7), "28"), ((3, 3, 2), "?")]
+def squares():
+    data = [((5, 2, 3, 4), "14"), ((6, 1, 2, 3), "16"), ((7, 3, 2, 4), "?")]  # (top-left, top-right, bottom-left, bottom-right)
     fig, axs = plt.subplots(1, 3, figsize=(9, 3.4))
-    for ax, (c, mid) in zip(axs, data):
-        ax.set_xlim(-1.4, 1.4); ax.set_ylim(-1, 1.6); ax.set_aspect("equal"); ax.axis("off")
-        pts = [(0, 1.2), (-1.1, -.7), (1.1, -.7)]
-        ax.add_patch(Polygon(pts, closed=True, fill=False, linewidth=2))
-        for (x, y), n in zip(pts, c):
-            ax.text(x, y + (.22 if y > 0 else -.22), str(n), ha="center", va="center", fontsize=16, fontweight="bold")
-        ax.text(0, -.05, mid, ha="center", va="center", fontsize=20, fontweight="bold", color=RED if mid == "?" else "black")
-    fig.suptitle("Find the missing number.", fontweight="bold"); save(fig, "b36-triangles")
+    for ax, ((tl, tr, bl, br), mid) in zip(axs, data):
+        ax.set_xlim(-1.5, 1.5); ax.set_ylim(-1.5, 1.5); ax.set_aspect("equal"); ax.axis("off")
+        ax.add_patch(Polygon([(-1, -1), (1, -1), (1, 1), (-1, 1)], closed=True, fill=False, linewidth=2))
+        for (x, y), n in zip([(-1.2, 1.2), (1.2, 1.2), (-1.2, -1.2), (1.2, -1.2)], (tl, tr, bl, br)):
+            ax.text(x, y, str(n), ha="center", va="center", fontsize=16, fontweight="bold")
+        ax.text(0, 0, mid, ha="center", va="center", fontsize=20, fontweight="bold", color=RED if mid == "?" else "black")
+    fig.suptitle("Find the missing number.", fontweight="bold"); save(fig, "b36-squares")
 
 
-for f in (livestock, cardamom, milk, income, tiller, dots, triangles):
+for f in (livestock, cardamom, milk, income, tiller, dots, squares):
     f()
