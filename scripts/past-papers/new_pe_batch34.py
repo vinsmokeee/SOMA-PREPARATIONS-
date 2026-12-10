@@ -120,8 +120,8 @@ add(A, "Rates and cost", "foundation", "A machine fills 36 bottles a minute. How
 add(A, "General awareness", "foundation", "In which year did Bhutan first take part in the Summer Olympic Games?", ["1984", "1971", "1999", "2008"], 0,
     "Bhutan sent archers to the 1984 Los Angeles Games and has taken part in every Summer Olympics since. Source: Wikipedia, “Archery in Bhutan”; Bhutan Olympic Committee founded 1983.",
     parent=(2010, "Which of the following best describes the difference between Gross Domestic Product"))
-add(A, "Letter series", "standard", "Which letter comes next in the series?\n\nY  V  R  M  ?", ["G", "H", "F", "I"], 0,
-    "The letters move back by 3, 4, 5, then 6. M (13) − 6 = G (7).", parent=(2011, "What is the missing letter in this series?\n\na  z  b"))
+add(A, "Letter series", "standard", "Which letter comes next in the series?\n\nT  Q  M  H  ?", ["B", "C", "A", "D"], 0,
+    "The letters move back by 3, 4, 5, then 6. H (8) − 6 = B (2).", parent=(2011, "What is the missing letter in this series?\n\na  z  b"))
 add(A, "Letter series", "foundation", "Which pair of letters comes next in the series?\n\nCX  FU  IR  ?", ["LO", "KP", "LP", "MO"], 0,
     "The first letter moves forward three places (C, F, I, L) and the second moves back three places (X, U, R, O): LO.", parent=(2011, "What is the missing letter in this series?\n\nb  e  h"))
 add(A, "Number series", "standard", "Which number comes next in the series?\n\n3, 8, 18, 33, 53, ?", ["78", "73", "83", "68"], 0,
@@ -275,7 +275,7 @@ for w, o, wrong, en, src in [
         f"“{w}” and “{o}” are opposites ({en}; {src}, marked as opposites).")
 for s, en, o, exp in [
     ("བླམ་གྱི་ ______ འདི་ ཐུང་ཀུ་ཨིན།", "The lama's ___ (arrow) is short.", ["ཕྱག་མདའ", "མདའ", "ཉལ་གདན", "མགོ་རས"],
-     "For a lama the honorific of མདའ (arrow) is used: ཕྱག་མདའ (DDC p. 444; p. 573)."),
+     "For a lama the honorific of མདའ (arrow) is used: ཕྱག་མདའ (DDC p. 443; p. 573)."),
     ("བླམ་གྱི་ ______ འདི་ སྔོན་པོ་ཨིན།", "The lama's ___ (mattress) is blue.", ["གཟིམ་གདན", "ཉལ་གདན", "མདའ", "མགོ་རས"],
      "For a lama the honorific of ཉལ་གདན (mattress) is used: གཟིམ་གདན (DDC p. 287)."),
     ("ང་གི་ ______ འདི་ དམརཔོ་ཨིན།", "My ___ (mattress) is red.", ["ཉལ་གདན", "གཟིམ་གདན", "དབུ་རས", "ཕྱག་མདའ"],
@@ -283,7 +283,7 @@ for s, en, o, exp in [
     ("ང་གི་ ______ འདི་ སེརཔོ་ཨིན།", "My ___ (headscarf) is yellow.", ["མགོ་རས", "དབུ་རས", "གཟིམ་གདན", "ཕྱག་གྲི"],
      "Honorific words are never used for oneself, so the plain word མགོ་རས is correct; དབུ་རས is its honorific (DDC p. 150)."),
     ("ང་གི་ ______ འདི་ རིངམོ་ཨིན།", "My ___ (arrow) is long.", ["མདའ", "ཕྱག་མདའ", "ཕྱག་གྲི", "དབུ་རས"],
-     "Honorific words are never used for oneself, so the plain word མདའ is correct; ཕྱག་མདའ is its honorific (DDC p. 444)."),
+     "Honorific words are never used for oneself, so the plain word མདའ is correct; ཕྱག་མདའ is its honorific (DDC p. 443)."),
 ]:
     add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
 add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nནགས་ཚལ་______་ནང་ སྤྲེའུ་ཚུ་ ཡོད།\n\n(Choose the correct genitive particle: “There are monkeys in the forest.”)",
@@ -291,7 +291,7 @@ add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འ�
 add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nབཀྲ་ཤིས་______་ མདའ་ རྐྱབ་ཡི།\n\n(Choose the correct ergative particle: “Tashi shot an arrow.”)",
     ["ཀྱིས", "གྱིས", "གིས", "ཡིས"], 0, "The ergative particle is written ཀྱིས after ད, བ and ས. “བཀྲ་ཤིས” ends in ས, so: བཀྲ་ཤིས་ཀྱིས་ (The Grammar of Dzongkha, p. 169).")
 add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལྷ་ཁང་______་ ཕྱི་ཁར་ མདའ་རྩེདཔ་ཚུ་ ཡོད།\n\n(Choose the correct genitive particle: “There are archers outside the temple.”)",
-    ["གི", "གྱི", "ཀྱི", "འི"], 0, "The genitive particle is written གི after ག and ང. “ལྷ་ཁང” ends in ང, so: ལྷ་ཁང་གི་ (The Grammar of Dzongkha, p. 103; ལྷ་ཁང temple, ཕྱི་ཁར outside, མདའ་རྩེདཔ archer: DDC p. 1073, p. 573, p. 444).")
+    ["གི", "གྱི", "ཀྱི", "འི"], 0, "The genitive particle is written གི after ག and ང. “ལྷ་ཁང” ends in ང, so: ལྷ་ཁང་གི་ (The Grammar of Dzongkha, p. 103; ལྷ་ཁང temple, ཕྱི་ཁར outside, མདའ་རྩེདཔ archer: DDC p. 1073, p. 576, p. 444).")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “dew” is correct?)", ["ཟིལ་པ", "ཟིལ་བ", "ཟི་ལ་པ", "ཟིལ་ཕ"], 0,
     "Dew is spelt ཟིལ་པ (DDC p. 838).")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “monkey” is correct?)", ["སྤྲེའུ", "སྤྲེའོ", "སྤྲེ་འུ", "སྤྲིའུ"], 0,
@@ -338,7 +338,7 @@ def check_batch34():
     v = [18, 4, 27, 11, 9]; assert max(v) - min(v) == 23 and sum(v) / 5 == 13.8
     assert 2 * 3 * 4 == 24 and 1 * 5 * 6 == 30 and 3 * 2 * 7 == 42 and [n * (n + 1) for n in range(1, 6)] == [2, 6, 12, 20, 30]
     assert 52 - 19 + 1 == 34 and round(.35 * 460, 6) == 161 and (1250 - 1050) / 1250 * 100 == 16 and 1260 / 36 == 35
-    assert chr(ord("M") - 6) == "G" and [ord(c) for c in "YVRM"] == [89, 86, 82, 77] and [chr(67 + 3 * k) + chr(88 - 3 * k) for k in range(4)] == ["CX", "FU", "IR", "LO"] and 53 + 25 == 78 and [b - a for a, b in zip([3, 8, 18, 33, 53], [8, 18, 33, 53])] == [5, 10, 15, 20]
+    assert chr(ord("H") - 6) == "B" and [ord(c) for c in "TQMH"] == [84, 81, 77, 72] and [chr(67 + 3 * k) + chr(88 - 3 * k) for k in range(4)] == ["CX", "FU", "IR", "LO"] and 53 + 25 == 78 and [b - a for a, b in zip([3, 8, 18, 33, 53], [8, 18, 33, 53])] == [5, 10, 15, 20]
     assert [a * b + a for a, b in [(2, 3), (4, 5), (6, 2), (9, 4)]] == [8, 24, 18, 45] and [625 // 5 ** k for k in range(5)] == [625, 125, 25, 5, 1] and sorted("LGEAE") == sorted("EAGLE")
     assert 60 % 7 == 4 and ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][(4 + 60) % 7] == "Tue" and 7 * 6 // 2 == 21 and 7 * 22 - 6 * 21 == 28
     assert F(3, 5) * F(5, 6) * 240 == 120 and 3600 // 12 * 7 == 2100 and F(4, 5) * 35 == F(7, 9) * 36 == 28 and hypot(9, 12) == 15
