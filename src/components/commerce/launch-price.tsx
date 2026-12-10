@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { formatNu } from "@/lib/utils";
-import type { PriceView } from "@/lib/commerce/launch-offer";
+import { seatsLabel, type PriceView } from "@/lib/commerce/launch-offer";
 
 /**
  * The price line of a package. While launch seats are left: the launch price, how many seats are left,
@@ -18,12 +18,14 @@ export function LaunchPrice({ view, tone = "light", size = "text-3xl" }: { view:
         ) : null}
       </p>
       {view.launch ? (
-        <p className={cn("mt-1 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold", dark ? "text-yellow-100" : "text-primary")}>
-          <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold", dark ? "bg-white/20 text-white" : "bg-primary-soft text-primary")}>
-            Launch price · {view.launch.left} of {view.launch.seats} left
-          </span>
-          <span className={cn("font-medium", dark ? "text-white/85" : "text-muted-foreground")}>{formatNu(view.normal)} after the first {view.launch.seats}</span>
-        </p>
+        <>
+          <p className={cn("mt-3 rounded-2xl px-4 py-2.5 text-base font-semibold", dark ? "bg-white/20 text-white" : "bg-primary-soft text-primary")}>
+            {seatsLabel(view.launch)}
+          </p>
+          <p className={cn("mt-2 text-sm font-medium", dark ? "text-white/85" : "text-muted-foreground")}>
+            {formatNu(view.normal)} after the first {view.launch.seats} enrolments
+          </p>
+        </>
       ) : null}
     </div>
   );

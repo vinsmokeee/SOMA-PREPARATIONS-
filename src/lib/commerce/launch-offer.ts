@@ -38,3 +38,11 @@ export function priceView(p: PriceFields, offer: LaunchOffer | undefined, now: D
   }
   return { price: p.price, normal: p.price, launch: null, datePromo: false };
 }
+
+/** The words on the launch pill: "100 Seats Available" at the start, then the real count, "Only 5 Seats Left" near the end. */
+export function seatsLabel(offer: LaunchOffer): string {
+  const seat = (n: number) => `${n} Seat${n === 1 ? "" : "s"}`;
+  if (offer.left >= offer.seats) return `Launch Offer · ${seat(offer.seats)} Available`;
+  if (offer.left <= 5) return `Launch Offer · Only ${seat(offer.left)} Left`;
+  return `Launch Offer · ${seat(offer.left)} Left`;
+}
