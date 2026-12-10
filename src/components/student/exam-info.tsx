@@ -42,10 +42,10 @@ const ABOUT: Benefit[] = [
 
 function Grid({ items, stage }: { items: Benefit[]; stage?: Stage }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
-      {items.map((b) => (
-        <li key={b.title} className="flex gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-border">
-          <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl",
+    <ul className="grid gap-4 sm:grid-cols-2">
+      {items.map((b, i) => (
+        <li key={b.title} style={{ "--i": Math.min(i, 5) + 1 } as React.CSSProperties} className="rise flex gap-4 rounded-3xl bg-white p-5 depth-card ring-1 ring-black/5">
+          <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-2xl",
             stage === "ME" ? "bg-rose-100 text-[#9f1239]" : stage === "PE" ? "bg-orange-100 text-orange-700" : "bg-muted text-ink")}>
             <b.icon className="size-5" aria-hidden />
           </span>
@@ -63,7 +63,7 @@ function Grid({ items, stage }: { items: Benefit[]; stage?: Stage }) {
 function PremiumPrice({ stage, pkg }: { stage: Stage; pkg: NonNullable<PackageInfo> }) {
   const launch = pkg.view?.launch ?? null;
   return (
-    <div className={cn("flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-2xl px-4 py-3", stage === "PE" ? "bg-amber-50 ring-1 ring-amber-200" : "bg-rose-50 ring-1 ring-rose-200")}>
+    <div className={cn("flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-2xl px-4 py-3.5 depth-card", stage === "PE" ? "bg-amber-50 ring-1 ring-amber-200" : "bg-rose-50 ring-1 ring-rose-200")}>
       <p className="flex items-baseline gap-2">
         <span className="text-sm font-semibold text-muted-foreground">Premium</span>
         <span className="text-xl font-black text-ink">Nu {pkg.price.toLocaleString("en-IN")}</span>

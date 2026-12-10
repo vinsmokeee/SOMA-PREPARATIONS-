@@ -110,3 +110,12 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* UI polish (preview, Dec 2026): motion and depth only; no colour, font or word changes. */
+@keyframes rise-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.depth-card { box-shadow: 0 1px 2px rgb(40 20 10 / 0.05), 0 10px 28px -14px rgb(40 20 10 / 0.2); }
+.depth-hero { box-shadow: 0 2px 4px rgb(40 20 10 / 0.08), 0 22px 44px -18px rgb(40 20 10 / 0.38), inset 0 1px 0 rgb(255 255 255 / 0.22); }
+.press { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease; }
+.press:active { transform: scale(0.985); }
+.glass-bar { background: color-mix(in oklab, var(--background) 80%, transparent); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 rgb(40 20 10 / 0.04), 0 10px 24px -16px rgb(40 20 10 / 0.18); }

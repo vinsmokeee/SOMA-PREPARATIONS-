@@ -44,7 +44,7 @@ export function AppShell({
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         {area === "student" ? (
-          <header className="sticky top-0 z-30 grid h-16 grid-cols-[2.5rem_1fr_2.5rem] items-center gap-2 border-b border-border bg-background/95 px-4 backdrop-blur lg:hidden">
+          <header className="sticky top-0 z-30 grid h-16 grid-cols-[2.5rem_1fr_2.5rem] items-center gap-2 border-b border-border/60 glass-bar px-4 lg:hidden">
             <MobileAppNav sections={sections} user={user} avatar />
             <Logo href="/dashboard" className="justify-self-center" />
             <Link href="/dashboard/notifications" className="relative inline-flex size-10 items-center justify-center rounded-full hover:bg-muted" aria-label={`Notifications${unread ? `: ${unread} new` : ""}`}>
@@ -53,7 +53,7 @@ export function AppShell({
             </Link>
           </header>
         ) : (
-          <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur lg:hidden">
+          <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border/60 glass-bar px-4 lg:hidden">
             <Logo href={homeHref} />
             <MobileAppNav sections={sections} user={user} />
           </header>

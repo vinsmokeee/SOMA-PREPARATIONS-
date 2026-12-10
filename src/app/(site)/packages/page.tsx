@@ -82,7 +82,7 @@ function PackageCard({ pkg, offer }: { pkg: PackageSummary; offer?: LaunchOffer 
   const comingSoon = pkg.status === "coming_soon";
   const me = pkg.includes_me && !pkg.includes_pe;
   return (
-    <div className={cn("relative flex flex-col overflow-hidden rounded-3xl bg-gradient-to-br p-6 text-white shadow-xl sm:p-7",
+    <div className={cn("relative flex flex-col overflow-hidden rounded-3xl bg-gradient-to-br p-6 text-white depth-hero sm:p-7",
       me ? "from-rose-500 via-[#9b2c4b] to-[#5b1530]" : "from-amber-400 via-orange-500 to-orange-700")}>
       <span className="absolute -right-8 -top-8 size-36 rounded-full bg-white/10" aria-hidden />
       <div className="relative flex items-start justify-between gap-3">

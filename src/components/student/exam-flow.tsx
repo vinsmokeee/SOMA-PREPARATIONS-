@@ -27,12 +27,12 @@ export function ExamChooser({ firstName, status }: { firstName: string; status: 
         <p className="text-sm font-medium text-muted-foreground">Kuzuzangpo la{firstName ? `, ${firstName}` : ""}</p>
         <h1 className="text-2xl font-extrabold tracking-tight text-ink">Which exam are you preparing for?</h1>
       </div>
-      <div className="grid gap-4">
-        {(["PE", "ME"] as const).map((s) => (
-          <form key={s} action={chooseExamAction}>
+      <div className="grid gap-5">
+        {(["PE", "ME"] as const).map((s, i) => (
+          <form key={s} action={chooseExamAction} className="rise" style={{ "--i": i + 1 } as React.CSSProperties}>
           <input type="hidden" name="stage" value={s} />
           <button type="submit"
-            className={cn("relative flex min-h-40 w-full flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br p-6 text-left text-white shadow-xl transition active:scale-[0.98]", STAGE_INFO[s].gradient)}>
+            className={cn("relative flex min-h-40 w-full flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br p-6 text-left text-white depth-hero press", STAGE_INFO[s].gradient)}>
             <span className="absolute -right-8 -top-8 size-36 rounded-full bg-white/10" aria-hidden />
             <span className="relative">
               <span className="block text-4xl font-black">{STAGE_INFO[s].name}</span>
@@ -82,7 +82,7 @@ export function PackageChoice({ stage, entryLabel, pkg, free, onFree = false }: 
         )}
       </div>
 
-      <div className={cn("relative overflow-hidden rounded-3xl bg-gradient-to-br p-5 text-white shadow-xl", STAGE_INFO[stage].gradient)}>
+      <div className={cn("relative overflow-hidden rounded-3xl bg-gradient-to-br p-5 text-white depth-hero", STAGE_INFO[stage].gradient)}>
         <span className="absolute -right-6 -top-6 size-28 rounded-full bg-white/10" aria-hidden />
         <p className="relative flex items-center gap-2 text-lg font-extrabold"><Crown className="size-5 text-yellow-200" aria-hidden /> Premium</p>
         {pkg ? (
@@ -158,7 +158,7 @@ export function MeLocked({ entryLabel, papers, pkg }: { entryLabel: string | nul
       </div>
       <PaperCards papers={papers} locked />
 
-      <div id="join-me" className={cn("relative scroll-mt-24 overflow-hidden rounded-3xl bg-gradient-to-br p-5 text-white shadow-xl", STAGE_INFO.ME.gradient)}>
+      <div id="join-me" className={cn("relative scroll-mt-24 overflow-hidden rounded-3xl bg-gradient-to-br p-5 text-white depth-hero", STAGE_INFO.ME.gradient)}>
         <span className="absolute -right-6 -top-6 size-28 rounded-full bg-white/10" aria-hidden />
         <p className="relative flex items-center gap-2 text-lg font-extrabold"><Crown className="size-5 text-yellow-200" aria-hidden /> ME Premium</p>
         {pkg ? (
