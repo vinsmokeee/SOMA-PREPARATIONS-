@@ -54,6 +54,7 @@ The e-mail sender needs the domain first, so do these in order. Nothing here is 
 - [ ] 5. **Connect the sender to Supabase** (Project -> Authentication -> SMTP), send from an address like `no-reply@yourdomain`, and set the Merit Guide wording of the e-mails.
 - [ ] 6. **Test:** password reset and a new-device sign-in reach a real inbox (not spam), on a phone.
 - [ ] 7. Set `NEXT_PUBLIC_SITE_URL` in Vercel to the new address, then redeploy.
+- [ ] 8. **Change the UptimeRobot monitor to the new address** (`https://<new domain>/api/health`); the old vercel.app address keeps working, but watch the new one (founder asked for a reminder, 10 Dec 2026).
 Without a domain the e-mails would come from a free address and often land in spam, so password resets could fail for students.
 
 ### 2. E-mail (sign-up and password reset)
