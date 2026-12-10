@@ -60,8 +60,8 @@ for i, (s, o, a, e) in enumerate(PQ, 1):
     add(ENG, "Comprehension", "standard", PASSAGE + s, o, a, e, passage="soma-b36-english", pos=i,
         parent=(2011, "Read the passage and answer the question."), kind="same_objective")
 
-add(ENG, "Grammar", "standard", FILL + "Neither the teacher nor the students ______ ready for the trip.", ["were", "was", "is", "has been"], 0,
-    "With “neither … nor”, the verb agrees with the nearer subject: “the students” is plural, so “were”.",
+add(ENG, "Grammar", "standard", FILL + "Twenty kilometres ______ a long way to walk in one morning.", ["is", "are", "were", "have been"], 0,
+    "A distance taken as one amount is treated as singular: “Twenty kilometres is a long way.”",
     parent=(2010, "Choose the word or phrase that will correctly complete the sentence.\n\nI asked the children"))
 add(ENG, "Grammar", "foundation", FILL + "She has been weaving since she ______ ten years old.", ["was", "is", "has been", "will be"], 0,
     "“Since” points back to a finished past time, so the simple past “was” is used.",
@@ -88,7 +88,7 @@ add(ENG, "Vocabulary", "standard", "Choose one word for: “a rich cloth woven w
     "Brocade is a heavy cloth with a raised woven design; denim, muslin and flannel are plain cloths.")
 
 for sent, right, wrong, exp in [
-    ("The border of the kira had an INTRICATE design.", "detailed and complicated", ["plain", "faded", "torn"], "Intricate means having many small, complex parts."),
+    ("The border of the kira had an ELABORATE design.", "detailed and complicated", ["plain", "faded", "torn"], "Elaborate means having many carefully arranged parts or details."),
     ("Yak-hair tents are very DURABLE.", "long-lasting", ["light", "cheap", "colourful"], "Durable means able to last a long time."),
     ("The weaver showed us an EXQUISITE silk scarf.", "extremely beautiful", ["ordinary", "heavy", "unfinished"], "Exquisite means extremely beautiful and delicate."),
     ("He was SCRUPULOUS in counting every thread.", "very careful", ["careless", "slow", "angry"], "Scrupulous means very careful and exact."),
@@ -100,15 +100,15 @@ for w, right, wrong, exp in [
     ("diminish", "increase", ["reduce", "lessen", "shrink"], "To diminish is to become smaller; to increase is to become larger."),
     ("concave", "convex", ["hollow", "sunken", "curved inward"], "A concave surface curves inward; a convex one curves outward."),
     ("wealthy", "poor", ["rich", "affluent", "prosperous"], "Wealthy and poor are opposites."),
-    ("loosen", "tighten", ["untie", "release", "slacken"], "To loosen is to make less tight; to tighten is the opposite."),
+    ("mobile", "stationary", ["moving", "portable", "active"], "Something mobile can move; something stationary stays in one place."),
 ]:
-    add(ENG, "Antonyms", "foundation" if w in ("wealthy", "loosen") else "standard", f"Which of the following words has the opposite meaning of “{w}”?", [right] + wrong, 0, exp,
+    add(ENG, "Antonyms", "foundation" if w in ("wealthy", "mobile") else "standard", f"Which of the following words has the opposite meaning of “{w}”?", [right] + wrong, 0, exp,
         parent=(2011, "Which of the following words has the opposite meaning of “presumptuous”?"))
 
 # ======================= APTITUDE (25) =======================
 A = APT
-add(A, "Ordering and ranking", "foundation", "In a queue of 41 people, Yeshey is 17th from the front. What is her position from the back?", ["25th", "24th", "26th", "23rd"], 0,
-    "41 − 17 + 1 = 25th.", parent=(2011, "In a horse race"))
+add(A, "Ordering and ranking", "foundation", "In a row of 37 chairs, Yeshey sits in the 15th chair from the left. Which chair is it from the right?", ["23rd", "22nd", "24th", "21st"], 0,
+    "37 − 15 + 1 = 23rd.", parent=(2011, "In a horse race"))
 add(A, "Ordering and ranking", "standard", "Five weavers finished their kiras one after another. Kinley finished first. Lhaden finished after Pem but before Choden. Dechen finished after Choden. Who finished third?",
     ["Lhaden", "Pem", "Choden", "Dechen"], 0,
     "Kinley is first; the rest must go Pem, Lhaden, Choden, Dechen. So the order is Kinley, Pem, Lhaden, Choden, Dechen, and Lhaden is third.",
@@ -119,20 +119,20 @@ add(A, "Percentages", "foundation", "The price of a bag of rice rises from Nu. 1
     "Rise = 150; 150 ÷ 1,250 × 100 = 12%.", parent=(2011, "A number increases from 20 to 30"))
 add(A, "Rates and cost", "foundation", "A weaver completes 15 cm of cloth a day. How many days will she take to weave a 3-metre length?", ["20", "15", "45", "30"], 0,
     "3 m = 300 cm; 300 ÷ 15 = 20 days.")
-add(A, "Letter series", "standard", "Which letter comes next in the series?\n\nD  G  K  P  ?", ["V", "U", "W", "T"], 0,
-    "The gaps grow by one: +3, +4, +5, +6. P (16) + 6 = V (22).", parent=(2011, "What is the missing letter in this series?\n\na  z  b"))
-add(A, "Letter series", "foundation", "Which pair of letters comes next in the series?\n\nAZ  BY  CX  ?", ["DW", "DV", "EW", "CW"], 0,
-    "The first letter moves forward (A, B, C, D) and the second moves back (Z, Y, X, W): DW.", parent=(2011, "What is the missing letter in this series?\n\nb  e  h"))
+add(A, "Letter series", "standard", "Which letter comes next in the series?\n\nF  H  K  O  ?", ["T", "S", "U", "R"], 0,
+    "The gaps grow by one: +2, +3, +4, +5. O (15) + 5 = T (20).", parent=(2011, "What is the missing letter in this series?\n\na  z  b"))
+add(A, "Letter series", "foundation", "Which pair of letters comes next in the series?\n\nZX  VT  RP  ?", ["NL", "OM", "NM", "ML"], 0,
+    "Each letter moves back four places each time: Z, V, R, N and X, T, P, L. So the next pair is NL.", parent=(2011, "What is the missing letter in this series?\n\nb  e  h"))
 add(A, "Number series", "standard", "Which number comes next in the series?\n\n6, 11, 21, 36, 56, ?", ["81", "76", "86", "80"], 0,
     "The gaps are 5, 10, 15, 20, so the next gap is 25: 56 + 25 = 81.", parent=(2010, "Which number comes next in the series?"))
 add(A, "Number series", "standard", "Which number comes next in the series?\n\n4, 9, 25, 49, 121, ?", ["169", "144", "196", "125"], 0,
     "These are the squares of the prime numbers 2, 3, 5, 7, 11; the next prime is 13 and 13² = 169.", parent=(2010, "Which number comes next in the series?"))
-add(A, "Number patterns", "advanced", "If:\n3, 4 = 25\n5, 12 = 169\n6, 8 = 100\nthen 8, 15 = ?", ["289", "23", "529", "120"], 0,
-    "Rule: add the squares of the two numbers. 9 + 16 = 25, 25 + 144 = 169, 36 + 64 = 100, so 64 + 225 = 289.", parent=(2011, "If:\n2, 3 = 10"))
+add(A, "Number patterns", "advanced", "If:\n2, 5 = 14\n3, 4 = 21\n4, 6 = 40\nthen 5, 7 = ?", ["60", "35", "47", "72"], 0,
+    "Rule: add the two numbers and multiply by the first. (2 + 5) × 2 = 14, (3 + 4) × 3 = 21, (4 + 6) × 4 = 40, so (5 + 7) × 5 = 60.", parent=(2011, "If:\n2, 3 = 10"))
 add(A, "Analogies", "standard", "Which choice makes the best comparison?\n\nLoom is to weaver as kiln is to:", ["Potter", "Carpenter", "Tailor", "Farmer"], 0,
     "A weaver works with a loom; a potter fires pots in a kiln.", parent=(2011, "Which choice makes the best comparison?\n\nFingers"))
-add(A, "Analogies", "foundation", "Which choice makes the best comparison?\n\nThread is to cloth as brick is to:", ["Wall", "Clay", "Mason", "Cement"], 0,
-    "Cloth is made of threads; a wall is made of bricks.", parent=(2011, "Which choice makes the best comparison?\n\nFingers"))
+add(A, "Analogies", "foundation", "Which choice makes the best comparison?\n\nSeed is to sapling as egg is to:", ["Chick", "Hen", "Nest", "Shell"], 0,
+    "A seed grows into a sapling; an egg hatches into a chick.", parent=(2011, "Which choice makes the best comparison?\n\nFingers"))
 add(A, "Word puzzles", "foundation", "If you unscramble the letters NOINO, you get the name of a:", ["Vegetable", "Insect", "River", "Musical instrument"], 0,
     "NOINO unscrambles to ONION.", parent=(2011, "If you unscramble the letters YKANE"))
 add(A, "Odd one out", "standard", "Which is the odd one out: silk, wool, cotton, nylon?", ["Nylon", "Silk", "Wool", "Cotton"], 0,
@@ -142,27 +142,27 @@ add(A, "Logical puzzles", "standard", "Statements: All looms are made of wood. S
     "Every loom is wooden, so II follows. The old wooden things need not include any loom, so I does not follow.")
 add(A, "Logical puzzles", "standard", "If tomorrow is Sunday, what day was it three days before yesterday?", ["Tuesday", "Wednesday", "Monday", "Thursday"], 0,
     "Today is Saturday, yesterday was Friday, and three days before Friday is Tuesday.", parent=(2011, "Pema Dorji and Kesang Choden are two children"))
-add(A, "Counting", "standard", "Seven people meet and each shakes hands once with every other person. How many handshakes are there?", ["21", "42", "49", "14"], 0,
-    "7 × 6 ÷ 2 = 21.", parent=(2010, "Five teams from Thimphu"))
+add(A, "Counting", "standard", "How many different two-digit numbers can be made from the digits 1, 4 and 7 if no digit is used twice in the same number?", ["6", "9", "3", "12"], 0,
+    "3 choices for the tens digit × 2 for the units digit = 6 (14, 17, 41, 47, 71, 74).", parent=(2010, "Five teams from Thimphu"))
 add(A, "Fractions", "standard", "Rinzin weaves 2/5 of a kira in May and 1/3 of it in June. What fraction is still left to weave?", ["4/15", "1/15", "3/8", "2/15"], 0,
     "2/5 + 1/3 = 6/15 + 5/15 = 11/15; 1 − 11/15 = 4/15.", parent=(2010, "Sonam and Pema were each given an apple pie"))
 add(A, "Ratio and proportion", "foundation", "Red and yellow threads are used in the ratio 5 : 3. If 40 m of red thread is used, how much yellow thread is used?", ["24 m", "15 m", "64 m", "30 m"], 0,
     "40 ÷ 5 = 8 m per part; 3 × 8 = 24 m.", parent=(2011, "There are 24 students in a class"))
 add(A, "Quantitative comparison", "standard", "Compare Column A and Column B.\n\nColumn A: 3/8 of 64\nColumn B: 5/6 of 30", ["Column B is greater", "Column A is greater", "The two quantities are equal", "The relationship cannot be determined"], 0,
     "3/8 of 64 = 24 and 5/6 of 30 = 25.", parent=(2010, "Compare Column A and Column B.\n\nColumn A: 27"))
-add(A, "Directions", "standard", "Jigme walks 6 km north and then 8 km east. How far is he from his starting point in a straight line?", ["10 km", "14 km", "2 km", "12 km"], 0,
-    "√(6² + 8²) = √100 = 10 km.", parent=(2010, "Which two statements are needed"))
-add(A, "Time and calendars", "foundation", "A weaving class starts at 9:45 a.m. and lasts 2 hours 40 minutes. When does it end?", ["12:25 p.m.", "12:05 p.m.", "11:25 a.m.", "12:45 p.m."], 0,
-    "9:45 + 2 h = 11:45; + 40 min = 12:25 p.m.", parent=(2010, "I am a time of the day"))
+add(A, "Directions", "standard", "Jigme walks 8 km west and then 15 km north. How far is he from his starting point in a straight line?", ["17 km", "23 km", "7 km", "19 km"], 0,
+    "√(8² + 15²) = √289 = 17 km.", parent=(2010, "Which two statements are needed"))
+add(A, "Time and calendars", "foundation", "A weaving class starts at 10:50 a.m. and lasts 2 hours 35 minutes. When does it end?", ["1:25 p.m.", "12:25 p.m.", "1:15 p.m.", "1:35 p.m."], 0,
+    "10:50 + 2 h = 12:50; + 35 min = 1:25 p.m.", parent=(2010, "I am a time of the day"))
 add(A, "General awareness", "foundation", "What is the narrow cloth that Bhutanese women wear over the left shoulder, on top of the kira, on formal occasions?", ["Rachu", "Kabney", "Tego", "Kera"], 0,
     "Women wear the rachu; men wear the kabney with the gho; the tego is a jacket and the kera a belt (Daily Bhutan, “The different types of ceremonial scarves in Bhutan”, https://www.dailybhutan.com/article/the-different-types-of-ceremonial-scarves-in-bhutan).",
     parent=(2010, "Which of the following best describes the difference between Gross Domestic Product"))
 add(A, "General awareness", "foundation", "In which town is the Royal Textile Academy of Bhutan?", ["Thimphu", "Paro", "Punakha", "Trongsa"], 0,
     "The Royal Textile Academy, with its textile museum, is in Thimphu (Royal Textile Academy of Bhutan, Chubachu, Thimphu: https://www.rtabhutan.org).",
     parent=(2010, "Which of the following best describes the difference between Gross Domestic Product"))
-add(A, "Figure series", "foundation", "Study the figures and answer the question.\n\nEach figure is a triangle of dots. How many dots will Figure 5 have?",
-    ["15", "14", "16", "12"], 0,
-    "1, 3, 6, 10: each figure adds a new bottom row one dot longer (+2, +3, +4), so Figure 5 has 10 + 5 = 15.", image="/papers/soma/b36-dots.png",
+add(A, "Figure series", "foundation", "Study the figures and answer the question.\n\nEach figure is a rectangle of dots. How many dots will Figure 5 have?",
+    ["30", "25", "24", "36"], 0,
+    "Figure n has n rows of n + 1 dots: 1 × 2 = 2, 2 × 3 = 6, 3 × 4 = 12, 4 × 5 = 20, so Figure 5 has 5 × 6 = 30.", image="/papers/soma/b36-dots.png",
     parent=(2010, "Which spiral figure completes the series?"))
 
 # ======================= DATA INTERPRETATION (25) =======================
@@ -221,10 +221,10 @@ add(DI, "Pie charts", "standard", P + "How much more does the household earn fro
     "35% − 20% = 15%; 15% of 240,000 = Nu. 36,000.", image=IMG)
 D = "Study the distance–time graph (illustrative figures) and answer the question.\n\n"
 IMG = "/papers/soma/b36-tiller.png"
-add(DI, "Distance–time graphs", "foundation", D + "For how long did the power tiller stop on the way?", ["30 minutes", "1 hour", "15 minutes", "1 hour 30 minutes"], 0,
-    "The line is flat from 1 hour to 1.5 hours: a stop of 30 minutes.", image=IMG)
-add(DI, "Distance–time graphs", "standard", D + "What was the average speed for the whole trip of 2.5 hours, including the stop?", ["12 km/h", "15 km/h", "18 km/h", "10 km/h"], 0,
-    "30 km ÷ 2.5 h = 12 km/h.", image=IMG)
+add(DI, "Distance–time graphs", "foundation", D + "For how long did the power tiller stop on the way?", ["45 minutes", "1 hour", "30 minutes", "1 hour 15 minutes"], 0,
+    "The line is flat from 1¼ hours to 2 hours: a stop of 45 minutes.", image=IMG)
+add(DI, "Distance–time graphs", "standard", D + "What was the average speed for the whole 3-hour trip of 36 km, including the stop?", ["12 km/h", "16 km/h", "18 km/h", "9 km/h"], 0,
+    "36 km ÷ 3 h = 12 km/h.", image=IMG)
 add(DI, "Statistics basics", "standard", "What is the median of 12, 7, 19, 3, 15 and 10?", ["11", "10", "12", "11.5"], 0,
     "In order: 3, 7, 10, 12, 15, 19. With six values the median is the mean of the middle two: (10 + 12) ÷ 2 = 11.",
     parent=(2011, "Dechen took a quiz with five friends"))
@@ -232,8 +232,8 @@ add(DI, "Averages", "standard", "The mean weight of 5 sacks of maize is 48 kg. W
     "6 × 50 − 5 × 48 = 300 − 240 = 60 kg.", parent=(2011, "A participant in Druk Super Star"))
 add(DI, "Choosing graphs", "foundation", "Which type of graph best shows what share of a farm’s total land is used for each crop?", ["Pie chart", "Line graph", "Distance–time graph", "Scatter graph"], 0,
     "Parts of a whole are best shown by a pie chart.", parent=(2011, "Which type of graph would you use"))
-add(DI, "Figure series", "standard", "Study the figure and answer the question.\n\nEach triangle uses the same rule to get the number in its middle. What is the missing number?", ["18", "8", "12", "27"], 0,
-    "Multiply the three corner numbers: 2 × 3 × 4 = 24, 1 × 4 × 7 = 28, so 3 × 3 × 2 = 18.", image="/papers/soma/b36-triangles.png",
+add(DI, "Figure series", "standard", "Study the figure and answer the question.\n\nIn each square, the number in the middle comes from the four corner numbers by the same rule. What is the missing number?", ["22", "34", "16", "28"], 0,
+    "Multiply the top-left and bottom-right numbers, then take away the product of the top-right and bottom-left numbers: 5 × 4 − 2 × 3 = 14, 6 × 3 − 1 × 2 = 16, so 7 × 4 − 3 × 2 = 22.", image="/papers/soma/b36-squares.png",
     parent=(2011, "Which flag figure completes the series?"))
 
 # ======================= DZONGKHA (25) — all in Dzongkha (English in brackets for reviewers only) =======================
@@ -333,17 +333,17 @@ def check_batch36():
     assert [i for i, r in enumerate(rises) if r < 0] == [1] and rises.index(max(rises)) == 2 and rises.count(max(rises)) == 1
     assert sum(milk) == 104 and round(sum(milk) / 6, 1) == 17.3 and (milk[-1] - milk[0]) / milk[0] * 100 == 100
     assert 240000 * .25 == 60000 and 360 * .10 == 36 and round(240000 * (.35 - .20)) == 36000
-    assert 1.5 - 1 == .5 and 30 / 2.5 == 12
+    assert (2 - 1.25) * 60 == 45 and 36 / 3 == 12 and (36 - 20) / (3 - 2) == 16
     s = sorted([12, 7, 19, 3, 15, 10]); assert (s[2] + s[3]) / 2 == 11
-    assert 6 * 50 - 5 * 48 == 60 and [2 * 3 * 4, 1 * 4 * 7, 3 * 3 * 2] == [24, 28, 18]
+    assert 6 * 50 - 5 * 48 == 60 and [a * d - b * c for a, b, c, d in [(5, 2, 3, 4), (6, 1, 2, 3), (7, 3, 2, 4)]] == [14, 16, 22]
     # aptitude
-    assert 41 - 17 + 1 == 25 and 18000 / 1.2 == 15000 and (1400 - 1250) / 1250 * 100 == 12 and 300 / 15 == 20
-    assert chr(ord("P") + 6) == "V" and [ord(c) - 64 for c in "DGKPV"] == [4, 7, 11, 16, 22]
+    assert 37 - 15 + 1 == 23 and 18000 / 1.2 == 15000 and (1400 - 1250) / 1250 * 100 == 12 and 300 / 15 == 20
+    assert chr(ord("O") + 5) == "T" and [ord(c) - 64 for c in "FHKOT"] == [6, 8, 11, 15, 20]
     assert [6 + 5 * k * (k + 1) // 2 for k in range(6)] == [6, 11, 21, 36, 56, 81] and [p * p for p in (2, 3, 5, 7, 11, 13)] == [4, 9, 25, 49, 121, 169]
-    assert [a * a + b * b for a, b in [(3, 4), (5, 12), (6, 8), (8, 15)]] == [25, 169, 100, 289]
-    assert sorted("NOINO") == sorted("ONION") and comb(7, 2) == 21 and 1 - F(2, 5) - F(1, 3) == F(4, 15) and 40 // 5 * 3 == 24
-    assert F(3, 8) * 64 == 24 and F(5, 6) * 30 == 25 and isqrt(6 ** 2 + 8 ** 2) == 10 and 6 ** 2 + 8 ** 2 == 100
-    assert (9 * 60 + 45 + 2 * 60 + 40) == 12 * 60 + 25 and [n * (n + 1) // 2 for n in range(1, 6)] == [1, 3, 6, 10, 15]
+    assert [(a + b) * a for a, b in [(2, 5), (3, 4), (4, 6), (5, 7)]] == [14, 21, 40, 60]
+    assert sorted("NOINO") == sorted("ONION") and len({10 * a + b for a in (1, 4, 7) for b in (1, 4, 7) if a != b}) == 6 and 1 - F(2, 5) - F(1, 3) == F(4, 15) and 40 // 5 * 3 == 24
+    assert F(3, 8) * 64 == 24 and F(5, 6) * 30 == 25 and isqrt(8 ** 2 + 15 ** 2) == 17 and 8 ** 2 + 15 ** 2 == 289
+    assert (10 * 60 + 50 + 2 * 60 + 35) == 13 * 60 + 25 and [n * (n + 1) for n in range(1, 6)] == [2, 6, 12, 20, 30]
     # Kinley first; Pem < Lhaden < Choden < Dechen -> only one order
     from itertools import permutations
     ok = [o for o in permutations(["Kinley", "Pem", "Lhaden", "Choden", "Dechen"]) if o[0] == "Kinley"

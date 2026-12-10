@@ -73,16 +73,18 @@ def trip():
     ax.set_title("Thinley's Car Journey", fontweight="bold"); save(fig, "b38-trip")
 
 
-def steps():
-    fig, axs = plt.subplots(1, 5, figsize=(11, 2.8))
+def frames():
+    fig, axs = plt.subplots(1, 5, figsize=(11, 2.9))
     for k, ax in enumerate(axs):
-        ax.set_xlim(-.3, 5.3); ax.set_ylim(-.3, 5.3); ax.set_aspect("equal"); ax.axis("off"); ax.set_title(f"Figure {k + 1}", fontsize=10)
+        ax.set_xlim(-.3, 7.3); ax.set_ylim(-.3, 7.3); ax.set_aspect("equal"); ax.axis("off"); ax.set_title(f"Figure {k + 1}", fontsize=10)
         if k == 4:
-            ax.text(2.5, 2.5, "?", ha="center", va="center", fontsize=30, fontweight="bold"); continue
-        for col in range(k + 1):
-            for row in range(k + 1 - col):
-                ax.add_patch(Rectangle((col, row), 1, 1, facecolor=BLUE, edgecolor="black"))
-    fig.suptitle("How many squares will Figure 5 have?", fontweight="bold"); save(fig, "b38-steps")
+            ax.text(3.5, 3.5, "?", ha="center", va="center", fontsize=30, fontweight="bold"); continue
+        n = k + 3
+        for i in range(n):
+            for j in range(n):
+                if i in (0, n - 1) or j in (0, n - 1):
+                    ax.add_patch(Rectangle((i, j), 1, 1, facecolor=BLUE, edgecolor="black"))
+    fig.suptitle("How many squares will Figure 5 have?", fontweight="bold"); save(fig, "b38-frames")
 
 
 def triangles():
@@ -97,5 +99,5 @@ def triangles():
     fig.suptitle("Find the missing number.", fontweight="bold"); save(fig, "b38-triangles")
 
 
-for f in (vehicles, operators, data, checkpoint, commute, trip, steps, triangles):
+for f in (vehicles, operators, data, checkpoint, commute, trip, frames, triangles):
     f()

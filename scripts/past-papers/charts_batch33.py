@@ -73,7 +73,7 @@ def tiles():
 
 
 def grid():
-    rows = [[2, 3, 7], [4, 5, 21], [6, 2, None]]
+    rows = [[1, 4, 5], [3, 2, 11], [5, 3, None]]
     fig, ax = plt.subplots(figsize=(4, 3.6)); ax.set_xlim(0, 3); ax.set_ylim(0, 3); ax.set_aspect("equal"); ax.axis("off")
     for r, row in enumerate(rows):
         for c, val in enumerate(row):

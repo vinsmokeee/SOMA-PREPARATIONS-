@@ -98,11 +98,11 @@ for sent, right, wrong, exp in [
 for w, right, wrong, exp in [
     ("advance", "retreat", ["progress", "proceed", "approach"], "To advance is to move forward; to retreat is to move back."),
     ("censure", "praise", ["blame", "criticise", "condemn"], "To censure is to criticise strongly; to praise is the opposite."),
-    ("loyal", "disloyal", ["faithful", "devoted", "true"], "Loyal means faithful; disloyal means not faithful."),
+    ("sincere", "insincere", ["honest", "genuine", "earnest"], "Sincere means honest and meant; insincere means not truly meant."),
     ("arrival", "departure", ["coming", "entry", "landing"], "Arrival is coming in; departure is going away."),
-    ("maximum", "minimum", ["highest", "greatest", "peak"], "Maximum is the largest amount; minimum is the smallest."),
+    ("rural", "urban", ["rustic", "pastoral", "countryside"], "Rural means of the countryside; urban means of the town or city."),
 ]:
-    add(ENG, "Antonyms", "foundation" if w in ("arrival", "maximum") else "standard", f"Which of the following words has the opposite meaning of “{w}”?", [right] + wrong, 0, exp,
+    add(ENG, "Antonyms", "foundation" if w in ("arrival", "rural") else "standard", f"Which of the following words has the opposite meaning of “{w}”?", [right] + wrong, 0, exp,
         parent=(2011, "Which of the following words has the opposite meaning of “presumptuous”?"))
 
 # ======================= APTITUDE (25) =======================
@@ -126,10 +126,10 @@ add(A, "Letter series", "foundation", "Which pair of letters comes next in the s
     "The first letter moves forward (A, B, C, D) and the second moves backward (Z, Y, X, W): DW.", parent=(2011, "What is the missing letter in this series?\n\nb  e  h"))
 add(A, "Number series", "standard", "Which number comes next in the series?\n\n3, 8, 18, 33, 53, ?", ["78", "73", "83", "68"], 0,
     "The differences are 5, 10, 15, 20, so the next difference is 25: 53 + 25 = 78.", parent=(2010, "Which number comes next in the series?"))
-add(A, "Number series", "foundation", "Which number comes next in the series?\n\n81, 27, 9, 3, ?", ["1", "0", "1/3", "2"], 0,
-    "Each term is divided by 3: 3 ÷ 3 = 1.", parent=(2010, "Which number comes next in the series?"))
-add(A, "Number patterns", "advanced", "If:\n2, 3 = 8\n4, 5 = 24\n6, 2 = 18\nthen 7, 3 = ?", ["28", "21", "24", "31"], 0,
-    "Rule: multiply the two numbers and add the first. 2×3+2 = 8, 4×5+4 = 24, 6×2+6 = 18, so 7×3+7 = 28.", parent=(2011, "If:\n2, 3 = 10"))
+add(A, "Number series", "foundation", "Which number comes next in the series?\n\n625, 125, 25, 5, ?", ["1", "0", "1/5", "2"], 0,
+    "Each term is divided by 5: 5 ÷ 5 = 1.", parent=(2010, "Which number comes next in the series?"))
+add(A, "Number patterns", "advanced", "If:\n2, 3 = 8\n4, 5 = 24\n6, 2 = 18\nthen 9, 4 = ?", ["45", "36", "40", "49"], 0,
+    "Rule: multiply the two numbers and add the first. 2×3+2 = 8, 4×5+4 = 24, 6×2+6 = 18, so 9×4+9 = 45.", parent=(2011, "If:\n2, 3 = 10"))
 add(A, "Analogies", "foundation", "Which choice makes the best comparison?\n\nBow is to arrow as gun is to:", ["Bullet", "Soldier", "Target", "Trigger"], 0,
     "A bow shoots an arrow; a gun shoots a bullet.", parent=(2011, "Which choice makes the best comparison?\n\nFingers"))
 add(A, "Analogies", "standard", "Which choice makes the best comparison?\n\nPen is to writer as brush is to:", ["Painter", "Paint", "Canvas", "Colour"], 0,
@@ -339,7 +339,7 @@ def check_batch34():
     assert 2 * 3 * 4 == 24 and 1 * 5 * 6 == 30 and 3 * 2 * 7 == 42 and [n * (n + 1) for n in range(1, 6)] == [2, 6, 12, 20, 30]
     assert 41 - 17 + 1 == 25 and .45 * 360 == 162 and (800 - 680) / 800 * 100 == 15 and 1350 / 45 == 30
     assert chr(ord("P") + 6) == "V" and [ord(c) for c in "DGKP"] == [68, 71, 75, 80] and 53 + 25 == 78 and [b - a for a, b in zip([3, 8, 18, 33, 53], [8, 18, 33, 53])] == [5, 10, 15, 20]
-    assert [a * b + a for a, b in [(2, 3), (4, 5), (6, 2), (7, 3)]] == [8, 24, 18, 28] and sorted("LGEAE") == sorted("EAGLE")
+    assert [a * b + a for a, b in [(2, 3), (4, 5), (6, 2), (9, 4)]] == [8, 24, 18, 45] and [625 // 5 ** k for k in range(5)] == [625, 125, 25, 5, 1] and sorted("LGEAE") == sorted("EAGLE")
     assert 60 % 7 == 4 and ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][(4 + 60) % 7] == "Tue" and 7 * 6 // 2 == 21
     assert F(3, 5) * F(5, 6) * 240 == 120 and 2700 // 9 * 5 == 1500 and F(3, 5) * 50 == F(5, 8) * 48 == 30 and hypot(9, 12) == 15
     assert (14 * 60 + 20) - (10 * 60 + 45) == 3 * 60 + 35

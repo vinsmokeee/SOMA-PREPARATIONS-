@@ -57,8 +57,8 @@ for i, (s, o, a, e) in enumerate(PQ, 1):
     add(ENG, "Comprehension", "standard", PASSAGE + s, o, a, e, passage="soma-b33-english", pos=i,
         parent=(2011, "Read the passage and answer the question."), kind="same_objective")
 
-add(ENG, "Grammar", "standard", FILL + "The yaks, along with their calves, ______ grazing near the lake.", ["are", "is", "has", "was"], 0,
-    "Words added with “along with” do not change the subject. The subject “the yaks” is plural, so the verb is “are”.",
+add(ENG, "Grammar", "standard", FILL + "If the snow ______ early this year, the herders will move down sooner.", ["falls", "will fall", "fell", "falling"], 0,
+    "In a first conditional, the “if” clause takes the present simple (falls) and the main clause takes “will”.",
     parent=(2010, "Choose the word or phrase that will correctly complete the sentence.\n\nI asked the children"))
 add(ENG, "Grammar", "standard", FILL + "By the time we reached the pasture, the yaks ______ to the next valley.", ["had already moved", "have already moved", "already move", "will already move"], 0,
     "An action finished before another past action takes the past perfect: “had already moved”.",
@@ -68,7 +68,7 @@ add(ENG, "Grammar", "foundation", FILL + "The meeting was put ______ until next 
     parent=(2011, "Choose the word or phrase that correctly completes the sentence.\n\nThe government"))
 add(ENG, "Grammar", "foundation", FILL + "The soup was so hot that I ______ drink it at once.", ["could not", "cannot to", "must not to", "was not able"], 0,
     "“So … that” is followed by a full clause; “could not drink” is the correct past form.")
-add(ENG, "Grammar", "foundation", FILL + "My uncle has been teaching in Gasa ______ 2019.", ["since", "for", "from", "during"], 0,
+add(ENG, "Grammar", "foundation", FILL + "My uncle has been teaching in Gasa ______ 2017.", ["since", "for", "from", "during"], 0,
     "“Since” is used with a starting point in time (2019); “for” is used with a length of time.")
 
 add(ENG, "Vocabulary", "standard", "Which of the following makes a correct distinction between “wander” and “wonder”?",
@@ -83,8 +83,8 @@ add(ENG, "Vocabulary", "standard", "What does “pastoral” mean?", ["Relating 
 add(ENG, "Vocabulary", "foundation", FILL + "The herders built a stone ______ to keep the calves safe at night.", ["enclosure", "enclave", "endorsement", "encounter"], 0,
     "An enclosure is an area surrounded by a wall or fence.",
     parent=(2010, "Choose the word that will correctly complete the sentence.\n\nCultivation is"))
-add(ENG, "Vocabulary", "foundation", "Choose one word for: “a place where bees are kept”.", ["Apiary", "Aviary", "Aquarium", "Archive"], 0,
-    "An apiary is a place for beehives; an aviary is for birds.")
+add(ENG, "Vocabulary", "foundation", "Choose one word for: “a word or number that reads the same backwards as forwards”.", ["Palindrome", "Pseudonym", "Paradox", "Synonym"], 0,
+    "Words such as “level” and “madam” are palindromes.")
 
 for sent, right, wrong, exp in [
     ("The path to the summer pasture is RUGGED.", "rough and uneven", ["smooth", "short", "busy"], "Rugged ground is rough, rocky and uneven."),
@@ -98,7 +98,7 @@ for w, right, wrong, exp in [
     ("opaque", "transparent", ["dark", "solid", "cloudy"], "Opaque means light cannot pass through; transparent means it can."),
     ("barren", "fertile", ["empty", "dry", "bare"], "Barren land produces nothing; fertile land produces plenty."),
     ("adjacent", "distant", ["nearby", "next", "beside"], "Adjacent means next to; distant means far away."),
-    ("obscure", "well known", ["hidden", "unclear", "remote"], "Obscure means not well known; its opposite is well known (famous)."),
+    ("transient", "permanent", ["brief", "passing", "short-lived"], "Transient means lasting only a short time; permanent means lasting for ever."),
     ("thrive", "wither", ["flourish", "prosper", "grow"], "To thrive is to grow well; to wither is to dry up and die."),
 ]:
     add(ENG, "Antonyms", "foundation" if w in ("barren",) else "standard", f"Which of the following words has the opposite meaning of “{w}”?", [right] + wrong, 0, exp,
@@ -135,8 +135,8 @@ add(A, "Odd one out", "foundation", "Which number is the odd one out: 16, 36, 49
 add(A, "Logical puzzles", "standard", "Statements: No yak is a goat. All goats are animals.\n\nConclusions:\nI. No yak is an animal.\nII. Some animals are goats.",
     ["Only conclusion II follows", "Only conclusion I follows", "Both follow", "Neither follows"], 0,
     "All goats are animals, so some animals are goats (II). Yaks not being goats tells us nothing against yaks being animals, so I does not follow.")
-add(A, "Logical puzzles", "standard", "If the day three days after tomorrow is a Sunday, what day was yesterday?", ["Tuesday", "Wednesday", "Monday", "Thursday"], 0,
-    "Three days after tomorrow is four days after today, so today is Wednesday and yesterday was Tuesday.",
+add(A, "Logical puzzles", "standard", "If the day before yesterday was a Friday, what day will the day after tomorrow be?", ["Tuesday", "Monday", "Wednesday", "Sunday"], 0,
+    "The day before yesterday was Friday, so today is Sunday; the day after tomorrow is Tuesday.",
     parent=(2011, "Pema Dorji and Kesang Choden are two children"))
 add(A, "Counting", "standard", "How many two-digit numbers have digits that add up to 7?", ["7", "6", "8", "5"], 0,
     "16, 25, 34, 43, 52, 61 and 70: seven numbers.", parent=(2010, "Five teams from Thimphu"))
@@ -206,8 +206,8 @@ add(DI, "Averages", "standard", "The average of five numbers is 18. When one num
     "5 × 18 = 90; 4 × 16 = 64; 90 − 64 = 26.", parent=(2011, "A participant in Druk Super Star"))
 add(DI, "Choosing graphs", "foundation", "Which type of graph best shows what share of a student’s weekly study time goes to each subject?", ["Pie chart", "Line graph", "Scatter graph", "Distance–time graph"], 0,
     "Parts of one whole are shown with a pie chart.", parent=(2011, "Which type of graph would you use"))
-add(DI, "Figure series", "standard", "Study the figure and answer the question.\n\nEvery row follows the same rule to make its third number. Which number replaces the question mark?", ["13", "12", "8", "14"], 0,
-    "Multiply the first two numbers and add 1: 2 × 3 + 1 = 7, 4 × 5 + 1 = 21, so 6 × 2 + 1 = 13.", image="/papers/soma/b33-grid.png",
+add(DI, "Figure series", "standard", "Study the figure and answer the question.\n\nEvery row follows the same rule to make its third number. Which number replaces the question mark?", ["28", "18", "15", "34"], 0,
+    "Square the first number and add the second: 1² + 4 = 5, 3² + 2 = 11, so 5² + 3 = 28.", image="/papers/soma/b33-grid.png",
     parent=(2011, "Which flag figure completes the series?"))
 
 # ======================= DZONGKHA (25) — all in Dzongkha (English in brackets for reviewers only) =======================
@@ -242,23 +242,23 @@ for w, syn, wrong, en, pg in [
         f"“{w}” ({en}) and “{syn}” have the same meaning (DDC Dzongkha-English Dictionary, {pg}).")
 add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nང་ ན་ཧིང་ བུམ་ཐང་ལུ་ སོང་ཡི། ______ ལྷུན་རྩེ་ལུ་ འགྱོ་འོང་།\n\n(Fill the blank with the opposite: “LAST YEAR I went to Bumthang. ___ I will go to Lhuentse.”)",
     ["སང་ཕོད", "ན་ཧིང", "ད་རིས", "ཁ་ཙ"], 0, "The opposite of ན་ཧིང (last year) is སང་ཕོད (next year) (DDC Dzongkha-English Dictionary, p. 478).")
-add(DZ, "Antonyms", "standard", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nགཡག་ཚུ་ ལམ་ ཁ་ཡར་ འགྱོ་ཡི། བྱི་ཚུ་ ལམ་ ______ འགྱོ་ཡི།\n\n(Fill the blank with the opposite: “The yaks went UP the path. The goats went ___ the path.”)",
-    ["ཁ་མར", "ཁ་ཡར", "ནང་ན", "གཡས་ཁ"], 0, "The opposite of ཁ་ཡར (upward) is ཁ་མར (downward) (DDC Dzongkha-English Dictionary, pp. 63 and 61).")
+add(DZ, "Antonyms", "standard", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nགཡག་ཚུ་ ཁ་ཡར་ འགྱོ་ཡི། ཁྱི་ ______ འགྱོ་ཡི།\n\n(Fill the blank with the opposite: “The yaks went UPWARD. The dog went ___.”)",
+    ["ཁ་མར", "ཁ་ཡར", "ཁ་ཙ", "ད་རིས"], 0, "The opposite of ཁ་ཡར (upward) is ཁ་མར (downward) (DDC Dzongkha-English Dictionary, pp. 63 and 61).")
 for w, o, wrong, en, pg in [
-    ("ཚེ་སྔ་མ", "ཚེ་ཕྱི་མ", ["ཚེ་རིང", "ལོ་རྒྱུས", "དུས་ཚོད"], "past life / next life", "p. 765"),
-    ("ཡ་མཆུ", "མ་མཆུ", ["ཡ་སོ", "ཁ", "ལྕེ"], "upper lip / lower lip", "pp. 869 and 661"),
-    ("དཀྱུས་རིང", "དཀྱུས་ཐུང", ["ཞེང་ཆེ", "མཐོ་ཚད", "སྦོམ"], "long / short in length", "p. 11"),
+    ("ཚེ་སྔ་མ", "ཚེ་ཕྱི་མ", ["ཚེ་རིངམོ", "ལོ་རྒྱུས", "དུས་ཚོད"], "past life / next life", "p. 765"),
+    ("ཡ་མཆུ", "མ་མཆུ", ["ཡ་སོ", "ཁ", "ལྕེ་ཤ"], "upper lip / lower lip", "pp. 869 and 661"),
+    ("གཉིད་ཚོར་བ", "གཉིད་ལོག་པ", ["མནལ་ཚོར", "ངལ་གསོ", "ལྟོ་ཟ"], "to wake up / to fall asleep", "p. 302"),
 ]:
     add(DZ, "Antonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ འགལ་ཟླ་ ག་ཅི་སྨོ?\n\n(Which word is the opposite of “{w}”?)", [o] + wrong, 0,
         f"“{w}” and “{o}” are opposites ({en}) (DDC Dzongkha-English Dictionary, {pg}).")
 for s, en, o, exp in [
-    ("བླམ་གྱིས་ དཔེ་དེབ་ལུ་ ______ བཀོད་གནང་ཡི།", "The lama put his ___ (signature, hand print) on the book.", ["ཕྱག་རྗེས", "ལག་རྗེས", "ཕྱག་འཁར", "བཞེས་ཕོར"],
+    ("བླམ་གྱིས་ དཔེ་དེབ་ལུ་ ______ བཀོད་གནང་ཡི།", "The lama put his ___ (signature, hand print) on the book.", ["ཕྱག་རྗེས", "ལག་རྗེས", "ཕྱག་གདུབ", "བཞེས་ཕོར"],
      "For a lama the honorific of ལག་རྗེས (signature, hand print) is ཕྱག་རྗེས (DDC Dzongkha-English Dictionary, p. 943)."),
     ("ང་གི་ ______ ཀྲོང་གསར་ ཨིན།", "My ___ (birthplace) is Trongsa.", ["སྐྱེ་ཡུལ", "འཁྲུངས་ཡུལ", "ཞབས་སྐོར", "ལྟ་བཤལ"],
      "Honorific words are never used for oneself, so the plain word སྐྱེ་ཡུལ is correct (DDC Dzongkha-English Dictionary, p. 43)."),
-    ("བླམ་གྱི་ ______ ཆག་སོ་ཡི།", "The lama's ___ (walking stick) broke.", ["ཕྱག་འཁར", "འཁརཝ", "བཞེས་ཕོར", "ཞིབ་ལྟ"],
-     "For a lama the honorific of འཁརཝ (walking stick) is ཕྱག་འཁར (DDC Dzongkha-English Dictionary, pp. 95 and 572)."),
-    ("ང་གིས་ བླམ་གྱི་ ______ ནང་ ཇ་ བླུགས་ཡི།", "I poured tea into the lama's ___ (cup).", ["བཞེས་ཕོར", "ཕོརཔ", "ཕྱག་འཁར", "སྐྱེ་ཡུལ"],
+    ("ཨ་ཞེ་གི་ ______ གསེར་གྱི་ ཨིན།", "The royal lady's (Ashi's) ___ (bracelet) is made of gold.", ["ཕྱག་གདུབ", "ལག་གདུབ", "བཞེས་ཕོར", "ཞིབ་ལྟ"],
+     "For a royal lady (ཨ་ཞེ, p. 1083) the honorific of ལག་གདུབ (bangle, bracelet) is ཕྱག་གདུབ (DDC Dzongkha-English Dictionary, p. 943)."),
+    ("ང་གིས་ བླམ་གྱི་ ______ ནང་ ཇ་ བླུགས་ཡི།", "I poured tea into the lama's ___ (cup).", ["བཞེས་ཕོར", "ཕོརཔ", "ཕྱག་གདུབ", "སྐྱེ་ཡུལ"],
      "For a lama the honorific of ཕོརཔ (cup, bowl) is བཞེས་ཕོར (DDC Dzongkha-English Dictionary, p. 572)."),
     ("རྫོང་བདག་གིས་ སློབ་གྲྭ་ ______ གནང་ཡི།", "The Dzongdag ___ (inspected) the school.", ["ཞིབ་གཟིགས", "ཞིབ་ལྟ", "ལྟ་བཤལ", "ཡིག་འཕྲིན"],
      "For a senior official the honorific of ཞིབ་ལྟ (inspection, looking over) is ཞིབ་གཟིགས (DDC Dzongkha-English Dictionary, p. 812)."),
@@ -309,7 +309,7 @@ def check_batch33():
     assert sum(h) / 6 == 44 and round((h[3] - h[0]) / h[0] * 100) == 30 and sum(v > 44 for v in h) == 3
     assert 8 / 2 == 4 and (17 - 8) / (6 - 3) == 3 and round(17 / 6, 1) == 2.8
     s = sorted([12, 7, 3, 14, 9, 10]); assert (s[2] + s[3]) / 2 == 9.5 and 5 * 18 - 4 * 16 == 26
-    assert [a * b + 1 for a, b in [(2, 3), (4, 5), (6, 2)]] == [7, 21, 13] and [k * k for k in range(1, 6)] == [1, 4, 9, 16, 25]
+    assert [a * a + b for a, b in [(1, 4), (3, 2), (5, 3)]] == [5, 11, 28] and [k * k for k in range(1, 6)] == [1, 4, 9, 16, 25]
     # aptitude
     assert 41 - 17 + 1 == 25 and 80 - 80 * 15 // 100 == 68 and (460 - 400) / 400 * 100 == 15 and 6 * 550 == 3300 and 4 * 6 / 3 == 8
     assert [ord(c) - 64 for c in "BDGKP"] == [2, 4, 7, 11, 16] and 28 + 11 == 39 and [3 * 4 ** k for k in range(5)] == [3, 12, 48, 192, 768]

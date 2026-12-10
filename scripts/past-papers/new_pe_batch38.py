@@ -98,8 +98,8 @@ for sent, right, wrong, exp in [
 for w, right, wrong, exp, diff in [
     ("demolish", "build", ["destroy", "flatten", "wreck"], "To demolish is to pull a building down; to build is to put one up.", "standard"),
     ("sparse", "dense", ["thin", "scattered", "scanty"], "Sparse means thinly spread; dense means closely packed.", "standard"),
-    ("sturdy", "flimsy", ["strong", "solid", "tough"], "Sturdy means strongly made; flimsy means weak and easily damaged.", "standard"),
-    ("visible", "hidden", ["clear", "seen", "obvious"], "Visible means able to be seen; hidden means kept out of sight.", "foundation"),
+    ("vacant", "occupied", ["empty", "unused", "available"], "A vacant seat or house has no one in it; an occupied one is in use.", "standard"),
+    ("optional", "compulsory", ["voluntary", "elective", "free"], "Optional means left to one’s choice; compulsory means required.", "foundation"),
     ("immense", "tiny", ["huge", "vast", "enormous"], "Immense means extremely large; tiny means very small.", "foundation"),
 ]:
     add(ENG, "Antonyms", diff, f"Which of the following words has the opposite meaning of “{w}”?", [right] + wrong, 0, exp,
@@ -107,8 +107,8 @@ for w, right, wrong, exp, diff in [
 
 # ======================= APTITUDE (25) =======================
 A = APT
-add(A, "Ordering and ranking", "foundation", "In a queue of 41 people, Phurba is 17th from the front. What is his position from the back?", ["25th", "24th", "26th", "23rd"], 0,
-    "41 − 17 + 1 = 25th.", parent=(2011, "In a horse race"))
+add(A, "Ordering and ranking", "foundation", "In a line of 52 students, Phurba is 19th from the front. What is his position from the back?", ["34th", "33rd", "35th", "32nd"], 0,
+    "52 − 19 + 1 = 34th.", parent=(2011, "In a horse race"))
 add(A, "Ordering and ranking", "standard", "Building K is taller than L but shorter than M. N is shorter than L. O is taller than M. Which building is the shortest?", ["N", "L", "K", "O"], 0,
     "O > M > K > L > N, so N is the shortest.", parent=(2010, "Karma is heavier than Sonam"))
 add(A, "Percentages", "foundation", "What is 35% of 240?", ["84", "72", "96", "80"], 0,
@@ -125,8 +125,8 @@ add(A, "Letter series", "foundation", "Which pair of letters comes next in the s
     "The first letter moves back one (Y, X, W, V) and the second moves forward two (A, C, E, G): VG.", parent=(2011, "What is the missing letter in this series?\n\nb  e  h"))
 add(A, "Number series", "standard", "Which number comes next in the series?\n\n6, 7, 10, 15, 22, ?", ["31", "29", "30", "33"], 0,
     "The gaps are the odd numbers 1, 3, 5, 7, so the next gap is 9: 22 + 9 = 31.", parent=(2010, "Which number comes next in the series?"))
-add(A, "Number patterns", "advanced", "If:\n3, 4 = 25\n5, 12 = 169\n6, 8 = 100\nthen 8, 15 = ?", ["289", "23", "120", "225"], 0,
-    "Rule: add the squares of the two numbers. 9 + 16 = 25, 25 + 144 = 169, 36 + 64 = 100, so 64 + 225 = 289.", parent=(2011, "If:\n2, 3 = 10"))
+add(A, "Number patterns", "advanced", "If:\n3, 1 = 10\n5, 2 = 27\n4, 3 = 19\nthen 6, 5 = ?", ["41", "36", "30", "47"], 0,
+    "Rule: square the first number and add the second. 9 + 1 = 10, 25 + 2 = 27, 16 + 3 = 19, so 36 + 5 = 41.", parent=(2011, "If:\n2, 3 = 10"))
 add(A, "Analogies", "foundation", "Which choice makes the best comparison?\n\nArchitect is to building as author is to:", ["Book", "Pen", "Library", "Reader"], 0,
     "An architect creates a building; an author creates a book.", parent=(2011, "Which choice makes the best comparison?\n\nFingers"))
 add(A, "Analogies", "foundation", "Which choice makes the best comparison?\n\nMinute is to hour as hour is to:", ["Day", "Second", "Clock", "Watch"], 0,
@@ -140,8 +140,8 @@ add(A, "Logical puzzles", "standard", "Statements: All dzongs have courtyards. S
     "II repeats the first statement. I does not follow: the courtyards with prayer wheels need not be in dzongs.")
 add(A, "Time and calendars", "standard", "If today is Sunday, what day of the week will it be 45 days from today?", ["Wednesday", "Tuesday", "Thursday", "Monday"], 0,
     "45 = 6 weeks + 3 days. Three days after Sunday is Wednesday.", parent=(2011, "Pema Dorji and Kesang Choden are two children"))
-add(A, "Counting", "standard", "Seven people meet and each shakes hands once with every other person. How many handshakes are there?", ["21", "42", "14", "28"], 0,
-    "7 × 6 ÷ 2 = 21 (each handshake involves two people).", parent=(2010, "Five teams from Thimphu"))
+add(A, "Counting", "standard", "How many two-digit numbers can be made from the digits 3, 5 and 7 if no digit is used twice in the same number?", ["6", "9", "3", "12"], 0,
+    "3 choices for the tens digit × 2 for the units digit = 6: 35, 37, 53, 57, 73, 75.", parent=(2010, "Five teams from Thimphu"))
 add(A, "Fractions", "foundation", "What is 2/5 + 1/4?", ["13/20", "3/9", "3/20", "7/20"], 0,
     "2/5 = 8/20 and 1/4 = 5/20; 8/20 + 5/20 = 13/20.", parent=(2010, "Sonam and Pema were each given an apple pie"))
 add(A, "Ratio and proportion", "foundation", "Nu. 1,800 is shared between Tandin and Wangmo in the ratio 4 : 5. How much does Wangmo get?", ["Nu. 1,000", "Nu. 800", "Nu. 900", "Nu. 1,125"], 0,
@@ -157,9 +157,9 @@ add(A, "General awareness", "foundation", "What is the name of Bhutan’s tradit
     parent=(2010, "Which of the following best describes the difference between Gross Domestic Product"))
 add(A, "General awareness", "foundation", "In which year were Bhutan’s first National Assembly elections held?", ["2008", "2005", "2013", "1998"], 0,
     "The first National Assembly elections were held on 24 March 2008, when Bhutan became a democratic constitutional monarchy.")
-add(A, "Figure series", "foundation", "Study the figures and answer the question.\n\nEach figure is a staircase of squares. How many squares will Figure 5 have?",
-    ["15", "14", "12", "20"], 0,
-    "1, 3, 6, 10: the figures add 2, 3, 4 and then 5 squares, so Figure 5 has 10 + 5 = 15.", image="/papers/soma/b38-steps.png",
+add(A, "Figure series", "foundation", "Study the figures and answer the question.\n\nEach figure is a square frame made of small squares. How many small squares will Figure 5 have?",
+    ["24", "25", "22", "49"], 0,
+    "8, 12, 16, 20: four more squares each time, so Figure 5 (a 7 × 7 frame) has 20 + 4 = 24 (7 × 7 − 5 × 5 = 24).", image="/papers/soma/b38-frames.png",
     parent=(2010, "Which spiral figure completes the series?"))
 
 # ======================= DATA INTERPRETATION (25) =======================
@@ -254,47 +254,46 @@ for i, (s, en, o, a, exp, diff) in enumerate([
     add(DZ, "Comprehension", diff, DZP + s + f"\n\n({en})", o, a, exp, passage="soma-b38-dzongkha", pos=i,
         parent=(2011, "Read the passage and the question in the picture"), kind="same_objective")
 for w, syn, wrong, en, pg in [
-    ("གཞུང་ལམ", "རྒྱ་ལམ", ["ཟམ་པ", "ཁྲོམ", "ལམ་སྟོན"], "main road, highway", "pp. 827 and 170"),
-    ("ཉི་ཟེར", "ཉི་འོད", ["ཟླ་འོད", "མུན་པ", "སྐར་མ"], "sunshine, sunlight", "p. 288"),
     ("གླེགས་བམ", "པོ་ཏི", ["སྨྱུ་གུ", "སྣག་ཚ", "ཅོག་ཙེ"], "volume, book in pecha format", "pp. 130 and 527"),
-    ("ཁེ་འབབ", "ཁེ་ཐོན", ["གྱོང་རྒུད", "བུ་ལོན", "ཚེས་གྲངས"], "profit, proceeds", "p. 72"),
-    ("དམ་བཅའ", "ཁས་བླངས", ["དྲི་བ", "ལས་རིམ", "ཕན་ཐོགས"], "promise, pledge", "pp. 427 and 68"),
+    ("བཟོ་བཀོད", "སྒྲིག་བཀོད", ["ཟམ་པ", "ཚེས་གྲངས", "ཁྲོམ"], "design, layout", "pp. 853 and 194"),
+    ("གོ་མཚོན", "མཚོན་ཆ", ["ཕན་ཐོགས", "ལོ་ཐོག", "ཅོག་ཙེ"], "weapon", "pp. 112 and 782"),
+    ("བརྡ་མཚན", "རྟགས་མཚན", ["དྲི་བ", "བུ་ལོན", "ཟླ་འོད"], "symbol, sign", "p. 473"),
+    ("བསྐྱུར", "འདོར", ["ཁ་ཕྱེ", "འགོར", "ཉལ"], "throw away, give up", "pp. 53 and 454"),
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning. Source: DDC Dzongkha-English Dictionary, {pg} (marked as synonyms).")
 for w, o, wrong, en, pg, diff in [
-    ("ཉི་ཤར", "ཉི་ནུབ", ["ཟླ་འོད", "སྐར་མ", "ཉིནམ"], "sunrise / sunset", "p. 288", "foundation"),
-    ("གོང་མ", "འོག་མ", ["བར་མ", "གཙོ་བོ", "གསརཔ"], "upper, senior / lower, junior", "pp. 114 and 861", "standard"),
-    ("འཛེག་པ", "འབབ་པ", ["ཁ་ཕྱེ", "འགོར", "ཉལ"], "climb, ascend / descend, come down", "pp. 794 and 638", "standard"),
-    ("ཕྲང་ལམ", "སྐོར་ལམ", ["ལམ་འགྲུལ", "ཟམ་པ", "ལམ་སྟོན"], "short cut / detour, long way", "pp. 586 and 38", "standard"),
-    ("སྲོག་ཅན", "སྲོག་མེད", ["གསརཔ", "རྙིངམ", "ཐུང་ཀུ"], "living / lifeless", "pp. 1033 and 1034", "standard"),
+    ("ཡན་ཆད", "མན་ཆད", ["ཁ་ཙ", "ཉིནམ", "ཚེས་གྲངས"], "above, onwards / below, under", "pp. 872 and 702", "standard"),
+    ("སྒུལ་ཅན", "སྒུལ་མེད", ["གསརཔ", "རྙིངམ", "ཐུང་ཀུ"], "movable / immovable", "p. 185", "standard"),
+    ("ངན་རྟགས", "བཟང་རྟགས", ["ཁེ་འབབ", "ཚེས་གྲངས", "ལས་རིམ"], "bad sign, ill omen / good omen", "pp. 203 and 851", "standard"),
+    ("གྲོལ", "བཅིང", ["འགོར", "ཉལ", "ཚུགས"], "free, untie / bind, tie", "p. 126", "standard"),
+    ("ཡར་ངོ", "མར་ངོ", ["ཉིནམ", "ཚེས་གྲངས", "ཟླ་འོད"], "waxing (bright) half of the month / waning (dark) half", "pp. 874 and 671", "advanced"),
 ]:
     add(DZ, "Antonyms", diff, f"“{w}” ཟེར་བའི་ཚིག་གི་ འགལ་ཟླ་ ག་ཅི་སྨོ?\n\n(Which word is the opposite of “{w}”?)", [o] + wrong, 0,
         f"“{w}” and “{o}” are opposites ({en}). Source: DDC Dzongkha-English Dictionary, {pg} (marked as opposites).")
 for s, en, o, exp in [
-    ("བླམ་གྱི་ ______ སྤ་རོ་ཨིན།", "The lama's ___ (birthplace) is Paro.", ["འཁྲུངས་ཡུལ", "ཕ་ཡུལ", "ཁྲོམ", "ལམ་སྟོན"],
-     "For a lama the honorific འཁྲུངས་ཡུལ (birthplace) is used instead of ཕ་ཡུལ. Source: DDC Dzongkha-English Dictionary, pp. 558 and 100."),
-    ("བླམ་ ལྷ་ཁང་ནང་ ______ ཡི།", "The lama ___ (stayed) in the temple.", ["བཞུགས", "སྡོད", "ཉལ", "ལོང"],
-     "For a lama the honorific བཞུགས (stay, sit) is used instead of སྡོད. Source: DDC Dzongkha-English Dictionary, pp. 470 and 830."),
-    ("བླམ་གྱི་ ______ ཆེ།", "The lama's ___ (kindness) is great.", ["སྐུ་དྲིན", "དྲིན", "ལན", "ཕ་ཡུལ"],
+    ("བླམ་གྱི་ ______ ཆེ།", "The lama's ___ (kindness) is great.", ["སྐུ་དྲིན", "དྲིན", "ལན", "ཁྲོམ"],
      "For a lama the honorific སྐུ་དྲིན (kindness) is used instead of དྲིན. Source: DDC Dzongkha-English Dictionary, pp. 421 and 34."),
-    ("ངའི་ ______ བུམ་ཐང་ཨིན།", "My ___ (homeland) is Bumthang.", ["ཕ་ཡུལ", "འཁྲུངས་ཡུལ", "སྐུ་དྲིན", "ཁེ་ཐོན"],
-     "Honorific words are never used for oneself, so the plain word ཕ་ཡུལ is correct. Source: DDC Dzongkha-English Dictionary, p. 558; The Grammar of Dzongkha, p. 399."),
-    ("ངའི་ ______ ཁྲོམ་ལུ་ སོང་ཡི།", "My ___ (friend) went to town.", ["ཆ་རོགས", "སྐུ་གྲོགས", "སྐུ་དྲིན", "འཁྲུངས་ཡུལ"],
-     "Honorific words are not used for one's own friend, so the plain word ཆ་རོགས is correct (honorific སྐུ་གྲོགས). Source: DDC Dzongkha-English Dictionary, p. 243."),
+    ("བླམ་གྱི་ ______ སྒོ་ཁར་ ཡོདཔ་ཨིན།", "The lama's ___ (name plate) is on the door.", ["མཚན་བྱང", "མིང་བྱང", "ཅོག་ཙེ", "ཟམ་པ"],
+     "For a lama the honorific མཚན་བྱང (name plate) is used instead of མིང་བྱང. Source: DDC Dzongkha-English Dictionary, pp. 689 and 777."),
+    ("འདི་ བླམ་གྱི་ ______ ཨིན།", "This is the lama's ___ (handiwork).", ["ཕྱག་རྩལ", "ལག་རྩལ", "ཁེ་འབབ", "ལམ་སྟོན"],
+     "For a lama the honorific ཕྱག་རྩལ (handiwork, craft) is used instead of ལག་རྩལ. Source: DDC Dzongkha-English Dictionary, p. 945."),
+    ("ངའི་ ______ སྒོ་ཁར་ ཡོདཔ་ཨིན།", "My ___ (name plate) is on the door.", ["མིང་བྱང", "མཚན་བྱང", "སྐུ་དྲིན", "ཕྱག་རྩལ"],
+     "Honorific words are never used for oneself, so the plain word མིང་བྱང is correct. Source: DDC Dzongkha-English Dictionary, p. 689; The Grammar of Dzongkha, p. 399."),
+    ("འདི་ ངའི་ ______ ཨིན།", "This is my ___ (handiwork).", ["ལག་རྩལ", "ཕྱག་རྩལ", "མཚན་བྱང", "སྐུ་དྲིན"],
+     "Honorific words are never used for one's own work, so the plain word ལག་རྩལ is correct. Source: DDC Dzongkha-English Dictionary, p. 945."),
 ]:
     add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nརྒྱལ་ཁབ་______་གཞུང་ལམ།\n\n(Choose the correct genitive particle: “the highway of the country”.)",
-    ["ཀྱི", "གྱི", "གི", "འི"], 0, "The genitive particle is written ཀྱི after བ, ད and ས. “རྒྱལ་ཁབ” ends in བ, so: རྒྱལ་ཁབ་ཀྱི་གཞུང་ལམ། (The Grammar of Dzongkha, p. 103).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལས་ཁུངས་______་ ཟམ་པ་ བཟོ་ཡི།\n\n(Choose the correct ergative particle: “The department built the bridge.”)",
-    ["ཀྱིས", "གྱིས", "གིས", "ཡིས"], 0, "The ergative particle is written ཀྱིས after བ, ད and ས. “ལས་ཁུངས” ends in ས, so: ལས་ཁུངས་ཀྱིས་ (The Grammar of Dzongkha, pp. 103 and 169).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཀྲོང་གསར་______་རྫོང་།\n\n(Choose the correct genitive particle: “the dzong of Trongsa”.)",
-    ["གྱི", "གི", "ཀྱི", "འི"], 0, "The genitive particle is written གྱི after ན, མ, ར and ལ. “ཀྲོང་གསར” ends in ར, so: ཀྲོང་གསར་གྱི་རྫོང་། (The Grammar of Dzongkha, p. 103).")
-add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “design, layout” is correct?)", ["བཟོ་བཀོད", "ཟོ་བཀོད", "བཟོ་ཀོད", "བཟོ་དཀོད"], 0,
-    "Design, layout is spelt བཟོ་བཀོད. Source: DDC Dzongkha-English Dictionary, p. 853.")
+add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཤར་ཕྱོགས་______་ལམ།\n\n(Choose the correct genitive particle: “the road of the east”.)",
+    ["ཀྱི", "གྱི", "གི", "འི"], 0, "The genitive particle is written ཀྱི after བ, ད and ས. “ཤར་ཕྱོགས” ends in ས, so: ཤར་ཕྱོགས་ཀྱི་ལམ། (The Grammar of Dzongkha, p. 103).")
+add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལྷན་ཁག་______་ ཟམ་པ་ བཟོ་ཡི།\n\n(Choose the correct ergative particle: “The ministry built the bridge.”)",
+    ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གིས after ག and ང. “ལྷན་ཁག” ends in ག, so: ལྷན་ཁག་གིས་ (The Grammar of Dzongkha, pp. 103 and 169; ལྷན་ཁག = ministry, DDC Dictionary p. 1076).")
+add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཡུལ་______་མི་ཚུ།\n\n(Choose the correct genitive particle: “the people of the village”.)",
+    ["གྱི", "གི", "ཀྱི", "འི"], 0, "The genitive particle is written གྱི after ན, མ, ར and ལ. “ཡུལ” ends in ལ, so: ཡུལ་གྱི་མི་ཚུ། (The Grammar of Dzongkha, p. 103; ཡུལ = village, DDC Dictionary p. 886).")
+add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “date” is correct?)", ["ཚེས་གྲངས", "ཚེ་གྲངས", "ཚེས་གྲང", "ཚེས་གྲམས"], 0,
+    "Date is spelt ཚེས་གྲངས. Source: DDC Dzongkha-English Dictionary, p. 767.")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “bridge” is correct?)", ["ཟམ་པ", "བཟམ་པ", "ཟམ་བ", "ཟམ་ཕ"], 0,
     "Bridge is spelt ཟམ་པ. Source: DDC Dzongkha-English Dictionary, p. 836.")
-
 
 # ---- correct answer at a random place in each question (seeded; no A-B-C-D pattern)
 def _balance():
@@ -330,13 +329,13 @@ def check_batch38():
     assert 1500 - 4 * 280 == 380 and sum(f for *_, f in bus.values()) / 4 == 302.5
     assert 400 * .25 == 100 and 360 * .20 == 72 and 1.5 - 1 == .5 and (140 - 50) / 1.5 == 60
     s = sorted([12, 7, 19, 3, 15, 9]); assert (s[2] + s[3]) / 2 == 10.5 and max([48, 31, 66, 52, 27]) - min([48, 31, 66, 52, 27]) == 39
-    assert 3 * 2 * 5 == 30 and 2 * 3 * 4 == 24 and 1 * 5 * 3 == 15 and [k * (k + 1) // 2 for k in range(1, 6)] == [1, 3, 6, 10, 15]
-    assert 41 - 17 + 1 == 25 and .35 * 240 == 84 and (800 - 680) / 800 * 100 == 15 and 1350 / 45 == 30 and 5000 * 6 * 3 / 100 == 900
+    assert 3 * 2 * 5 == 30 and 2 * 3 * 4 == 24 and 1 * 5 * 3 == 15 and [n * n - (n - 2) ** 2 for n in range(3, 8)] == [8, 12, 16, 20, 24]
+    assert 52 - 19 + 1 == 34 and .35 * 240 == 84 and (800 - 680) / 800 * 100 == 15 and 1350 / 45 == 30 and 5000 * 6 * 3 / 100 == 900
     assert [ord(c) - 64 for c in "YVRMG"] == [25, 22, 18, 13, 7] and [chr(89 - i) + chr(65 + 2 * i) for i in range(4)] == ["YA", "XC", "WE", "VG"]
     assert [6 + (n - 1) ** 2 for n in range(1, 7)] == [6, 7, 10, 15, 22, 31]
-    assert [a * a + b * b for a, b in [(3, 4), (5, 12), (6, 8), (8, 15)]] == [25, 169, 100, 289]
+    assert [a * a + b for a, b in [(3, 1), (5, 2), (4, 3), (6, 5)]] == [10, 27, 19, 41]
     assert sorted("PLMEET") == sorted("TEMPLE") and ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][45 % 7] == "Wed"
-    assert 7 * 6 // 2 == 21 and F(2, 5) + F(1, 4) == F(13, 20) and 1800 // 9 * 5 == 1000 and .30 * 50 == .50 * 30 == 15
+    import itertools; assert len(list(itertools.permutations("357", 2))) == 6 and F(2, 5) + F(1, 4) == F(13, 20) and 1800 // 9 * 5 == 1000 and .30 * 50 == .50 * 30 == 15
     assert (6 ** 2 + 8 ** 2) ** .5 == 10 and mins("10:45", "14:20") == 3 * 60 + 35
     assert len(Q) == 100 and all(len(set(x["opts"])) == 4 for x in Q) and len({x["stem"] for x in Q}) == 100
     assert Counter(x["sec"] for x in Q) == {ENG: 25, APT: 25, DI: 25, DZ: 25}, Counter(x["sec"] for x in Q)
