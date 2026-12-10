@@ -25,7 +25,7 @@ export type ReviewDraft = {
   source: { id: string; stem: string; origin: string } | null;
 };
 
-export function DraftReviewQueue({ drafts, canPublish }: { drafts: ReviewDraft[]; canPublish: boolean }) {
+export function DraftReviewQueue({ drafts, canPublish, openQuery = "" }: { drafts: ReviewDraft[]; canPublish: boolean; openQuery?: string }) {
   // Separate actions for the two approve buttons, so "publish" never depends on
   // which submit button the browser reports.
   const [publishState, approvePublish, publishing] = useActionState(approveAndPublishDraftsAction, { status: "idle" } as ActionState);
@@ -78,7 +78,7 @@ export function DraftReviewQueue({ drafts, canPublish }: { drafts: ReviewDraft[]
                     {d.ai_review?.verdict ? <Badge tone={flag ? "warning" : "green"}>{flag ? "Check flagged issues" : "Passed automatic check"}</Badge> : <Badge>Not checked</Badge>}
                     <Badge tone="outline">{d.variation_type ? variationLabel(d.variation_type) : "New question"}</Badge>
                     <span className="text-muted-foreground">{d.subject ?? "No subject"} · {d.difficulty}</span>
-                    <Link href={`/admin/questions/${d.id}`} className="ml-auto font-medium text-primary hover:underline">Open to edit</Link>
+                    <Link href={`/admin/questions/${d.id}${openQuery ? `?${openQuery}` : ""}`} className="ml-auto font-medium text-primary hover:underline">Open to edit</Link>
                   </div>
                   <p className="whitespace-pre-wrap text-[15px] text-ink">{d.stem}</p>
                   {d.options.length ? (

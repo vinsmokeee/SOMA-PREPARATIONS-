@@ -89,7 +89,10 @@ export function emptyQuestion(stage: "PE" | "ME" = "PE"): EditorQuestion {
 // Save again. The message is kept here, outside the component, and shown again after the rebuild.
 let savedFlash: { id: string; message: string } | null = null;
 
-export function QuestionEditor({ initial, lookups, readOnlyReason }: { initial: EditorQuestion; lookups: EditorLookups; readOnlyReason?: string }) {
+/** The list this question was opened from; after a save the next question of that list opens (see src/lib/editor/next-question.ts). */
+export type EditorQueue = { kind: "desk"; desk: string; tab: string } | { kind: "review"; section: string; batch: string | null; show: "all" | "flagged" | "passed" };
+
+export function QuestionEditor({ initial, lookups, readOnlyReason, queue }: { initial: EditorQuestion; lookups: EditorLookups; readOnlyReason?: string; queue?: EditorQueue }) {
   const router = useRouter();
   const [q, setQ] = useState<EditorQuestion>(initial);
   const [pending, start] = useTransition();
@@ -124,7 +127,7 @@ export function QuestionEditor({ initial, lookups, readOnlyReason }: { initial: 
       references: q.references,
     } as unknown as QuestionPayload;
     start(async () => {
-      const res = await saveQuestionAction(payload);
+      const res = await saveQuestionAction(payload, queue);
       if (!res.ok) {
         setResult({ tone: "danger", message: res.message, issues: res.issues });
         return;
@@ -132,7 +135,10 @@ export function QuestionEditor({ initial, lookups, readOnlyReason }: { initial: 
       const message = res.message ?? "Changes saved.";
       setResult({ tone: "success", message });
       if (!q.id) router.replace(`/admin/questions/${res.id}?saved=1`);
-      else {
+      else if (res.next) {
+        // Go on to the next question of the list; with none left, back to the list.
+        router.push(res.next.url ?? res.next.listUrl);
+      } else {
         savedFlash = { id: q.id, message };
         router.refresh();
       }
@@ -409,7 +415,7 @@ export function QuestionEditor({ initial, lookups, readOnlyReason }: { initial: 
 
       <div className="sticky bottom-0 -mx-4 border-t border-border bg-background/95 px-4 py-3 backdrop-blur sm:mx-0 sm:px-0">
         <Button type="button" onClick={save} disabled={disabled} size="lg">
-          {pending ? "Saving…" : q.id ? "Save changes" : "Create question"}
+          {pending ? "Saving…" : q.id ? (queue ? "Save and go to next" : "Save changes") : "Create question"}
         </Button>
       </div>
     </div>
