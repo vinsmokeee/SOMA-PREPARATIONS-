@@ -88,6 +88,11 @@ export default async function EditorQuestionPage({ params, searchParams }: PageP
           <img src={q.image_url} alt="Figure shown with this question" className="w-full max-w-2xl rounded-xl bg-white ring-1 ring-border" />
         </figure>
       ) : null}
+      {q.passage_group ? (
+        <p className="mb-4 rounded-lg bg-primary-soft p-3 text-sm text-ink">
+          This question belongs to a reading passage. <Link href={`/editor/${desk}/passages/${q.passage_group}`} className="font-semibold text-primary hover:underline">Edit the whole passage with all its questions together</Link>.
+        </p>
+      ) : null}
       <div className="grid gap-8 grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_320px]">
         <QuestionEditor key={q.updated_at} initial={initial} lookups={lookups} queue={{ kind: "desk", desk, tab: isTab(sp.tab) ? sp.tab : "flagged" }} />
         <aside className="min-w-0 space-y-6 [overflow-wrap:anywhere] xl:sticky xl:top-8 xl:self-start">
