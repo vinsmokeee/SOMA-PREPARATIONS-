@@ -7,6 +7,7 @@ import type { ActionState } from "@/components/app/action-form";
 import { assertPermission, AuthorizationError, can, getActionUser } from "@/lib/auth/dal";
 import { autoVerifyAfterSave, type ReviewClient } from "@/lib/editor/auto-verify";
 import { getMyDesks } from "@/lib/editor/desks";
+import { syncPassage } from "@/lib/editor/passage-sync";
 import { nextTarget, queueSchema, type NextTarget } from "@/lib/editor/next-question";
 import { createClient } from "@/lib/supabase/server";
 import { questionPayloadSchema, REVIEW_ACTIONS, type QuestionPayload } from "@/lib/validation/question";
@@ -41,6 +42,12 @@ export async function saveQuestionAction(payload: QuestionPayload, queue?: unkno
     if (paper?.bank_scope === "specialisation" && !specialisation_id) return { ok: false, message: "Questions for this paper belong to one specialisation. Choose the specialisation." };
     if (paper?.bank_scope === "subject_group" && !specialisation_id && !subject_group_id) return { ok: false, message: "Questions for this paper need a Paper II group or a specialisation." };
   }
+  // Passage questions: remember the stem as it was, to copy a changed passage to the other questions of the passage.
+  let before: { stem: string; passage_group: string | null } | null = null;
+  if (id) {
+    const { data: b } = await supabase.from("questions").select("stem, passage_group").eq("id", id).maybeSingle();
+    before = b;
+  }
   const { data, error } = await supabase.rpc("save_question", {
     _id: id,
     _q: { ...q, word_limit: q.word_limit ?? "", estimated_seconds: q.estimated_seconds ?? "" },
@@ -71,13 +78,25 @@ export async function saveQuestionAction(payload: QuestionPayload, queue?: unkno
   // Founder, 10 Dec 2026: whoever edits and saves an existing question (an editor or the founder) has checked it, so it
   // goes straight to the founder's "ready to publish" list and nobody has to open it again.
   let message: string | undefined;
+  let passageNote = "";
+  if (before?.passage_group && before.stem !== q.stem) {
+    const { data: sibs } = await supabase.from("questions").select("id, stem").eq("passage_group", before.passage_group).neq("id", data as string).limit(20);
+    let changed = 0;
+    for (const sib of sibs ?? []) {
+      const stem = syncPassage(before.stem, q.stem, sib.stem);
+      if (!stem) continue;
+      const { data: done } = await supabase.from("questions").update({ stem }).eq("id", sib.id).select("id");
+      if (done?.length) changed++;
+    }
+    if (changed) passageNote = ` The passage was also updated in ${changed} other question${changed === 1 ? "" : "s"} of this passage.`;
+  }
   if (payload.id) {
     const actor = await getActionUser();
     if (actor) message = (await autoVerifyAfterSave(supabase as unknown as ReviewClient, data as string)).message;
   }
   revalidatePath("/admin/questions");
   revalidatePath("/editor", "layout");
-  return { ok: true, id: data as string, message, next };
+  return { ok: true, id: data as string, message: passageNote ? `${message ?? "Saved."}${passageNote}` : message, next };
 }
 
 const REVIEW_MESSAGES: Record<string, string> = {
