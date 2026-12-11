@@ -88,9 +88,9 @@ export default async function EditorQuestionPage({ params, searchParams }: PageP
           <img src={q.image_url} alt="Figure shown with this question" className="w-full max-w-2xl rounded-xl bg-white ring-1 ring-border" />
         </figure>
       ) : null}
-      <div className="grid gap-8 xl:grid-cols-[1fr_320px]">
+      <div className="grid gap-8 grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_320px]">
         <QuestionEditor key={q.updated_at} initial={initial} lookups={lookups} queue={{ kind: "desk", desk, tab: isTab(sp.tab) ? sp.tab : "flagged" }} />
-        <aside className="space-y-6 xl:sticky xl:top-8 xl:self-start">
+        <aside className="min-w-0 space-y-6 [overflow-wrap:anywhere] xl:sticky xl:top-8 xl:self-start">
           <section className={q.flagged ? "rounded-xl border border-warning/40 bg-warning-soft/40 p-4 text-sm" : "rounded-xl border border-border p-4 text-sm"}>
             <h2 className="font-semibold text-ink">{q.flagged ? "Flagged: please check" : "Not flagged"}</h2>
             {q.flagged && q.flag_note ? <p className="mt-1 whitespace-pre-wrap">{q.flag_note}</p> : null}

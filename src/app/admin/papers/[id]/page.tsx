@@ -58,7 +58,7 @@ export default async function PaperPage({ params }: PageProps<"/admin/papers/[id
         <p className="mb-6 text-sm text-muted-foreground">Credit line: {paper.attribution_text}</p>
       ) : null}
 
-      <div className="grid gap-8 xl:grid-cols-[1fr_340px]">
+      <div className="grid gap-8 grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_340px]">
         <section>
           <h2 className="text-lg font-semibold">Questions ({accepted.length})</h2>
           <p className="mt-1 text-sm text-muted-foreground">{published} of {accepted.length} published. Add explanations and verify each question in the question bank.</p>

@@ -63,7 +63,7 @@ export function AppShell({
             Administration · changes here affect the live platform and are recorded in the audit log
           </div>
         ) : null}
-        <main id="main" className={area === "student" ? "flex-1 px-4 pb-28 pt-5 sm:px-6 lg:px-10 lg:py-10" : "flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-10"}>
+        <main id="main" className={area === "student" ? "flex-1 px-4 pb-28 pt-5 sm:px-6 lg:px-10 lg:py-10" : "min-w-0 flex-1 break-words px-4 py-6 sm:px-6 lg:px-10 lg:py-10"}>
           <div className="mx-auto w-full max-w-6xl">{countdown ? <div className="mb-3 flex flex-col items-end gap-3">{countdown}</div> : null}{area === "student" ? <Suspense fallback={null}><BackButton /></Suspense> : null}{children}</div>
         </main>
       </div>

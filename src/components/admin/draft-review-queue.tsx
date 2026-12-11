@@ -72,7 +72,7 @@ export function DraftReviewQueue({ drafts, canPublish, openQuery = "" }: { draft
             <li key={d.id} className={cn("rounded-xl border p-4", selected.has(d.id) ? "border-primary bg-primary-soft/40" : flag ? "border-warning/60" : "border-border")}>
               <div className="flex items-start gap-3">
                 <input type="checkbox" name="ids" value={d.id} checked={selected.has(d.id)} onChange={() => toggle(d.id)} className="mt-1 size-5 accent-[var(--primary)]" aria-label="Select this draft" />
-                <div className="min-w-0 flex-1 space-y-2 text-sm">
+                <div className="min-w-0 flex-1 space-y-2 text-sm [overflow-wrap:anywhere]">
                   <div className="flex flex-wrap items-center gap-2">
                     {d.status === "verified" ? <Badge tone="green">Approved — not yet published</Badge> : null}
                     {d.ai_review?.verdict ? <Badge tone={flag ? "warning" : "green"}>{flag ? "Check flagged issues" : "Passed automatic check"}</Badge> : <Badge>Not checked</Badge>}

@@ -141,7 +141,7 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
         </figure>
       ) : null}
 
-      <div className="grid gap-8 xl:grid-cols-[1fr_320px]">
+      <div className="grid gap-8 grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_320px]">
         <QuestionEditor
           key={q.updated_at}
           initial={initial}
@@ -149,7 +149,7 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
           queue={nav}
           readOnlyReason={locked ? "This question has been verified. Only reviewers can change its content." : undefined}
         />
-        <aside className="space-y-6 xl:sticky xl:top-8 xl:self-start">
+        <aside className="min-w-0 space-y-6 [overflow-wrap:anywhere] xl:sticky xl:top-8 xl:self-start">
           {aiNote ? (
             <section className="rounded-xl border border-warning/40 bg-warning-soft/40 p-4 text-sm">
               <h2 className="font-semibold text-ink">AI draft — check before verifying</h2>

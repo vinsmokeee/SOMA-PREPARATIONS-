@@ -49,7 +49,7 @@ export default async function AdminStoryPage({ params }: PageProps<"/admin/curre
       {s.hold_reason ? <p className="mb-4 rounded-lg bg-warning-soft p-3 text-sm text-warning">Held: {s.hold_reason}</p> : null}
       {s.verification_notes ? <p className="mb-4 rounded-lg bg-muted p-3 text-sm">Source conflict: {s.verification_notes}</p> : null}
 
-      <div className="grid gap-8 xl:grid-cols-[1fr_320px]">
+      <div className="grid gap-8 grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-8">
           <section>
             <h2 className="font-semibold text-ink">Sources ({articles.length})</h2>
