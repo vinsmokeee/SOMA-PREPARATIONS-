@@ -7,6 +7,7 @@ import type { ActionState } from "@/components/app/action-form";
 import { assertPermission, AuthorizationError, can, getActionUser } from "@/lib/auth/dal";
 import { autoVerifyAfterSave, type ReviewClient } from "@/lib/editor/auto-verify";
 import { getMyDesks } from "@/lib/editor/desks";
+import { loadEditorQuestion, snapshotBeforeSave } from "@/lib/editor/edit-history";
 import { syncPassage } from "@/lib/editor/passage-sync";
 import { nextTarget, queueSchema, type NextTarget } from "@/lib/editor/next-question";
 import { createClient } from "@/lib/supabase/server";
@@ -47,6 +48,8 @@ export async function saveQuestionAction(payload: QuestionPayload, queue?: unkno
   if (id) {
     const { data: b } = await supabase.from("questions").select("stem, passage_group").eq("id", id).maybeSingle();
     before = b;
+    const actor0 = await getActionUser();
+    await snapshotBeforeSave(supabase, id, actor0?.id ?? null);
   }
   const { data, error } = await supabase.rpc("save_question", {
     _id: id,
@@ -97,6 +100,31 @@ export async function saveQuestionAction(payload: QuestionPayload, queue?: unkno
   revalidatePath("/admin/questions");
   revalidatePath("/editor", "layout");
   return { ok: true, id: data as string, message: passageNote ? `${message ?? "Saved."}${passageNote}` : message, next };
+}
+
+/** Undo: puts an earlier saved version of a question back (the version it replaces is kept too, so an undo can be undone). */
+export async function restoreVersionAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const parsed = z.object({ history_id: z.coerce.number().int().positive() }).safeParse({ history_id: formData.get("history_id") });
+  if (!parsed.success) return { status: "error", message: "Invalid request." };
+  const supabase = await createClient();
+  const { data: h } = await supabase.from("question_edit_history").select("question_id, snapshot").eq("id", parsed.data.history_id).maybeSingle();
+  if (!h) return { status: "error", message: "That earlier version is no longer available." };
+  const snap = h.snapshot as NonNullable<Awaited<ReturnType<typeof loadEditorQuestion>>>;
+  // Options and criteria that were deleted since get new ids; the rest keep theirs (students' saved choices point at them).
+  const cur = await loadEditorQuestion(supabase, h.question_id);
+  if (!cur) return { status: "error", message: "This question no longer exists." };
+  const optIds = new Set(cur.options.map((o) => o.id));
+  const rubIds = new Set(cur.rubric.map((r) => r.id));
+  const payload = {
+    ...snap,
+    id: h.question_id,
+    options: snap.options.map((o) => ({ ...o, id: o.id && optIds.has(o.id) ? o.id : null })),
+    rubric: snap.rubric.map((r) => ({ ...r, id: r.id && rubIds.has(r.id) ? r.id : null })),
+  } as unknown as QuestionPayload;
+  const res = await saveQuestionAction(payload);
+  if (!res.ok) return { status: "error", message: res.issues?.length ? res.issues.join(" ") : res.message };
+  revalidatePath(`/admin/questions/${h.question_id}`);
+  return { status: "success", message: "Earlier version put back." };
 }
 
 const REVIEW_MESSAGES: Record<string, string> = {

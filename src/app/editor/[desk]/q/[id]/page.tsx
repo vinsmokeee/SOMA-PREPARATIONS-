@@ -13,6 +13,7 @@ import { deskName, getMyDesks, isDesk, isTab } from "@/lib/editor/desks";
 import { Alert } from "@/components/ui/alert";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
+import { EditHistory } from "@/components/admin/edit-history";
 import { reviewQuestionAction } from "@/app/admin/questions/actions";
 import { setFlagAction } from "../../../actions";
 
@@ -124,6 +125,7 @@ export default async function EditorQuestionPage({ params, searchParams }: PageP
               <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">{issues.map((t, i) => <li key={i}>{t}</li>)}</ul>
             </section>
           ) : null}
+          <EditHistory questionId={q.id} />
           <section className="rounded-xl border border-border p-4 text-sm">
             <h2 className="font-semibold text-ink">History</h2>
             {(reviews ?? []).length === 0 ? <p className="mt-2 text-muted-foreground">No review activity yet.</p> : (
