@@ -4,13 +4,13 @@ import { PageTitle } from "@/components/app/app-shell";
 import { QuestionList, type ListRow } from "@/components/admin/question-list";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
-import { requirePermission } from "@/lib/auth/dal";
+import { can, requirePermission } from "@/lib/auth/dal";
 import { STATUS_LABELS } from "@/lib/admin/question-labels";
 import { TYPE_LABELS } from "@/lib/exam/types";
 import { createClient } from "@/lib/supabase/server";
 import { QUESTION_TYPES } from "@/lib/validation/question";
 import { ActionForm } from "@/components/app/action-form";
-import { countCheckedPastPapers, publishCheckedPastPapersAction } from "./actions";
+import { countCheckedPastPapers, publishCheckedPastPapersAction, publishVerifiedFilteredAction } from "./actions";
 
 export const metadata: Metadata = { title: "Question bank" };
 
@@ -21,7 +21,7 @@ const str = (v: unknown) => (typeof v === "string" ? v : "");
 export const maxDuration = 120;
 
 export default async function QuestionsPage({ searchParams }: PageProps<"/admin/questions">) {
-  await requirePermission("admin.access", "/admin/questions");
+  const user = await requirePermission("admin.access", "/admin/questions");
   const p = await searchParams;
   const status = STATUSES.includes(str(p.status)) ? str(p.status) : "";
   const stage = p.stage === "PE" || p.stage === "ME" ? p.stage : "";
@@ -121,6 +121,12 @@ export default async function QuestionsPage({ searchParams }: PageProps<"/admin/
         <Button type="submit" variant="secondary" className="h-10 lg:col-span-4 lg:w-40">Filter</Button>
       </form>
       {error ? <p className="text-sm text-danger">Questions could not be loaded.</p> : null}
+      {status === "verified" && (count ?? 0) > 0 && can(user, "questions.publish") ? (
+        <ActionForm action={publishVerifiedFilteredAction} submitLabel={`Publish all ${count} in this list`} confirm={`Publish all ${count} verified questions in this list for students?`} className="mb-4 rounded-xl border border-primary/30 bg-primary-soft p-4">
+          <p className="text-sm text-ink">Happy with everything here? One tap publishes the whole list (up to 1,000 at a time), not only this page.</p>
+          {(["stage", "type", "difficulty", "origin", "subject", "q"] as const).map((k) => <input key={k} type="hidden" name={k} value={{ stage, type, difficulty, origin, subject, q }[k]} />)}
+        </ActionForm>
+      ) : null}
       <p className="mb-3 text-sm text-muted-foreground">{count ?? 0} question{count === 1 ? "" : "s"}{pages > 1 ? ` · page ${page} of ${pages}` : ""}</p>
       {rows.length === 0 && !error ? <p className="text-sm text-muted-foreground">No questions match.</p> : <QuestionList key={status} rows={rows} status={status} />}
       {pages > 1 ? (

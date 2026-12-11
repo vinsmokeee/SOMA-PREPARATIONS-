@@ -92,7 +92,7 @@ let savedFlash: { id: string; message: string } | null = null;
 /** The list this question was opened from; after a save the next question of that list opens (see src/lib/editor/next-question.ts). */
 export type EditorQueue = { kind: "desk"; desk: string; tab: string } | { kind: "review"; section: string; batch: string | null; show: "all" | "flagged" | "passed" };
 
-export function QuestionEditor({ initial, lookups, readOnlyReason, queue }: { initial: EditorQuestion; lookups: EditorLookups; readOnlyReason?: string; queue?: EditorQueue }) {
+export function QuestionEditor({ initial, lookups, readOnlyReason, queue, canPublish }: { initial: EditorQuestion; lookups: EditorLookups; readOnlyReason?: string; queue?: EditorQueue; canPublish?: boolean }) {
   const router = useRouter();
   const [q, setQ] = useState<EditorQuestion>(initial);
   const [pending, start] = useTransition();
@@ -114,7 +114,7 @@ export function QuestionEditor({ initial, lookups, readOnlyReason, queue }: { in
   const scope = lookups.papers.find((p) => p.id === q.paper_id)?.bank_scope ?? "common";
   const rubricTotal = q.rubric.reduce((s, r) => s + (Number(r.max_marks) || 0), 0);
 
-  const save = () => {
+  const save = (publish = false) => {
     setResult(null);
     const payload: QuestionPayload = {
       ...q,
@@ -127,7 +127,7 @@ export function QuestionEditor({ initial, lookups, readOnlyReason, queue }: { in
       references: q.references,
     } as unknown as QuestionPayload;
     start(async () => {
-      const res = await saveQuestionAction(payload, queue);
+      const res = await saveQuestionAction(payload, queue, { publish });
       if (!res.ok) {
         setResult({ tone: "danger", message: res.message, issues: res.issues });
         return;
@@ -162,91 +162,6 @@ export function QuestionEditor({ initial, lookups, readOnlyReason, queue }: { in
   return (
     <div className="space-y-8">
       {readOnlyReason ? <Alert tone="warning">{readOnlyReason}</Alert> : null}
-
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Field>
-          <Label htmlFor="stage">Stage</Label>
-          <Select id="stage" value={q.stage} disabled={disabled} onChange={(e) => setQ((s) => ({ ...s, stage: e.target.value as "PE" | "ME", subject_id: "", topic_id: "", paper_id: "" }))}>
-            <option value="PE">PE — Preliminary</option>
-            <option value="ME">ME — Main</option>
-          </Select>
-        </Field>
-        <Field>
-          <Label htmlFor="type">Question type</Label>
-          <Select id="type" value={q.question_type} disabled={disabled} onChange={(e) => set("question_type", e.target.value as EditorQuestion["question_type"])}>
-            {QUESTION_TYPES.map((t) => <option key={t} value={t}>{TYPE_LABELS[t]}</option>)}
-          </Select>
-        </Field>
-        <Field>
-          <Label htmlFor="marks">Marks</Label>
-          <Input id="marks" type="number" min="0.5" step="0.5" value={q.marks} disabled={disabled} onChange={(e) => set("marks", e.target.value)} className="h-10" />
-        </Field>
-        <Field>
-          <Label htmlFor="difficulty">Difficulty</Label>
-          <Select id="difficulty" value={q.difficulty} disabled={disabled} onChange={(e) => set("difficulty", e.target.value as EditorQuestion["difficulty"])}>
-            <option value="foundation">Foundation</option>
-            <option value="standard">Standard</option>
-            <option value="advanced">Advanced</option>
-          </Select>
-        </Field>
-      </section>
-
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Field>
-          <Label htmlFor="subject">Subject</Label>
-          <Select id="subject" value={q.subject_id} disabled={disabled} onChange={(e) => setQ((s) => ({ ...s, subject_id: e.target.value, topic_id: "" }))}>
-            <option value="">— Choose —</option>
-            {subjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </Select>
-        </Field>
-        <Field>
-          <Label htmlFor="topic">Topic</Label>
-          <Select id="topic" value={q.topic_id} disabled={disabled || !q.subject_id} onChange={(e) => set("topic_id", e.target.value)}>
-            <option value="">— None —</option>
-            {topics.map((t) => <option key={t.id} value={t.id}>{t.parent_id ? `— ${t.name}` : t.name}</option>)}
-          </Select>
-        </Field>
-        <Field>
-          <Label htmlFor="paper">Paper</Label>
-          <Select id="paper" value={q.paper_id} disabled={disabled} onChange={(e) => set("paper_id", e.target.value)}>
-            <option value="">— Any —</option>
-            {papers.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
-          </Select>
-        </Field>
-        <Field>
-          <Label htmlFor="category">ME category</Label>
-          <Select id="category" value={q.category_id} disabled={disabled || q.stage === "PE"} onChange={(e) => set("category_id", e.target.value)}>
-            <option value="">— All —</option>
-            {lookups.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-          </Select>
-        </Field>
-      </section>
-
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Field>
-          <Label htmlFor="spec">Technical specialisation</Label>
-          <Select id="spec" value={q.specialisation_id} disabled={disabled || q.stage === "PE"} onChange={(e) => set("specialisation_id", e.target.value)}>
-            <option value="">{scope === "specialisation" ? "— Required for this paper —" : "— Not specific —"}</option>
-            {lookups.specialisations.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </Select>
-        </Field>
-        <Field>
-          <Label htmlFor="group">Subject group</Label>
-          <Select id="group" value={q.subject_group_id} disabled={disabled || scope !== "subject_group"} onChange={(e) => set("subject_group_id", e.target.value)}>
-            <option value="">— None —</option>
-            {lookups.groups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
-          </Select>
-        </Field>
-        <Field>
-          <Label htmlFor="source_year">Source year</Label>
-          <Input id="source_year" type="number" min="1990" max="2100" value={q.source_year} disabled={disabled} onChange={(e) => set("source_year", e.target.value)} className="h-10" />
-          <FieldHint>For questions from or based on a past paper.</FieldHint>
-        </Field>
-        <Field>
-          <Label htmlFor="source_page">Source page</Label>
-          <Input id="source_page" type="number" min="1" value={q.source_page} disabled={disabled} onChange={(e) => set("source_page", e.target.value)} className="h-10" />
-        </Field>
-      </section>
 
       <Field>
         <Label htmlFor="stem">Question</Label>
@@ -379,6 +294,94 @@ export function QuestionEditor({ initial, lookups, readOnlyReason, queue }: { in
         <FieldHint>Explain why the correct answer is right{isMcq ? " and why the others are not" : ""}. Shown after submission.</FieldHint>
       </Field>
 
+      <details open={!q.id} className="rounded-xl border border-border p-4">
+        <summary className="cursor-pointer text-sm font-semibold text-ink">More details (subject, paper, marks, sources)</summary>
+        <div className="mt-4 space-y-8">
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Field>
+          <Label htmlFor="stage">Stage</Label>
+          <Select id="stage" value={q.stage} disabled={disabled} onChange={(e) => setQ((s) => ({ ...s, stage: e.target.value as "PE" | "ME", subject_id: "", topic_id: "", paper_id: "" }))}>
+            <option value="PE">PE — Preliminary</option>
+            <option value="ME">ME — Main</option>
+          </Select>
+        </Field>
+        <Field>
+          <Label htmlFor="type">Question type</Label>
+          <Select id="type" value={q.question_type} disabled={disabled} onChange={(e) => set("question_type", e.target.value as EditorQuestion["question_type"])}>
+            {QUESTION_TYPES.map((t) => <option key={t} value={t}>{TYPE_LABELS[t]}</option>)}
+          </Select>
+        </Field>
+        <Field>
+          <Label htmlFor="marks">Marks</Label>
+          <Input id="marks" type="number" min="0.5" step="0.5" value={q.marks} disabled={disabled} onChange={(e) => set("marks", e.target.value)} className="h-10" />
+        </Field>
+        <Field>
+          <Label htmlFor="difficulty">Difficulty</Label>
+          <Select id="difficulty" value={q.difficulty} disabled={disabled} onChange={(e) => set("difficulty", e.target.value as EditorQuestion["difficulty"])}>
+            <option value="foundation">Foundation</option>
+            <option value="standard">Standard</option>
+            <option value="advanced">Advanced</option>
+          </Select>
+        </Field>
+      </section>
+
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Field>
+          <Label htmlFor="subject">Subject</Label>
+          <Select id="subject" value={q.subject_id} disabled={disabled} onChange={(e) => setQ((s) => ({ ...s, subject_id: e.target.value, topic_id: "" }))}>
+            <option value="">— Choose —</option>
+            {subjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+          </Select>
+        </Field>
+        <Field>
+          <Label htmlFor="topic">Topic</Label>
+          <Select id="topic" value={q.topic_id} disabled={disabled || !q.subject_id} onChange={(e) => set("topic_id", e.target.value)}>
+            <option value="">— None —</option>
+            {topics.map((t) => <option key={t.id} value={t.id}>{t.parent_id ? `— ${t.name}` : t.name}</option>)}
+          </Select>
+        </Field>
+        <Field>
+          <Label htmlFor="paper">Paper</Label>
+          <Select id="paper" value={q.paper_id} disabled={disabled} onChange={(e) => set("paper_id", e.target.value)}>
+            <option value="">— Any —</option>
+            {papers.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
+          </Select>
+        </Field>
+        <Field>
+          <Label htmlFor="category">ME category</Label>
+          <Select id="category" value={q.category_id} disabled={disabled || q.stage === "PE"} onChange={(e) => set("category_id", e.target.value)}>
+            <option value="">— All —</option>
+            {lookups.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </Select>
+        </Field>
+      </section>
+
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Field>
+          <Label htmlFor="spec">Technical specialisation</Label>
+          <Select id="spec" value={q.specialisation_id} disabled={disabled || q.stage === "PE"} onChange={(e) => set("specialisation_id", e.target.value)}>
+            <option value="">{scope === "specialisation" ? "— Required for this paper —" : "— Not specific —"}</option>
+            {lookups.specialisations.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+          </Select>
+        </Field>
+        <Field>
+          <Label htmlFor="group">Subject group</Label>
+          <Select id="group" value={q.subject_group_id} disabled={disabled || scope !== "subject_group"} onChange={(e) => set("subject_group_id", e.target.value)}>
+            <option value="">— None —</option>
+            {lookups.groups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+          </Select>
+        </Field>
+        <Field>
+          <Label htmlFor="source_year">Source year</Label>
+          <Input id="source_year" type="number" min="1990" max="2100" value={q.source_year} disabled={disabled} onChange={(e) => set("source_year", e.target.value)} className="h-10" />
+          <FieldHint>For questions from or based on a past paper.</FieldHint>
+        </Field>
+        <Field>
+          <Label htmlFor="source_page">Source page</Label>
+          <Input id="source_page" type="number" min="1" value={q.source_page} disabled={disabled} onChange={(e) => set("source_page", e.target.value)} className="h-10" />
+        </Field>
+      </section>
+
       <section>
         <p className="text-sm font-medium text-ink">Sources and references</p>
         <p className="text-[13px] text-muted-foreground">Cite where facts can be checked, e.g. an Act, an RCSC announcement or official statistics.</p>
@@ -407,6 +410,9 @@ export function QuestionEditor({ initial, lookups, readOnlyReason, queue }: { in
         </label>
       </section>
 
+        </div>
+      </details>
+
       {result ? (
         <Alert tone={result.tone} title={result.message}>
           {result.issues?.length ? <ul className="list-disc pl-5">{result.issues.map((m) => <li key={m}>{m}</li>)}</ul> : null}
@@ -414,9 +420,12 @@ export function QuestionEditor({ initial, lookups, readOnlyReason, queue }: { in
       ) : null}
 
       <div className="sticky bottom-0 -mx-4 border-t border-border bg-background/95 px-4 py-3 backdrop-blur sm:mx-0 sm:px-0">
-        <Button type="button" onClick={save} disabled={disabled} size="lg">
-          {pending ? "Saving…" : q.id ? (queue ? "Save and go to next" : "Save changes") : "Create question"}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          {canPublish && q.id ? <Button type="button" onClick={() => save(true)} disabled={disabled} size="lg">{pending ? "Saving…" : queue ? "Save, publish and go to next" : "Save and publish"}</Button> : null}
+          <Button type="button" variant={canPublish && q.id ? "secondary" : "primary"} onClick={() => save(false)} disabled={disabled} size="lg">
+            {pending ? "Saving…" : q.id ? (queue ? "Save and go to next" : "Save changes") : "Create question"}
+          </Button>
+        </div>
       </div>
     </div>
   );
