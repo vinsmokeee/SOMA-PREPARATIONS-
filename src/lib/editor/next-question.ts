@@ -70,15 +70,24 @@ export async function findNextId(ctx: QueueCtx, currentId: string): Promise<stri
     return null;
   }
 
-  // Review queue: the next draft that still needs checking (already approved ones are skipped), in the page's order.
+  return adjacentReviewId(ctx, currentId, "next");
+}
+
+/**
+ * Review queue neighbour. "next" skips questions already approved (they need no more checking);
+ * "prev" also shows approved ones, so a person can go back and look at what they just did.
+ */
+export async function adjacentReviewId(ctx: Extract<QueueCtx, { kind: "review" }>, currentId: string, dir: "next" | "prev"): Promise<string | null> {
+  const db = await createClient();
   const { data: cur } = await db.from("questions").select("created_at").eq("id", currentId).maybeSingle();
   if (!cur) return null;
   const { data: batchRows } = await db.rpc("question_batches_waiting");
   const sectionIsBatch = ((batchRows ?? []) as { batch: string }[]).some((b) => b.batch === ctx.section);
+  const fwd = dir === "next";
   let q = db.from("questions").select("id")
-    .or(DRAFTS).in("status", ["ai_generated", "awaiting_review"])
-    .or(`created_at.gt."${cur.created_at}",and(created_at.eq."${cur.created_at}",id.gt.${currentId})`)
-    .order("created_at", { ascending: true }).order("id", { ascending: true }).limit(1);
+    .or(DRAFTS).in("status", fwd ? ["ai_generated", "awaiting_review"] : ["ai_generated", "awaiting_review", "revision_requested", "verified", "published"])
+    .or(`created_at.${fwd ? "gt" : "lt"}."${cur.created_at}",and(created_at.eq."${cur.created_at}",id.${fwd ? "gt" : "lt"}.${currentId})`)
+    .order("created_at", { ascending: fwd }).order("id", { ascending: fwd }).limit(1);
   if (ctx.section === OTHER) q = q.is("ai_review->>batch", null);
   else if (ctx.batch) q = q.eq("ai_review->>batch", ctx.batch);
   else if (sectionIsBatch) q = q.eq("ai_review->>batch", ctx.section);

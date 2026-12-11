@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { PageTitle } from "@/components/app/app-shell";
 import { ActionForm } from "@/components/app/action-form";
 import { QuestionEditor, type EditorQuestion, type EditorQueue } from "@/components/admin/question-editor";
@@ -13,6 +13,7 @@ import { loadQuestionLookups, STATUS_LABELS, STATUS_TONES } from "@/lib/admin/qu
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
 import { reviewQuestionAction } from "../actions";
+import { adjacentReviewId, listUrl, questionUrl } from "@/lib/editor/next-question";
 
 export const metadata: Metadata = { title: "Edit question" };
 
@@ -87,6 +88,13 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
   const queue: EditorQueue | undefined = sp.queue === "review" && str(sp.section)
     ? { kind: "review", section: str(sp.section).slice(0, 120), batch: str(sp.batch).slice(0, 120) || null, show: sp.show === "flagged" || sp.show === "passed" ? sp.show : "all" }
     : undefined;
+  // Opened some other way (question bank, a link): if it belongs to an AI batch, use that batch as its list.
+  const ownBatch = ((q.ai_review as { batch?: string } | null)?.batch ?? "").slice(0, 120);
+  const nav: EditorQueue | undefined = queue ?? (ownBatch ? { kind: "review", section: ownBatch, batch: ownBatch, show: "all" } : undefined);
+  const [prevId, nextId] = nav?.kind === "review"
+    ? await Promise.all([adjacentReviewId(nav, q.id, "prev"), adjacentReviewId(nav, q.id, "next")])
+    : [null, null];
+  const navLink = (id: string | null) => (id && nav ? questionUrl(nav, id).replace("&next=1", "") : null);
   const exams = ((usage ?? []) as unknown as { exams: { title: string; status: string } | null }[]).map((u) => u.exams).filter(Boolean);
 
   return (
@@ -94,6 +102,13 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
       <Link href="/admin/questions" className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-ink">
         <ChevronLeft className="size-4" aria-hidden /> Question bank
       </Link>
+      {nav?.kind === "review" ? (
+        <nav aria-label="Move between questions" className="mt-3 flex flex-wrap items-center gap-2 text-sm font-medium">
+          {navLink(prevId) ? <Link href={navLink(prevId)!} className="inline-flex h-10 items-center gap-1 rounded-md border border-border-strong px-3 hover:bg-muted"><ChevronLeft className="size-4" aria-hidden /> Previous</Link> : <span className="inline-flex h-10 items-center rounded-md border border-border px-3 text-muted-foreground">No previous</span>}
+          {navLink(nextId) ? <Link href={navLink(nextId)!} className="inline-flex h-10 items-center gap-1 rounded-md bg-primary px-3 text-primary-foreground hover:bg-primary-hover">Next to check <ChevronRight className="size-4" aria-hidden /></Link> : <span className="inline-flex h-10 items-center rounded-md border border-border px-3 text-muted-foreground">Nothing more to check</span>}
+          <Link href={listUrl(nav)} className="inline-flex h-10 items-center rounded-md px-3 text-primary hover:underline">Back to this list</Link>
+        </nav>
+      ) : null}
       <div className="mt-3">
         <PageTitle
           title="Edit question"
@@ -130,7 +145,7 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
           key={q.updated_at}
           initial={initial}
           lookups={lookups}
-          queue={queue}
+          queue={nav}
           readOnlyReason={locked ? "This question has been verified. Only reviewers can change its content." : undefined}
         />
         <aside className="space-y-6 xl:sticky xl:top-8 xl:self-start">
@@ -151,6 +166,7 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
                 <ActionForm key={`${a.action}-${q.updated_at}`} action={reviewQuestionAction} submitLabel={a.label} variant={a.variant} className="space-y-2">
                   <input type="hidden" name="id" value={q.id} />
                   <input type="hidden" name="action" value={a.action} />
+                  {nav ? <input type="hidden" name="queue" value={JSON.stringify(nav)} /> : null}
                   {a.needsComment ? <Textarea name="comment" rows={2} placeholder="What needs to change? (required)" aria-label={`Comment for ${a.label}`} className="min-h-16 text-sm" /> : null}
                 </ActionForm>
               ))}

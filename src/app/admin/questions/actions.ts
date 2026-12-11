@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import type { ActionState } from "@/components/app/action-form";
 import { assertPermission, AuthorizationError, can, getActionUser } from "@/lib/auth/dal";
@@ -112,7 +113,20 @@ export async function reviewQuestionAction(_prev: ActionState, formData: FormDat
   revalidatePath("/admin/questions");
   revalidatePath(`/admin/questions/${parsed.data.id}`);
   revalidatePath("/editor", "layout");
+  // Approving, publishing or rejecting from a list: go straight to the next question of that list.
+  if (["verify", "publish", "reject"].includes(parsed.data.action)) {
+    const raw = formData.get("queue");
+    const queue = typeof raw === "string" ? queueSchema.safeParse(safeJson(raw)) : null;
+    if (queue?.success) {
+      const next = await nextTarget(queue.data, parsed.data.id);
+      redirect(next.url ?? next.listUrl);
+    }
+  }
   return { status: "success", message: "Status updated." };
+}
+
+function safeJson(s: string): unknown {
+  try { return JSON.parse(s); } catch { return null; }
 }
 
 export type SimilarQuestion = { id: string; stem: string; status: string; similarity: number };
