@@ -12,6 +12,7 @@ import { can, requirePermission } from "@/lib/auth/dal";
 import { loadQuestionLookups, STATUS_LABELS, STATUS_TONES } from "@/lib/admin/question-lookups";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
+import { EditHistory } from "@/components/admin/edit-history";
 import { reviewQuestionAction } from "../actions";
 import { adjacentReviewId, listUrl, questionUrl } from "@/lib/editor/next-question";
 
@@ -179,6 +180,7 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
               <ul className="mt-2 space-y-1">{exams.map((e, i) => <li key={i}>{e!.title} <span className="text-muted-foreground">({e!.status})</span></li>)}</ul>
             </section>
           ) : null}
+          <EditHistory questionId={q.id} locked={locked} />
           <section className="rounded-xl border border-border p-4 text-sm">
             <h2 className="font-semibold text-ink">History</h2>
             {(reviews ?? []).length === 0 ? <p className="mt-2 text-muted-foreground">No review activity yet.</p> : (
