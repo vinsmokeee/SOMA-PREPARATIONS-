@@ -32,10 +32,15 @@ const ACTIONS = [
   { value: "archive", label: "Archive" },
 ] as const;
 
-export function QuestionList({ rows }: { rows: ListRow[] }) {
+/** The usual next step for the list being looked at (founder, 12 Dec 2026: the Verified list showed "Verify" and no Publish). */
+const DEFAULT_ACTION: Record<string, (typeof ACTIONS)[number]["value"]> = {
+  verified: "publish", awaiting_review: "verify", published: "unpublish", draft: "submit", ai_generated: "submit", revision_requested: "submit",
+};
+
+export function QuestionList({ rows, status = "" }: { rows: ListRow[]; status?: string }) {
   const router = useRouter();
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [action, setAction] = useState<(typeof ACTIONS)[number]["value"]>("verify");
+  const [action, setAction] = useState<(typeof ACTIONS)[number]["value"]>(DEFAULT_ACTION[status] ?? "verify");
   const [result, setResult] = useState<{ tone: "success" | "warning"; message: string; details: string[] } | null>(null);
   const [pending, start] = useTransition();
 
@@ -65,7 +70,7 @@ export function QuestionList({ rows }: { rows: ListRow[] }) {
         <Select aria-label="Action" value={action} onChange={(e) => setAction(e.target.value as typeof action)} className="h-9 w-48">
           {ACTIONS.map((a) => <option key={a.value} value={a.value}>{a.label}</option>)}
         </Select>
-        <Button type="button" size="sm" onClick={run} disabled={pending || selected.size === 0}>{pending ? "Working…" : "Apply"}</Button>
+        <Button type="button" size="sm" onClick={run} disabled={pending || selected.size === 0}>{pending ? "Working…" : `${ACTIONS.find((a) => a.value === action)?.label} ${selected.size || ""} selected`.replace("  ", " ")}</Button>
       </div>
       {result ? (
         <Alert tone={result.tone} title={result.message}>
