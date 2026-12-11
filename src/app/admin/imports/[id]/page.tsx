@@ -61,7 +61,7 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
       </div>
       {sp.imported === "1" ? <Alert tone="success" className="mb-6">Document imported. Review the extracted questions below.</Alert> : null}
 
-      <div className="grid gap-8 xl:grid-cols-[1fr_360px]">
+      <div className="grid gap-8 grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_360px]">
         <section>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-lg font-semibold">Extracted questions</h2>
