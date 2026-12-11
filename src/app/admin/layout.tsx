@@ -26,6 +26,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
       title: "Content",
       items: [
         ...item("/admin/questions", "Question bank", "questions.create").concat(can(user, "questions.create") ? [] : item("/admin/questions", "Question bank", "questions.review")),
+        ...item("/admin/passages", "Reading passages", "questions.review"),
         ...item("/admin/imports", "Imports", "imports.run"),
         ...item("/admin/papers", "Historical papers", "papers.manage"),
         ...item("/admin/permissions", "Permissions", "papers.manage"),

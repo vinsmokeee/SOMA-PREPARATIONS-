@@ -141,6 +141,11 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
         </figure>
       ) : null}
 
+      {q.passage_group ? (
+        <p className="mb-4 rounded-lg bg-primary-soft p-3 text-sm text-ink">
+          This question belongs to a reading passage. <Link href={`/admin/passages/${q.passage_group}`} className="font-semibold text-primary hover:underline">Edit the whole passage with all its questions together</Link>.
+        </p>
+      ) : null}
       <div className="grid gap-8 grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_320px]">
         <QuestionEditor
           key={q.updated_at}
