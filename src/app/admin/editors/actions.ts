@@ -13,15 +13,21 @@ const schema = z.object({ email: z.string().trim().toLowerCase().max(200).pipe(z
 /** Give an e-mail access to an editor desk. Without an account yet, it becomes an invitation claimed at sign-up. */
 export async function grantDeskAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   try { await assertPermission("users.manage"); } catch { return { status: "error", message: "Only the super administrator can give editor access." }; }
-  const parsed = schema.safeParse({ email: formData.get("email"), desk: formData.get("desk") });
-  if (!parsed.success) return { status: "error", message: "Enter a valid e-mail address and choose a desk." };
+  // One or more desks can be ticked at once (founder, 12 Dec 2026).
+  const desks = [...new Set(formData.getAll("desk").map(String))].filter((d) => (deskCodes as string[]).includes(d));
+  const email = z.string().trim().toLowerCase().max(200).pipe(z.email()).safeParse(formData.get("email"));
+  if (!email.success || desks.length === 0) return { status: "error", message: "Enter a valid e-mail address and tick at least one subject." };
   const db = await createClient();
-  const { data, error } = await db.rpc("grant_editor_desk", { _email: parsed.data.email, _desk: parsed.data.desk });
-  if (error) return { status: "error", message: "Access could not be given." };
+  let granted = 0;
+  for (const desk of desks) {
+    const { data, error } = await db.rpc("grant_editor_desk", { _email: email.data, _desk: desk });
+    if (error) return { status: "error", message: "Access could not be given." };
+    if (data === "granted") granted++;
+  }
   revalidatePath("/admin/editors");
-  return { status: "success", message: data === "granted"
-    ? `${parsed.data.email} can now use the desk.`
-    : `${parsed.data.email} has no account yet: the desk opens automatically when they sign up with this e-mail.` };
+  return { status: "success", message: granted > 0
+    ? `${email.data} can now use ${desks.length === 1 ? "the desk" : `${desks.length} desks`}.`
+    : `${email.data} has no account yet: the access opens automatically when they sign up with this e-mail.` };
 }
 
 export async function revokeDeskAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

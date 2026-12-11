@@ -21,7 +21,7 @@ const DB_MESSAGES: [string, string][] = [
   ["QUESTION_NOT_FOUND", "This question no longer exists."],
 ];
 
-export async function saveQuestionAction(payload: QuestionPayload, queue?: unknown): Promise<SaveQuestionResult> {
+export async function saveQuestionAction(payload: QuestionPayload, queue?: unknown, opts?: { publish?: boolean }): Promise<SaveQuestionResult> {
   try {
     await assertPermission("questions.create");
   } catch (e) {
@@ -96,6 +96,14 @@ export async function saveQuestionAction(payload: QuestionPayload, queue?: unkno
   if (payload.id) {
     const actor = await getActionUser();
     if (actor) message = (await autoVerifyAfterSave(supabase as unknown as ReviewClient, data as string)).message;
+    // Founder's one-tap "Save and publish" (12 Dec 2026).
+    if (actor && opts?.publish && can(actor, "questions.publish")) {
+      const { data: st } = await supabase.from("questions").select("status").eq("id", data as string).maybeSingle();
+      if (st?.status === "verified") {
+        const { error: pErr } = await supabase.rpc("review_question", { _id: data as string, _action: "publish", _comment: null });
+        message = pErr ? `${message ?? "Saved."} It could not be published: ${REVIEW_MESSAGES[Object.keys(REVIEW_MESSAGES).find((k) => pErr.message.includes(k)) ?? ""] ?? "check it and publish from the Review box."}` : "Saved and published.";
+      } else if (st?.status === "published") message = "Saved. It is published.";
+    }
   }
   revalidatePath("/admin/questions");
   revalidatePath("/editor", "layout");
@@ -218,6 +226,26 @@ export async function bulkReviewAction(input: z.input<typeof bulkSchema>): Promi
   }
   revalidatePath("/admin/questions");
   return { done, failed };
+}
+
+/** Publishes every Verified question that matches the Question bank filters (founder, 12 Dec 2026: fewer clicks). Up to 1,000 at a time. */
+export async function publishVerifiedFilteredAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const user = await getActionUser();
+  if (!can(user, "questions.publish")) return { status: "error", message: "Only the founder can publish." };
+  const f = (k: string) => { const v = formData.get(k); return typeof v === "string" ? v : ""; };
+  const supabase = await createClient();
+  let query = supabase.from("questions").select("id").eq("status", "verified").order("updated_at", { ascending: false }).limit(1000);
+  if (["PE", "ME"].includes(f("stage"))) query = query.eq("stage", f("stage"));
+  if (/^[a-z_]{2,30}$/.test(f("type"))) query = query.eq("question_type", f("type"));
+  if (["foundation", "standard", "advanced"].includes(f("difficulty"))) query = query.eq("difficulty", f("difficulty"));
+  if (["original", "ai_generated", "historical_official", "current_affairs"].includes(f("origin"))) query = query.eq("origin", f("origin"));
+  if (/^[0-9a-f-]{36}$/.test(f("subject"))) query = query.eq("subject_id", f("subject"));
+  const text = f("q").trim().slice(0, 100);
+  if (text) query = query.ilike("stem", `%${text.replace(/[%_\\]/g, (m) => `\\${m}`)}%`);
+  const { data } = await query;
+  const r = await bulkReviewAction({ ids: (data ?? []).map((x) => x.id as string), action: "publish" });
+  revalidatePath("/admin/questions");
+  return { status: r.failed.length ? "error" : "success", message: `${r.done} published${r.failed.length ? `, ${r.failed.length} could not be published (${r.failed[0].message})` : ""}.` };
 }
 
 /** Past-paper questions whose answers Claude checked with high confidence, still awaiting review. */

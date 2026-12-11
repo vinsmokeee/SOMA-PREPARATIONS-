@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { STATUS_LABELS, STATUS_TONES } from "@/lib/admin/question-labels";
 import { TYPE_LABELS } from "@/lib/exam/types";
 import { deskName, getDeskCounts, getMyDesks, isDesk, isTab, TABS } from "@/lib/editor/desks";
+import { getCurrentUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +26,9 @@ export default async function DeskPage({ params, searchParams }: PageProps<"/edi
   const tab = isTab(sp.tab) ? sp.tab : "flagged";
   const q = str(sp.q).trim().slice(0, 100);
   const page = Math.max(1, Number(str(sp.page)) || 1);
+  const me = await getCurrentUser();
+  // Published questions are gone from editors' lists (founder, 12 Dec 2026); the founder still sees every tab.
+  const tabs = me?.isSuperAdmin ? TABS : TABS.filter((t) => t.key !== "published");
   const db = await createClient();
   const [counts, { data, error }] = await Promise.all([
     getDeskCounts(desk),
@@ -39,7 +43,7 @@ export default async function DeskPage({ params, searchParams }: PageProps<"/edi
     <>
       <PageTitle title={deskName(desk)} description={current.hint} actions={<Link href={`/editor/${desk}/passages`} className="text-sm font-medium text-primary hover:underline">Reading passages</Link>} />
       <nav className="mb-4 flex flex-wrap gap-2 text-sm" aria-label="Lists">
-        {TABS.map((t) => (
+        {tabs.map((t) => (
           <Link key={t.key} href={href(t.key)} aria-current={t.key === tab ? "page" : undefined}
             className={cn("rounded-full border px-3 py-1", t.key === tab ? "border-primary bg-primary text-primary-foreground" : "border-border-strong hover:bg-muted")}>
             {t.label} <span className="tabular-nums opacity-80">{counts[t.key]}</span>

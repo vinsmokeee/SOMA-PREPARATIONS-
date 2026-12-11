@@ -4,7 +4,7 @@ import { PageTitle } from "@/components/app/app-shell";
 import { EditorProgressCard, type EditorProgress } from "@/components/admin/editor-progress";
 import { ActionForm } from "@/components/app/action-form";
 import { Badge } from "@/components/ui/badge";
-import { Input, Label, Select } from "@/components/ui/input";
+import { Input, Label } from "@/components/ui/input";
 import { requirePermission } from "@/lib/auth/dal";
 import { DESKS, deskName } from "@/lib/editor/desks";
 import { createClient } from "@/lib/supabase/server";
@@ -26,11 +26,15 @@ export default async function EditorsPage() {
         <h2 className="font-semibold text-ink">Add an editor</h2>
         <ActionForm action={grantDeskAction} submitLabel="Give access" className="mt-3 space-y-3">
           <div className="grid gap-1"><Label htmlFor="email">E-mail</Label><Input id="email" name="email" type="email" required placeholder="name@example.com" /></div>
-          <div className="grid gap-1"><Label htmlFor="desk">Desk</Label>
-            <Select id="desk" name="desk" required defaultValue="dzongkha">
-              {DESKS.map((d) => <option key={d.code} value={d.code}>{d.name}</option>)}
-            </Select>
-          </div>
+          <fieldset className="grid gap-2">
+            <legend className="mb-1 text-sm font-medium text-ink">Subjects this editor can see (tick one or more)</legend>
+            {DESKS.map((d) => (
+              <label key={d.code} className="flex items-start gap-2 text-sm">
+                <input type="checkbox" name="desk" value={d.code} className="mt-0.5 size-5 accent-[var(--primary)]" />
+                <span><span className="font-medium text-ink">{d.name}</span><span className="block text-xs text-muted-foreground">{d.short}</span></span>
+              </label>
+            ))}
+          </fieldset>
         </ActionForm>
         <p className="mt-3 text-xs text-muted-foreground">If the person has no account yet, they get access as soon as they sign up with this e-mail. Editors open the desk at /editor.</p>
       </section>

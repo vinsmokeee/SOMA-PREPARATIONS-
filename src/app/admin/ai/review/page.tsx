@@ -41,7 +41,9 @@ export default async function AiReviewPage({ searchParams }: PageProps<"/admin/a
     const cur = sections.get(k) ?? { batches: 0, waiting: 0 };
     sections.set(k, { batches: cur.batches + 1, waiting: cur.waiting + b.waiting });
   }
-  const sectionList = [...sections.entries()].sort(([a], [b]) => a.localeCompare(b));
+  // Dzongkha sections first: they need the most careful check (founder, 12 Dec 2026).
+  const dzFirst = (n: string) => (/dzongkha/i.test(n) ? 0 : 1);
+  const sectionList = [...sections.entries()].sort(([a], [b]) => dzFirst(a) - dzFirst(b) || a.localeCompare(b));
 
   // Home: one tile per subject section. Tap a tile to see only that section's drafts.
   if (!section) {

@@ -152,6 +152,7 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
           initial={initial}
           lookups={lookups}
           queue={nav}
+          canPublish={can(user, "questions.publish")}
           readOnlyReason={locked ? "This question has been verified. Only reviewers can change its content." : undefined}
         />
         <aside className="min-w-0 space-y-6 [overflow-wrap:anywhere] xl:sticky xl:top-8 xl:self-start">
