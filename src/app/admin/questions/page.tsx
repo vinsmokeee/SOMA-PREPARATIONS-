@@ -122,7 +122,7 @@ export default async function QuestionsPage({ searchParams }: PageProps<"/admin/
       </form>
       {error ? <p className="text-sm text-danger">Questions could not be loaded.</p> : null}
       <p className="mb-3 text-sm text-muted-foreground">{count ?? 0} question{count === 1 ? "" : "s"}{pages > 1 ? ` · page ${page} of ${pages}` : ""}</p>
-      {rows.length === 0 && !error ? <p className="text-sm text-muted-foreground">No questions match.</p> : <QuestionList rows={rows} />}
+      {rows.length === 0 && !error ? <p className="text-sm text-muted-foreground">No questions match.</p> : <QuestionList key={status} rows={rows} status={status} />}
       {pages > 1 ? (
         <nav className="mt-6 flex items-center justify-between text-sm" aria-label="Pages">
           {page > 1 ? <Link href={qs(page - 1)} className="font-medium text-primary hover:underline">← Previous</Link> : <span />}
