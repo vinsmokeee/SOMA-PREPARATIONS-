@@ -72,10 +72,12 @@ export function PassageEditor({ data, base, canPublish, flash }: { data: Passage
         </section>
       ))}
 
-      <div className="sticky bottom-0 -mx-4 flex flex-col gap-2 border-t border-border bg-background/95 p-4 backdrop-blur sm:mx-0 sm:flex-row sm:rounded-xl sm:border">
-        {canPublish ? <Button type="button" onClick={() => save("publish")} disabled={pending}>{pending ? "Saving…" : "Save, publish and go to next passage"}</Button> : null}
-        <Button type="button" variant={canPublish ? "secondary" : "primary"} onClick={() => save("next")} disabled={pending}>Save and go to next passage</Button>
-        <Button type="button" variant="secondary" onClick={() => save("stay")} disabled={pending}>Save and stay here</Button>
+      <div className="sticky bottom-0 -mx-4 space-y-2 border-t border-border bg-background/95 p-3 backdrop-blur sm:mx-0 sm:rounded-xl sm:border">
+        {canPublish ? <Button type="button" className="w-full" onClick={() => save("publish")} disabled={pending}>{pending ? "Saving…" : "Save, publish and go to next passage"}</Button> : null}
+        <div className="grid grid-cols-2 gap-2">
+          <Button type="button" variant={canPublish ? "secondary" : "primary"} onClick={() => save("next")} disabled={pending}>{canPublish ? "Save, next passage" : "Save and go to next passage"}</Button>
+          <Button type="button" variant="secondary" onClick={() => save("stay")} disabled={pending}>{canPublish ? "Save, stay here" : "Save and stay here"}</Button>
+        </div>
       </div>
     </div>
   );
