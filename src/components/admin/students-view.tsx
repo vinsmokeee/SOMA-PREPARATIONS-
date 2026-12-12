@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, IdCard, Mail, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, IdCard, Mail } from "lucide-react";
+import { StudentsSearch } from "./students-search";
 import { Alert } from "@/components/ui/alert";
 
 const AVATAR = ["bg-[#cfd6f6]", "bg-[#cfe0fa]", "bg-[#fbdcc2]", "bg-[#d3efdc]", "bg-[#ecd3ee]"];
@@ -27,14 +28,7 @@ export function StudentsView({ rows, total, q, plan, page, error, base = "/admin
       <Link href="/admin" aria-label="Back to the admin home" className={`grid size-11 place-items-center rounded-full ${glass}`}><ChevronLeft className="size-5" aria-hidden /></Link>
       <h1 className="mt-6 text-4xl font-extrabold tracking-tight">Students</h1>
       <p className="mt-1 text-base text-[#55597a]">{total.toLocaleString("en")} {total === 1 ? "student" : "students"}{q ? " found" : " (free and subscribed)"}.</p>
-      <form className="mt-5" role="search">
-        <input type="hidden" name="plan" value={plan} />
-        <div className={`flex h-14 items-center gap-1 rounded-full pl-1.5 pr-5 focus-within:ring-2 focus-within:ring-[#8b97e6] ${glass}`}>
-          <button type="submit" aria-label="Search" className="grid size-11 shrink-0 place-items-center rounded-full text-[#2b2f55] hover:bg-white/60"><Search className="size-5" aria-hidden /></button>
-          <input name="q" defaultValue={q} placeholder="Search by name or ID" aria-label="Search students by name or ID number" enterKeyHint="search" autoComplete="off"
-            className="h-full min-w-0 flex-1 bg-transparent text-base text-[#0f1330] outline-none placeholder:text-[#7b7fa0]" />
-        </div>
-      </form>
+      <StudentsSearch q={q} plan={plan} base={base} className={`flex h-14 items-center gap-1 rounded-full pl-1.5 pr-2 focus-within:ring-2 focus-within:ring-[#8b97e6] ${glass}`} />
       <div className="mb-5 mt-4 flex flex-wrap gap-2.5 text-base">
         {PLANS.map(([k, l]) => (
           <Link key={k} href={link({ plan: k, page: "1" })} className={`rounded-full px-6 py-2 font-semibold ${plan === k ? "bg-[#12142b] text-white shadow-[0_6px_18px_rgba(18,20,43,0.35)]" : glass}`}>{l}</Link>
