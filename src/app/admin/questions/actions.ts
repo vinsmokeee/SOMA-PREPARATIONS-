@@ -8,6 +8,7 @@ import { assertPermission, AuthorizationError, can, getActionUser } from "@/lib/
 import { autoVerifyAfterSave, type ReviewClient } from "@/lib/editor/auto-verify";
 import { getMyDesks } from "@/lib/editor/desks";
 import { loadEditorQuestion, snapshotBeforeSave } from "@/lib/editor/edit-history";
+import { passageNote as passagePublishNote, publishPassageMates } from "@/lib/editor/passage-publish";
 import { syncPassage } from "@/lib/editor/passage-sync";
 import { nextTarget, queueSchema, type NextTarget } from "@/lib/editor/next-question";
 import { createClient } from "@/lib/supabase/server";
@@ -34,6 +35,12 @@ export async function saveQuestionAction(payload: QuestionPayload, queue?: unkno
   if (!parsed.success) return { ok: false, message: "Please correct the following:", issues: [...new Set(parsed.error.issues.map((i) => i.message))] };
   const { id, options, rubric, references, key_points, alternative_answers, specialisation_id, subject_group_id, source_year, source_page, ...q } = parsed.data;
   const supabase = await createClient();
+  // Every PE multiple-choice question has exactly 4 options, as in the real paper (current-affairs true/false items excepted).
+  if (q.stage === "PE" && q.question_type === "mcq" && options.length !== 4) {
+    let isCa = false;
+    if (id) { const { data: o } = await supabase.from("questions").select("origin").eq("id", id).maybeSingle(); isCa = o?.origin === "current_affairs"; }
+    if (!isCa) return { ok: false, message: "Please correct the following:", issues: ["A PE multiple-choice question has exactly 4 options, as in the real paper."] };
+  }
   // The question that comes next in the list this one was opened from, looked up before saving (the saved question
   // may leave the list once it is verified).
   const parsedQueue = queueSchema.safeParse(queue);
@@ -101,7 +108,7 @@ export async function saveQuestionAction(payload: QuestionPayload, queue?: unkno
       const { data: st } = await supabase.from("questions").select("status").eq("id", data as string).maybeSingle();
       if (st?.status === "verified") {
         const { error: pErr } = await supabase.rpc("review_question", { _id: data as string, _action: "publish", _comment: null });
-        message = pErr ? `${message ?? "Saved."} It could not be published: ${REVIEW_MESSAGES[Object.keys(REVIEW_MESSAGES).find((k) => pErr.message.includes(k)) ?? ""] ?? "check it and publish from the Review box."}` : "Saved and published.";
+        message = pErr ? `${message ?? "Saved."} It could not be published: ${REVIEW_MESSAGES[Object.keys(REVIEW_MESSAGES).find((k) => pErr.message.includes(k)) ?? ""] ?? "check it and publish from the Review box."}` : `Saved and published.${passagePublishNote(await publishPassageMates(supabase, data as string))}`;
       } else if (st?.status === "published") message = "Saved. It is published.";
     }
   }
@@ -168,6 +175,9 @@ export async function reviewQuestionAction(_prev: ActionState, formData: FormDat
   revalidatePath("/admin/questions");
   revalidatePath(`/admin/questions/${parsed.data.id}`);
   revalidatePath("/editor", "layout");
+  // A passage goes live as a whole.
+  let note = "";
+  if (parsed.data.action === "publish") note = passagePublishNote(await publishPassageMates(supabase, parsed.data.id));
   // Approving, publishing or rejecting from a list: go straight to the next question of that list.
   if (["verify", "publish", "reject"].includes(parsed.data.action)) {
     const raw = formData.get("queue");
@@ -177,7 +187,7 @@ export async function reviewQuestionAction(_prev: ActionState, formData: FormDat
       redirect(next.url ?? next.listUrl);
     }
   }
-  return { status: "success", message: "Status updated." };
+  return { status: "success", message: `Status updated.${note}` };
 }
 
 function safeJson(s: string): unknown {
@@ -222,7 +232,10 @@ export async function bulkReviewAction(input: z.input<typeof bulkSchema>): Promi
     if (error) {
       const key = Object.keys(REVIEW_MESSAGES).find((k) => error.message.includes(k));
       failed.push({ id, message: key ? REVIEW_MESSAGES[key] : "Could not be changed." });
-    } else done++;
+    } else {
+      done++;
+      if (parsed.data.action === "publish") await publishPassageMates(supabase, id);
+    }
   }
   revalidatePath("/admin/questions");
   return { done, failed };
