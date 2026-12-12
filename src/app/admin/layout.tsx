@@ -44,6 +44,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
       items: [
         ...item("/admin/packages", "Packages & pricing", "packages.manage"),
         ...item("/admin/commerce", "Orders & payments", "payments.verify"),
+        ...item("/admin/students", "Students", "users.manage"),
         ...item("/admin/users", "Users & roles", "users.manage"),
         ...item("/admin/editors", "Editors", "users.manage"),
         ...item("/admin/security", "Account security", "users.manage"),
