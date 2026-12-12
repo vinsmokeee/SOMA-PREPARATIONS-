@@ -132,7 +132,7 @@ mcq("K3", "(New question) མིག་ཆུ། ཟེར་མི་ཚིག�
     "མིག་ཆུ་ - སྤྱན་ཆབ། (DDC Dzongkha-English Dictionary, p. 684)", real=False),
 mcq("K4", "(New question) ཞན་པ། ཟེར་མི་ཚིག་འདི་གི་ འགལ་ཚིག་འདི།", ["དྲག་པ།", "ཆུང་བ།", "ངན་པ།", "ཉམ་ཆུང་།"], "ཀ",
     "ཞན་པ་ - དྲག་པ། (DDC Dzongkha-English Dictionary, p. 806)", real=False),
-mcq("K5", "(New question) ང་ ________ དཔེ་ཆ་འདི་ ག་ཏེ་ཡོདཔ་ཨིན་ན? ཟེར་བའི་ སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ ངོ་མ་འདི།", ["ཀྱི", "གི", "འི", "གྱི"], "ག",
+mcq("K5", "(New question) ང་ ________ དཔེ་ཆ་འདི་ ག་ཏེ་ཡོདཔ་ཨིན་ན? ཟེར་བའི་ ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ ངོ་མ་འདི།", ["ཀྱི", "གི", "འི", "གྱི"], "ག",
     "ང་ - རྗེས་འཇུག་མེད་པའི་ དབྱངས་མཐའ་ཨིནམ་ལས་ ངའི་ ཟེར་ འི་ འཇུག། (The Grammar of Dzongkha, p. 103)", real=False),
 dict(key="L2", real=True, type=G, marks=5, topic="Grammar in use", issues=ISSUES + ["Parts a), b), d) and e) are new: the real parts 1, 2, 4 and 5 were left out because the expected answers could not be confirmed. Part c) is Claude's best attempt; check carefully."],
      stem="""འོག་གི་དཔེར་བརྗོད་ཀྱི་དྲི་བ་༥ ག་རའི་ལན་བྲིས། (སྐུགས་ ༥x༡=༥)

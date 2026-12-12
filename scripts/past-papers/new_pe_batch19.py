@@ -218,9 +218,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀརྨ་ ནངས་པ་ སྔ་ཏོག་ཏོ་ ལོང་ཡི། ཁོ་གི་ ཆ་རོགས་ ______ ལོང་ཡི།\n\n(Fill the blank with the opposite: “Karma got up EARLY in the morning. His friend got up ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀརྨ་ ནངས་པ་ སྔ་ཏོག་ཏོ་ ལོང་ཡི། ཁོ་གི་ ཆ་རོགས་ ______ ལོང་ཡི།\n\n(Fill the blank with the opposite: “Karma got up EARLY in the morning. His friend got up ___.”)",
     ["ཕྱི་ཏོག་ཏོ", "སྔ་ཏོག་ཏོ", "མགྱོགས་དྲགས", "ལེགས་ཤོམ"], 0, "The opposite of སྔ (early) is ཕྱི (late).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nསློབ་ཚན་ ཆུ་ཚོད་ ༩ ལུ་ འགོ་ བཙུགས་ཡི། ཆུ་ཚོད་ ༡༠ ལུ་ ______ ཡི།\n\n(Fill the blank with the opposite: “The class BEGAN at 9 o’clock. It ___ at 10 o’clock.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nསློབ་ཚན་ ཆུ་ཚོད་ ༩ ལུ་ འགོ་ བཙུགས་ཡི། ཆུ་ཚོད་ ༡༠ ལུ་ ______ ཡི།\n\n(Fill the blank with the opposite: “The class BEGAN at 9 o’clock. It ___ at 10 o’clock.”)",
     ["མཇུག་བསྡུ", "འགོ་བཙུགས", "ཡར་སོང", "ལོག་འོང"], 0, "The opposite of འགོ་བཙུགས (begin) is མཇུག་བསྡུ (end).")
 for w, o, wrong, en in [
     ("སྐྱིད་པོ", "སྡུག་པོ", ["དགའ་བ", "བདེ་བ", "ལེགས་ཤོམ"], "happy, comfortable / miserable"),
@@ -241,12 +241,12 @@ for s, en, o, exp in [
     ("ང་ ཁ་ཙ་ ཆུ་ཚོད་ ༡༠ ལུ་ ______ ཡི།", "I ___ (slept) at 10 o'clock yesterday.", ["ཉལ", "གཟིམ", "མནལ", "བཞུགས"],
      "Honorific words are never used for oneself, so the plain word ཉལ is correct."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nསློབ་དཔོན་______་དཔེ་ཆ།\n\n(Choose the correct genitive particle: “the teacher’s book”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nསློབ་དཔོན་______་དཔེ་ཆ།\n\n(Choose the correct genitive particle: “the teacher’s book”.)",
     ["གྱི", "གི", "ཀྱི", "འི"], 0, "The genitive particle is written གྱི after ན, མ, ར and ལ. “སློབ་དཔོན” ends in ན, so: སློབ་དཔོན་གྱི་དཔེ་ཆ། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nསངས་རྒྱས་______་ཆོས་ གསུངས་ཡི།\n\n(Choose the correct ergative particle: “The Buddha taught the Dharma.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nསངས་རྒྱས་______་ཆོས་ གསུངས་ཡི།\n\n(Choose the correct ergative particle: “The Buddha taught the Dharma.”)",
     ["ཀྱིས", "གིས", "གྱིས", "ཡིས"], 0, "The ergative particle is written ཀྱིས after ད, བ and ས. “སངས་རྒྱས” ends in ས, so: སངས་རྒྱས་ཀྱིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆརཔ་ ཕབ་ ______ ང་བཅས་ ཁྱིམ་ནང་ སྡོད་ཡི།\n\n(Choose the correct word: “BECAUSE it rained, we stayed at home.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆརཔ་ ཕབ་ ______ ང་བཅས་ ཁྱིམ་ནང་ སྡོད་ཡི།\n\n(Choose the correct word: “BECAUSE it rained, we stayed at home.”)",
     ["བཅིན", "ཞིནམ་ལས", "ནི་ཧེ་མ", "རུང"], 0, "Cause (“since, because”) is shown by བཅིན: ཆརཔ་ཕབ་བཅིན།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the dzongkhag name Wangdue Phodrang is correct?)", ["དབང་འདུས་ཕོ་བྲང", "དབང་འདུས་ཕོ་དྲང", "དབང་དུས་ཕོ་བྲང", "ཝང་འདུས་ཕོ་བྲང"], 0,
     "Wangdue Phodrang is spelt དབང་འདུས་ཕོ་བྲང.")

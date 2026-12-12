@@ -217,9 +217,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nདཔྱིད་ཀ་ འབྲས་ བཏབ་ཡི། སྟོན་ཁ་ ______ ཡི།\n\n(Fill the blank with the opposite: “In spring (we) PLANTED rice. In autumn (we) ___ it.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nདཔྱིད་ཀ་ འབྲས་ བཏབ་ཡི། སྟོན་ཁ་ ______ ཡི།\n\n(Fill the blank with the opposite: “In spring (we) PLANTED rice. In autumn (we) ___ it.”)",
     ["བསྡུ", "བཏབ", "བཙོང", "སྦེད"], 0, "The opposite of བཏབ (plant, sow) is བསྡུ (harvest, gather).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཕག་རྒོད་ཚུ་གིས་ ལོ་ཐོག་ མེདཔ་ བཏང་ཡི། ལྕགས་རི་གིས་ ལོ་ཐོག་ ______ འབད་ཡི།\n\n(Fill the blank with the opposite: “Wild boars DESTROYED the crops. The fence ___ the crops.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཕག་རྒོད་ཚུ་གིས་ ལོ་ཐོག་ མེདཔ་ བཏང་ཡི། ལྕགས་རི་གིས་ ལོ་ཐོག་ ______ འབད་ཡི།\n\n(Fill the blank with the opposite: “Wild boars DESTROYED the crops. The fence ___ the crops.”)",
     ["སྲུང་སྐྱོབ", "མེདཔ་ བཏང", "བཀོ", "ཟ"], 0, "The opposite of མེདཔ་བཏང (destroy) is སྲུང་སྐྱོབ (protect).")
 for w, o, wrong, en in [
     ("སྲབ", "མཐུག", ["ཕྲ", "ཡངམ", "ཆུང"], "thin / thick"),
@@ -240,12 +240,12 @@ for s, en, o, exp in [
     ("ང་གི་ ______ ན་ཡི།", "My ___ (eye) hurts.", ["མིག", "སྤྱན", "ཞལ", "སྙན"],
      "Honorific words are never used for oneself, so the plain word མིག is correct."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nའབྲུག་______་རྒྱལ་ཁབ།\n\n(Choose the correct genitive particle: “the country of Druk (Bhutan)”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nའབྲུག་______་རྒྱལ་ཁབ།\n\n(Choose the correct genitive particle: “the country of Druk (Bhutan)”.)",
     ["གི", "གྱི", "ཀྱི", "འི"], 0, "The genitive particle is written གི after ག and ང. “འབྲུག” ends in ག, so: འབྲུག་གི་རྒྱལ་ཁབ། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདབང་ཆེན་______་ཞིང་ རྨོས་ཡི།\n\n(Choose the correct ergative particle: “Wangchen ploughed the field.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདབང་ཆེན་______་ཞིང་ རྨོས་ཡི།\n\n(Choose the correct ergative particle: “Wangchen ploughed the field.”)",
     ["གྱིས", "གིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གྱིས after ན, མ, ར and ལ. “དབང་ཆེན” ends in ན, so: དབང་ཆེན་གྱིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཁོ་ སློབ་དཔོན་ ཨིན། ཞིང་པ་ ______ ཨིན།\n\n(Choose the correct word: “He is a teacher. He is ALSO a farmer.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཁོ་ སློབ་དཔོན་ ཨིན། ཞིང་པ་ ______ ཨིན།\n\n(Choose the correct word: “He is a teacher. He is ALSO a farmer.”)",
     ["ཡང", "ལས", "ལུ", "གིས"], 0, "“Also, too” is shown by ཡང: ཞིང་པ་ཡང་ཨིན།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “agriculture” is correct?)", ["སོ་ནམ", "སོ་ནམས", "སོ་གནམ", "སོ་ནཾ"], 0,
     "Agriculture is spelt སོ་ནམ.")

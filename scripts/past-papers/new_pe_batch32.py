@@ -230,9 +230,9 @@ for w, syn, wrong, en, pg in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning. Source: DDC Dzongkha-English Dictionary, p. {pg}.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nང་བཅས་ སློབ་གྲྭ་ལུ་ གཅིག་ཁར་ འགྱོཝ་ཨིན། ཁྱིམ་ལུ་ ______ ལོག་འོངམ་ཨིན།\n\n(Fill the blank with the opposite: “We go to school TOGETHER. We come back home ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nང་བཅས་ སློབ་གྲྭ་ལུ་ གཅིག་ཁར་ འགྱོཝ་ཨིན། ཁྱིམ་ལུ་ ______ ལོག་འོངམ་ཨིན།\n\n(Fill the blank with the opposite: “We go to school TOGETHER. We come back home ___.”)",
     ["སོ་སོར", "གཅིག་ཁར", "ཧ་ལས", "ནངས་པ"], 0, "The opposite of གཅིག་ཁར (together) is སོ་སོར (separately). Source: DDC Dzongkha-English Dictionary, p. 229.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཨ་པ་ ཉི་ཤར་ལུ་ ལོངམ་ཨིན། ______ ལུ་ ཉལཝ་ཨིན།\n\n(Fill the blank with the opposite: “Father gets up at SUNRISE. He goes to bed at ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཨ་པ་ ཉི་ཤར་ལུ་ ལོངམ་ཨིན། ______ ལུ་ ཉལཝ་ཨིན།\n\n(Fill the blank with the opposite: “Father gets up at SUNRISE. He goes to bed at ___.”)",
     ["ཉི་ནུབ", "ཉི་ཤར", "ཉི་མ", "ནངས་པ"], 0, "The opposite of ཉི་ཤར (sunrise) is ཉི་ནུབ (sunset). Source: DDC Dzongkha-English Dictionary, p. 288.")
 for w, o, wrong, en, pg in [
     ("གཤིན་པོ", "གསོན་པོ", ["ན་ཚ", "རོ", "ངན་པ"], "dead / alive", 994),
@@ -253,12 +253,12 @@ for s, en, o, exp in [
     ("བླམ་ ______ ནང་ བཞུགས་ཡོད།", "The lama is in his ___ (bedroom).", ["གཟིམ་ས", "ཉལ་ས", "ཐབ་ཚང", "སྒོ་ར"],
      "A lama's bedroom is called གཟིམ་ས, the honorific of ཉལ་ས. Source: DDC Dzongkha-English Dictionary, p. 287."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆོས་______་དཔེ་དེབ།\n\n(Choose the correct genitive particle: “a book of the dharma (religion)”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆོས་______་དཔེ་དེབ།\n\n(Choose the correct genitive particle: “a book of the dharma (religion)”.)",
     ["ཀྱི", "གྱི", "གི", "འི"], 0, "The genitive particle is written ཀྱི after ད, བ and ས. “ཆོས” ends in ས, so: ཆོས་ཀྱི་དཔེ་དེབ། (The Grammar of Dzongkha, ch. 4, p. 103).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཀུན་ལེགས་______་ཡི་གུ་ བྲིས་ཡི།\n\n(Choose the correct ergative particle: “Kuenleg wrote a letter.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཀུན་ལེགས་______་ཡི་གུ་ བྲིས་ཡི།\n\n(Choose the correct ergative particle: “Kuenleg wrote a letter.”)",
     ["ཀྱིས", "གྱིས", "གིས", "ཡིས"], 0, "The ergative particle is written ཀྱིས after ད, བ and ས. “ཀུན་ལེགས” ends in ས, so: ཀུན་ལེགས་ཀྱིས་ (The Grammar of Dzongkha, ch. 5, p. 169).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nང་ ཐིམ་ཕུ་ ______ ཡི་གུ་ བྲིས་དོ།\n\n(Choose the correct word: “I am writing a letter FROM Thimphu.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nང་ ཐིམ་ཕུ་ ______ ཡི་གུ་ བྲིས་དོ།\n\n(Choose the correct word: “I am writing a letter FROM Thimphu.”)",
     ["ལས", "ལུ", "གི", "དང"], 0, "“From” is shown by the ablative suffix ལས, e.g. ཕུན་ཚོགས་གླིང་ལས་ “from Phuentsholing” (The Grammar of Dzongkha, ch. 4, p. 104).")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “written message” is correct?)", ["ཡིག་འཕྲིན", "ཡིག་ཕྲིན", "ཡིག་འཕྲེན", "ཡིགས་འཕྲིན"], 0,
     "Written message is spelt ཡིག་འཕྲིན. Source: DDC Dzongkha-English Dictionary, p. 879.")

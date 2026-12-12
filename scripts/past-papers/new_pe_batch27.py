@@ -214,9 +214,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nམི་ ལ་ལུ་གིས་ གྲོས་ཆོད་ལུ་ མོས་མཐུན་ འབད་ཡི། ལ་ལུ་གིས་ ______ འབད་ཡི།\n\n(Fill the blank with the opposite: “Some people AGREED with the decision. Some ___ it.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nམི་ ལ་ལུ་གིས་ གྲོས་ཆོད་ལུ་ མོས་མཐུན་ འབད་ཡི། ལ་ལུ་གིས་ ______ འབད་ཡི།\n\n(Fill the blank with the opposite: “Some people AGREED with the decision. Some ___ it.”)",
     ["ངོ་རྒོལ", "མོས་མཐུན", "རྒྱབ་སྐྱོར", "ཞབས་ཏོག"], 0, "The opposite of མོས་མཐུན (agree) is ངོ་རྒོལ (oppose).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nསློབ་དཔོན་གྱིས་ ཀརྨ་ལུ་ བསྟོད་བསྔགས་ འབད་ཡི། པདྨ་ལུ་ ______ འབད་ཡི།\n\n(Fill the blank with the opposite: “The teacher PRAISED Karma. He ___ Pema.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nསློབ་དཔོན་གྱིས་ ཀརྨ་ལུ་ བསྟོད་བསྔགས་ འབད་ཡི། པདྨ་ལུ་ ______ འབད་ཡི།\n\n(Fill the blank with the opposite: “The teacher PRAISED Karma. He ___ Pema.”)",
     ["སྨད་འཛུགས", "བསྟོད་བསྔགས", "གཟེངས་བསྟོད", "ཕན་ཐོགས"], 0, "The opposite of བསྟོད་བསྔགས (praise) is སྨད་འཛུགས (criticism, blame).")
 for w, o, wrong, en in [
     ("ཕྱི་རོལ", "ནང་རོལ", ["ཕྱི་ཁ", "མཐའ་མ", "རྒྱབ་ཁ"], "external / internal"),
@@ -237,12 +237,12 @@ for s, en, o, exp in [
     ("ང་གིས་ ______ ལེགས་ཤོམ་ འབད་ཡི།", "I did the ___ (work) well.", ["ལཱ", "ཕྱག་ལཱ", "ཕྱག་ཞབས", "མཛད་པ"],
      "Honorific words are never used for oneself, so the plain word ལཱ is correct."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆུ་ཡུར་______་ལཱ།\n\n(Choose the correct genitive particle: “the work on the irrigation channel”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆུ་ཡུར་______་ལཱ།\n\n(Choose the correct genitive particle: “the work on the irrigation channel”.)",
     ["གྱི", "གི", "ཀྱི", "འི"], 0, "The genitive particle is written གྱི after ན, མ, ར and ལ. “ཆུ་ཡུར” ends in ར, so: ཆུ་ཡུར་གྱི་ལཱ། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདབང་ཕྱུག་______་ཆུ་ཡུར་ བརྐོས་ཡི།\n\n(Choose the correct ergative particle: “Wangchuk dug the channel.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདབང་ཕྱུག་______་ཆུ་ཡུར་ བརྐོས་ཡི།\n\n(Choose the correct ergative particle: “Wangchuk dug the channel.”)",
     ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གིས after ག and ང. “དབང་ཕྱུག” ends in ག, so: དབང་ཕྱུག་གིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nང་ ཁྱིམ་ལུ་ ལྷོད་ ______ ཆརཔ་ ཕབ་ཡི།\n\n(Choose the correct word: “WHEN I reached home, it rained.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nང་ ཁྱིམ་ལུ་ ལྷོད་ ______ ཆརཔ་ ཕབ་ཡི།\n\n(Choose the correct word: “WHEN I reached home, it rained.”)",
     ["པའི་སྐབས", "ནི་ཧེ་མ", "པ་ཅིན", "བཅིན"], 0, "“When (at the time that)” is shown by པའི་སྐབས: ལྷོད་པའི་སྐབས།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “gewog” (block) is correct?)", ["རྒེད་འོག", "རྒེད་ཨོག", "གེད་འོག", "རྒེད་འོགས"], 0,
     "Gewog is spelt རྒེད་འོག.")

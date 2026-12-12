@@ -263,9 +263,9 @@ for w, syn, wrong, en, pg in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning (DDC Dzongkha-English Dictionary, {pg}, marked as synonyms).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀི་ར་འདི་གི་ སྟོད་ཆ་ དམརཔོ་ ཨིན། ______ སྔོནམ་ ཨིན།\n\n(Fill the blank with the opposite: “The UPPER PART of this kira is red. The ___ is blue.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀི་ར་འདི་གི་ སྟོད་ཆ་ དམརཔོ་ ཨིན། ______ སྔོནམ་ ཨིན།\n\n(Fill the blank with the opposite: “The UPPER PART of this kira is red. The ___ is blue.”)",
     ["སྨད་ཆ", "སྟོད་ཆ", "ཁ་དོག", "ཐགས་ཤིང"], 0, "The opposite of སྟོད་ཆ (upper part) is སྨད་ཆ (lower part) (DDC Dzongkha-English Dictionary, pp. 342, 714).")
-add(DZ, "Antonyms", "standard", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀི་ར་འདི་ འཇམ་ཅུག་ཅུ་ ཨིན། ཐགས་ཤིང་འདི་ ______ ཨིན།\n\n(Fill the blank with the opposite: “This kira is SOFT. This loom is ___.”)",
+add(DZ, "Antonyms", "standard", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀི་ར་འདི་ འཇམ་ཅུག་ཅུ་ ཨིན། ཐགས་ཤིང་འདི་ ______ ཨིན།\n\n(Fill the blank with the opposite: “This kira is SOFT. This loom is ___.”)",
     ["སྲ་ཀྲག་ཀྲ", "འཇམ་ཅུག་ཅུ", "ལེགས་ཤོམ", "གསརཔ"], 0, "The opposite of འཇམ་ཅུག་ཅུ (soft, smooth) is སྲ་ཀྲག་ཀྲ (hard) (DDC Dzongkha-English Dictionary, pp. 270, 1027).")
 for w, o, wrong, en, pg in [
     ("སྐ་པག་པ", "ལྷ་སི་སི", ["མངར་ཏོང་ཏོ", "དམརཔོ", "ཚ་ཏོམ"], "thick (of a liquid) / thin, dilute", "pp. 26, 1074"),
@@ -286,12 +286,12 @@ for s, en, o, exp in [
     ("ང་གི་ ______ ཉལ་ཁྲི་གུ་ ཡོད།", "My ___ (bedding) is on the bed.", ["ཉལ་ཆས", "གཟིམ་ཆས", "དབུ་གུར", "ཕྱག་དྲིལ"],
      "Honorific words are never used for oneself, so the plain word ཉལ་ཆས is correct (DDC Dzongkha-English Dictionary, p. 287)."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལོ་རྒྱུས་______་དཔེ་དེབ།\n\n(Choose the correct genitive particle: “a history book (a book of history)”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལོ་རྒྱུས་______་དཔེ་དེབ།\n\n(Choose the correct genitive particle: “a history book (a book of history)”.)",
     ["ཀྱི", "གྱི", "གི", "འི"], 0, "The genitive particle is written ཀྱི after ད, བ and ས. “ལོ་རྒྱུས” ends in ས, so: ལོ་རྒྱུས་ཀྱི་དཔེ་དེབ། (The Grammar of Dzongkha, ch. 4, p. 103).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདགེ་སློང་______་ དཔེ་ཆ་ ལྷག་ཡི།\n\n(Choose the correct ergative particle: “The monk read the scripture.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདགེ་སློང་______་ དཔེ་ཆ་ ལྷག་ཡི།\n\n(Choose the correct ergative particle: “The monk read the scripture.”)",
     ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གིས after ག and ང. “དགེ་སློང” ends in ང, so: དགེ་སློང་གིས་ (The Grammar of Dzongkha, ch. 5, p. 169).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཨ་ཞང་ ཨ་པ་______ རྒས།\n\n(Choose the correct word: “Uncle is older THAN father.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཨ་ཞང་ ཨ་པ་______ རྒས།\n\n(Choose the correct word: “Uncle is older THAN father.”)",
     ["བ", "གིས", "ལུ", "གི"], 0, "“Than” is shown by the postposition བ after the noun compared, e.g. ཁྱོད་ཀྱི་ཕོ་རྒནམ་བ་རྒས། (The Grammar of Dzongkha, ch. 4, pp. 125-126).")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “loom” is correct?)", ["ཐགས་ཤིང", "ཐག་ཤིང", "ཐགས་ཤིན", "ཐབས་ཤིང"], 0,
     "Loom is spelt ཐགས་ཤིང (DDC Dzongkha-English Dictionary, p. 351).")

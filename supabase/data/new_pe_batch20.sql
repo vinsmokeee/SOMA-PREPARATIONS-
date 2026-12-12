@@ -1417,7 +1417,7 @@ select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'མཐུན�
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+  values ('PE', 'mcq', 'ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
 
 དྲི་བ་ དང་པ་ འཇམ་ཏོག་ཏོ་ཨིན། དྲི་བ་ གཉིས་པ་ ______ ཨིན།
 
@@ -1434,7 +1434,7 @@ select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'ལེགས�
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+  values ('PE', 'mcq', 'ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
 
 ཀརྨ་ གྱལ་གྱི་ མདུན་ལུ་ ལང་ཡི། པདྨ་ གྱལ་གྱི་ ______ ལུ་ ལང་ཡི།
 
@@ -1496,7 +1496,7 @@ select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'བྱམས�
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+  values ('PE', 'mcq', 'ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
 
 སློབ་དཔོན་གྱིས་ ང་ལུ་ དཔེ་དེབ་ཅིག་ ______ ཡི།
 
@@ -1513,7 +1513,7 @@ select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'གནང', t
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+  values ('PE', 'mcq', 'ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
 
 ང་གིས་ སློབ་དཔོན་ལུ་ མེ་ཏོག་ ______ ཡི།
 
@@ -1530,7 +1530,7 @@ select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'ལེན', f
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+  values ('PE', 'mcq', 'ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
 
 བླམ་གྱི་ ______ སེར་པོ་ ཨིན།
 
@@ -1547,7 +1547,7 @@ select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'ལྷམ', f
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+  values ('PE', 'mcq', 'ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
 
 ཨ་ཞང་གི་ ______ ག་དེམ་ཅིག་ ཨིན་ན?
 
@@ -1564,7 +1564,7 @@ select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'དགུང�
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+  values ('PE', 'mcq', 'ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
 
 ང་གི་ ______ ལོ་ ཉི་ཤུ་ ཨིན།
 
@@ -1581,7 +1581,7 @@ select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'དགུང�
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+  values ('PE', 'mcq', 'ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
 
 ཕམ་______་བཀའ་དྲིན།
 
@@ -1598,7 +1598,7 @@ select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'འི', fals
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+  values ('PE', 'mcq', 'ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
 
 ཁྱོད་______་ལཱ་ ལེགས་ཤོམ་ འབད་ཡི།
 
@@ -1615,7 +1615,7 @@ select nq.id, v.label, v.body, v.ok, v.pos from nq, (values ('A', 'གྱིས'
 with nq as (
   insert into public.questions (stage, question_type, stem, explanation, subject_id, topic_id, difficulty, marks, estimated_seconds, origin, status,
                                 parent_question_id, variation_type, ai_review, image_url, passage_group, passage_position)
-  values ('PE', 'mcq', 'སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+  values ('PE', 'mcq', 'ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
 
 ཆརཔ་ ཕབ་ ______ ཁོ་ སློབ་གྲྭ་ལུ་ འགྱོ་ཡི།
 

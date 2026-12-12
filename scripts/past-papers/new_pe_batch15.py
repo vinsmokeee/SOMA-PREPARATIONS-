@@ -216,9 +216,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་ སྔ་དྲོ་ ཆུ་ཚོད་ ༦ ལུ་ ______ ཡི། ཕྱི་རུ་ ཆུ་ཚོད་ ༡༠ ལུ་ ཉལ་ཡི།\n\n(Fill the blank with the opposite: “He ___ (got up) at 6 in the morning and SLEPT at 10 at night.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་ སྔ་དྲོ་ ཆུ་ཚོད་ ༦ ལུ་ ______ ཡི། ཕྱི་རུ་ ཆུ་ཚོད་ ༡༠ ལུ་ ཉལ་ཡི།\n\n(Fill the blank with the opposite: “He ___ (got up) at 6 in the morning and SLEPT at 10 at night.”)",
     ["ལོང", "ཉལ", "སྡོད", "འགྱོ"], 0, "The opposite of ཉལ (go to sleep) is ལོང (get up).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀརྨ་ བརྩོན་འགྲུས་ཅན་ཨིན། ཁོ་གི་ ཆ་རོགས་ ______ ཨིན།\n\n(Fill the blank with the opposite: “Karma is HARD-WORKING. His friend is ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀརྨ་ བརྩོན་འགྲུས་ཅན་ཨིན། ཁོ་གི་ ཆ་རོགས་ ______ ཨིན།\n\n(Fill the blank with the opposite: “Karma is HARD-WORKING. His friend is ___.”)",
     ["ལེ་ལོ་ཅན", "བརྩོན་འགྲུས་ཅན", "ཤེས་ཡོན་ཅན", "སྟོབས་ཅན"], 0, "The opposite of བརྩོན་འགྲུས་ཅན (hard-working) is ལེ་ལོ་ཅན (lazy).")
 for w, o, wrong, en in [
     ("ཁེ་ཕན", "གྱོང་རྒུད", ["ཁེ་སང", "ཕན་ཐོགས", "ཁེ་བཟང"], "profit / loss"),
@@ -239,12 +239,12 @@ for s, en, o, exp in [
     ("བླམ་གྱིས་ ______ གནང་ཡི།", "The lama gave a ___ (religious teaching).", ["གསུང་ཆོས", "ཆོས་བཤད", "གཏམ", "སྐད་ཆ"],
      "A lama's religious teaching is called གསུང་ཆོས (honorific)."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཉེན་སྐྱོབ་______་ལམ་སྟོན།\n\n(Choose the correct genitive particle: “safety instructions”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཉེན་སྐྱོབ་______་ལམ་སྟོན།\n\n(Choose the correct genitive particle: “safety instructions”.)",
     ["ཀྱི", "གི", "གྱི", "འི"], 0, "The genitive particle is written ཀྱི after བ, ད and ས. “ཉེན་སྐྱོབ” ends in བ, so: ཉེན་སྐྱོབ་ཀྱི་ལམ་སྟོན། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཀུན་བཟང་______་ཞིང་ཁ་ལུ་ ལཱ་ འབད་ཡི།\n\n(Choose the correct ergative particle: “Kuenzang worked in the field.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཀུན་བཟང་______་ཞིང་ཁ་ལུ་ ལཱ་ འབད་ཡི།\n\n(Choose the correct ergative particle: “Kuenzang worked in the field.”)",
     ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གིས after ག and ང. “ཀུན་བཟང” ends in ང, so: ཀུན་བཟང་གིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "foundation", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nང་ ཉིམ་གུང་ ______ ལཱ་ འབད་ཡི།\n\n(Choose the correct word: “I worked UNTIL noon.”)",
+add(DZ, "Grammar and spelling", "foundation", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nང་ ཉིམ་གུང་ ______ ལཱ་ འབད་ཡི།\n\n(Choose the correct word: “I worked UNTIL noon.”)",
     ["ཚུན", "ལས", "ཁར", "བར་ན"], 0, "“Until / up to” is shown by ཚུན: ཉིམ་གུང་ཚུན་ ལཱ་ འབད་ཡི།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the title “Zhabdrung” is correct?)", ["ཞབས་དྲུང", "ཞབ་དྲུང", "ཞབས་གྲུང", "ཞབས་དྲུངས"], 0,
     "The correct spelling is ཞབས་དྲུང.")

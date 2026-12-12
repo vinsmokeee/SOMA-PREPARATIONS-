@@ -220,9 +220,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nལྟག་ཕྱོགས་ལུ་ ཁང་མིག་ཡོད། ______ ཕྱོགས་ལུ་ ཚོང་ཁང་ཡོད།\n\n(Fill the blank with the opposite: “The rooms are UPSTAIRS. The shops are ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nལྟག་ཕྱོགས་ལུ་ ཁང་མིག་ཡོད། ______ ཕྱོགས་ལུ་ ཚོང་ཁང་ཡོད།\n\n(Fill the blank with the opposite: “The rooms are UPSTAIRS. The shops are ___.”)",
     ["གཤམ", "ལྟག", "གཡས", "གཡོན"], 0, "The opposite of ལྟག (above) is གཤམ (below).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་ གཡས་ལག་ལུ་ སྨྱུ་གུ་ བཟུང་ཡི། ______ ལག་ལུ་ དེབ་ བཟུང་ཡི།\n\n(Fill the blank with the opposite: “He held a pen in his RIGHT hand and a book in his ___ hand.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་ གཡས་ལག་ལུ་ སྨྱུ་གུ་ བཟུང་ཡི། ______ ལག་ལུ་ དེབ་ བཟུང་ཡི།\n\n(Fill the blank with the opposite: “He held a pen in his RIGHT hand and a book in his ___ hand.”)",
     ["གཡོན", "གཡས", "སྟེང", "འོག"], 0, "The opposite of གཡས (right) is གཡོན (left).")
 for w, o, wrong, en in [
     ("ཐོག་མ", "མཇུག", ["འགོ", "དབུས", "བར"], "beginning / end"),
@@ -243,12 +243,12 @@ for s, en, o, exp in [
     ("ང་གིས་ ཁ་ཙ་ རྫོང་བདག་ལུ་ ______ ཡི།", "Yesterday I ___ (met) the Dzongdag.", ["མཇལ", "ཕྲད", "ཐུག", "གཟིགས"],
      "Meeting a higher person takes the humble verb མཇལ."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆབ་སྲིད་______་ཚོགས་པ།\n\n(Choose the correct genitive particle: “political party”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆབ་སྲིད་______་ཚོགས་པ།\n\n(Choose the correct genitive particle: “political party”.)",
     ["ཀྱི", "གི", "གྱི", "འི"], 0, "The genitive particle is written ཀྱི after བ, ད and ས. “ཆབ་སྲིད” ends in ད, so: ཆབ་སྲིད་ཀྱི་ཚོགས་པ། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཀུན་ཕེལ་______་ཇ་ བཙོས་ཡི།\n\n(Choose the correct ergative particle: “Kuenphel made tea.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཀུན་ཕེལ་______་ཇ་ བཙོས་ཡི།\n\n(Choose the correct ergative particle: “Kuenphel made tea.”)",
     ["གྱིས", "གིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གྱིས after ན, ར, ལ and མ. “ཀུན་ཕེལ” ends in ལ, so: ཀུན་ཕེལ་གྱིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "foundation", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཐིམ་ཕུ་ སྤ་རོ་ ______ ཆེ།\n\n(Choose the correct word: “Thimphu is bigger THAN Paro.”)",
+add(DZ, "Grammar and spelling", "foundation", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཐིམ་ཕུ་ སྤ་རོ་ ______ ཆེ།\n\n(Choose the correct word: “Thimphu is bigger THAN Paro.”)",
     ["ལས", "ལུ", "དང", "གི"], 0, "Comparison (“than”) is shown by ལས: སྤ་རོ་ལས་ ཆེ།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “sky” is correct?)", ["ནམ་མཁའ", "ནམ་ཁ", "ནམས་མཁའ", "ནམ་མཁར"], 0,
     "The correct spelling is ནམ་མཁའ.")

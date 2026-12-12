@@ -193,7 +193,7 @@ with nq as (
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
   values ('ME', 'short_answer', 'འོག་གི་དཔེར་བརྗོད་ཀྱི་ དྲི་བ་༥ ག་རའི་ལན་བྲིས། (སྐུགས་ ༡x༥=༥)
 
-d) (New question) སློབ་དཔོན་ ________ བསླབ་བྱ་གནང་ཡི། ཨ་ཞང་ ________ ཞིང་རྐྱབ་ཨིན། ཟེར་བའི་ སྟོང་ས་ནང་ བྱེད་སྒྲ་བཙུགས། (1 mark)', 'd) སློབ་དཔོན་གྱིས་ བསླབ་བྱ་ གནང་ཡི། (ན་ མཐའ - གྱིས) ཨ་ཞང་གིས་ ཞིང་ རྐྱབ་ཨིན། (ང་ མཐའ - གིས) (The Grammar of Dzongkha, p. 169)', null, '[{"point": "སློབ་དཔོན་གྱིས། ཨ་ཞང་གིས།", "marks": 1}]'::jsonb, (select id from public.subjects where slug = 'dzongkha'),
+d) (New question) སློབ་དཔོན་ ________ བསླབ་བྱ་གནང་ཡི། ཨ་ཞང་ ________ ཞིང་རྐྱབ་ཨིན། ཟེར་བའི་ ས་སྟོང་ནང་ བྱེད་སྒྲ་བཙུགས། (1 mark)', 'd) སློབ་དཔོན་གྱིས་ བསླབ་བྱ་ གནང་ཡི། (ན་ མཐའ - གྱིས) ཨ་ཞང་གིས་ ཞིང་ རྐྱབ་ཨིན། (ང་ མཐའ - གིས) (The Grammar of Dzongkha, p. 169)', null, '[{"point": "སློབ་དཔོན་གྱིས། ཨ་ཞང་གིས།", "marks": 1}]'::jsonb, (select id from public.subjects where slug = 'dzongkha'),
     (select t.id from public.topics t where t.subject_id = (select id from public.subjects where slug = 'dzongkha') and t.slug = 'grammar-in-use'), (select id from public.exam_papers where code = 'me-bed-1'), 'standard', 1,
     108, 'historical_official', 'awaiting_review',
     null, null,
@@ -402,7 +402,7 @@ insert into public.question_options (question_id, label, body, is_correct, posit
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
-  values ('ME', 'mcq', '(New question) སྨན་ཁང་ ________ སྨན་པ། ཟེར་བའི་ སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ ངོ་མ་འདི།', null, 'སྨན་ཁང་ ང་ མཐའ་ཨིནམ་ལས་ གི་ འཇུག། (ག་ ང་ གི་མཐའ་ལུ་ གི - The Grammar of Dzongkha, p. 103)', '[]'::jsonb, (select id from public.subjects where slug = 'dzongkha'),
+  values ('ME', 'mcq', '(New question) སྨན་ཁང་ ________ སྨན་པ། ཟེར་བའི་ ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ ངོ་མ་འདི།', null, 'སྨན་ཁང་ ང་ མཐའ་ཨིནམ་ལས་ གི་ འཇུག། (ག་ ང་ གི་མཐའ་ལུ་ གི - The Grammar of Dzongkha, p. 103)', '[]'::jsonb, (select id from public.subjects where slug = 'dzongkha'),
     (select t.id from public.topics t where t.subject_id = (select id from public.subjects where slug = 'dzongkha') and t.slug = 'grammar-mcq'), (select id from public.exam_papers where code = 'me-bed-1'), 'standard', 1,
     60, 'ai_variation', 'awaiting_review',
     null, null,
@@ -414,7 +414,7 @@ insert into public.question_options (question_id, label, body, is_correct, posit
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
-  values ('ME', 'mcq', '(New question) ཕམ་ ________ ཨ་ལུ་ཚུ་ལུ་ ལྟོ་བཟོ་སྟེ་བྱིན་ཡི། ཟེར་བའི་ སྟོང་ས་ནང་ བྱེད་སྒྲ་ ངོ་མ་འདི།', null, 'ཕམ་ མ་ མཐའ་ཨིནམ་ལས་ གྱིས་ འཇུག། (ན་ མ་ ར་ ལ་ གི་མཐའ་ལུ་ གྱིས - The Grammar of Dzongkha, p. 169)', '[]'::jsonb, (select id from public.subjects where slug = 'dzongkha'),
+  values ('ME', 'mcq', '(New question) ཕམ་ ________ ཨ་ལུ་ཚུ་ལུ་ ལྟོ་བཟོ་སྟེ་བྱིན་ཡི། ཟེར་བའི་ ས་སྟོང་ནང་ བྱེད་སྒྲ་ ངོ་མ་འདི།', null, 'ཕམ་ མ་ མཐའ་ཨིནམ་ལས་ གྱིས་ འཇུག། (ན་ མ་ ར་ ལ་ གི་མཐའ་ལུ་ གྱིས - The Grammar of Dzongkha, p. 169)', '[]'::jsonb, (select id from public.subjects where slug = 'dzongkha'),
     (select t.id from public.topics t where t.subject_id = (select id from public.subjects where slug = 'dzongkha') and t.slug = 'grammar-mcq'), (select id from public.exam_papers where code = 'me-bed-1'), 'standard', 1,
     60, 'ai_variation', 'awaiting_review',
     null, null,

@@ -218,9 +218,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀརྨ་ སྐྱོ་ཏེ་ ངུ་ཡི། པདྨ་ དགའ་ཏེ་ ______ ཡི།\n\n(Fill the blank with the opposite: “Karma was sad and CRIED. Pema was happy and ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀརྨ་ སྐྱོ་ཏེ་ ངུ་ཡི། པདྨ་ དགའ་ཏེ་ ______ ཡི།\n\n(Fill the blank with the opposite: “Karma was sad and CRIED. Pema was happy and ___.”)",
     ["གད་མོ་ གད", "ངུ", "ཉལ", "ལོང"], 0, "The opposite of ངུ (cry) is གད་མོ་ གད (laugh).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཕྲུ་གུ་ཚུ་ སྔ་དྲོ་ སློབ་གྲྭ་ལུ་ འགྱོཝ་ཨིན། ཕྱི་རུ་ ཁྱིམ་ལུ་ ______ ཨིན།\n\n(Fill the blank with the opposite: “The children GO to school in the morning. In the evening they ___ home.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཕྲུ་གུ་ཚུ་ སྔ་དྲོ་ སློབ་གྲྭ་ལུ་ འགྱོཝ་ཨིན། ཕྱི་རུ་ ཁྱིམ་ལུ་ ______ ཨིན།\n\n(Fill the blank with the opposite: “The children GO to school in the morning. In the evening they ___ home.”)",
     ["ལོག་འོངམ", "འགྱོཝ", "སྡོདཔ", "ཉལཝ"], 0, "The opposite of འགྱོ (go) is འོང (come); they come back home.")
 for w, o, wrong, en in [
     ("བཙོང", "ཉོ", ["སྤྲོད", "བཏང", "ལེན"], "sell / buy"),
@@ -241,12 +241,12 @@ for s, en, o, exp in [
     ("ང་གི་ ______ བརླག་སོ་ཡི།", "I have lost my ___ (shoes).", ["ལྷམ", "ཞབས་ལྷམ", "ཕྱག་ལྷམ", "སྐུ་ལྷམ"],
      "Honorific words are never used for oneself, so the plain word ལྷམ is correct."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཐིམ་ཕུ་ཁྲོམ་______་ལམ་ཚུ།\n\n(Choose the correct genitive particle: “the roads of Thimphu town”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཐིམ་ཕུ་ཁྲོམ་______་ལམ་ཚུ།\n\n(Choose the correct genitive particle: “the roads of Thimphu town”.)",
     ["གྱི", "གི", "ཀྱི", "འི"], 0, "The genitive particle is written གྱི after ན, ར, ལ and མ. “ཁྲོམ” ends in མ, so: ཐིམ་ཕུ་ཁྲོམ་གྱི་ལམ་ཚུ། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nབྱང་ཆུབ་______་ཡི་གུ་ བྲིས་ཡི།\n\n(Choose the correct ergative particle: “Jangchub wrote a letter.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nབྱང་ཆུབ་______་ཡི་གུ་ བྲིས་ཡི།\n\n(Choose the correct ergative particle: “Jangchub wrote a letter.”)",
     ["ཀྱིས", "གིས", "གྱིས", "ཡིས"], 0, "The ergative particle is written ཀྱིས after བ, ད and ས. “བྱང་ཆུབ” ends in བ, so: བྱང་ཆུབ་ཀྱིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "foundation", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཔདྨ་ འོང་ཡི། ཀརྨ་ ______ འོང་ཡི།\n\n(Choose the correct word: “Pema came. Karma ALSO came.”)",
+add(DZ, "Grammar and spelling", "foundation", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཔདྨ་ འོང་ཡི། ཀརྨ་ ______ འོང་ཡི།\n\n(Choose the correct word: “Pema came. Karma ALSO came.”)",
     ["ཡང", "ལས", "ལུ", "གིས"], 0, "“Also” is shown by ཡང: ཀརྨ་ཡང་ འོང་ཡི།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the dzongkhag name Trashigang is correct?)", ["བཀྲ་ཤིས་སྒང", "བཀྲ་ཤིས་སྒངས", "བཀྲ་ཤེས་སྒང", "བཀྲ་ཤིས་གང"], 0,
     "Trashigang is spelt བཀྲ་ཤིས་སྒང.")

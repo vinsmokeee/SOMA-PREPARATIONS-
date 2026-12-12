@@ -285,12 +285,12 @@ for s, en, o, exp in [
     ("ང་གི་ ______ འདི་ རིངམོ་ཨིན།", "My ___ (arrow) is long.", ["མདའ", "ཕྱག་མདའ", "ཕྱག་གྲི", "དབུ་རས"],
      "Honorific words are never used for oneself, so the plain word མདའ is correct; ཕྱག་མདའ is its honorific (DDC p. 443)."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nནགས་ཚལ་______་ནང་ སྤྲེའུ་ཚུ་ ཡོད།\n\n(Choose the correct genitive particle: “There are monkeys in the forest.”)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nནགས་ཚལ་______་ནང་ སྤྲེའུ་ཚུ་ ཡོད།\n\n(Choose the correct genitive particle: “There are monkeys in the forest.”)",
     ["གྱི", "གི", "ཀྱི", "འི"], 0, "The genitive particle is written གྱི after ན, མ, ར and ལ. “ནགས་ཚལ” ends in ལ, so: ནགས་ཚལ་གྱི་ནང་ (The Grammar of Dzongkha, p. 103).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nབཀྲ་ཤིས་______་ མདའ་ རྐྱབ་ཡི།\n\n(Choose the correct ergative particle: “Tashi shot an arrow.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nབཀྲ་ཤིས་______་ མདའ་ རྐྱབ་ཡི།\n\n(Choose the correct ergative particle: “Tashi shot an arrow.”)",
     ["ཀྱིས", "གྱིས", "གིས", "ཡིས"], 0, "The ergative particle is written ཀྱིས after ད, བ and ས. “བཀྲ་ཤིས” ends in ས, so: བཀྲ་ཤིས་ཀྱིས་ (The Grammar of Dzongkha, p. 169).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལྷ་ཁང་______་ ཕྱི་ཁར་ མདའ་རྩེདཔ་ཚུ་ ཡོད།\n\n(Choose the correct genitive particle: “There are archers outside the temple.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལྷ་ཁང་______་ ཕྱི་ཁར་ མདའ་རྩེདཔ་ཚུ་ ཡོད།\n\n(Choose the correct genitive particle: “There are archers outside the temple.”)",
     ["གི", "གྱི", "ཀྱི", "འི"], 0, "The genitive particle is written གི after ག and ང. “ལྷ་ཁང” ends in ང, so: ལྷ་ཁང་གི་ (The Grammar of Dzongkha, p. 103; ལྷ་ཁང temple, ཕྱི་ཁར outside, མདའ་རྩེདཔ archer: DDC p. 1073, p. 576, p. 444).")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “dew” is correct?)", ["ཟིལ་པ", "ཟིལ་བ", "ཟི་ལ་པ", "ཟིལ་ཕ"], 0,
     "Dew is spelt ཟིལ་པ (DDC p. 838).")

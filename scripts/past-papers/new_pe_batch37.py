@@ -240,9 +240,9 @@ for w, syn, wrong, en, pg in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning; the dictionary lists them as synonyms (DDC Dzongkha-English Dictionary, {pg}).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nང་བཅས་ ཉི་ཤར་ལས་ ______ ཚུན་ཚོད་ ལཱ་ འབད་ཡི།\n\n(Fill the blank with the opposite: “We worked from SUNRISE until ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nང་བཅས་ ཉི་ཤར་ལས་ ______ ཚུན་ཚོད་ ལཱ་ འབད་ཡི།\n\n(Fill the blank with the opposite: “We worked from SUNRISE until ___.”)",
     ["ཉི་ནུབ", "ཉི་ཤར", "ཉི་འོད", "ཉི་ཟེར"], 0, "The opposite of ཉི་ཤར (sunrise) is ཉི་ནུབ (sunset) (DDC Dzongkha-English Dictionary, p. 288).")
-add(DZ, "Antonyms", "standard", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་ དྲོ་པ་ རི་ལུ་ འཛེགས་ཡི། ཕྱི་རུ་ རི་ལས་ ______ ཡི།\n\n(Fill the blank with the opposite: “In the morning he CLIMBED the hill. In the evening he ___ from the hill.”)",
+add(DZ, "Antonyms", "standard", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་ དྲོ་པ་ རི་ལུ་ འཛེགས་ཡི། ཕྱི་རུ་ རི་ལས་ ______ ཡི།\n\n(Fill the blank with the opposite: “In the morning he CLIMBED the hill. In the evening he ___ from the hill.”)",
     ["བབས", "འཛེགས", "ཉལ", "བཙོང"], 0,
     "The opposite of འཛེག་པ (climb; past འཛེགས) is འབབ་པ (descend; past བབས) (Dictionary, pp. 794 and 638). དྲོ་པ (morning) and ཕྱི་རུ (evening) are also opposites (p. 578).")
 for w, o, wrong, en, pg in [
@@ -264,12 +264,12 @@ for s, en, o, exp in [
     ("ང་ ན་ཡི། ད་ ______ ཟ་དགོ།", "I am ill. Now I must take ___ (medicine).", ["སྨན", "གསོལ་སྨན", "སྤྱན་སྨན", "སྨན་བླ"],
      "Honorific words are not used for oneself, so the plain word སྨན goes with the plain verb ཟ (Dictionary, p. 714; The Grammar of Dzongkha, p. 216, ex. 136, uses སྨན་ … ཟ་དགོ)."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆུ་རུད་______་ཉེན་ཁ།\n\n(Choose the correct genitive particle: “the danger of floods”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆུ་རུད་______་ཉེན་ཁ།\n\n(Choose the correct genitive particle: “the danger of floods”.)",
     ["ཀྱི", "གི", "གྱི", "འི"], 0, "The genitive particle is written ཀྱི after ད, བ and ས. “ཆུ་རུད” ends in ད, so: ཆུ་རུད་ཀྱི་ཉེན་ཁ། (The Grammar of Dzongkha, ch. 4, p. 103).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nསློབ་ཕྲུག་______་ཤིང་སོན་ བཙུགས་ཡི།\n\n(Choose the correct ergative particle: “The students planted saplings.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nསློབ་ཕྲུག་______་ཤིང་སོན་ བཙུགས་ཡི།\n\n(Choose the correct ergative particle: “The students planted saplings.”)",
     ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གིས after ག and ང. “སློབ་ཕྲུག” ends in ག, so: སློབ་ཕྲུག་གིས་ (The Grammar of Dzongkha, ch. 5, p. 169, with the rule of p. 103).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nསློབ་ཕྲུག་ཚུ་ ཕུན་ཚོགས་གླིང་ ______ འོངས་ཡི།\n\n(Choose the correct word: “The students came FROM Phuentsholing.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nསློབ་ཕྲུག་ཚུ་ ཕུན་ཚོགས་གླིང་ ______ འོངས་ཡི།\n\n(Choose the correct word: “The students came FROM Phuentsholing.”)",
     ["ལས", "ལུ", "ནང", "གི"], 0, "“From” (point of departure) is shown by the ablative suffix ལས, e.g. ཕུན་ཚོགས་གླིང་ལས་ (The Grammar of Dzongkha, ch. 4, p. 104). ལུ means “to”.")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “landslide” is correct?)", ["ས་རུད", "ས་རུཏ", "སཱ་རུད", "ས་རུདཔ"], 0,
     "Landslide is spelt ས་རུད (DDC Dzongkha-English Dictionary, p. 1007).")

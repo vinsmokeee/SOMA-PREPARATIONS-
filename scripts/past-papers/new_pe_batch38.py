@@ -283,12 +283,12 @@ for s, en, o, exp in [
     ("འདི་ ངའི་ ______ ཨིན།", "This is my ___ (handiwork).", ["ལག་རྩལ", "ཕྱག་རྩལ", "མཚན་བྱང", "སྐུ་དྲིན"],
      "Honorific words are never used for one's own work, so the plain word ལག་རྩལ is correct. Source: DDC Dzongkha-English Dictionary, p. 945."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཕུན་ཚོགས་______་ ལོ་ཐོག་ བཙོང་ཡི།\n\n(Choose the correct ergative particle: “Phuntsho sold the crops.”)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཕུན་ཚོགས་______་ ལོ་ཐོག་ བཙོང་ཡི།\n\n(Choose the correct ergative particle: “Phuntsho sold the crops.”)",
     ["ཀྱིས", "གྱིས", "གིས", "ཡིས"], 0, "The ergative particle is written ཀྱིས after བ, ད and ས. “ཕུན་ཚོགས” ends in ས, so: ཕུན་ཚོགས་ཀྱིས་ (The Grammar of Dzongkha, pp. 103 and 169).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལྷན་ཁག་______་ ཟམ་པ་ བཟོ་ཡི།\n\n(Choose the correct ergative particle: “The ministry built the bridge.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལྷན་ཁག་______་ ཟམ་པ་ བཟོ་ཡི།\n\n(Choose the correct ergative particle: “The ministry built the bridge.”)",
     ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གིས after ག and ང. “ལྷན་ཁག” ends in ག, so: ལྷན་ཁག་གིས་ (The Grammar of Dzongkha, pp. 103 and 169; ལྷན་ཁག = ministry, DDC Dictionary p. 1076).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཡུལ་______་མི་ཚུ།\n\n(Choose the correct genitive particle: “the people of the village (ཡུལ)”.)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཡུལ་______་མི་ཚུ།\n\n(Choose the correct genitive particle: “the people of the village (ཡུལ)”.)",
     ["གྱི", "གི", "ཀྱི", "འི"], 0, "The genitive particle is written གྱི after ན, མ, ར and ལ. “ཡུལ” ends in ལ, so: ཡུལ་གྱི་མི་ཚུ། (The Grammar of Dzongkha, p. 103; ཡུལ = village, DDC Dictionary p. 886).")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “date” is correct?)", ["ཚེས་གྲངས", "ཚེ་གྲངས", "ཚེས་གྲང", "ཚེས་གྲམས"], 0,
     "Date is spelt ཚེས་གྲངས. Source: DDC Dzongkha-English Dictionary, p. 767.")

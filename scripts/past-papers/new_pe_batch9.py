@@ -216,9 +216,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nསྔ་དྲོ་ ཉི་མ་ ཤརཝ་ཨིན། ______ ཉི་མ་ ནུབ་ཨིན།\n\n(Fill the blank with the opposite: “The sun rises in the MORNING. It sets in the ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nསྔ་དྲོ་ ཉི་མ་ ཤརཝ་ཨིན། ______ ཉི་མ་ ནུབ་ཨིན།\n\n(Fill the blank with the opposite: “The sun rises in the MORNING. It sets in the ___.”)",
     ["ཕྱི་རུ", "སྔ་དྲོ", "ཉིམ་གུང", "ནངས་པ"], 0, "The opposite of སྔ་དྲོ (morning) is ཕྱི་རུ (evening).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁ་ཙ་ ཆར་པ་ རྐྱབ་ཅི། ______ ཉི་མ་ ཤར་འོང་།\n\n(Fill the blank with the opposite: “It rained YESTERDAY. The sun will shine ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁ་ཙ་ ཆར་པ་ རྐྱབ་ཅི། ______ ཉི་མ་ ཤར་འོང་།\n\n(Fill the blank with the opposite: “It rained YESTERDAY. The sun will shine ___.”)",
     ["ནངས་པ", "ཁ་ཙ", "ད་རིས", "ཁ་ཉིམ"], 0, "The opposite of ཁ་ཙ (yesterday) is ནངས་པ (tomorrow).")
 for w, o, wrong, en in [
     ("ཕོ", "མོ", ["བུ", "ཕ", "མི"], "male / female"),
@@ -239,12 +239,12 @@ for s, en, o, exp in [
     ("དཔོན་པོ་གིས་ ང་བཅས་རའི་ ཞིང་ཁ་ ______ ཡི།", "The officer ___ (looked at) our field.", ["གཟིགས", "མཐོང", "བལྟ", "ཞུ"],
      "For a respected person, the honorific of see / look (མཐོང / བལྟ) is གཟིགས."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆུ་ཚན་______་ཆུ།\n\n(Choose the correct genitive particle: “the water of the hot spring”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆུ་ཚན་______་ཆུ།\n\n(Choose the correct genitive particle: “the water of the hot spring”.)",
     ["གྱི", "གི", "ཀྱི", "འི"], 0, "The genitive particle is written གྱི after ན, ར, ལ and མ. “ཆུ་ཚན” ends in ན, so: ཆུ་ཚན་གྱི་ཆུ། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nསློབ་ཕྲུག་______་དཔེ་དེབ་ ལྷག་ཡི།\n\n(Choose the correct ergative particle: “The student read a book.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nསློབ་ཕྲུག་______་དཔེ་དེབ་ ལྷག་ཡི།\n\n(Choose the correct ergative particle: “The student read a book.”)",
     ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གིས after ག and ང. “སློབ་ཕྲུག” ends in ག, so: སློབ་ཕྲུག་གིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "foundation", "སྟོང་ས་ནང་ ཚིག་ཕྲད་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nང་ ཨ་ཞང་ ______ མཉམ་སྦེ་ སྤ་རོ་ལུ་ འགྱོ་ཡི།\n\n(Choose the correct particle: “I went to Paro together WITH uncle.”)",
+add(DZ, "Grammar and spelling", "foundation", "ས་སྟོང་ནང་ ཚིག་ཕྲད་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nང་ ཨ་ཞང་ ______ མཉམ་སྦེ་ སྤ་རོ་ལུ་ འགྱོ་ཡི།\n\n(Choose the correct particle: “I went to Paro together WITH uncle.”)",
     ["དང", "ལས", "གི", "ལུ"], 0, "“With / and” is shown by the particle དང: ཨ་ཞང་དང་ མཉམ་སྦེ།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the name of the capital, Thimphu, is correct?)", ["ཐིམ་ཕུ", "ཐིམ་ཕྱུ", "ཐིམ་ཕུག", "ཐིམས་ཕུ"], 0,
     "The capital is spelt ཐིམ་ཕུ.")

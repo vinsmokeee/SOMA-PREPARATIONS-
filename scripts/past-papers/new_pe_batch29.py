@@ -214,9 +214,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁ་ཙ་ ཁོ་ ན་ཡི། ད་རེས་ ཁོ་ ______ སོ་ཡི།\n\n(Fill the blank with the opposite: “Yesterday he was SICK. Today he has got ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁ་ཙ་ ཁོ་ ན་ཡི། ད་རེས་ ཁོ་ ______ སོ་ཡི།\n\n(Fill the blank with the opposite: “Yesterday he was SICK. Today he has got ___.”)",
     ["དྲག", "ན", "ཉལ", "རྒས"], 0, "The opposite of ན (be sick) is དྲག (get well).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཨ་ལོ་ ན་གཞོན་ ཨིན། ཨ་ཕི་ ______ ཨིན།\n\n(Fill the blank with the opposite: “The child is YOUNG. Grandmother is ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཨ་ལོ་ ན་གཞོན་ ཨིན། ཨ་ཕི་ ______ ཨིན།\n\n(Fill the blank with the opposite: “The child is YOUNG. Grandmother is ___.”)",
     ["རྒས་པ", "ན་གཞོན", "ཆུང་ཀུ", "མཐོ་ཏོག་ཏོ"], 0, "The opposite of ན་གཞོན (young) is རྒས་པ (old).")
 for w, o, wrong, en in [
     ("ཡོང་འབབ", "འགྲོ་སོང", ["ཁེ་ཕན", "དངུལ", "གླ་ཆ"], "income / expenditure"),
@@ -237,12 +237,12 @@ for s, en, o, exp in [
     ("ང་གི་ ______ ན་ཡི།", "My ___ (neck) hurts.", ["སྐེ", "མགུལ", "ཕྱག", "ཞབས"],
      "Honorific words are never used for oneself, so the plain word སྐེ is correct."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nནད་ཡམས་______་ཉེན་ཁ།\n\n(Choose the correct genitive particle: “the danger of the epidemic”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nནད་ཡམས་______་ཉེན་ཁ།\n\n(Choose the correct genitive particle: “the danger of the epidemic”.)",
     ["ཀྱི", "གི", "གྱི", "འི"], 0, "The genitive particle is written ཀྱི after ད, བ and ས. “ནད་ཡམས” ends in ས, so: ནད་ཡམས་ཀྱི་ཉེན་ཁ། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལས་ཁུངས་______་བརྡ་ཁྱབ་ བཏོན་ཡི།\n\n(Choose the correct ergative particle: “The office issued a notice.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལས་ཁུངས་______་བརྡ་ཁྱབ་ བཏོན་ཡི།\n\n(Choose the correct ergative particle: “The office issued a notice.”)",
     ["ཀྱིས", "གིས", "གྱིས", "ཡིས"], 0, "The ergative particle is written ཀྱིས after ད, བ and ས. “ལས་ཁུངས” ends in ས, so: ལས་ཁུངས་ཀྱིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆུ་ བཙོག་པ་ འཐུང་ ______ ནད་ ཕོག་ཡི།\n\n(Choose the correct word: “He fell ill BECAUSE OF drinking dirty water.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆུ་ བཙོག་པ་ འཐུང་ ______ ནད་ ཕོག་ཡི།\n\n(Choose the correct word: “He fell ill BECAUSE OF drinking dirty water.”)",
     ["མི་ལས་བརྟེན", "རུང", "པ་ཅིན", "ནི་ཧེ་མ"], 0, "A cause (“because of”) is shown by ལས་བརྟེན: འཐུང་མི་ལས་བརྟེན།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “health” is correct?)", ["འཕྲོད་བསྟེན", "ཕྲོད་བསྟེན", "འཕྲོད་སྟེན", "འཕྲོད་བསྟན"], 0,
     "Health is spelt འཕྲོད་བསྟེན.")

@@ -215,9 +215,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཨ་ལོ་ ཉིན་མ་ སད་ཡི། ནུབ་མོ་ ______ ཡི།\n\n(Fill the blank with the opposite: “The baby was AWAKE during the day. At night it ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཨ་ལོ་ ཉིན་མ་ སད་ཡི། ནུབ་མོ་ ______ ཡི།\n\n(Fill the blank with the opposite: “The baby was AWAKE during the day. At night it ___.”)",
     ["ཉལ", "སད", "ལོང", "རྩེད"], 0, "The opposite of སད (be awake) is ཉལ (sleep).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀརྨ་གི་ དཔེ་དེབ་ ཁ་ཙ་ བརླག་སོ་ཡི། ད་རེས་ ______ ཡི།\n\n(Fill the blank with the opposite: “Karma LOST his book yesterday. Today he ___ it.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀརྨ་གི་ དཔེ་དེབ་ ཁ་ཙ་ བརླག་སོ་ཡི། ད་རེས་ ______ ཡི།\n\n(Fill the blank with the opposite: “Karma LOST his book yesterday. Today he ___ it.”)",
     ["འཐོབ", "བརླག", "བཙོང", "བཀོ"], 0, "The opposite of བརླག (lose) is འཐོབ (find).")
 for w, o, wrong, en in [
     ("ཚེ་རིང", "ཚེ་ཐུང", ["ཚེ་ལོ", "ཚེ་དཔག", "ཚེ་སྲོག"], "long life / short life"),
@@ -238,12 +238,12 @@ for s, en, o, exp in [
     ("ང་ ཁྲི་གུ་ལུ་ ______ ཡི།", "I ___ (sat) on the chair.", ["སྡོད", "བཞུགས", "ཕེབས", "གཟིམ"],
      "Honorific words are never used for oneself, so the plain word སྡོད is correct."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nསློབ་ཕྲུག་______་ཡིག་སྣོད།\n\n(Choose the correct genitive particle: “the student’s bag”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nསློབ་ཕྲུག་______་ཡིག་སྣོད།\n\n(Choose the correct genitive particle: “the student’s bag”.)",
     ["གི", "གྱི", "ཀྱི", "འི"], 0, "The genitive particle is written གི after ག and ང. “སློབ་ཕྲུག” ends in ག, so: སློབ་ཕྲུག་གི་ཡིག་སྣོད། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཀུན་བཟང་______་ཞིང་ རྨོས་ཡི།\n\n(Choose the correct ergative particle: “Kunzang ploughed the field.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཀུན་བཟང་______་ཞིང་ རྨོས་ཡི།\n\n(Choose the correct ergative particle: “Kunzang ploughed the field.”)",
     ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གིས after ག and ང. “ཀུན་བཟང” ends in ང, so: ཀུན་བཟང་གིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆུ་ ལེན་ ______ ཆུ་ཁ་ལུ་ འགྱོ་ཡི།\n\n(Choose the correct word: “(She) went to the river IN ORDER TO fetch water.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆུ་ ལེན་ ______ ཆུ་ཁ་ལུ་ འགྱོ་ཡི།\n\n(Choose the correct word: “(She) went to the river IN ORDER TO fetch water.”)",
     ["ནི་གི་དོན་ལུ", "ཞིནམ་ལས", "རུང", "པ་ཅིན"], 0, "Purpose (“in order to”) is shown by ནི་གི་དོན་ལུ: ཆུ་ལེན་ནི་གི་དོན་ལུ།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the dzongkhag name Tsirang is correct?)", ["རྩི་རང", "ཙི་རང", "རྩི་རངས", "རྩེ་རང"], 0,
     "Tsirang is spelt རྩི་རང.")

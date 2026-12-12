@@ -216,9 +216,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་གིས་ ཕྱི་ཁར་ ཞྭ་མོ་ གྱོན་ཡི། ཁྱིམ་ནང་ལུ་ ______ ཡི།\n\n(Fill the blank with the opposite: “He PUT ON a hat outside. Inside the house he ___ it.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་གིས་ ཕྱི་ཁར་ ཞྭ་མོ་ གྱོན་ཡི། ཁྱིམ་ནང་ལུ་ ______ ཡི།\n\n(Fill the blank with the opposite: “He PUT ON a hat outside. Inside the house he ___ it.”)",
     ["ཕུད", "གྱོན", "བཀལ", "ཉོ"], 0, "The opposite of གྱོན (put on, wear) is ཕུད (take off).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀརྨ་ རྒྱུགས་ནང་ ཨང་ དང་པ་ ཐོབ་ཡི། པདྨ་ ཨང་ ______ ཐོབ་ཡི།\n\n(Fill the blank with the opposite: “Karma came FIRST in the exam. Pema came ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀརྨ་ རྒྱུགས་ནང་ ཨང་ དང་པ་ ཐོབ་ཡི། པདྨ་ ཨང་ ______ ཐོབ་ཡི།\n\n(Fill the blank with the opposite: “Karma came FIRST in the exam. Pema came ___.”)",
     ["མཇུག་མ", "དང་པ", "གཉིས་པ", "བར་མ"], 0, "The opposite of དང་པ (first) is མཇུག་མ (last).")
 for w, o, wrong, en in [
     ("མཐའ", "དབུས", ["ཟུར", "མཚམས", "ཕྱི"], "edge / centre"),
@@ -239,12 +239,12 @@ for s, en, o, exp in [
     ("ང་གིས་ ལན་ ______ ཡི།", "I ___ (knew) the answer.", ["ཤེས", "མཁྱེན", "དགོངས", "གསན"],
      "Honorific words are never used for oneself, so the plain word ཤེས is correct."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nགྲོང་ཁྱེར་______་ལམ།\n\n(Choose the correct genitive particle: “the city’s roads”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nགྲོང་ཁྱེར་______་ལམ།\n\n(Choose the correct genitive particle: “the city’s roads”.)",
     ["གྱི", "གི", "ཀྱི", "འི"], 0, "The genitive particle is written གྱི after ན, མ, ར and ལ. “གྲོང་ཁྱེར” ends in ར, so: གྲོང་ཁྱེར་གྱི་ལམ། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nབསོད་ནམས་______་ཡི་གུ་ བྲིས་ཡི།\n\n(Choose the correct ergative particle: “Sonam wrote a letter.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nབསོད་ནམས་______་ཡི་གུ་ བྲིས་ཡི།\n\n(Choose the correct ergative particle: “Sonam wrote a letter.”)",
     ["ཀྱིས", "གིས", "གྱིས", "ཡིས"], 0, "The ergative particle is written ཀྱིས after ད, བ and ས. “བསོད་ནམས” ends in ས, so: བསོད་ནམས་ཀྱིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nང་ ཁ་ལག་ ཟ་ ______ རྒྱང་མཐོང་ བལྟ་ཡི།\n\n(Choose the correct word: “I watched TV WHILE eating.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nང་ ཁ་ལག་ ཟ་ ______ རྒྱང་མཐོང་ བལྟ་ཡི།\n\n(Choose the correct word: “I watched TV WHILE eating.”)",
     ["བའི་བསྒང", "ཞིནམ་ལས", "ནི་ཧེ་མ", "པ་ཅིན"], 0, "“While doing” is shown by བའི་བསྒང: ཟ་བའི་བསྒང་།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the town name Gelephu is correct?)", ["དགེ་ལེགས་ཕུ", "དགེ་ལེག་ཕུ", "གེ་ལེགས་ཕུ", "དགེ་ལེགས་ཕུག"], 0,
     "Gelephu is spelt དགེ་ལེགས་ཕུ.")
