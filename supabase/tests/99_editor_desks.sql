@@ -72,6 +72,12 @@ select tests.assert(array_length(public.my_desks(), 1) = 6, 'super admin has all
 select tests.assert((public.desk_counts('microbiology') ->> 'needs_answers')::int = 1, 'question without an answer is listed under Needs answers');
 select tests.assert(public.review_question('00000000-0000-4000-8000-0000000d0001', 'publish') = 'published', 'super admin publishes');
 
+-- a desk editor can re-edit a question after it was published (founder, 12 Dec 2026)
+select tests.login(:'e');
+update public.questions set stem = stem || ' (edited again)' where id = '00000000-0000-4000-8000-0000000d0001';
+select tests.assert((select stem like '%(edited again)' and status = 'published' from public.questions where id = '00000000-0000-4000-8000-0000000d0001'), 'editor re-edits a published question on their desk; it stays published');
+select tests.login(:'a');
+
 -- access removed
 select public.revoke_editor_desk('ed-dz@test.bt', 'dzongkha');
 select tests.login(:'e');
