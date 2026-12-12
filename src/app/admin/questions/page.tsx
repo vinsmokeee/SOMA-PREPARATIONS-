@@ -9,6 +9,7 @@ import { STATUS_LABELS } from "@/lib/admin/question-labels";
 import { TYPE_LABELS } from "@/lib/exam/types";
 import { createClient } from "@/lib/supabase/server";
 import { QUESTION_TYPES } from "@/lib/validation/question";
+import { bankQueueQuery } from "@/lib/editor/next-question";
 import { ActionForm } from "@/components/app/action-form";
 import { countCheckedPastPapers, publishCheckedPastPapersAction, publishVerifiedFilteredAction } from "./actions";
 
@@ -128,7 +129,7 @@ export default async function QuestionsPage({ searchParams }: PageProps<"/admin/
         </ActionForm>
       ) : null}
       <p className="mb-3 text-sm text-muted-foreground">{count ?? 0} question{count === 1 ? "" : "s"}{pages > 1 ? ` · page ${page} of ${pages}` : ""}</p>
-      {rows.length === 0 && !error ? <p className="text-sm text-muted-foreground">No questions match.</p> : <QuestionList key={status} rows={rows} status={status} />}
+      {rows.length === 0 && !error ? <p className="text-sm text-muted-foreground">No questions match.</p> : <QuestionList key={status} rows={rows} status={status} canPublish={can(user, "questions.publish")} queueQuery={bankQueueQuery({ status, stage, type, difficulty, origin, subject, q })} />}
       {pages > 1 ? (
         <nav className="mt-6 flex items-center justify-between text-sm" aria-label="Pages">
           {page > 1 ? <Link href={qs(page - 1)} className="font-medium text-primary hover:underline">← Previous</Link> : <span />}

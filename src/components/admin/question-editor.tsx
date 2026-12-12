@@ -90,7 +90,7 @@ export function emptyQuestion(stage: "PE" | "ME" = "PE"): EditorQuestion {
 let savedFlash: { id: string; message: string } | null = null;
 
 /** The list this question was opened from; after a save the next question of that list opens (see src/lib/editor/next-question.ts). */
-export type EditorQueue = { kind: "desk"; desk: string; tab: string } | { kind: "review"; section: string; batch: string | null; show: "all" | "flagged" | "passed" };
+export type EditorQueue = { kind: "desk"; desk: string; tab: string } | { kind: "bank"; f: { status: string; stage: string; type: string; difficulty: string; origin: string; subject: string; q: string } } | { kind: "review"; section: string; batch: string | null; show: "all" | "flagged" | "passed" };
 
 export function QuestionEditor({ initial, lookups, readOnlyReason, queue, canPublish }: { initial: EditorQuestion; lookups: EditorLookups; readOnlyReason?: string; queue?: EditorQueue; canPublish?: boolean }) {
   const router = useRouter();
