@@ -216,9 +216,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཐིམ་ཕུ་ལུ་ མི་ མང་ཤོས་ ཡོད། མགར་ས་ལུ་ མི་ ______ ཡོད།\n\n(Fill the blank with the opposite: “Thimphu has the MOST people. Gasa has the ___ people.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཐིམ་ཕུ་ལུ་ མི་ མང་ཤོས་ ཡོད། མགར་ས་ལུ་ མི་ ______ ཡོད།\n\n(Fill the blank with the opposite: “Thimphu has the MOST people. Gasa has the ___ people.”)",
     ["ཉུང་ཤོས", "མང་ཤོས", "ཆེ་ཤོས", "མཐོ་ཤོས"], 0, "The opposite of མང་ཤོས (most) is ཉུང་ཤོས (fewest).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nསློབ་དཔོན་གྱིས་ དྲི་བ་ དྲིས་ཡི། སློབ་ཕྲུག་གིས་ ______ སླབ་ཡི།\n\n(Fill the blank with the opposite: “The teacher asked a QUESTION. The student gave the ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nསློབ་དཔོན་གྱིས་ དྲི་བ་ དྲིས་ཡི། སློབ་ཕྲུག་གིས་ ______ སླབ་ཡི།\n\n(Fill the blank with the opposite: “The teacher asked a QUESTION. The student gave the ___.”)",
     ["ལན", "དྲི་བ", "གཏམ", "ཡི་གུ"], 0, "The opposite of དྲི་བ (question) is ལན (answer).")
 for w, o, wrong, en in [
     ("འཕེལ", "འགྲིབ", ["རྒྱས", "མང", "སྐྱེད"], "increase / decrease"),
@@ -239,12 +239,12 @@ for s, en, o, exp in [
     ("ང་གིས་ སློབ་དཔོན་ལུ་ བདེན་པ་ ______ ཡི།", "I ___ (told) the truth to the teacher.", ["ཞུ", "གསུངས", "གནང", "བཀའ"],
      "Speaking to a superior uses the humble verb ཞུ."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཁྱོད་______་དཔེ་དེབ།\n\n(Choose the correct genitive particle: “your book”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཁྱོད་______་དཔེ་དེབ།\n\n(Choose the correct genitive particle: “your book”.)",
     ["ཀྱི", "གི", "གྱི", "འི"], 0, "The genitive particle is written ཀྱི after ད, བ and ས. “ཁྱོད” ends in ད, so: ཁྱོད་ཀྱི་དཔེ་དེབ། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nབསྟན་འཛིན་______་ཤིང་ བཏོག་ཡི།\n\n(Choose the correct ergative particle: “Tenzin chopped the wood.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nབསྟན་འཛིན་______་ཤིང་ བཏོག་ཡི།\n\n(Choose the correct ergative particle: “Tenzin chopped the wood.”)",
     ["གྱིས", "གིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གྱིས after ན, མ, ར and ལ. “བསྟན་འཛིན” ends in ན, so: བསྟན་འཛིན་གྱིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nནངས་པ་ ཆརཔ་ ཕབ་ ______ ང་བཅས་ ཕྱི་ཁར་ མི་འགྱོ།\n\n(Choose the correct word: “IF it rains tomorrow, we will not go out.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nནངས་པ་ ཆརཔ་ ཕབ་ ______ ང་བཅས་ ཕྱི་ཁར་ མི་འགྱོ།\n\n(Choose the correct word: “IF it rains tomorrow, we will not go out.”)",
     ["པ་ཅིན", "རུང", "བཅིན", "ཞིནམ་ལས"], 0, "A condition (“if”) is shown by པ་ཅིན: ཕབ་པ་ཅིན།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the dzongkhag name Samtse is correct?)", ["བསམ་རྩེ", "སམ་རྩེ", "བསམ་ཙེ", "བསམ་རྩེས"], 0,
     "Samtse is spelt བསམ་རྩེ.")

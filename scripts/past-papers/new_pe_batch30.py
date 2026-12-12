@@ -214,9 +214,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nདཔེ་དེབ་འདི་ གོང་ ཆུང་ ཨིན། འ་ནི་འདི་ གོང་ ______ ཨིན།\n\n(Fill the blank with the opposite: “This book is CHEAP (low price). That one is ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nདཔེ་དེབ་འདི་ གོང་ ཆུང་ ཨིན། འ་ནི་འདི་ གོང་ ______ ཨིན།\n\n(Fill the blank with the opposite: “This book is CHEAP (low price). That one is ___.”)",
     ["ཆེ", "ཆུང", "ཉུང", "མེད"], 0, "The opposite of གོང་ཆུང (cheap) is གོང་ཆེ (expensive).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nདཔེ་དེབ་ སྒྲོམ་གྱི་ སྟེང་ལུ་ ཡོད། ཤོག་བུ་ སྒྲོམ་གྱི་ ______ ལུ་ ཡོད།\n\n(Fill the blank with the opposite: “The book is ON the box. The paper is ___ the box.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nདཔེ་དེབ་ སྒྲོམ་གྱི་ སྟེང་ལུ་ ཡོད། ཤོག་བུ་ སྒྲོམ་གྱི་ ______ ལུ་ ཡོད།\n\n(Fill the blank with the opposite: “The book is ON the box. The paper is ___ the box.”)",
     ["འོག", "སྟེང", "ནང", "རྒྱབ"], 0, "The opposite of སྟེང (on, above) is འོག (under, below).")
 for w, o, wrong, en in [
     ("ལེགས་བཤད", "ཉེས་བཤད", ["བཀའ་སློབ", "ལམ་སྟོན", "བསླབ་བྱ"], "good counsel / bad, harmful speech"),
@@ -237,12 +237,12 @@ for s, en, o, exp in [
     ("ང་གི་ ______ ཆག་སོ་ཡི།", "My ___ (pen) broke.", ["སྨྱུ་གུ", "ཕྱག་སྨྱུག", "ཕྱག་དཔེ", "ཕྱག་ཡིག"],
      "Honorific words are never used for oneself, so the plain word སྨྱུ་གུ is correct."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nརྫོང་དཔོན་______་ལས་ཁུངས།\n\n(Choose the correct genitive particle: “the dzongdag’s office”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nརྫོང་དཔོན་______་ལས་ཁུངས།\n\n(Choose the correct genitive particle: “the dzongdag’s office”.)",
     ["གྱི", "གི", "ཀྱི", "འི"], 0, "The genitive particle is written གྱི after ན, མ, ར and ལ. “རྫོང་དཔོན” ends in ན, so: རྫོང་དཔོན་གྱི་ལས་ཁུངས། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདཔལ་འབྱོར་______་དཔེ་དེབ་ཅིག་ བྲིས་ཡི།\n\n(Choose the correct ergative particle: “Peljor wrote a book.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདཔལ་འབྱོར་______་དཔེ་དེབ་ཅིག་ བྲིས་ཡི།\n\n(Choose the correct ergative particle: “Peljor wrote a book.”)",
     ["གྱིས", "གིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གྱིས after ན, མ, ར and ལ. “དཔལ་འབྱོར” ends in ར, so: དཔལ་འབྱོར་གྱིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཁོ་ སྨན་པ་ ______ སླབ་ཨིན།\n\n(Choose the correct word: “He talks LIKE a doctor.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཁོ་ སྨན་པ་ ______ སླབ་ཨིན།\n\n(Choose the correct word: “He talks LIKE a doctor.”)",
     ["བཟུམ", "ལས", "ལུ", "གིས"], 0, "Likeness (“like”) is shown by བཟུམ: སྨན་པ་བཟུམ་།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “author” is correct?)", ["རྩོམ་པ་པོ", "རྩོམ་པོ་པ", "ཙོམ་པ་པོ", "རྩོམས་པ་པོ"], 0,
     "Author is spelt རྩོམ་པ་པོ.")

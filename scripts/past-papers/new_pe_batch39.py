@@ -239,9 +239,9 @@ for w, syn, wrong, en, pg in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning. Source: DDC Dzongkha-English Dictionary, {'pp.' if not str(pg).isdigit() else 'p.'} {pg} (marked SYN).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nགཏམ་ངན་ མ་སླབ། ______ སླབ།\n\n(Fill the blank with the opposite: “Do not speak BAD WORDS. Speak ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nགཏམ་ངན་ མ་སླབ། ______ སླབ།\n\n(Fill the blank with the opposite: “Do not speak BAD WORDS. Speak ___.”)",
     ["གཏམ་བཟང", "གཏམ་ངན", "ཁ་ངན", "རྫུན"], 0, "The opposite of གཏམ་ངན (bad talk, ill fame) is གཏམ་བཟང (good talk, good news). Source: DDC Dzongkha-English Dictionary, p. 322 (marked OPP).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་གི་ གཏམ་འདི་ དོན་མེད་ མེན། ______ ཨིན།\n\n(Fill the blank with the opposite: “His talk is not MEANINGLESS. It is ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་གི་ གཏམ་འདི་ དོན་མེད་ མེན། ______ ཨིན།\n\n(Fill the blank with the opposite: “His talk is not MEANINGLESS. It is ___.”)",
     ["དོན་ཡོད", "དོན་མེད", "སྟོང་པ", "རྫུན"], 0, "The opposite of དོན་མེད (meaningless) is དོན་ཡོད (meaningful). Source: DDC Dzongkha-English Dictionary, pp. 407–408 (marked OPP).")
 for w, o, wrong, en, pg in [
     ("ནང་འདྲེན", "ཕྱིར་ཚོང", ["དྲི་བ", "ལན", "ཟམ"], "import / export", "483 and 580"),
@@ -262,12 +262,12 @@ for s, en, o, exp in [
     ("ང་གི་ ______ རིངམོ་ མེན།", "My ___ (walking stick) is not long.", ["འཁརཝ", "ཕྱག་འཁར", "ཕྱག་རྟགས", "སྤྱན་ཆབ"],
      "Honorific words are never used for oneself, so the plain word འཁརཝ is correct. Source: DDC Dzongkha-English Dictionary, p. 95."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདཔེ་དེབ་______་ནང་ གཏམ་དཔེ་ མང་རབ་ཅིག་ ཡོད།\n\n(Choose the correct genitive particle: “There are many proverbs in the book.”)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདཔེ་དེབ་______་ནང་ གཏམ་དཔེ་ མང་རབ་ཅིག་ ཡོད།\n\n(Choose the correct genitive particle: “There are many proverbs in the book.”)",
     ["ཀྱི", "གྱི", "གི", "འི"], 0, "The genitive particle is written ཀྱི after ད, བ and ས. “དཔེ་དེབ” ends in བ, so: དཔེ་དེབ་ཀྱི་ནང་ (The Grammar of Dzongkha, ch. 4, p. 103).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཨ་ཞང་ཆོས་གྲགས་______་ གཏམ་དཔེ་ སླབ་ཡི།\n\n(Choose the correct ergative particle: “Uncle Chödrak told a proverb.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཨ་ཞང་ཆོས་གྲགས་______་ གཏམ་དཔེ་ སླབ་ཡི།\n\n(Choose the correct ergative particle: “Uncle Chödrak told a proverb.”)",
     ["ཀྱིས", "གྱིས", "གིས", "ཡིས"], 0, "The ergative particle follows the genitive rule: ཀྱིས after ད, བ and ས. “ཆོས་གྲགས” ends in ས, so: ཆོས་གྲགས་ཀྱིས་ (The Grammar of Dzongkha, ch. 5, p. 169; rule on p. 103).")
-add(DZ, "Grammar and spelling", "advanced", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཨ་རྒས་ཚེ་དབང་ ཁོ་གི་ཚ་བོ་______ རྒས།\n\n(Choose the correct word: “Grandfather Tshewang is older THAN his grandson.”)",
+add(DZ, "Grammar and spelling", "advanced", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཨ་རྒས་ཚེ་དབང་ ཁོ་གི་ཚ་བོ་______ རྒས།\n\n(Choose the correct word: “Grandfather Tshewang is older THAN his grandson.”)",
     ["བ", "ཤོས", "ལུ", "གིས"], 0, "The comparative ‘than’ is shown by བ after the noun compared, e.g. ངའི་ཕོ་རྒནམ་དེ་ཁྱོད་ཀྱི་ཕོ་རྒནམ་བ་རྒས། (The Grammar of Dzongkha, ch. 4 §5, pp. 125–126). ཤོས is the superlative ‘most’.")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “proverb, saying” is correct?)", ["གཏམ་དཔེ", "གཏམ་དབེ", "ཏམ་དཔེ", "གཏམ་སྤེ"], 0,
     "Proverb is spelt གཏམ་དཔེ. Source: DDC Dzongkha-English Dictionary, p. 322.")

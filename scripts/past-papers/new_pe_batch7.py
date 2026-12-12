@@ -215,9 +215,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཉི་མ་ ཤར་ཕྱོགས་ལས་ ཤར་ཏེ་ ______ ཕྱོགས་ལུ་ ནུབ་ཨིན།\n\n(Fill the blank with the opposite: “The sun rises in the east and sets in the ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཉི་མ་ ཤར་ཕྱོགས་ལས་ ཤར་ཏེ་ ______ ཕྱོགས་ལུ་ ནུབ་ཨིན།\n\n(Fill the blank with the opposite: “The sun rises in the east and sets in the ___.”)",
     ["ནུབ", "ལྷོ", "བྱང", "དབུས"], 0, "The opposite of ཤར (east) is ནུབ (west).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་ རི་ཁར་ ཡར་ འཛེགས་ཏེ་ ______ ཆུ་ཁ་ལུ་ བབས་ཡི།\n\n(Fill the blank with the opposite: “He climbed UP the hill and came ___ to the river.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་ རི་ཁར་ ཡར་ འཛེགས་ཏེ་ ______ ཆུ་ཁ་ལུ་ བབས་ཡི།\n\n(Fill the blank with the opposite: “He climbed UP the hill and came ___ to the river.”)",
     ["མར", "ཡར", "ཕར", "ནང"], 0, "The opposite of ཡར (up) is མར (down).")
 for w, o, wrong, en in [
     ("བཟང་པོ", "ངན་པ", ["ལེགས་ཤོམ", "དྲང་པོ", "ཆེན་པོ"], "good / bad"),
@@ -238,12 +238,12 @@ for s, en, o, exp in [
     ("ང་ ནངས་པ་ ལཱ་ཁང་ལུ་ ______ ནི་ཨིན།", "Tomorrow I will ___ (go) to the office.", ["འགྱོ", "བྱོན", "ཕེབས", "གཤེགས"],
      "Honorific verbs are never used for oneself, so the plain verb འགྱོ is correct."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nས་གནས་______་གཞུང་།\n\n(Choose the correct genitive particle: “local government”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nས་གནས་______་གཞུང་།\n\n(Choose the correct genitive particle: “local government”.)",
     ["ཀྱི", "གི", "གྱི", "འི"], 0, "The genitive particle is written ཀྱི after བ, ད and ས. “ས་གནས” ends in ས, so: ས་གནས་ཀྱི་གཞུང་། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཨ་ཞང་______་ང་ལུ་ དེབ་ཅིག་ བྱིན་ཡི།\n\n(Choose the correct ergative particle: “Uncle gave me a book.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཨ་ཞང་______་ང་ལུ་ དེབ་ཅིག་ བྱིན་ཡི།\n\n(Choose the correct ergative particle: “Uncle gave me a book.”)",
     ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གིས after ག and ང. “ཨ་ཞང” ends in ང, so: ཨ་ཞང་གིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "foundation", "སྟོང་ས་ནང་ ཚིག་ཕྲད་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nང་ ཐིམ་ཕུ་ ______ འོང་ཡི།\n\n(Choose the correct particle: “I came FROM Thimphu.”)",
+add(DZ, "Grammar and spelling", "foundation", "ས་སྟོང་ནང་ ཚིག་ཕྲད་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nང་ ཐིམ་ཕུ་ ______ འོང་ཡི།\n\n(Choose the correct particle: “I came FROM Thimphu.”)",
     ["ལས", "ལུ", "གི", "དང"], 0, "“From” is shown by the ablative particle ལས: ཐིམ་ཕུ་ལས་ འོང་ཡི།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “auspicious” is correct?)", ["བཀྲ་ཤིས", "བཀྲ་ཤེས", "བཀྲ་ཤིགས", "བཀྲཱ་ཤིས"], 0,
     "The correct spelling is བཀྲ་ཤིས (auspicious; also a name).")

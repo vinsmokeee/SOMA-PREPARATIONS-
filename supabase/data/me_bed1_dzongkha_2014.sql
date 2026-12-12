@@ -432,7 +432,7 @@ insert into public.question_options (question_id, label, body, is_correct, posit
 with nq as (
   insert into public.questions (stage, question_type, stem, model_answer, explanation, key_points, subject_id, topic_id, paper_id, difficulty, marks,
                                 estimated_seconds, origin, status, parent_question_id, variation_type, ai_review, passage_group, passage_position, verified_by, subject_group_id, specialisation_id, image_url)
-  values ('ME', 'mcq', '(New question) ང་ ________ དཔེ་ཆ་འདི་ ག་ཏེ་ཡོདཔ་ཨིན་ན? ཟེར་བའི་ སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ ངོ་མ་འདི།', null, 'ང་ - རྗེས་འཇུག་མེད་པའི་ དབྱངས་མཐའ་ཨིནམ་ལས་ ངའི་ ཟེར་ འི་ འཇུག། (The Grammar of Dzongkha, p. 103)', '[]'::jsonb, (select id from public.subjects where slug = 'dzongkha'),
+  values ('ME', 'mcq', '(New question) ང་ ________ དཔེ་ཆ་འདི་ ག་ཏེ་ཡོདཔ་ཨིན་ན? ཟེར་བའི་ ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ ངོ་མ་འདི།', null, 'ང་ - རྗེས་འཇུག་མེད་པའི་ དབྱངས་མཐའ་ཨིནམ་ལས་ ངའི་ ཟེར་ འི་ འཇུག། (The Grammar of Dzongkha, p. 103)', '[]'::jsonb, (select id from public.subjects where slug = 'dzongkha'),
     (select t.id from public.topics t where t.subject_id = (select id from public.subjects where slug = 'dzongkha') and t.slug = 'grammar-mcq'), (select id from public.exam_papers where code = 'me-bed-1'), 'standard', 1,
     60, 'ai_variation', 'awaiting_review',
     null, null,

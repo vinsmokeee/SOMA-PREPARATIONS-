@@ -235,9 +235,9 @@ for w, syn, wrong, en, pg in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning (DDC Dzongkha-English Dictionary, {pg}, marked SYN).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཆུ་མཛོད་ སྔ་དྲོ་ གང་བ་ཨིན། ཕྱི་རུ་ ______ ཨིན།\n\n(Fill the blank with the opposite: “The tank was FULL in the morning. In the evening it was ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཆུ་མཛོད་ སྔ་དྲོ་ གང་བ་ཨིན། ཕྱི་རུ་ ______ ཨིན།\n\n(Fill the blank with the opposite: “The tank was FULL in the morning. In the evening it was ___.”)",
     ["སྟོང་པ", "གང་བ", "ལེ་ཤ", "ཆུ་ཚད"], 0, "The opposite of གང་བ (full) is སྟོང་པ (empty) (DDC Dzongkha-English Dictionary, pp. 104, 341).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཨ་ཞང་གིས་ ཨེ་མ་ བཙོང་ཡི། ང་གིས་ ______ ཡི།\n\n(Fill the blank with the opposite: “Uncle SOLD chillies. I ___ (them).”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཨ་ཞང་གིས་ ཨེ་མ་ བཙོང་ཡི། ང་གིས་ ______ ཡི།\n\n(Fill the blank with the opposite: “Uncle SOLD chillies. I ___ (them).”)",
     ["ཉོ", "བཙོང", "བཏབ", "ཟ"], 0, "The opposite of བཙོང (sell) is ཉོ (buy) (DDC Dzongkha-English Dictionary, p. 299, marked OPP).")
 for w, o, wrong, en, pg in [
     ("འཇམ་དྲགས", "རྩུབ་དྲགས", ["ཉམས་དགའ", "ཆུང་ཀུ", "ཕྲ་བ"], "smooth, soft / rough, coarse", "pp. 270, 739"),
@@ -258,12 +258,12 @@ for s, en, o, exp in [
     ("ང་གིས་ ______ འཐུང་ཡི།", "I drank ___ (water).", ["ཆུ", "ཆབ", "གསོལ་ཆུ", "ཆུ་རྐ"],
      "Honorific words are not used for oneself, so the plain word ཆུ is correct; ཆབ and གསོལ་ཆུ are honorific (DDC Dzongkha-English Dictionary, pp. 249, 1052)."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nརྒྱལ་ཁབ་______་ཆུ་གློག\n\n(Choose the correct genitive particle: “the country's hydroelectricity”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nརྒྱལ་ཁབ་______་ཆུ་གློག\n\n(Choose the correct genitive particle: “the country's hydroelectricity”.)",
     ["ཀྱི", "གི", "གྱི", "འི"], 0, "The genitive particle is written ཀྱི after བ, ད and ས. “རྒྱལ་ཁབ” ends in བ, so: རྒྱལ་ཁབ་ཀྱི་ཆུ་གློག (The Grammar of Dzongkha, ch. 4, p. 103).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nབསྟན་འཛིན་______་ཨ་ཞང\n\n(Choose the correct genitive particle: “Tenzin's uncle”.)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nབསྟན་འཛིན་______་ཨ་ཞང\n\n(Choose the correct genitive particle: “Tenzin's uncle”.)",
     ["གྱི", "གི", "ཀྱི", "འི"], 0, "The genitive particle is written གྱི after མ, ན, ར and ལ. “བསྟན་འཛིན” ends in ན, so: བསྟན་འཛིན་གྱི་ཨ་ཞང (The Grammar of Dzongkha, ch. 4, p. 103).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཨ་ཞང་______་ ང་ལུ་ ལམ་ སྟོན་ཡི།\n\n(Choose the correct ergative particle: “Uncle showed me the way.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཨ་ཞང་______་ ང་ལུ་ ལམ་ སྟོན་ཡི།\n\n(Choose the correct ergative particle: “Uncle showed me the way.”)",
     ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གིས after ག and ང. “ཨ་ཞང” ends in ང, so: ཨ་ཞང་གིས་ (The Grammar of Dzongkha, ch. 5, p. 169; same rule as the genitive, p. 103).")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “hydroelectricity” is correct?)", ["ཆུ་གློག", "ཆུ་ཀློག", "ཆུ་གློགས", "ཆུ་གྲོག"], 0,
     "Hydroelectricity is spelt ཆུ་གློག (DDC Dzongkha-English Dictionary, p. 250).")

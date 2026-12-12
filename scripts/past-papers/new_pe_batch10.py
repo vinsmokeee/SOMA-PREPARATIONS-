@@ -220,9 +220,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nདགུན་ཁ་ གྲང་ཏོག་ཏོ་ཨིན། ______ ཚ་ཏོག་ཏོ་ཨིན།\n\n(Fill the blank with the opposite: “WINTER is cold. ___ is hot.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nདགུན་ཁ་ གྲང་ཏོག་ཏོ་ཨིན། ______ ཚ་ཏོག་ཏོ་ཨིན།\n\n(Fill the blank with the opposite: “WINTER is cold. ___ is hot.”)",
     ["དབྱར་ཁ", "དགུན་ཁ", "སྟོན་ཁ", "དཔྱིད་ཁ"], 0, "The opposite of དགུན་ཁ (winter) is དབྱར་ཁ (summer).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་ ཕྱི་ཁ་ལས་ ______ ལུ་ ཛུལ་ཡི།\n\n(Fill the blank with the opposite: “He came from OUTSIDE to the ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་ ཕྱི་ཁ་ལས་ ______ ལུ་ ཛུལ་ཡི།\n\n(Fill the blank with the opposite: “He came from OUTSIDE to the ___.”)",
     ["ནང", "ཕྱི", "སྟེང", "འོག"], 0, "The opposite of ཕྱི (outside) is ནང (inside).")
 for w, o, wrong, en in [
     ("སྟེང", "འོག", ["ཡར", "མཐོ", "རྩེ"], "above / below"),
@@ -243,12 +243,12 @@ for s, en, o, exp in [
     ("བླམ་གྱི་ ______ ནང་ མི་མང་ འཛོམས་ཡི།", "Many people gathered at the lama's ___ (residence).", ["གཟིམ་ཤག", "ཁྱིམ", "ཁང་མིག", "ཉལ་ཁང"],
      "A lama's residence takes the honorific word གཟིམ་ཤག; ཁྱིམ is the plain word for house."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལམ་______་རིང་ཚད།\n\n(Choose the correct genitive particle: “the length of the road”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལམ་______་རིང་ཚད།\n\n(Choose the correct genitive particle: “the length of the road”.)",
     ["གྱི", "གི", "ཀྱི", "འི"], 0, "The genitive particle is written གྱི after ན, ར, ལ and མ. “ལམ” ends in མ, so: ལམ་གྱི་རིང་ཚད། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདྲུང་ཡིག་______་ཡི་གུ་ བྲིས་ཡི།\n\n(Choose the correct ergative particle: “The clerk wrote a letter.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདྲུང་ཡིག་______་ཡི་གུ་ བྲིས་ཡི།\n\n(Choose the correct ergative particle: “The clerk wrote a letter.”)",
     ["གིས", "གྱིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གིས after ག and ང. “དྲུང་ཡིག” ends in ག, so: དྲུང་ཡིག་གིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "foundation", "སྟོང་ས་ནང་ ཚིག་ཕྲད་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཁོ་ ཁྱིམ་ ______ སྡོད་ཡི།\n\n(Choose the correct word: “He stayed IN the house.”)",
+add(DZ, "Grammar and spelling", "foundation", "ས་སྟོང་ནང་ ཚིག་ཕྲད་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཁོ་ ཁྱིམ་ ______ སྡོད་ཡི།\n\n(Choose the correct word: “He stayed IN the house.”)",
     ["ནང", "ལས", "གིས", "དང"], 0, "“In / inside” is shown by ནང: ཁྱིམ་ནང་ སྡོད་ཡི།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “teacher” is correct?)", ["སློབ་དཔོན", "སློབ་དབོན", "སློབས་དཔོན", "སློབ་དཔོནམ"], 0,
     "The correct spelling is སློབ་དཔོན.")

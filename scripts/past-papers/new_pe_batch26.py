@@ -215,9 +215,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཆུ་བུམ་ ཆུ་གིས་ གང་ཡི། ཤུལ་ལས་ ______ སོ་ཡི།\n\n(Fill the blank with the opposite: “The water pot was FULL. Later it became ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཆུ་བུམ་ ཆུ་གིས་ གང་ཡི། ཤུལ་ལས་ ______ སོ་ཡི།\n\n(Fill the blank with the opposite: “The water pot was FULL. Later it became ___.”)",
     ["སྟོང", "གང", "ལྗིད", "ཆེ"], 0, "The opposite of གང (full) is སྟོང (empty).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nརྡོ་ ལྗིདཔ་ ཨིན། བྱ་སྒྲོ་ ______ ཨིན།\n\n(Fill the blank with the opposite: “A stone is HEAVY. A feather is ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nརྡོ་ ལྗིདཔ་ ཨིན། བྱ་སྒྲོ་ ______ ཨིན།\n\n(Fill the blank with the opposite: “A stone is HEAVY. A feather is ___.”)",
     ["ཡངམ", "ལྗིདཔ", "སྦོམ", "རིངམ"], 0, "The opposite of ལྗིདཔ (heavy) is ཡངམ (light).")
 for w, o, wrong, en in [
     ("བཀྲ་ཤིས", "བཀྲ་མི་ཤིས", ["དགེ་ལེགས", "བདེ་ལེགས", "ཕུན་ཚོགས"], "auspicious / inauspicious"),
@@ -238,12 +238,12 @@ for s, en, o, exp in [
     ("ང་གི་ ______ དཀརཔོ་ ཨིན།", "My ___ (horse) is white.", ["རྟ", "ཆིབས", "ཆིབས་རྟ", "གཟིམ"],
      "Honorific words are never used for oneself, so the plain word རྟ is correct."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nསྨན་ཁབ་______་རྩེ།\n\n(Choose the correct genitive particle: “the tip of the needle”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nསྨན་ཁབ་______་རྩེ།\n\n(Choose the correct genitive particle: “the tip of the needle”.)",
     ["ཀྱི", "གི", "གྱི", "འི"], 0, "The genitive particle is written ཀྱི after ད, བ and ས. “སྨན་ཁབ” ends in བ, so: སྨན་ཁབ་ཀྱི་རྩེ། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཕམ་______་ང་ལུ་ དཔེ་དེབ་ ཉོ་སྟེ་ བྱིན་ཡི།\n\n(Choose the correct ergative particle: “My parents bought me a book.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཕམ་______་ང་ལུ་ དཔེ་དེབ་ ཉོ་སྟེ་ བྱིན་ཡི།\n\n(Choose the correct ergative particle: “My parents bought me a book.”)",
     ["གྱིས", "གིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གྱིས after ན, མ, ར and ལ. “ཕམ” ends in མ, so: ཕམ་གྱིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "foundation", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཁྱོད་ལུ་ ཇ་ ______ འོ་མ་ ག་ཅི་ དགོ?\n\n(Choose the correct word: “Would you like tea OR milk?”)",
+add(DZ, "Grammar and spelling", "foundation", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཁྱོད་ལུ་ ཇ་ ______ འོ་མ་ ག་ཅི་ དགོ?\n\n(Choose the correct word: “Would you like tea OR milk?”)",
     ["ཡང་ན", "དང་", "ལས་", "ལུ་"], 0, "A choice between two things (“or”) is shown by ཡང་ན.")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the dzongkhag name Pemagatshel is correct?)", ["པདྨ་དགའ་ཚལ", "པདྨ་དགའ་ཚེལ", "པདྨ་དག་ཚལ", "པད་དགའ་ཚལ"], 0,
     "Pemagatshel is spelt པདྨ་དགའ་ཚལ.")

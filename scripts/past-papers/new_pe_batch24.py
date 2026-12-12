@@ -215,9 +215,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nསློབ་དཔོན་གྱིས་ སློབ་ཚན་ སློབ་སྟོན་ འབད་ཡི། སློབ་ཕྲུག་ཚུ་གིས་ ______ འབད་ཡི།\n\n(Fill the blank with the opposite: “The teacher TAUGHT the lesson. The students ___ it.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nསློབ་དཔོན་གྱིས་ སློབ་ཚན་ སློབ་སྟོན་ འབད་ཡི། སློབ་ཕྲུག་ཚུ་གིས་ ______ འབད་ཡི།\n\n(Fill the blank with the opposite: “The teacher TAUGHT the lesson. The students ___ it.”)",
     ["སློབ་སྦྱོང", "སློབ་སྟོན", "བཀོད་ཁྱབ", "ཞུ་ཡིག"], 0, "The opposite of སློབ་སྟོན (teach) is སློབ་སྦྱོང (learn).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nསློབ་ཁང་ནང་ ཁ་ཤུགས་ ཆེ་ཏོག་ཏོ་ ཡོད། དཔེ་མཛོད་ནང་ ______ ཡོད།\n\n(Fill the blank with the opposite: “The classroom was NOISY. The library was ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nསློབ་ཁང་ནང་ ཁ་ཤུགས་ ཆེ་ཏོག་ཏོ་ ཡོད། དཔེ་མཛོད་ནང་ ______ ཡོད།\n\n(Fill the blank with the opposite: “The classroom was NOISY. The library was ___.”)",
     ["ཁུ་སིམ་སི", "ཁ་ཤུགས་ཅན", "གཡེང་སི", "སྐད་ཆེན"], 0, "The opposite of ཁ་ཤུགས་ཆེ (noisy) is ཁུ་སིམ་སི (quiet).")
 for w, o, wrong, en in [
     ("འཛོམས", "ཁ་འཐོར", ["བསྡུ", "ཚོགས", "འདུ"], "gather / scatter"),
@@ -238,12 +238,12 @@ for s, en, o, exp in [
     ("ང་གི་ ______ ཆག་སོ་ཡི།", "My ___ (glasses) broke.", ["མིག་ཤེལ", "སྤྱན་ཤེལ", "ཞབས་ཤེལ", "སྐུ་ཤེལ"],
      "Honorific words are never used for oneself, so the plain word མིག་ཤེལ is correct."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལྷ་ཁང་______་སྒོ།\n\n(Choose the correct genitive particle: “the door of the temple”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལྷ་ཁང་______་སྒོ།\n\n(Choose the correct genitive particle: “the door of the temple”.)",
     ["གི", "གྱི", "ཀྱི", "འི"], 0, "The genitive particle is written གི after ག and ང. “ལྷ་ཁང” ends in ང, so: ལྷ་ཁང་གི་སྒོ། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nབཀྲིས་དཔལ་______་མེ་ཏོག་ བཙུགས་ཡི།\n\n(Choose the correct ergative particle: “Tashi Pel planted flowers.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nབཀྲིས་དཔལ་______་མེ་ཏོག་ བཙུགས་ཡི།\n\n(Choose the correct ergative particle: “Tashi Pel planted flowers.”)",
     ["གྱིས", "གིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གྱིས after ན, མ, ར and ལ. “བཀྲིས་དཔལ” ends in ལ, so: བཀྲིས་དཔལ་གྱིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆརཔ་ མ་ཆད་ ______ ང་བཅས་ ཁྱིམ་ནང་ སྡོད་ཡི།\n\n(Choose the correct word: “We stayed at home UNTIL the rain stopped.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆརཔ་ མ་ཆད་ ______ ང་བཅས་ ཁྱིམ་ནང་ སྡོད་ཡི།\n\n(Choose the correct word: “We stayed at home UNTIL the rain stopped.”)",
     ["ཚུན་ཚོད", "བཅིན", "པ་ཅིན", "རུང"], 0, "“Until” is shown by ཚུན་ཚོད: མ་ཆད་ཚུན་ཚོད།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the dzongkhag name Trashi Yangtse is correct?)", ["བཀྲ་ཤིས་གཡང་རྩེ", "བཀྲ་ཤིས་ཡང་རྩེ", "བཀྲ་ཤིས་གཡང་ཙེ", "བཀྲ་ཤི་གཡང་རྩེ"], 0,
     "Trashi Yangtse is spelt བཀྲ་ཤིས་གཡང་རྩེ.")

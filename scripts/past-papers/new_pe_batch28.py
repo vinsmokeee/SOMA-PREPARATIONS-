@@ -214,9 +214,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nང་བཅས་ ནངས་པ་ ཆུ་ཚོད་ ༦ ལུ་ ཐོན་ཡི། ཕྱི་རུ་ ཆུ་ཚོད་ ༥ ལུ་ ______ ཡི།\n\n(Fill the blank with the opposite: “We SET OFF at 6 in the morning. We ___ at 5 in the evening.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nང་བཅས་ ནངས་པ་ ཆུ་ཚོད་ ༦ ལུ་ ཐོན་ཡི། ཕྱི་རུ་ ཆུ་ཚོད་ ༥ ལུ་ ______ ཡི།\n\n(Fill the blank with the opposite: “We SET OFF at 6 in the morning. We ___ at 5 in the evening.”)",
     ["ལྷོད", "ཐོན", "འགྱོ", "ལོག"], 0, "The opposite of ཐོན (set off, leave) is ལྷོད (arrive).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཐིམ་ཕུ་ལས་ བུམ་ཐང་ ལམ་ རིངམ་ ཨིན། ཐིམ་ཕུ་ལས་ སྤ་རོ་ ལམ་ ______ ཨིན།\n\n(Fill the blank with the opposite: “The road from Thimphu to Bumthang is LONG. The road from Thimphu to Paro is ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཐིམ་ཕུ་ལས་ བུམ་ཐང་ ལམ་ རིངམ་ ཨིན། ཐིམ་ཕུ་ལས་ སྤ་རོ་ ལམ་ ______ ཨིན།\n\n(Fill the blank with the opposite: “The road from Thimphu to Bumthang is LONG. The road from Thimphu to Paro is ___.”)",
     ["ཐུང་ཀུ", "རིངམ", "ཡངམ", "དཀའཝ"], 0, "The opposite of རིངམ (long) is ཐུང་ཀུ (short).")
 for w, o, wrong, en in [
     ("རྒྱས་པ", "ཉམས་པ", ["འཕེལ་བ", "ཡར་རྒྱས", "དར་བ"], "flourish / decline"),
@@ -237,12 +237,12 @@ for s, en, o, exp in [
     ("ང་ ནངས་པ་ ཆུ་ཚོད་ ༦ ལུ་ ______ ཡི།", "I ___ (got up) at 6 in the morning.", ["ལོང", "བཞེངས", "གཟིམ", "ཕེབས"],
      "Honorific words are never used for oneself, so the plain word ལོང is correct."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལོ་ཐོག་______་ཐོན་སྐྱེད།\n\n(Choose the correct genitive particle: “the yield of the harvest”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལོ་ཐོག་______་ཐོན་སྐྱེད།\n\n(Choose the correct genitive particle: “the yield of the harvest”.)",
     ["གི", "གྱི", "ཀྱི", "འི"], 0, "The genitive particle is written གི after ག and ང. “ལོ་ཐོག” ends in ག, so: ལོ་ཐོག་གི་ཐོན་སྐྱེད། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཡབ་______་ཤིང་ བཙུགས་ཡི།\n\n(Choose the correct ergative particle: “Father (honorific) planted a tree.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཡབ་______་ཤིང་ བཙུགས་ཡི།\n\n(Choose the correct ergative particle: “Father (honorific) planted a tree.”)",
     ["ཀྱིས", "གིས", "གྱིས", "ཡིས"], 0, "The ergative particle is written ཀྱིས after ད, བ and ས. “ཡབ” ends in བ, so: ཡབ་ཀྱིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nང་ ལོང་ ______ ཁ་ཏོག་ བཀྲུ་ཡི།\n\n(Choose the correct word: “I got up AND THEN washed my face.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nང་ ལོང་ ______ ཁ་ཏོག་ བཀྲུ་ཡི།\n\n(Choose the correct word: “I got up AND THEN washed my face.”)",
     ["སྟེ", "རུང", "བཅིན", "ནི་ཧེ་མ"], 0, "One action followed by the next is joined with སྟེ: ལོང་སྟེ།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the town name Jakar is correct?)", ["བྱ་དཀར", "བྱ་ཀར", "ཇ་དཀར", "བྱ་དཀརཔོ"], 0,
     "Jakar is spelt བྱ་དཀར.")

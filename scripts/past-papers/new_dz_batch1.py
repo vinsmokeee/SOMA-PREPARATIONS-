@@ -105,7 +105,7 @@ for i, (a, b, ans, en) in enumerate(GEN):
     opts = ["གི", "གྱི", "ཀྱི", "འི"]
     last = a.rstrip('་')[-1]
     add("Particles (ཚིག་ཕྲད)", "standard",
-        f"སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\n{a}______་{b}\n\n(Choose the correct genitive particle: “{en}”.)",
+        f"ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\n{a}______་{b}\n\n(Choose the correct genitive particle: “{en}”.)",
         opts, opts.index(ans),
         f"The genitive particle is written {ans} {RULE_G[ans]}. “{a.rstrip('་')}” ends in {last}, so: {a}{ans}་{b} "
         "(rule from The Grammar of Dzongkha, Tshering & van Driem 2019, ch. 4).")
@@ -121,7 +121,7 @@ for a, b, ans, en in ERG:
     opts = ["གིས", "གྱིས", "ཀྱིས", "ཡིས"]
     last = a.rstrip('་')[-1]
     add("Particles (ཚིག་ཕྲད)", "standard",
-        f"སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\n{a}______་{b}\n\n(Choose the correct ergative particle: “{en}”)",
+        f"ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\n{a}______་{b}\n\n(Choose the correct ergative particle: “{en}”)",
         opts, opts.index(ans),
         f"The ergative particle follows the same spelling rule as the genitive: {ans} {RULE_E[ans]}. "
         f"“{a.rstrip('་')}” ends in {last}, so: {a}{ans}་{b} (The Grammar of Dzongkha, ch. 5).")

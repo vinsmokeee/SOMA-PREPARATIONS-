@@ -84,3 +84,7 @@ in context), plus the glyph tools used to repair the dictionary (`glyphs.py`, `s
 - **For a Dzongkha reader (not confirmable in the books):** བཅིན used as 'because' in 8 practice answers; ཕམ་གིས
   (Dzongkha 'parents'); TM wording མྱོག, ཕོ་རྩ་བོང་རྨེད, ཐེས་པོ / ཐེང་པོ, འཕོད་ཆུང, བརྒྱ་དཔྱའ (percent); the two
   ambiguous double tsheg in ག་ནི་་བ and རུང་བ་་ངོས་འཛིན.
+
+
+## Known wrong words (fixed 12 Dec 2026)
+- "སྟོང་ས་" (as in "སྟོང་ས་ནང་ …", fill in the blank) is WRONG. Correct word: "ས་སྟོང་" (founder, 12 Dec 2026). 364 live questions (204 published) and 586 places in the loading scripts were corrected. Do not write the wrong order in new questions. Other words that merely contain these letters are fine (སྟོང་སྐྱུག་, སྟོང་སུབས་, སྟོང་སྦེ་, སྟོང་སྒྲེག་).

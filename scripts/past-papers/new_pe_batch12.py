@@ -217,9 +217,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་ ཕར་ འགྱོ་ཡི། ཤུལ་ལས་ ______ ལོག་འོང་ཡི།\n\n(Fill the blank with the opposite: “He went over THERE. Later he came back ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་ ཕར་ འགྱོ་ཡི། ཤུལ་ལས་ ______ ལོག་འོང་ཡི།\n\n(Fill the blank with the opposite: “He went over THERE. Later he came back ___.”)",
     ["ཚུར", "ཕར", "ཡར", "མར"], 0, "The opposite of ཕར (away, there) is ཚུར (towards, here).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཨ་རྟག་ར་ རྫུན་ མ་སླབ། ______ སླབ་དགོ།\n\n(Fill the blank with the opposite: “Never tell LIES. Always tell the ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཨ་རྟག་ར་ རྫུན་ མ་སླབ། ______ སླབ་དགོ།\n\n(Fill the blank with the opposite: “Never tell LIES. Always tell the ___.”)",
     ["བདེན་པ", "རྫུན", "ཁ་རྒྱུན", "གཏམ"], 0, "The opposite of རྫུན (a lie) is བདེན་པ (the truth).")
 for w, o, wrong, en in [
     ("ཉམ་ཆུང", "སྟོབས་ཅན", ["ནད་པ", "སྐྱོ་བ", "ཆུང་ཀུ"], "weak / strong"),
@@ -240,12 +240,12 @@ for s, en, o, exp in [
     ("ང་གིས་ ______ ཁྲུས་ འབད་ཡི།", "I washed my ___ (hands).", ["ལག་པ", "ཕྱག", "ཞབས", "སྐུ"],
      "Honorific words are never used for oneself, so the plain word ལག་པ is correct."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལྷ་ཁང་______་ལྷ་སྐུ།\n\n(Choose the correct genitive particle: “the statue of the temple”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nལྷ་ཁང་______་ལྷ་སྐུ།\n\n(Choose the correct genitive particle: “the statue of the temple”.)",
     ["གི", "གྱི", "ཀྱི", "འི"], 0, "The genitive particle is written གི after ག and ང. “ལྷ་ཁང” ends in ང, so: ལྷ་ཁང་གི་ལྷ་སྐུ། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདམག་དཔོན་______་དམག་མི་ཚུ་ལུ་ བཀའ་ གནང་ཡི།\n\n(Choose the correct ergative particle: “The commander gave orders to the soldiers.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདམག་དཔོན་______་དམག་མི་ཚུ་ལུ་ བཀའ་ གནང་ཡི།\n\n(Choose the correct ergative particle: “The commander gave orders to the soldiers.”)",
     ["གྱིས", "གིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གྱིས after ན, ར, ལ and མ. “དམག་དཔོན” ends in ན, so: དམག་དཔོན་གྱིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "foundation", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཁོ་ སེང་གེ་ ______ དཔའ་བོ་ཨིན།\n\n(Choose the correct word: “He is brave LIKE a lion.”)",
+add(DZ, "Grammar and spelling", "foundation", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཁོ་ སེང་གེ་ ______ དཔའ་བོ་ཨིན།\n\n(Choose the correct word: “He is brave LIKE a lion.”)",
     ["བཟུམ", "ལས", "ནང", "ཁར"], 0, "“Like / as” is shown by བཟུམ: སེང་གེ་བཟུམ་ དཔའ་བོ།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for the annual masked-dance festival is correct?)", ["ཚེས་བཅུ", "ཚེ་བཅུ", "ཚེས་བཅུག", "ཚེས་བཅོ"], 0,
     "The correct spelling is ཚེས་བཅུ.")

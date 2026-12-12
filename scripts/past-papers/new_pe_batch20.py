@@ -217,9 +217,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nདྲི་བ་ དང་པ་ འཇམ་ཏོག་ཏོ་ཨིན། དྲི་བ་ གཉིས་པ་ ______ ཨིན།\n\n(Fill the blank with the opposite: “The first question is EASY. The second question is ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nདྲི་བ་ དང་པ་ འཇམ་ཏོག་ཏོ་ཨིན། དྲི་བ་ གཉིས་པ་ ______ ཨིན།\n\n(Fill the blank with the opposite: “The first question is EASY. The second question is ___.”)",
     ["དཀའ་ཏོག་ཏོ", "འཇམ་ཏོག་ཏོ", "རིང་ཏོག་ཏོ", "ལེགས་ཤོམ"], 0, "The opposite of འཇམ (easy) is དཀའ (difficult).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀརྨ་ གྱལ་གྱི་ མདུན་ལུ་ ལང་ཡི། པདྨ་ གྱལ་གྱི་ ______ ལུ་ ལང་ཡི།\n\n(Fill the blank with the opposite: “Karma stood at the FRONT of the line. Pema stood at the ___ of the line.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཀརྨ་ གྱལ་གྱི་ མདུན་ལུ་ ལང་ཡི། པདྨ་ གྱལ་གྱི་ ______ ལུ་ ལང་ཡི།\n\n(Fill the blank with the opposite: “Karma stood at the FRONT of the line. Pema stood at the ___ of the line.”)",
     ["རྒྱབ", "མདུན", "བར", "སྟེང"], 0, "The opposite of མདུན (front) is རྒྱབ (back).")
 for w, o, wrong, en in [
     ("ཡིད་ཆེས", "དོགས་པ", ["བློ་གཏད", "དད་པ", "ངེས་པ"], "trust / doubt"),
@@ -240,12 +240,12 @@ for s, en, o, exp in [
     ("ང་གི་ ______ ལོ་ ཉི་ཤུ་ ཨིན།", "My ___ (age) is twenty years.", ["ལོ", "དགུང་ལོ", "སྐུ་ཚེ", "དགུང་གྲངས"],
      "Honorific words are never used for oneself, so the plain word ལོ is correct."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཕམ་______་བཀའ་དྲིན།\n\n(Choose the correct genitive particle: “the kindness of parents”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཕམ་______་བཀའ་དྲིན།\n\n(Choose the correct genitive particle: “the kindness of parents”.)",
     ["གྱི", "གི", "ཀྱི", "འི"], 0, "The genitive particle is written གྱི after ན, མ, ར and ལ. “ཕམ” ends in མ, so: ཕམ་གྱི་བཀའ་དྲིན། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཁྱོད་______་ལཱ་ ལེགས་ཤོམ་ འབད་ཡི།\n\n(Choose the correct ergative particle: “You did the work well.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཁྱོད་______་ལཱ་ ལེགས་ཤོམ་ འབད་ཡི།\n\n(Choose the correct ergative particle: “You did the work well.”)",
     ["ཀྱིས", "གིས", "གྱིས", "ཡིས"], 0, "The ergative particle is written ཀྱིས after ད, བ and ས. “ཁྱོད” ends in ད, so: ཁྱོད་ཀྱིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆརཔ་ ཕབ་ ______ ཁོ་ སློབ་གྲྭ་ལུ་ འགྱོ་ཡི།\n\n(Choose the correct word: “EVEN THOUGH it rained, he went to school.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆརཔ་ ཕབ་ ______ ཁོ་ སློབ་གྲྭ་ལུ་ འགྱོ་ཡི།\n\n(Choose the correct word: “EVEN THOUGH it rained, he went to school.”)",
     ["རུང", "བཅིན", "ཞིནམ་ལས", "ནི་ཧེ་མ"], 0, "“Even though” is shown by རུང: ཆརཔ་ཕབ་རུང་།")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the dzongkhag name Mongar is correct?)", ["མོང་སྒར", "མོང་གར", "མོན་སྒར", "མོང་འགར"], 0,
     "Mongar is spelt མོང་སྒར.")

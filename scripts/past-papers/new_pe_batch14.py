@@ -218,9 +218,9 @@ for w, syn, wrong, en in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning.")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཉིནམ་ འོད་ ཡོདཔ་ཨིན། ཉི་མ་ ནུབ་ཞིནམ་ལས་ ______ ཨིན།\n\n(Fill the blank with the opposite: “In the day there is LIGHT. After the sun sets it is ___.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཉིནམ་ འོད་ ཡོདཔ་ཨིན། ཉི་མ་ ནུབ་ཞིནམ་ལས་ ______ ཨིན།\n\n(Fill the blank with the opposite: “In the day there is LIGHT. After the sun sets it is ___.”)",
     ["མུན་ནག", "འོད", "ཉིམ་གུང", "གསལ་ཏོག་ཏོ"], 0, "The opposite of འོད (light) is མུན་ནག (darkness).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་གིས་ སྒོ་ ______ ཞིནམ་ལས་ ནང་ན་ ཛུལ་ཡི། ཤུལ་ལས་ སྒོ་ བསྡམས་ཡི།\n\n(Fill the blank with the opposite: “He ___ the door and went in. Then he CLOSED the door.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nཁོ་གིས་ སྒོ་ ______ ཞིནམ་ལས་ ནང་ན་ ཛུལ་ཡི། ཤུལ་ལས་ སྒོ་ བསྡམས་ཡི།\n\n(Fill the blank with the opposite: “He ___ the door and went in. Then he CLOSED the door.”)",
     ["ཕྱེ", "བསྡམས", "བཙུགས", "བཏོན"], 0, "The opposite of བསྡམས (closed) is ཕྱེ (opened).")
 for w, o, wrong, en in [
     ("ཨ་ནཱ", "ཨ་ཕི", ["ནཱ་ལུ", "ཨ་ཙི", "ཨ་ནཱ་ར"], "here / there"),
@@ -241,12 +241,12 @@ for s, en, o, exp in [
     ("ང་གིས་ བླམ་ལས་ དབང་ ______ ཡི།", "I ___ (received) an empowerment from the lama.", ["ཞུ", "གནང", "བཞེས", "ལེན"],
      "Receiving from a lama takes the humble verb ཞུ (དབང་ཞུ)."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆོས་འཁོར་______་དུས་ཆེན།\n\n(Choose the correct genitive particle: “the festival of the Dharma Wheel”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཆོས་འཁོར་______་དུས་ཆེན།\n\n(Choose the correct genitive particle: “the festival of the Dharma Wheel”.)",
     ["གྱི", "གི", "ཀྱི", "འི"], 0, "The genitive particle is written གྱི after ན, ར, ལ and མ. “ཆོས་འཁོར” ends in ར, so: ཆོས་འཁོར་གྱི་དུས་ཆེན། (The Grammar of Dzongkha, ch. 4).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདབང་ཆེན་______་ཞིང་ཁ་ རྐོ་ཡི།\n\n(Choose the correct ergative particle: “Wangchen dug the field.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nདབང་ཆེན་______་ཞིང་ཁ་ རྐོ་ཡི།\n\n(Choose the correct ergative particle: “Wangchen dug the field.”)",
     ["གྱིས", "གིས", "ཀྱིས", "ཡིས"], 0, "The ergative particle is written གྱིས after ན, ར, ལ and མ. “དབང་ཆེན” ends in ན, so: དབང་ཆེན་གྱིས་ (The Grammar of Dzongkha, ch. 5).")
-add(DZ, "Grammar and spelling", "foundation", "སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཐིམ་ཕུ་དང་ སྤ་རོ་གི་ ______ ཆུ་ཟམ་ ཡོད།\n\n(Choose the correct word: “There is a bridge BETWEEN Thimphu and Paro.”)",
+add(DZ, "Grammar and spelling", "foundation", "ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཐིམ་ཕུ་དང་ སྤ་རོ་གི་ ______ ཆུ་ཟམ་ ཡོད།\n\n(Choose the correct word: “There is a bridge BETWEEN Thimphu and Paro.”)",
     ["བར་ན", "ནང་ན", "ཁར", "ལས"], 0, "“Between” is shown by བར་ན.")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the greeting “Kuzuzangpo” is correct?)", ["སྐུ་གཟུགས་བཟང་པོ", "སྐུ་གཟུག་བཟང་པོ", "སྐུ་གཟུགས་བཟངས་པོ", "སྐུ་ཟུགས་བཟང་པོ"], 0,
     "The correct spelling is སྐུ་གཟུགས་བཟང་པོ.")

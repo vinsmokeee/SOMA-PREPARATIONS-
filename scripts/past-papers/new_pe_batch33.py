@@ -240,9 +240,9 @@ for w, syn, wrong, en, pg in [
 ]:
     add(DZ, "Synonyms", "standard", f"“{w}” ཟེར་བའི་ཚིག་གི་ མིང་གཞན་ ག་ཅི་སྨོ?\n\n(Which word has the same meaning as “{w}”?)", [syn] + wrong, 0,
         f"“{w}” ({en}) and “{syn}” have the same meaning (DDC Dzongkha-English Dictionary, {pg}).")
-add(DZ, "Antonyms", "foundation", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nང་ ན་ཧིང་ བུམ་ཐང་ལུ་ སོང་ཡི། ______ ལྷུན་རྩེ་ལུ་ འགྱོ་འོང་།\n\n(Fill the blank with the opposite: “LAST YEAR I went to Bumthang. ___ I will go to Lhuentse.”)",
+add(DZ, "Antonyms", "foundation", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nང་ ན་ཧིང་ བུམ་ཐང་ལུ་ སོང་ཡི། ______ ལྷུན་རྩེ་ལུ་ འགྱོ་འོང་།\n\n(Fill the blank with the opposite: “LAST YEAR I went to Bumthang. ___ I will go to Lhuentse.”)",
     ["སང་ཕོད", "ན་ཧིང", "ད་རིས", "ཁ་ཙ"], 0, "The opposite of ན་ཧིང (last year) is སང་ཕོད (next year) (DDC Dzongkha-English Dictionary, p. 478).")
-add(DZ, "Antonyms", "standard", "སྟོང་ས་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nགཡག་ཚུ་ ཁ་ཡར་ འགྱོ་ཡི། ཁྱི་ ______ འགྱོ་ཡི།\n\n(Fill the blank with the opposite: “The yaks went UPWARD. The dog went ___.”)",
+add(DZ, "Antonyms", "standard", "ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།\n\nགཡག་ཚུ་ ཁ་ཡར་ འགྱོ་ཡི། ཁྱི་ ______ འགྱོ་ཡི།\n\n(Fill the blank with the opposite: “The yaks went UPWARD. The dog went ___.”)",
     ["ཁ་མར", "ཁ་ཡར", "ཁ་ཙ", "ད་རིས"], 0, "The opposite of ཁ་ཡར (upward) is ཁ་མར (downward) (DDC Dzongkha-English Dictionary, pp. 63 and 61).")
 for w, o, wrong, en, pg in [
     ("ཚེ་སྔ་མ", "ཚེ་ཕྱི་མ", ["ཚེ་རིངམོ", "ལོ་རྒྱུས", "དུས་ཚོད"], "past life / next life", "p. 765"),
@@ -263,12 +263,12 @@ for s, en, o, exp in [
     ("རྫོང་བདག་གིས་ སློབ་གྲྭ་ ______ གནང་ཡི།", "The Dzongdag ___ (inspected) the school.", ["ཞིབ་གཟིགས", "ཞིབ་ལྟ", "ལྟ་བཤལ", "ཡིག་འཕྲིན"],
      "For a senior official the honorific of ཞིབ་ལྟ (inspection, looking over) is ཞིབ་གཟིགས (DDC Dzongkha-English Dictionary, p. 812)."),
 ]:
-    add(DZ, "Word usage", "standard", f"སྟོང་ས་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཁྲིམས་______་ལམ་ལུགས།\n\n(Choose the correct genitive particle: “the legal system”, literally “the system of law”.)",
+    add(DZ, "Word usage", "standard", f"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།\n\n{s}\n\n({en})", o, 0, exp)
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nཁྲིམས་______་ལམ་ལུགས།\n\n(Choose the correct genitive particle: “the legal system”, literally “the system of law”.)",
     ["ཀྱི", "གྱི", "གི", "འི"], 0, "The genitive particle is written ཀྱི after བ, ད and ས. “ཁྲིམས” ends in ས, so: ཁྲིམས་ཀྱི་ (The Grammar of Dzongkha, p. 103; the DDC dictionary, p. 85, lists ཁྲིམས་ཀྱི་ལམ་ལུགས).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nསངས་རྒྱས་______་ཡི་གུ་ བྲིས་ཡི།\n\n(Choose the correct ergative particle: “Sangay wrote a letter.”)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nསངས་རྒྱས་______་ཡི་གུ་ བྲིས་ཡི།\n\n(Choose the correct ergative particle: “Sangay wrote a letter.”)",
     ["ཀྱིས", "གྱིས", "གིས", "ཡིས"], 0, "The ergative particle follows the same rule as the genitive: ཀྱིས after བ, ད and ས. “སངས་རྒྱས” ends in ས, so: སངས་རྒྱས་ཀྱིས་ (The Grammar of Dzongkha, pp. 103 and 169).")
-add(DZ, "Grammar and spelling", "standard", "སྟོང་ས་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nགཡུས་ཚན་______་ཚོགས་འདུ།\n\n(Choose the correct genitive particle: “the village meeting”.)",
+add(DZ, "Grammar and spelling", "standard", "ས་སྟོང་ནང་ འབྲེལ་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?\n\nགཡུས་ཚན་______་ཚོགས་འདུ།\n\n(Choose the correct genitive particle: “the village meeting”.)",
     ["གྱི", "ཀྱི", "གི", "འི"], 0, "The genitive particle is written གྱི after ན, མ, ར and ལ. “གཡུས་ཚན” ends in ན, so: གཡུས་ཚན་གྱི་ (The Grammar of Dzongkha, p. 103).")
 add(DZ, "Grammar and spelling", "foundation", "ཡིག་སྡེབ་ ཏག་ཏག་ ག་འདི་སྨོ?\n\n(Which spelling of the word for “notice, announcement” is correct?)", ["གསལ་བསྒྲགས", "གསལ་སྒྲགས", "སལ་བསྒྲགས", "གསལ་བསྒྲག"], 0,
     "Notice is spelt གསལ་བསྒྲགས (DDC Dzongkha-English Dictionary, p. 1045).")

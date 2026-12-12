@@ -82,7 +82,7 @@ def cp(pos, stem, marks, kp, model, issues=None):
 
 
 KHA = "འོག་གི་དྲི་བ་རེ་རེ་ལུ་ ལན་བཞི་རེ་ཡོད་མི་ལས་ ལན་ངོ་མ་ ག་ཨིན་མི་དེ་ ལན་ཤོག་ནང་བྲིས། "
-NEWK = "(New question) འོག་གི་ རྗོད་ཚིག་ནང་ སྟོང་ས་ (______) ནང་ ཚུད་མི་ ཚིག་ ཅོག་འཐདཔ་འདི།"
+NEWK = "(New question) འོག་གི་ རྗོད་ཚིག་ནང་ ས་སྟོང་ (______) ནང་ ཚུད་མི་ ཚིག་ ཅོག་འཐདཔ་འདི།"
 
 Q = [
 dict(key="E1", real=True, type=E, marks=30, topic="Essay", issues=ISSUES,
