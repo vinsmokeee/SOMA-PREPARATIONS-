@@ -9,9 +9,9 @@ import { listPassages, loadPassage, passageSnippet } from "@/lib/editor/passage-
 import { createClient } from "@/lib/supabase/server";
 
 /** The list of passages still to do, Dzongkha first (it needs the most careful check). */
-export async function PassageListView({ base, title }: { base: string; title: string }) {
+export async function PassageListView({ base, title, all = false }: { base: string; title: string; all?: boolean }) {
   const db = await createClient();
-  const rows = await listPassages(db, true);
+  const rows = await listPassages(db, !all);
   const dz = rows.filter((r) => r.is_dzongkha);
   const other = rows.filter((r) => !r.is_dzongkha);
   const section = (name: string, list: typeof rows) => list.length === 0 ? null : (
@@ -22,7 +22,7 @@ export async function PassageListView({ base, title }: { base: string; title: st
           <li key={r.passage_group}>
             <Link href={`${base}/${r.passage_group}`} className="block p-4 hover:bg-muted">
               <span className="flex flex-wrap items-center gap-2 text-sm">
-                <Badge tone="warning">{r.waiting} to check</Badge>
+                {r.waiting > 0 ? <Badge tone="warning">{r.waiting} to check</Badge> : <Badge tone="green">Published</Badge>}
                 <span className="text-muted-foreground">{r.total} questions</span>
               </span>
               <span className="mt-1 block text-[15px] text-ink [overflow-wrap:anywhere]">{passageSnippet(r.sample)}…</span>
@@ -35,7 +35,11 @@ export async function PassageListView({ base, title }: { base: string; title: st
   return (
     <>
       <PageTitle title={title} description="Each passage opens with all its questions together, so you correct it once. Dzongkha comes first." />
-      {rows.length === 0 ? <p className="text-sm text-muted-foreground">No passages waiting. Everything is published.</p> : null}
+      <nav className="mb-4 flex gap-2 text-sm" aria-label="Show">
+        <Link href={base} className={`rounded-full border px-3 py-1 ${all ? "border-border-strong hover:bg-muted" : "border-primary bg-primary text-primary-foreground"}`}>Still to check</Link>
+        <Link href={`${base}?all=1`} className={`rounded-full border px-3 py-1 ${all ? "border-primary bg-primary text-primary-foreground" : "border-border-strong hover:bg-muted"}`}>All, including published</Link>
+      </nav>
+      {rows.length === 0 ? <p className="text-sm text-muted-foreground">No passages waiting. Everything is published. Tap &ldquo;All, including published&rdquo; to edit one again.</p> : null}
       {section("Dzongkha passages", dz)}
       {section("English passages", other)}
     </>
