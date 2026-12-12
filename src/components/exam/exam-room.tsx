@@ -7,7 +7,6 @@ import type { SaveInput, SaveResult, SubmitResult } from "@/app/exam/actions";
 import { clockOffset, countWords, dueTimeWarnings, formatClock, questionState, remainingSeconds, timeWarningText, timerTone, type QuestionState } from "@/lib/exam/logic";
 import type { AttemptPaper, MarkQuality, PaperQuestion } from "@/lib/exam/types";
 import { OmrBubble } from "./omr-bubble";
-import { HonestyNote } from "./pause-button";
 import { resumeIndex } from "@/lib/exam/resume";
 import { passageFolds, type Fold } from "@/lib/exam/passages";
 import { cn } from "@/lib/utils";
@@ -308,7 +307,6 @@ export function ExamRoom({ paper, save, submit, onFinished, written, untimed, pa
   const [pauseOpen, setPauseOpen] = useState(false);
   const [pausing, setPausing] = useState(false);
   const [pauseError, setPauseError] = useState<string | null>(null);
-  const [honesty, setHonesty] = useState(false);
   const doPause = useCallback(async () => {
     if (!pause || finishedRef.current) return;
     setPauseOpen(false);
@@ -331,7 +329,6 @@ export function ExamRoom({ paper, save, submit, onFinished, written, untimed, pa
       finishedRef.current = true;   // stop the timer and autosave on this screen
       // No time limit on a pause (founder, 22 Nov 2026), so a short honesty reminder, then the Paused exam section.
       setPausing(false);
-      setHonesty(true);
       // Go straight to Paused exam, which shows the honesty reminder: the exam page itself is replaced by its
       // "This exam is paused" card as soon as the pause is saved, which used to hide the reminder.
       onPaused?.();
@@ -648,7 +645,6 @@ export function ExamRoom({ paper, save, submit, onFinished, written, untimed, pa
           </div>
         </div>
       ) : null}
-      {honesty ? <HonestyNote /> : null}
       {pauseError ? (
         <div className="fixed inset-x-3 bottom-24 z-50 mx-auto max-w-lg rounded-lg border border-[#f1cfca] bg-danger-soft p-4 text-sm shadow-lg lg:bottom-6" role="alert">
           <p className="flex items-start gap-2 text-danger"><AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden /> {pauseError}</p>
