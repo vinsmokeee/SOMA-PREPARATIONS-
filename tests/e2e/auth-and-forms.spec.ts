@@ -11,11 +11,13 @@ test("protected areas redirect signed-out visitors to sign in, preserving the de
 test("registration validates input on the server", async ({ page }) => {
   await page.goto("/register");
   await page.getByLabel("Full name").fill("K");
+  await page.getByLabel("Citizen ID number").fill("123");
   await page.getByLabel("Email").fill("not-an-email");
   await page.getByLabel("Password", { exact: true }).fill("short");
   await page.getByLabel("Confirm password").fill("different");
   await page.getByRole("button", { name: "Create free account" }).click();
   await expect(page.getByText("Enter your full name.")).toBeVisible();
+  await expect(page.getByText("Enter your 11-digit Citizen ID number.")).toBeVisible();
   await expect(page.getByText("Enter a valid email address.")).toBeVisible();
   await expect(page.getByText(/Use at least 8 characters/)).toBeVisible();
   await expect(page.getByText("Please accept the terms of use to continue.")).toBeVisible();
@@ -24,6 +26,7 @@ test("registration validates input on the server", async ({ page }) => {
 test("valid registration explains when the auth service is not configured", async ({ page }) => {
   await page.goto("/register");
   await page.getByLabel("Full name").fill("Karma Wangmo");
+  await page.getByLabel("Citizen ID number").fill("10102001234");
   await page.getByLabel("Email").fill("karma@example.bt");
   await page.getByLabel("Password", { exact: true }).fill("dzong2026x");
   await page.getByLabel("Confirm password").fill("dzong2026x");

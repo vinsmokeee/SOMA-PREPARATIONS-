@@ -5,11 +5,11 @@ export const metadata: Metadata = { title: "Privacy" };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy" updated="8 December 2026">
+    <LegalPage title="Privacy" updated="12 December 2026">
       <p>This notice explains what personal information Merit Guide collects and how it is used.</p>
       <h2>What we collect</h2>
       <ul>
-        <li>Account details: your name, email address and, optionally, phone number and dzongkhag.</li>
+        <li>Account details: your name, Citizen ID number, email address and, optionally, phone number and dzongkhag. The Citizen ID is used only to identify you when you ask us for support; it is seen only by authorised staff.</li>
         <li>Learning data: your examination attempts, answers, scores and progress.</li>
         <li>Payment records: order references and payment verification details. We never store banking passwords or PINs.</li>
         <li>Messages you send us through the contact form.</li>
