@@ -25,6 +25,7 @@ export type ListRow = {
 };
 
 const ACTIONS = [
+  { value: "approve", label: "Verify and publish" },
   { value: "submit", label: "Submit for review" },
   { value: "verify", label: "Verify" },
   { value: "publish", label: "Publish" },
@@ -36,11 +37,13 @@ const ACTIONS = [
 const DEFAULT_ACTION: Record<string, (typeof ACTIONS)[number]["value"]> = {
   verified: "publish", awaiting_review: "verify", published: "unpublish", draft: "submit", ai_generated: "submit", revision_requested: "submit",
 };
+/** For the founder, every list that is not yet published defaults to the one-step "Verify and publish". */
+const PUBLISHER_DEFAULT = new Set(["revision_requested", "draft", "ai_generated", "awaiting_review", "verified", ""]);
 
-export function QuestionList({ rows, status = "" }: { rows: ListRow[]; status?: string }) {
+export function QuestionList({ rows, status = "", canPublish = false, queueQuery = "" }: { rows: ListRow[]; status?: string; canPublish?: boolean; queueQuery?: string }) {
   const router = useRouter();
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [action, setAction] = useState<(typeof ACTIONS)[number]["value"]>(DEFAULT_ACTION[status] ?? "verify");
+  const [action, setAction] = useState<(typeof ACTIONS)[number]["value"]>(canPublish && PUBLISHER_DEFAULT.has(status) ? "approve" : DEFAULT_ACTION[status] ?? "verify");
   const [result, setResult] = useState<{ tone: "success" | "warning"; message: string; details: string[] } | null>(null);
   const [pending, start] = useTransition();
 
@@ -68,7 +71,7 @@ export function QuestionList({ rows, status = "" }: { rows: ListRow[]; status?: 
         <span className="text-muted-foreground">{selected.size} selected</span>
         <span className="flex-1" />
         <Select aria-label="Action" value={action} onChange={(e) => setAction(e.target.value as typeof action)} className="h-9 w-48">
-          {ACTIONS.map((a) => <option key={a.value} value={a.value}>{a.label}</option>)}
+          {ACTIONS.filter((a) => canPublish || !["approve", "publish"].includes(a.value)).map((a) => <option key={a.value} value={a.value}>{a.label}</option>)}
         </Select>
         <Button type="button" size="sm" onClick={run} disabled={pending || selected.size === 0}>{pending ? "Working…" : `${ACTIONS.find((a) => a.value === action)?.label} ${selected.size || ""} selected`.replace("  ", " ")}</Button>
       </div>
@@ -81,7 +84,7 @@ export function QuestionList({ rows, status = "" }: { rows: ListRow[]; status?: 
         {rows.map((r) => (
           <li key={r.id} className="flex gap-3 p-4 hover:bg-muted/40">
             <input type="checkbox" className="mt-1 size-4 shrink-0 accent-[var(--primary)]" checked={selected.has(r.id)} aria-label="Select question" onChange={() => setSelected((s) => { const n = new Set(s); if (n.has(r.id)) n.delete(r.id); else n.add(r.id); return n; })} />
-            <Link href={`/admin/questions/${r.id}`} className="min-w-0 flex-1">
+            <Link href={`/admin/questions/${r.id}${queueQuery ? `?${queueQuery}` : ""}`} className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <Badge tone={STATUS_TONES[r.status]}>{STATUS_LABELS[r.status]}</Badge>
                 <Badge tone="outline">{r.stage}</Badge>

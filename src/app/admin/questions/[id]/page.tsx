@@ -14,7 +14,7 @@ import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
 import { EditHistory } from "@/components/admin/edit-history";
 import { reviewQuestionAction } from "../actions";
-import { adjacentReviewId, listUrl, questionUrl } from "@/lib/editor/next-question";
+import { adjacentBankId, adjacentReviewId, bankFromParams, listUrl, questionUrl } from "@/lib/editor/next-question";
 
 export const metadata: Metadata = { title: "Edit question" };
 
@@ -88,13 +88,13 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
   const str = (v: unknown) => (typeof v === "string" ? v : "");
   const queue: EditorQueue | undefined = sp.queue === "review" && str(sp.section)
     ? { kind: "review", section: str(sp.section).slice(0, 120), batch: str(sp.batch).slice(0, 120) || null, show: sp.show === "flagged" || sp.show === "passed" ? sp.show : "all" }
-    : undefined;
+    : sp.queue === "bank" ? { kind: "bank", f: bankFromParams(sp) } : undefined;
   // Opened some other way (question bank, a link): if it belongs to an AI batch, use that batch as its list.
   const ownBatch = ((q.ai_review as { batch?: string } | null)?.batch ?? "").slice(0, 120);
   const nav: EditorQueue | undefined = queue ?? (ownBatch ? { kind: "review", section: ownBatch, batch: ownBatch, show: "all" } : undefined);
   const [prevId, nextId] = nav?.kind === "review"
     ? await Promise.all([adjacentReviewId(nav, q.id, "prev"), adjacentReviewId(nav, q.id, "next")])
-    : [null, null];
+    : nav?.kind === "bank" ? await Promise.all([adjacentBankId(nav, q.id, "prev"), adjacentBankId(nav, q.id, "next")]) : [null, null];
   const navLink = (id: string | null) => (id && nav ? questionUrl(nav, id).replace("&next=1", "") : null);
   const exams = ((usage ?? []) as unknown as { exams: { title: string; status: string } | null }[]).map((u) => u.exams).filter(Boolean);
 
@@ -103,7 +103,7 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
       <Link href="/admin/questions" className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-ink">
         <ChevronLeft className="size-4" aria-hidden /> Question bank
       </Link>
-      {nav?.kind === "review" ? (
+      {nav?.kind === "review" || nav?.kind === "bank" ? (
         <nav aria-label="Move between questions" className="mt-3 flex flex-wrap items-center gap-2 text-sm font-medium">
           {navLink(prevId) ? <Link href={navLink(prevId)!} className="inline-flex h-10 items-center gap-1 rounded-md border border-border-strong px-3 hover:bg-muted"><ChevronLeft className="size-4" aria-hidden /> Previous</Link> : <span className="inline-flex h-10 items-center rounded-md border border-border px-3 text-muted-foreground">No previous</span>}
           {navLink(nextId) ? <Link href={navLink(nextId)!} className="inline-flex h-10 items-center gap-1 rounded-md bg-primary px-3 text-primary-foreground hover:bg-primary-hover">Next to check <ChevronRight className="size-4" aria-hidden /></Link> : <span className="inline-flex h-10 items-center rounded-md border border-border px-3 text-muted-foreground">Nothing more to check</span>}

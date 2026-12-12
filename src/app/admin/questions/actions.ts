@@ -217,7 +217,13 @@ export async function importQuestionsAction(rows: { row: number; payload: Questi
   return out;
 }
 
-const bulkSchema = z.object({ ids: z.array(z.uuid()).min(1).max(200), action: z.enum(REVIEW_ACTIONS) });
+const bulkSchema = z.object({ ids: z.array(z.uuid()).min(1).max(200), action: z.enum([...REVIEW_ACTIONS, "approve"]) });
+
+/** "approve" = take the question through every step it still needs (submit, verify, publish). */
+const STEPS_TO_PUBLISH: Record<string, string[]> = {
+  draft: ["submit", "verify", "publish"], ai_generated: ["submit", "verify", "publish"], revision_requested: ["submit", "verify", "publish"],
+  rejected: ["submit", "verify", "publish"], awaiting_review: ["verify", "publish"], verified: ["publish"],
+};
 
 /** Applies a review action to many questions; each is checked individually. */
 export async function bulkReviewAction(input: z.input<typeof bulkSchema>): Promise<{ done: number; failed: { id: string; message: string }[] }> {
@@ -228,13 +234,24 @@ export async function bulkReviewAction(input: z.input<typeof bulkSchema>): Promi
   let done = 0;
   const failed: { id: string; message: string }[] = [];
   for (const id of parsed.data.ids) {
-    const { error } = await supabase.rpc("review_question", { _id: id, _action: parsed.data.action, _comment: null });
+    let error: { message: string } | null = null;
+    if (parsed.data.action === "approve") {
+      const { data: cur } = await supabase.from("questions").select("status").eq("id", id).maybeSingle();
+      const steps = STEPS_TO_PUBLISH[cur?.status ?? ""] ?? [];
+      if (!steps.length) error = { message: "NOT_ALLOWED" };
+      for (const step of steps) {
+        const r = await supabase.rpc("review_question", { _id: id, _action: step, _comment: null });
+        if (r.error) { error = r.error; break; }
+      }
+    } else {
+      error = (await supabase.rpc("review_question", { _id: id, _action: parsed.data.action, _comment: null })).error;
+    }
     if (error) {
       const key = Object.keys(REVIEW_MESSAGES).find((k) => error.message.includes(k));
       failed.push({ id, message: key ? REVIEW_MESSAGES[key] : "Could not be changed." });
     } else {
       done++;
-      if (parsed.data.action === "publish") await publishPassageMates(supabase, id);
+      if (parsed.data.action === "publish" || parsed.data.action === "approve") await publishPassageMates(supabase, id);
     }
   }
   revalidatePath("/admin/questions");

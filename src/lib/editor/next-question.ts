@@ -8,8 +8,16 @@ import { DESKS, TABS } from "@/lib/editor/desks";
  * opens the next question of the same list, so nobody has to go back to the list and find their place again.
  * The list a question was opened from travels with it as a small "queue" (which desk and tab, or which review section).
  */
+const bankFilter = z.object({
+  status: z.string().max(30).default(""), stage: z.string().max(4).default(""), type: z.string().max(30).default(""),
+  difficulty: z.string().max(12).default(""), origin: z.string().max(30).default(""), subject: z.string().max(40).default(""), q: z.string().max(100).default(""),
+});
+export type BankFilter = z.infer<typeof bankFilter>;
+const BANK_KEYS = ["status", "stage", "type", "difficulty", "origin", "subject", "q"] as const;
+
 export const queueSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("desk"), desk: z.enum(DESKS.map((d) => d.code) as [string, ...string[]]), tab: z.enum(TABS.map((t) => t.key) as [string, ...string[]]) }),
+  z.object({ kind: z.literal("bank"), f: bankFilter }),
   z.object({ kind: z.literal("review"), section: z.string().min(1).max(120), batch: z.string().max(120).nullable(), show: z.enum(["all", "flagged", "passed"]) }),
 ]);
 export type QueueCtx = z.infer<typeof queueSchema>;
@@ -26,7 +34,25 @@ function reviewParams(c: Extract<QueueCtx, { kind: "review" }>) {
   return p;
 }
 
+function bankParams(f: BankFilter) {
+  const p = new URLSearchParams({ queue: "bank" });
+  for (const k of BANK_KEYS) if (f[k]) p.set(`b_${k}`, f[k]);
+  return p;
+}
+
+/** Reads the Question bank filters back from a question page's query string. */
+export function bankFromParams(sp: Record<string, string | string[] | undefined>): BankFilter {
+  const v = (k: string) => (typeof sp[`b_${k}`] === "string" ? (sp[`b_${k}`] as string) : "");
+  return bankFilter.parse(Object.fromEntries(BANK_KEYS.map((k) => [k, v(k).slice(0, k === "q" ? 100 : 40)])));
+}
+
+/** The query string the Question bank puts on its "open" links, so Save can go on to the next question of the same list. */
+export function bankQueueQuery(f: Partial<BankFilter>): string {
+  return bankParams(bankFilter.parse(f)).toString();
+}
+
 export function questionUrl(ctx: QueueCtx, id: string): string {
+  if (ctx.kind === "bank") return `/admin/questions/${id}?${bankParams(ctx.f).toString()}&next=1`;
   if (ctx.kind === "desk") return `/editor/${ctx.desk}/q/${id}?tab=${ctx.tab}&next=1`;
   const p = reviewParams(ctx);
   p.set("next", "1");
@@ -34,6 +60,11 @@ export function questionUrl(ctx: QueueCtx, id: string): string {
 }
 
 export function listUrl(ctx: QueueCtx): string {
+  if (ctx.kind === "bank") {
+    const p = new URLSearchParams();
+    for (const k of BANK_KEYS) if (ctx.f[k]) p.set(k, ctx.f[k]);
+    return `/admin/questions${p.size ? `?${p}` : ""}`;
+  }
   if (ctx.kind === "desk") return `/editor/${ctx.desk}?tab=${ctx.tab}`;
   const p = new URLSearchParams({ section: ctx.section });
   if (ctx.batch) p.set("batch", ctx.batch);
@@ -70,7 +101,29 @@ export async function findNextId(ctx: QueueCtx, currentId: string): Promise<stri
     return null;
   }
 
+  if (ctx.kind === "bank") return adjacentBankId(ctx, currentId, "next");
   return adjacentReviewId(ctx, currentId, "next");
+}
+
+/** Neighbour in the Question bank list (same filters, newest-changed first). */
+export async function adjacentBankId(ctx: Extract<QueueCtx, { kind: "bank" }>, currentId: string, dir: "next" | "prev"): Promise<string | null> {
+  const db = await createClient();
+  const { data: cur } = await db.from("questions").select("updated_at").eq("id", currentId).maybeSingle();
+  if (!cur) return null;
+  const f = ctx.f;
+  const fwd = dir === "next"; // the list runs newest first, so "next" is older
+  let q = db.from("questions").select("id")
+    .or(`updated_at.${fwd ? "lt" : "gt"}."${cur.updated_at}",and(updated_at.eq."${cur.updated_at}",id.${fwd ? "lt" : "gt"}.${currentId})`)
+    .order("updated_at", { ascending: !fwd }).order("id", { ascending: !fwd }).limit(1);
+  q = f.status && ["awaiting_review", "draft", "revision_requested", "verified", "published", "rejected", "archived", "ai_generated"].includes(f.status) ? q.eq("status", f.status) : q.neq("status", "archived");
+  if (f.stage === "PE" || f.stage === "ME") q = q.eq("stage", f.stage);
+  if (/^[a-z_]{2,30}$/.test(f.type)) q = q.eq("question_type", f.type);
+  if (["foundation", "standard", "advanced"].includes(f.difficulty)) q = q.eq("difficulty", f.difficulty);
+  if (["original", "ai_generated", "historical_official", "current_affairs"].includes(f.origin)) q = q.eq("origin", f.origin);
+  if (/^[0-9a-f-]{36}$/.test(f.subject)) q = q.eq("subject_id", f.subject);
+  if (f.q.trim()) q = q.ilike("stem", `%${f.q.trim().replace(/[%_\\]/g, (m) => `\\${m}`)}%`);
+  const { data } = await q;
+  return data?.[0]?.id ?? null;
 }
 
 /**
