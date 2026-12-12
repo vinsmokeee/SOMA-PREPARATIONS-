@@ -7,7 +7,7 @@ import { profileSchema } from "@/lib/validation/profile";
 const uuid = "00000000-0000-4000-8000-000000000401";
 
 describe("auth validation", () => {
-  const base = { fullName: "Karma Wangmo", email: " Karma@Example.BT ", password: "dzong2026", confirmPassword: "dzong2026", acceptTerms: "on" };
+  const base = { fullName: "Karma Wangmo", citizenId: "10102001234", email: " Karma@Example.BT ", password: "dzong2026", confirmPassword: "dzong2026", acceptTerms: "on" };
   it("accepts a valid registration and normalises email", () => {
     const r = registerSchema.parse(base);
     expect(r.email).toBe("karma@example.bt");
@@ -17,6 +17,11 @@ describe("auth validation", () => {
     expect(registerSchema.safeParse({ ...base, password: "onlyletters", confirmPassword: "onlyletters" }).success).toBe(false);
     expect(registerSchema.safeParse({ ...base, confirmPassword: "different1" }).success).toBe(false);
     expect(registerSchema.safeParse({ ...base, acceptTerms: undefined }).success).toBe(false);
+    // Citizen ID: 11 digits; spaces and dashes are ignored.
+    expect(registerSchema.parse({ ...base, citizenId: " 1010 2001-234 " }).citizenId).toBe("10102001234");
+    expect(registerSchema.safeParse({ ...base, citizenId: "" }).success).toBe(false);
+    expect(registerSchema.safeParse({ ...base, citizenId: "1234567890" }).success).toBe(false);
+    expect(registerSchema.safeParse({ ...base, citizenId: "1010200123a" }).success).toBe(false);
   });
   it("login and reset", () => {
     expect(loginSchema.safeParse({ email: "a@b.bt", password: "" }).success).toBe(false);

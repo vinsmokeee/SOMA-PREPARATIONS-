@@ -26,6 +26,12 @@ export function RegisterForm() {
         <FieldError id="fullName-error">{fe.fullName}</FieldError>
       </Field>
       <Field>
+        <Label htmlFor="citizenId">Citizen ID number</Label>
+        <Input id="citizenId" name="citizenId" inputMode="numeric" autoComplete="off" required maxLength={14} aria-invalid={Boolean(fe.citizenId)} aria-describedby="citizenId-hint citizenId-error" />
+        <FieldHint id="citizenId-hint">11 digits, as on your CID card. It helps us find your account if you need support.</FieldHint>
+        <FieldError id="citizenId-error">{fe.citizenId}</FieldError>
+      </Field>
+      <Field>
         <Label htmlFor="email">Email</Label>
         <p id="email-note" className="text-[13px] leading-snug text-muted-foreground">
           Use an email you can open. We send you a link when you sign in on a new phone, and when you reset your password.

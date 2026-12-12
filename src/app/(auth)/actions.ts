@@ -61,6 +61,7 @@ async function recordFailedLogin(email: string) {
 export async function signUp(_prev: AuthState, formData: FormData): Promise<AuthState> {
   const parsed = registerSchema.safeParse({
     fullName: formData.get("fullName"),
+    citizenId: formData.get("citizenId") ?? "",
     email: formData.get("email"),
     password: formData.get("password"),
     confirmPassword: formData.get("confirmPassword"),
@@ -79,7 +80,7 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
-      data: { full_name: parsed.data.fullName },
+      data: { full_name: parsed.data.fullName, citizen_id: parsed.data.citizenId },
       emailRedirectTo: `${siteConfig.url}/auth/confirm?next=/dashboard`,
     },
   });

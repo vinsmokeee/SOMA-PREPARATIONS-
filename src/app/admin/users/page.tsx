@@ -13,7 +13,7 @@ import { grantRole, revokeRole } from "../actions";
 
 export const metadata: Metadata = { title: "Users & roles" };
 
-type Row = { id: string; email: string; full_name: string | null; is_active: boolean | null; roles: string[]; created_at: string };
+type Row = { id: string; email: string; full_name: string | null; is_active: boolean | null; citizen_id: string | null; roles: string[]; created_at: string };
 
 export default async function UsersPage({ searchParams }: PageProps<"/admin/users">) {
   const me = await requirePermission("users.manage", "/admin/users");
@@ -28,7 +28,7 @@ export default async function UsersPage({ searchParams }: PageProps<"/admin/user
     <>
       <PageTitle title="Users & roles" description="Students and team members. Staff roles grant access to parts of the administration area." />
       <form className="mb-6 flex max-w-md gap-2" role="search">
-        <Input name="q" defaultValue={q} placeholder="Search by name or email" aria-label="Search users" className="h-10" />
+        <Input name="q" defaultValue={q} placeholder="Search by name, email or Citizen ID" aria-label="Search users" className="h-10" />
         <button className="h-10 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted">Search</button>
       </form>
       {error ? <Alert tone="danger" className="mb-6">Users could not be loaded.</Alert> : null}
@@ -43,6 +43,7 @@ export default async function UsersPage({ searchParams }: PageProps<"/admin/user
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold text-ink">{u.full_name || "—"}</span>
                 <span className="text-sm text-muted-foreground">{u.email}</span>
+                {u.citizen_id ? <span className="text-sm text-muted-foreground">CID {u.citizen_id}</span> : null}
                 {u.is_active === false ? <Badge tone="danger">Deactivated</Badge> : null}
                 <span className="ml-auto text-xs text-muted-foreground">Joined {formatDate(u.created_at)}</span>
               </div>

@@ -14,9 +14,13 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Enter your password."),
 });
 
+/** Bhutan Citizen ID: 11 digits (spaces and dashes typed by the student are ignored). */
+export const citizenId = z.string().trim().transform((v) => v.replace(/[\s-]/g, "")).pipe(z.string().regex(/^[0-9]{11}$/, "Enter your 11-digit Citizen ID number."));
+
 export const registerSchema = z
   .object({
     fullName: z.string().trim().min(2, "Enter your full name.").max(120, "Name is too long."),
+    citizenId,
     email,
     password,
     confirmPassword: z.string(),
