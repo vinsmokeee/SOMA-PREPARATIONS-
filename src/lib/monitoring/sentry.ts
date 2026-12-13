@@ -61,3 +61,16 @@ export function sentryOptions(dsn: string) {
     integrations: <I extends { name: string }>(defaults: I[]): I[] => defaults.filter((i) => !["ContextLines", "LocalVariablesAsync", "LocalVariables", "Modules", "ProcessSession", "BrowserSession"].includes(i.name)),
   };
 }
+
+/**
+ * The Sentry address (DSN) used for a build. A DSN is public by design (every website that uses Sentry shows it),
+ * so Merit Guide's own is kept here and used for PRODUCTION builds only; previews, local builds and tests send
+ * nothing. To change it set NEXT_PUBLIC_SENTRY_DSN in Vercel; to switch Sentry off set that variable to "off".
+ */
+export const MERIT_GUIDE_SENTRY_DSN = "https://eaed3911be8246e928a6514e8b4ac6e6@o4512592699588608.ingest.de.sentry.io/4512592737992784";
+
+export function resolveSentryDsn(env: { NEXT_PUBLIC_SENTRY_DSN?: string; VERCEL_ENV?: string }): string {
+  const explicit = env.NEXT_PUBLIC_SENTRY_DSN?.trim();
+  if (explicit) return explicit.toLowerCase() === "off" ? "" : explicit;
+  return env.VERCEL_ENV === "production" ? MERIT_GUIDE_SENTRY_DSN : "";
+}

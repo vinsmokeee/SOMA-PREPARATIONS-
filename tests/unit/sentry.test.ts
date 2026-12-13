@@ -47,3 +47,20 @@ describe("Sentry in the Content-Security-Policy", () => {
     expect(csp).not.toContain("k@");
   });
 });
+
+import { MERIT_GUIDE_SENTRY_DSN, resolveSentryDsn } from "@/lib/monitoring/sentry";
+
+describe("resolveSentryDsn", () => {
+  it("is on for production builds only", () => {
+    expect(resolveSentryDsn({ VERCEL_ENV: "production" })).toBe(MERIT_GUIDE_SENTRY_DSN);
+    expect(resolveSentryDsn({ VERCEL_ENV: "preview" })).toBe("");
+    expect(resolveSentryDsn({})).toBe("");
+  });
+  it("an explicit value wins, and 'off' switches it off", () => {
+    expect(resolveSentryDsn({ NEXT_PUBLIC_SENTRY_DSN: "https://k@o9.ingest.de.sentry.io/1", VERCEL_ENV: "production" })).toBe("https://k@o9.ingest.de.sentry.io/1");
+    expect(resolveSentryDsn({ NEXT_PUBLIC_SENTRY_DSN: "off", VERCEL_ENV: "production" })).toBe("");
+  });
+  it("the built-in address is a valid https Sentry address", () => {
+    expect(sentryIngestOrigin(MERIT_GUIDE_SENTRY_DSN)).toBe("https://o4512592699588608.ingest.de.sentry.io");
+  });
+});

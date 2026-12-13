@@ -7,6 +7,7 @@ import { isSupabaseConfigured } from "@/lib/env";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate, requestTimeMs } from "@/lib/utils";
+import { SentryTest } from "@/components/admin/sentry-test";
 import { testAiAction } from "./actions";
 
 export const metadata: Metadata = { title: "Setup status" };
@@ -138,6 +139,13 @@ export default async function StatusPage() {
             ))}
           </ul>
         )}
+      </section>
+      <section className="mt-6 max-w-xl rounded-xl border border-border p-5">
+        <h2 className="font-semibold text-ink">Crash reports (Sentry)</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {process.env.NEXT_PUBLIC_SENTRY_DSN ? "Switched on. Sends one harmless test error from this browser and one from the server, so you can see them arrive in Sentry." : "Switched off in this version of the site (it is on in the live site only)."}
+        </p>
+        <SentryTest />
       </section>
       {can(user, "ai.run") ? (
         <section className="mt-6 max-w-xl rounded-xl border border-border p-5">
