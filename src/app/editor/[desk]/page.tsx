@@ -5,7 +5,7 @@ import { PageTitle } from "@/components/app/app-shell";
 import { DeskList } from "@/components/editor/desk-list";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { deskName, getDeskCounts, getMyDesks, isDesk, isTab, TABS } from "@/lib/editor/desks";
+import { deskNameOf, getDesks, getDeskCounts, getMyDesks, isDesk, isTab, TABS } from "@/lib/editor/desks";
 import { can, getCurrentUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -18,7 +18,7 @@ const str = (v: unknown) => (typeof v === "string" ? v : "");
 
 export default async function DeskPage({ params, searchParams }: PageProps<"/editor/[desk]">) {
   const { desk } = await params;
-  if (!isDesk(desk)) notFound();
+  if (!(await isDesk(desk))) notFound();
   if (!(await getMyDesks()).includes(desk)) notFound();
   const sp = await searchParams;
   const tab = isTab(sp.tab) ? sp.tab : "flagged";
@@ -40,7 +40,7 @@ export default async function DeskPage({ params, searchParams }: PageProps<"/edi
 
   return (
     <>
-      <PageTitle title={deskName(desk)} description={current.hint} actions={<Link href={`/editor/${desk}/passages`} className="text-sm font-medium text-primary hover:underline">Reading passages</Link>} />
+      <PageTitle title={deskNameOf(await getDesks(), desk)} description={current.hint} actions={<Link href={`/editor/${desk}/passages`} className="text-sm font-medium text-primary hover:underline">Reading passages</Link>} />
       <nav className="mb-4 flex flex-wrap gap-2 text-sm" aria-label="Lists">
         {tabs.map((t) => (
           <Link key={t.key} href={href(t.key)} aria-current={t.key === tab ? "page" : undefined}

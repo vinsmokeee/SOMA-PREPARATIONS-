@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageTitle } from "@/components/app/app-shell";
 import { getCurrentUser } from "@/lib/auth/dal";
-import { DESKS, getDeskCounts, getMyDesks } from "@/lib/editor/desks";
+import { getDesks, getDeskCounts, getMyDesks } from "@/lib/editor/desks";
 
 export const metadata: Metadata = { title: "Editor desks" };
 
 export default async function EditorHome() {
   const me = await getCurrentUser();
   const mine = await getMyDesks();
-  const desks = DESKS.filter((d) => mine.includes(d.code));
+  // The founder opens subject desks through "ME by subject"; here he sees the main desks. Editors see the desks they were given.
+  const desks = (await getDesks()).filter((d) => mine.includes(d.code) && (!me?.isSuperAdmin || d.kind === "base"));
   const counts = await Promise.all(desks.map((d) => getDeskCounts(d.code)));
   return (
     <>

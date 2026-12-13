@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Passages" };
 
 export default async function DeskPassagesPage({ params, searchParams }: PageProps<"/editor/[desk]/passages">) {
   const { desk } = await params;
-  if (!isDesk(desk) || !(await getMyDesks()).includes(desk)) notFound();
+  if (!(await isDesk(desk)) || !(await getMyDesks()).includes(desk)) notFound();
   const sp = await searchParams;
   return <PassageListView base={`/editor/${desk}/passages`} title="Reading passages" all={sp.all === "1"} />;
 }

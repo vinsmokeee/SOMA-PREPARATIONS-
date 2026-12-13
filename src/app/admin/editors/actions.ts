@@ -4,17 +4,18 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { ActionState } from "@/components/app/action-form";
 import { assertPermission } from "@/lib/auth/dal";
-import { DESKS } from "@/lib/editor/desks";
+import { getDesks, isDeskCode } from "@/lib/editor/desks";
 import { createClient } from "@/lib/supabase/server";
 
-const deskCodes = DESKS.map((d) => d.code) as [string, ...string[]];
-const schema = z.object({ email: z.string().trim().toLowerCase().max(200).pipe(z.email()), desk: z.enum(deskCodes) });
+const schema = z.object({ email: z.string().trim().toLowerCase().max(200).pipe(z.email()), desk: z.string().refine(isDeskCode) });
 
 /** Give an e-mail access to an editor desk. Without an account yet, it becomes an invitation claimed at sign-up. */
 export async function grantDeskAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   try { await assertPermission("users.manage"); } catch { return { status: "error", message: "Only the super administrator can give editor access." }; }
   // One or more desks can be ticked at once (founder, 12 Dec 2026).
-  const desks = [...new Set(formData.getAll("desk").map(String))].filter((d) => (deskCodes as string[]).includes(d));
+  const desks = [...new Set(formData.getAll("desk").map(String))].filter(isDeskCode);
+  const known = new Set((await getDesks()).map((d) => d.code));
+  for (const d of desks) if (!known.has(d)) return { status: "error", message: "That subject does not exist." };
   const email = z.string().trim().toLowerCase().max(200).pipe(z.email()).safeParse(formData.get("email"));
   if (!email.success || desks.length === 0) return { status: "error", message: "Enter a valid e-mail address and tick at least one subject." };
   const db = await createClient();
