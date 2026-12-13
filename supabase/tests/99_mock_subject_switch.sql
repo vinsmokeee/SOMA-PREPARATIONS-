@@ -15,7 +15,7 @@ grant select on qs to authenticated;
 insert into public.questions (id, stage, question_type, stem, marks, paper_id, specialisation_id, status, origin, verified_by, verified_at)
 select id, 'ME', 'mcq', 'Subject switch test question ' || sp || ' ' || n, 1, :'p3', sp, 'verified', 'original', :'b', now() from qs;
 insert into public.question_options (question_id, label, body, is_correct, position)
-select id, l, 'Option ' || l, l = 'A', p from qs, (values ('A', 1), ('B', 2)) v(l, p);
+select id, l, 'Option ' || l, l = 'A', p from qs, (values ('A', 1), ('B', 2), ('C', 3), ('D', 4)) v(l, p);
 update public.questions set status = 'published' where id in (select id from qs);
 insert into public.paper_blueprint_sections (paper_id, specialisation_id, sort_order, title, question_type, question_count, marks_each, source)
 select :'p3', sp, 1, 'MCQ', 'mcq', 1, 1, 'test' from unnest(array[:'civil', :'dental']::uuid[]) sp;

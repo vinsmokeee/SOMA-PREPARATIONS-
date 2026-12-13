@@ -22,7 +22,7 @@ values ('ME', 'short_answer', 'AL agriculture written question about crop rotati
        ('ME', 'mcq', 'AL agriculture past-paper MCQ about soil pH', 'x', null, :'t3', :'s_agri', 'verified', :'boss', now(), 'historical_official', 2024),
        ('ME', 'mcq', 'AL medicine past-paper MCQ about insulin', 'x', null, :'t3', :'s_med', 'verified', :'boss', now(), 'historical_official', 2024);
 insert into public.question_options (question_id, label, body, is_correct, position)
-select q.id, l, b, c, p from public.questions q, (values ('A', 'Right', true, 1), ('B', 'Wrong', false, 2)) o(l, b, c, p) where q.stem like 'AL % MCQ %';
+select q.id, l, b, c, p from public.questions q, (values ('A', 'Right', true, 1), ('B', 'Wrong', false, 2), ('C', 'Wrong', false, 3), ('D', 'Wrong', false, 4)) o(l, b, c, p) where q.stem like 'AL % MCQ %';
 update public.questions set status = 'published' where stem like 'AL %';
 
 set local role authenticated;

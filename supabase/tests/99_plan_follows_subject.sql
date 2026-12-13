@@ -13,7 +13,7 @@ grant select on qs to authenticated;
 insert into public.questions (id, stage, question_type, stem, marks, paper_id, specialisation_id, status, origin, verified_by, verified_at)
 select id, 'ME', 'mcq', 'Plan test question ' || sp || ' ' || n, 1, :'p3', sp, 'verified', 'original', :'b', now() from qs;
 insert into public.question_options (question_id, label, body, is_correct, position)
-select id, l, 'Option ' || l, l = 'A', p from qs, (values ('A', 1), ('B', 2)) v(l, p);
+select id, l, 'Option ' || l, l = 'A', p from qs, (values ('A', 1), ('B', 2), ('C', 3), ('D', 4)) v(l, p);
 update public.questions set status = 'published' where id in (select id from qs);
 update public.profiles set pathway = 'ME', entry_category_id = :'tech', specialisation_id = :'civil', entry_confirmed_at = now() where id = :'s';
 
