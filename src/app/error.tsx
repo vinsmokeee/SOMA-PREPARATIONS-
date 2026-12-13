@@ -6,6 +6,9 @@ import { Button } from "@/components/ui/button";
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     console.error(error);
+    if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
+      void import("@sentry/nextjs").then((Sentry) => Sentry.captureException(error)).catch(() => {});
+    }
   }, [error]);
   return (
     <main id="main" className="flex flex-1 flex-col items-center justify-center px-4 py-24 text-center">
