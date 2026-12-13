@@ -14,7 +14,7 @@ export default async function EditorLayout({ children }: LayoutProps<"/editor">)
   const sections: NavSection[] = [
     { items: [{ href: "/editor", label: "My desks", exact: true }] },
     { title: "Desks", items: DESKS.filter((d) => mine.includes(d.code)).map((d) => ({ href: `/editor/${d.code}`, label: d.name })) },
-    { items: user.isSuperAdmin ? [{ href: "/admin/editors", label: "Manage editors" }, { href: "/admin", label: "Administration" }] : [{ href: "/dashboard", label: "Student view" }] },
+    { items: user.isSuperAdmin ? [{ href: "/editor/subjects", label: "ME by subject" }, { href: "/admin/editors", label: "Manage editors" }, { href: "/admin", label: "Administration" }] : [{ href: "/dashboard", label: "Student view" }] },
   ];
   return (
     <AppShell area="admin" home="/editor" sections={sections} user={{ name: user.fullName, email: user.email, roleLabel: user.isSuperAdmin ? "Super administrator" : "Editor" }}>

@@ -14,7 +14,7 @@ export type DeskRow = { id: string; stage: string; question_type: string; stem: 
   needs_answer: boolean; subject: string | null; paper: string | null; specialisation: string | null; source_year: number | null };
 
 /** The editor desk list. People who may publish (the founder) can tick questions and verify + publish them in one tap (founder, 13 Dec 2026). */
-export function DeskList({ rows, desk, tab, canPublish }: { rows: DeskRow[]; desk: string; tab: string; canPublish: boolean }) {
+export function DeskList({ rows, desk, tab, canPublish, linkBase }: { rows: DeskRow[]; desk: string; tab: string; canPublish: boolean; linkBase?: string }) {
   const router = useRouter();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [result, setResult] = useState<{ tone: "success" | "warning"; message: string; details: string[] } | null>(null);
@@ -60,7 +60,7 @@ export function DeskList({ rows, desk, tab, canPublish }: { rows: DeskRow[]; des
             {canPublish && r.status !== "published" ? (
               <input type="checkbox" className="ml-4 mt-5 size-5 shrink-0 accent-[var(--primary)]" checked={selected.has(r.id)} aria-label="Select question" onChange={() => toggle(r.id)} />
             ) : canPublish ? <span className="ml-4 size-5 shrink-0" /> : null}
-            <Link href={`/editor/${desk}/q/${r.id}?tab=${tab}`} className={canPublish ? "block min-w-0 flex-1 py-4 pr-4" : "block min-w-0 flex-1 p-4"}>
+            <Link href={linkBase ? `${linkBase}/${r.id}` : `/editor/${desk}/q/${r.id}?tab=${tab}`} className={canPublish ? "block min-w-0 flex-1 py-4 pr-4" : "block min-w-0 flex-1 p-4"}>
               <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                 <Badge tone={STATUS_TONES[r.status]}>{STATUS_LABELS[r.status]}</Badge>
                 {r.flagged ? <Badge tone="warning">Flagged</Badge> : null}
