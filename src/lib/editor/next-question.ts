@@ -11,9 +11,10 @@ import { DESKS, TABS } from "@/lib/editor/desks";
 const bankFilter = z.object({
   status: z.string().max(30).default(""), stage: z.string().max(4).default(""), type: z.string().max(30).default(""),
   difficulty: z.string().max(12).default(""), origin: z.string().max(30).default(""), subject: z.string().max(40).default(""), q: z.string().max(100).default(""),
+  first: z.string().max(1).default(""),
 });
 export type BankFilter = z.infer<typeof bankFilter>;
-const BANK_KEYS = ["status", "stage", "type", "difficulty", "origin", "subject", "q"] as const;
+const BANK_KEYS = ["status", "stage", "type", "difficulty", "origin", "subject", "q", "first"] as const;
 
 export const queueSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("desk"), desk: z.enum(DESKS.map((d) => d.code) as [string, ...string[]]), tab: z.enum(TABS.map((t) => t.key) as [string, ...string[]]) }),
@@ -112,7 +113,7 @@ export async function adjacentBankId(ctx: Extract<QueueCtx, { kind: "bank" }>, c
   if (!cur) return null;
   const f = ctx.f;
   const fwd = dir === "next"; // the list runs newest first, so "next" is older
-  let q = db.from("questions").select("id")
+  let q = (f.first === "1" ? db.from("questions").select("id, publish_first_picks!inner(question_id)") : db.from("questions").select("id"))
     .or(`updated_at.${fwd ? "lt" : "gt"}."${cur.updated_at}",and(updated_at.eq."${cur.updated_at}",id.${fwd ? "lt" : "gt"}.${currentId})`)
     .order("updated_at", { ascending: !fwd }).order("id", { ascending: !fwd }).limit(1);
   q = f.status && ["awaiting_review", "draft", "revision_requested", "verified", "published", "rejected", "archived", "ai_generated"].includes(f.status) ? q.eq("status", f.status) : q.neq("status", "archived");
