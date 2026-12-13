@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageTitle } from "@/components/app/app-shell";
 import { DeskList, type DeskRow } from "@/components/editor/desk-list";
+import { unitQueueQuery } from "@/lib/editor/next-question";
 import { can, getCurrentUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -51,7 +52,7 @@ export default async function SubjectListPage({ searchParams }: PageProps<"/edit
       </nav>
       {error ? <p className="text-sm text-danger">Questions could not be loaded.</p> : null}
       <p className="mb-3 text-sm text-muted-foreground">{total} question{total === 1 ? "" : "s"}{pages > 1 ? ` · page ${page} of ${pages}` : ""}.</p>
-      {rows.length === 0 && !error ? <p className="text-sm text-muted-foreground">Nothing here.</p> : <DeskList rows={rows} desk="subjects" tab={tab} canPublish linkBase="/admin/questions" />}
+      {rows.length === 0 && !error ? <p className="text-sm text-muted-foreground">Nothing here.</p> : <DeskList rows={rows} desk="subjects" tab={tab} canPublish linkBase="/admin/questions" linkQuery={unitQueueQuery(paper, spec, grp, tab)} />}
       {pages > 1 ? (
         <nav className="mt-6 flex items-center justify-between text-sm" aria-label="Pages">
           {page > 1 ? <Link href={href(tab, page - 1)} className="font-medium text-primary hover:underline">← Previous</Link> : <span />}
