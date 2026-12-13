@@ -28,50 +28,62 @@ export default async function SubjectsPage() {
   const units = ((data ?? []) as Unit[]).map((u) => ({ ...u, waiting: Number(u.waiting), flagged: Number(u.flagged), published: Number(u.published) }));
   const papers = [...new Set(units.map((u) => u.paper_code))];
   const total = units.reduce((a, u) => ({ waiting: a.waiting + u.waiting, flagged: a.flagged + u.flagged, published: a.published + u.published }), { waiting: 0, flagged: 0, published: 0 });
+  const Pill = ({ u }: { u: Unit }) => u.waiting === 0
+    ? <span className="shrink-0 rounded-full bg-success-soft px-3 py-1 text-xs font-medium text-success">All done</span>
+    : <span className="shrink-0 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold tabular-nums text-primary">{nf(u.waiting)} waiting</span>;
+  const Meta = ({ u }: { u: Unit }) => (
+    <span className="mt-0.5 block text-xs text-muted-foreground">
+      {nf(u.published)} published{u.flagged ? <> · <span className="text-warning">{nf(u.flagged)} flagged</span></> : null}
+    </span>
+  );
+  const href = (u: Unit) => `/editor/subjects/list?${new URLSearchParams({ paper: u.paper_id, ...(u.specialisation_id ? { spec: u.specialisation_id } : {}), ...(u.subject_group_id ? { grp: u.subject_group_id } : {}) }).toString()}`;
   return (
     <>
       <PageTitle title="ME by subject" description="Pick a subject, tick its waiting questions and publish." />
-      <dl className="mb-8 grid grid-cols-3 gap-3 text-center">
-        {[{ l: "Waiting", v: total.waiting, c: "bg-primary-soft text-primary" }, { l: "Flagged", v: total.flagged, c: "bg-warning-soft/60 text-ink" }, { l: "Published", v: total.published, c: "bg-muted text-ink" }].map((s) => (
-          <div key={s.l} className={cn("rounded-2xl p-3", s.c)}>
-            <dd className="text-xl font-bold tabular-nums sm:text-2xl">{nf(s.v)}</dd>
-            <dt className="text-xs opacity-80">{s.l}</dt>
+      <dl className="mb-8 grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-background py-4 text-center">
+        {[{ l: "Waiting", v: total.waiting, c: "text-primary" }, { l: "Flagged", v: total.flagged, c: "text-warning" }, { l: "Published", v: total.published, c: "text-ink" }].map((s) => (
+          <div key={s.l}>
+            <dd className={cn("text-xl font-semibold tabular-nums sm:text-2xl", s.c)}>{nf(s.v)}</dd>
+            <dt className="mt-0.5 text-xs text-muted-foreground">{s.l}</dt>
           </div>
         ))}
       </dl>
-      <div className="space-y-8">
+      <div className="space-y-5">
         {papers.map((code) => {
           const list = units.filter((u) => u.paper_code === code);
+          const head = (
+            <>
+              <span className="block text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{paperLabel(code)}</span>
+              <span className="mt-1 block text-[15px] font-medium leading-snug text-ink">{list[0].paper_title}</span>
+            </>
+          );
+          if (list.length === 1) {
+            const u = list[0];
+            return (
+              <Link key={code} href={href(u)} className="block rounded-2xl border border-border bg-background px-5 py-4 transition-colors hover:bg-muted">
+                <span className="flex items-start justify-between gap-3">
+                  <span className="min-w-0">{head}<Meta u={u} /></span>
+                  <span className="mt-1 flex items-center gap-2"><Pill u={u} /><span aria-hidden className="text-muted-foreground">›</span></span>
+                </span>
+              </Link>
+            );
+          }
           return (
-            <section key={code} aria-labelledby={`p-${code}`}>
-              <h2 id={`p-${code}`} className="px-1">
-                <span className="block text-xs font-semibold uppercase tracking-wide text-muted-foreground">{paperLabel(code)}</span>
-                <span className="block text-base font-bold text-ink">{list[0].paper_title}</span>
-              </h2>
-              <ul className="mt-2 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-background">
-                {list.map((u) => {
-                  const sp = new URLSearchParams({ paper: u.paper_id, ...(u.specialisation_id ? { spec: u.specialisation_id } : {}), ...(u.subject_group_id ? { grp: u.subject_group_id } : {}) });
-                  const done = u.waiting === 0;
-                  const name = u.unit_name === "Whole paper" ? "All questions in this paper" : u.unit_name;
-                  return (
-                    <li key={`${u.paper_id}-${u.specialisation_id}-${u.subject_group_id}`}>
-                      <Link href={`/editor/subjects/list?${sp.toString()}`} className="flex items-center gap-3 px-4 py-3.5 hover:bg-muted">
-                        <span className="min-w-0 flex-1">
-                          <span className={cn("block font-medium", done ? "text-muted-foreground" : "text-ink")}>{name}</span>
-                          <span className="mt-0.5 block text-xs text-muted-foreground">
-                            {nf(u.published)} published{u.flagged ? <> · <span className="font-medium text-warning">{nf(u.flagged)} flagged</span></> : null}
-                          </span>
-                        </span>
-                        {done ? (
-                          <span className="shrink-0 rounded-full bg-success-soft px-2.5 py-1 text-xs font-semibold text-success">All done</span>
-                        ) : (
-                          <span className="shrink-0 rounded-full bg-primary-soft px-2.5 py-1 text-xs font-bold tabular-nums text-primary">{nf(u.waiting)} waiting</span>
-                        )}
-                        <span aria-hidden className="shrink-0 text-muted-foreground">›</span>
-                      </Link>
-                    </li>
-                  );
-                })}
+            <section key={code} className="overflow-hidden rounded-2xl border border-border bg-background" aria-label={list[0].paper_title}>
+              <h2 className="px-5 pb-3 pt-4">{head}</h2>
+              <ul className="divide-y divide-border border-t border-border">
+                {list.map((u) => (
+                  <li key={`${u.paper_id}-${u.specialisation_id}-${u.subject_group_id}`}>
+                    <Link href={href(u)} className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-muted">
+                      <span className="min-w-0 flex-1">
+                        <span className={cn("block text-[15px]", u.waiting === 0 ? "text-muted-foreground" : "text-ink")}>{u.unit_name}</span>
+                        <Meta u={u} />
+                      </span>
+                      <Pill u={u} />
+                      <span aria-hidden className="text-muted-foreground">›</span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </section>
           );
