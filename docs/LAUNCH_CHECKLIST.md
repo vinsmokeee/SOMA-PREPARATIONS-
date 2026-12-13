@@ -120,6 +120,23 @@ The Anthropic account is **"Jigme's Individual Org"** (the site's key `merit-gui
 - [ ] RCSC papers: keep using them as practice material with their source recorded; never upload RCSC PDFs to the
       public code (they are not there now).
 
+### 6b. FULL CHECK OF MERIT GUIDE: each and everything (founder, 13 Dec 2026: "full check of merit guide before launch")
+Do this after the questions are published and the domain, e-mail and payments are set up, and before the first student. Claude runs it and
+reports each line as passed / failed / not checked, with proof; nothing is skipped silently. The founder watches and tries the phone parts.
+- [ ] **Every page opens** (public, student, admin, editor, error pages), on phone and desktop, no broken link or button (link audit + browser tests + by hand).
+- [ ] **Sign-up, log-in, password reset, e-mail verification** with the real e-mail sender and the new domain; Citizen ID box; two-step login for staff.
+- [ ] **Student journey, PE and ME:** choose exam and subject, practise, mock exam, pause and resume, finish, results and marks, mistakes notebook, written answers and AI marking (with real credit), photo upload of handwritten answers.
+- [ ] **Every ME paper and subject gives a full mock** (all papers, every subject offered to students) and the numbers match the real RCSC paper layouts and marks. No empty subject, no "being prepared" message for a subject that is open.
+- [ ] **All questions:** every question reachable for editing, on a subject desk, right paper and subject, correct answer and explanation present, 4 options for multiple choice, images show, nothing half-published (passages whole), no flagged questions left published without the expert's check.
+- [ ] **Editors:** a test editor on one subject sees only that subject, can edit and save, the question reaches "Ready to publish", the founder publishes it and it reaches the right subject; editor cannot publish or see other subjects.
+- [ ] **Packages and money:** prices, packages, discount rules, a real QR payment end to end, receipt e-mail, refund / support path, access starts and ends on the right days, nothing free that should be paid.
+- [ ] **Security:** students cannot read questions or answers directly, cannot see other students' data, staff pages need staff login and two-step, no keys exposed, security headers, rate limits, privacy notice and terms match what the site really does.
+- [ ] **Admin:** every admin page opens with real data, Students list, Users and roles, Editors, ME by subject, Question bank, Status page, audit log, backups and a restore drill.
+- [ ] **Monitoring:** Sentry test (browser and server), UptimeRobot on the NEW domain, weekly health check, database size, AI spend limit and alerts.
+- [ ] **Speed:** health check and load test on the real compute size; every main page fast on a slow phone connection.
+- [ ] **Facts and wording:** RCSC facts (dates, fees, marks) confirmed and sourced, no invented rules, Dzongkha and Traditional Medicine checked by their experts, spelling and plain wording on every student page.
+- [ ] **Clean-up before opening:** remove test accounts, test orders and test editors; remove the access code last; keep a backup copy of everything.
+
 ### 7. Final checks (Claude runs these, you watch)
 - [ ] Full test run (lint, types, unit, database, browser tests) and a **health check** (speed of the main pages).
 - [ ] Test on an iPhone and an Android phone with a student account: sign up, choose exam, practise, mock exam,
