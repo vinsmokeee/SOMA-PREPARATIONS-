@@ -250,7 +250,8 @@ export async function bulkReviewAction(input: z.input<typeof bulkSchema>): Promi
     }
     if (error) {
       const key = Object.keys(REVIEW_MESSAGES).find((k) => error.message.includes(k));
-      failed.push({ id, message: key ? REVIEW_MESSAGES[key] : "Could not be changed." });
+      const expired = error.message === "NOT_ALLOWED"; // the question could not even be read: usually the sign-in has expired
+      failed.push({ id, message: key ? REVIEW_MESSAGES[key] : expired ? "Could not be opened. Please refresh the page (you may need to sign in again) and try again." : `Could not be changed (${error.message.slice(0, 80)}).` });
     } else {
       done++;
       if (parsed.data.action === "publish" || parsed.data.action === "approve") await publishPassageMates(supabase, id);
