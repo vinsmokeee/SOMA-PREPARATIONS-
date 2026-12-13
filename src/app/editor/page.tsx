@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageTitle } from "@/components/app/app-shell";
+import { getCurrentUser } from "@/lib/auth/dal";
 import { DESKS, getDeskCounts, getMyDesks } from "@/lib/editor/desks";
 
 export const metadata: Metadata = { title: "Editor desks" };
 
 export default async function EditorHome() {
+  const me = await getCurrentUser();
   const mine = await getMyDesks();
   const desks = DESKS.filter((d) => mine.includes(d.code));
   const counts = await Promise.all(desks.map((d) => getDeskCounts(d.code)));
   return (
     <>
       <PageTitle title="Editor desks" description="Check the flagged questions first, then add missing answers, then review the rest. Verified questions are published by the founder." />
+      {me?.isSuperAdmin ? (
+        <Link href="/editor/subjects" className="mb-4 block rounded-2xl bg-primary-soft p-5 ring-1 ring-primary/20 hover:bg-primary-soft/70">
+          <h2 className="text-lg font-bold text-ink">ME by subject</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Every ME paper and subject with what is waiting. Open one, tick and publish.</p>
+        </Link>
+      ) : null}
       <div className="grid gap-4 sm:grid-cols-2">
         {desks.map((d, i) => (
           <Link key={d.code} href={`/editor/${d.code}`} className="rounded-2xl border border-border p-5 hover:bg-muted">
