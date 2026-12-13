@@ -11,7 +11,7 @@ import { createClient } from "@/lib/supabase/server";
 import { QUESTION_TYPES } from "@/lib/validation/question";
 import { bankQueueQuery } from "@/lib/editor/next-question";
 import { ActionForm } from "@/components/app/action-form";
-import { countCheckedPastPapers, publishCheckedPastPapersAction, publishVerifiedFilteredAction, refreshPublishFirstAction } from "./actions";
+import { countCheckedPastPapers, publishCheckedPastPapersAction, publishVerifiedFilteredAction } from "./actions";
 
 export const metadata: Metadata = { title: "Question bank" };
 
@@ -31,14 +31,13 @@ export default async function QuestionsPage({ searchParams }: PageProps<"/admin/
   const origin = ["original", "ai_generated", "historical_official", "current_affairs"].includes(str(p.origin)) ? str(p.origin) : "";
   const subject = /^[0-9a-f-]{36}$/.test(str(p.subject)) ? str(p.subject) : "";
   const q = str(p.q).trim().slice(0, 100);
-  const first = str(p.first) === "1" ? "1" : "";
   const page = Math.max(1, Number(str(p.page)) || 1);
 
   const db = await createClient();
   const checked = await countCheckedPastPapers();
   let query = db
     .from("questions")
-    .select(`id, stage, question_type, stem, status, difficulty, origin, updated_at, subjects(name)${first ? ", publish_first_picks!inner(question_id)" : ""}`, { count: "exact" })
+    .select("id, stage, question_type, stem, status, difficulty, origin, updated_at, subjects(name)", { count: "exact" })
     .order("updated_at", { ascending: false })
     .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
   query = status ? query.eq("status", status) : query.neq("status", "archived");
@@ -48,18 +47,17 @@ export default async function QuestionsPage({ searchParams }: PageProps<"/admin/
   if (origin) query = query.eq("origin", origin);
   if (subject) query = query.eq("subject_id", subject);
   if (q) query = query.ilike("stem", `%${q.replace(/[%_\\]/g, (m) => `\\${m}`)}%`);
-  const [{ data, error, count }, counts, subjects, firstLeft] = await Promise.all([
+  const [{ data, error, count }, counts, subjects] = await Promise.all([
     query,
     db.rpc("question_status_counts"),
     db.from("subjects").select("id, stage, name").eq("is_active", true).order("sort_order"),
-    db.from("publish_first_picks").select("question_id, questions!inner(status)", { count: "exact", head: true }).in("questions.status", ["awaiting_review", "draft", "ai_generated", "verified"]),
   ]);
   const rows: ListRow[] = ((data ?? []) as unknown as (Omit<ListRow, "subject"> & { subjects: { name: string } | null })[]).map(({ subjects: s, ...r }) => ({ ...r, subject: s?.name ?? null }));
   const byStatus = new Map<string, number>();
   for (const r of (counts.data ?? []) as { status: string; n: number }[]) byStatus.set(r.status, Number(r.n));
   const pages = Math.max(1, Math.ceil((count ?? 0) / PAGE_SIZE));
   const qs = (n: number) => {
-    const sp = new URLSearchParams(Object.entries({ status, stage, type, difficulty, origin, subject, q, first }).filter(([, v]) => v) as [string, string][]);
+    const sp = new URLSearchParams(Object.entries({ status, stage, type, difficulty, origin, subject, q }).filter(([, v]) => v) as [string, string][]);
     sp.set("page", String(n));
     return `/admin/questions?${sp.toString()}`;
   };
@@ -83,16 +81,6 @@ export default async function QuestionsPage({ searchParams }: PageProps<"/admin/
           <p className="mt-1 text-sm text-ink">These are English, Aptitude and Data Interpretation questions from the BCSE 2010 and 2011 papers. Claude worked out each answer and explanation and is highly confident they are correct. Questions it was less sure about, and all Dzongkha questions, are not included.</p>
           <ActionForm action={publishCheckedPastPapersAction} submitLabel={`Publish these ${checked} questions`} className="mt-3"
             confirm={`Publish ${checked} past-paper questions for students?`} />
-        </section>
-      ) : null}
-      {(firstLeft.count ?? 0) > 0 || first ? (
-        <section className="mb-6 rounded-2xl bg-primary-soft p-4 ring-1 ring-primary/20">
-          <h2 className="font-bold text-ink">Publish first: {firstLeft.count ?? 0} questions still to check</h2>
-          <p className="mt-1 text-sm text-ink">These are the fewest ME questions that give every paper and subject its first full mock. Check these before the rest. Some need an expert (Traditional Medicine, Microbiology, Biotechnology, Buddhist Studies).</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Button asChild><Link href="/admin/questions?first=1&status=awaiting_review">Open the list</Link></Button>
-            {can(user, "questions.publish") ? <ActionForm action={refreshPublishFirstAction} submitLabel="Rebuild the list" /> : null}
-          </div>
         </section>
       ) : null}
       <div className="mb-4 flex flex-wrap gap-2 text-sm">
@@ -131,7 +119,6 @@ export default async function QuestionsPage({ searchParams }: PageProps<"/admin/
           <Select name="origin" defaultValue={origin} aria-label="Origin" className="h-10">
           <option value="">Any origin</option><option value="original">Original (Merit Guide)</option><option value="historical_official">Past paper</option><option value="ai_generated">AI-assisted</option><option value="current_affairs">Current affairs</option>
         </Select></label>
-        {first ? <input type="hidden" name="first" value="1" /> : null}
         <Button type="submit" variant="secondary" className="h-10 lg:col-span-4 lg:w-40">Filter</Button>
       </form>
       {error ? <p className="text-sm text-danger">Questions could not be loaded.</p> : null}
@@ -142,7 +129,7 @@ export default async function QuestionsPage({ searchParams }: PageProps<"/admin/
         </ActionForm>
       ) : null}
       <p className="mb-3 text-sm text-muted-foreground">{count ?? 0} question{count === 1 ? "" : "s"}{pages > 1 ? ` · page ${page} of ${pages}` : ""}</p>
-      {rows.length === 0 && !error ? <p className="text-sm text-muted-foreground">No questions match.</p> : <QuestionList key={status} rows={rows} status={status} canPublish={can(user, "questions.publish")} queueQuery={bankQueueQuery({ status, stage, type, difficulty, origin, subject, q, first })} />}
+      {rows.length === 0 && !error ? <p className="text-sm text-muted-foreground">No questions match.</p> : <QuestionList key={status} rows={rows} status={status} canPublish={can(user, "questions.publish")} queueQuery={bankQueueQuery({ status, stage, type, difficulty, origin, subject, q })} />}
       {pages > 1 ? (
         <nav className="mt-6 flex items-center justify-between text-sm" aria-label="Pages">
           {page > 1 ? <Link href={qs(page - 1)} className="font-medium text-primary hover:underline">← Previous</Link> : <span />}

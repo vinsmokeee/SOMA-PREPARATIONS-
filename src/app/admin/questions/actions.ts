@@ -312,13 +312,3 @@ export async function publishCheckedPastPapersAction(): Promise<ActionState> {
   revalidatePath("/admin/questions");
   return { status: done ? "success" : "error", message: done ? `${done} past-paper questions are now published for students.` : "Nothing was published. Please try again." };
 }
-
-/** Rebuilds the "Publish first" list: the fewest waiting ME questions that give every paper and subject a first full mock. */
-export async function refreshPublishFirstAction(): Promise<ActionState> {
-  try { await assertPermission("questions.publish"); } catch { return { status: "error", message: "Only users who can publish questions can do this." }; }
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc("refresh_publish_first");
-  if (error) return { status: "error", message: "The list could not be rebuilt. Please try again." };
-  revalidatePath("/admin/questions");
-  return { status: "success", message: `The list now has ${data ?? 0} questions.` };
-}
