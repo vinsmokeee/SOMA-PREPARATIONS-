@@ -26,17 +26,14 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
       title: "Content",
       items: [
         ...item("/admin/questions", "Question bank", "questions.create").concat(can(user, "questions.create") ? [] : item("/admin/questions", "Question bank", "questions.review")),
-        ...item("/admin/passages", "Reading passages", "questions.review"),
         ...item("/admin/imports", "Imports", "imports.run"),
         ...item("/admin/papers", "Historical papers", "papers.manage"),
         ...item("/admin/permissions", "Permissions", "papers.manage"),
         ...item("/admin/evaluations", "Written-answer evaluation", "evaluations.assign"),
         ...item("/admin/ai", "AI question drafts", "ai.run"),
-        ...item("/admin/ai/variations", "AI variations", "ai.run"),
         ...item("/admin/ai-spend", "AI spend", "ai.run"),
-        ...item("/admin/ai/review", "Review AI drafts", "questions.review"),
         ...item("/admin/current-affairs", "Current affairs", "ca.manage"),
-        ...(user.isSuperAdmin ? [{ href: "/editor", label: "Editor desks" }] : []),
+        ...(user.isSuperAdmin ? [{ href: "/editor/subjects", label: "ME by subject" }] : []),
       ],
     },
     {

@@ -3,7 +3,7 @@ export const STATUS_LABELS: Record<string, string> = {
   ai_generated: "AI generated",
   awaiting_review: "Awaiting review",
   revision_requested: "Revision requested",
-  verified: "Verified",
+  verified: "Ready to publish",
   published: "Published",
   rejected: "Rejected",
   archived: "Archived",

@@ -24,7 +24,7 @@ export const TABS = [
   { key: "flagged", label: "Flagged", hint: "Claude was not sure of these: check them first." },
   { key: "needs_answers", label: "Needs answers", hint: "No correct option or model answer yet: please add it." },
   { key: "review", label: "To review", hint: "Not yet verified." },
-  { key: "verified", label: "Verified", hint: "Checked by an editor, waiting for the founder to publish." },
+  { key: "verified", label: "Ready to publish", hint: "Edited by an editor, waiting for the founder to publish." },
   { key: "published", label: "Published", hint: "Live for students." },
   { key: "all", label: "All", hint: "Everything on this desk." },
 ] as const;
