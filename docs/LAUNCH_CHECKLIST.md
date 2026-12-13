@@ -54,7 +54,7 @@ The e-mail sender needs the domain first, so do these in order. Nothing here is 
 - [ ] 5. **Connect the sender to Supabase** (Project -> Authentication -> SMTP), send from an address like `no-reply@yourdomain`, and set the Merit Guide wording of the e-mails.
 - [ ] 6. **Test:** password reset and a new-device sign-in reach a real inbox (not spam), on a phone.
 - [ ] 7. Set `NEXT_PUBLIC_SITE_URL` in Vercel to the new address, then redeploy.
-- [ ] 8b. **Sentry:** account and project are made (EU); the address is built into the live site. Left: merge the follow-up change, tap Admin -> Status -> "Send test error", check it appears in Sentry -> Issues, and turn on "Prevent Storing of IP Addresses" in the Sentry project; details in docs/MONITORING.md.
+- [x] 8b. **Sentry (DONE 13 Dec 2026, incl. IP setting):** account and project are made (EU); the address is built into the live site. Left: merge the follow-up change, tap Admin -> Status -> "Send test error", check it appears in Sentry -> Issues, and turn on "Prevent Storing of IP Addresses" in the Sentry project; details in docs/MONITORING.md.
 - [ ] 8. **Change the UptimeRobot monitor to the new address** (`https://<new domain>/api/health`); the old vercel.app address keeps working, but watch the new one (founder asked for a reminder, 10 Dec 2026).
 Without a domain the e-mails would come from a free address and often land in spam, so password resets could fail for students.
 
