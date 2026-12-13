@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { DESKS, TABS } from "@/lib/editor/desks";
+import { isDeskCode, TABS } from "@/lib/editor/desks";
 
 /**
  * "Save and go to the next question" (founder, 10 Dec 2026): after an editor or the founder saves a question, the page
@@ -17,7 +17,7 @@ const BANK_KEYS = ["status", "stage", "type", "difficulty", "origin", "subject",
 
 const UUID = /^[0-9a-f-]{36}$/;
 export const queueSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("desk"), desk: z.enum(DESKS.map((d) => d.code) as [string, ...string[]]), tab: z.enum(TABS.map((t) => t.key) as [string, ...string[]]) }),
+  z.object({ kind: z.literal("desk"), desk: z.string().refine(isDeskCode), tab: z.enum(TABS.map((t) => t.key) as [string, ...string[]]) }),
   z.object({ kind: z.literal("bank"), f: bankFilter }),
   z.object({ kind: z.literal("unit"), paper: z.string().regex(UUID), spec: z.string().regex(UUID).or(z.literal("")), grp: z.string().regex(UUID).or(z.literal("")), tab: z.enum(["waiting", "flagged", "published"]) }),
   z.object({ kind: z.literal("review"), section: z.string().min(1).max(120), batch: z.string().max(120).nullable(), show: z.enum(["all", "flagged", "passed"]) }),

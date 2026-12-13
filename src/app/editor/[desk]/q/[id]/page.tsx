@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/input";
 import { can, requireUser } from "@/lib/auth/dal";
 import { loadQuestionLookups, STATUS_LABELS, STATUS_TONES } from "@/lib/admin/question-lookups";
-import { deskName, getMyDesks, isDesk, isTab } from "@/lib/editor/desks";
+import { deskNameOf, getDesks, getMyDesks, isDesk, isTab } from "@/lib/editor/desks";
 import { Alert } from "@/components/ui/alert";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
@@ -38,7 +38,7 @@ const ACTIONS: Record<string, Act[]> = {
 export default async function EditorQuestionPage({ params, searchParams }: PageProps<"/editor/[desk]/q/[id]">) {
   const { desk, id } = await params;
   const user = await requireUser(`/editor/${desk}/q/${id}`);
-  if (!isDesk(desk) || !/^[0-9a-f-]{36}$/i.test(id) || !(await getMyDesks()).includes(desk)) notFound();
+  if (!(await isDesk(desk)) || !/^[0-9a-f-]{36}$/i.test(id) || !(await getMyDesks()).includes(desk)) notFound();
   const sp = await searchParams;
   const back = `/editor/${desk}${typeof sp.tab === "string" ? `?tab=${encodeURIComponent(sp.tab)}` : ""}`;
   const db = await createClient();
@@ -70,7 +70,7 @@ export default async function EditorQuestionPage({ params, searchParams }: PageP
   return (
     <>
       <Link href={back} className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-ink">
-        <ChevronLeft className="size-4" aria-hidden /> {deskName(desk)}
+        <ChevronLeft className="size-4" aria-hidden /> {deskNameOf(await getDesks(), desk)}
       </Link>
       <div className="mt-3">
         <PageTitle title="Review question" description={
