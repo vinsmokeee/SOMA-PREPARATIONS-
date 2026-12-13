@@ -2,13 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageTitle } from "@/components/app/app-shell";
-import { Badge } from "@/components/ui/badge";
+import { DeskList } from "@/components/editor/desk-list";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { STATUS_LABELS, STATUS_TONES } from "@/lib/admin/question-labels";
-import { TYPE_LABELS } from "@/lib/exam/types";
 import { deskName, getDeskCounts, getMyDesks, isDesk, isTab, TABS } from "@/lib/editor/desks";
-import { getCurrentUser } from "@/lib/auth/dal";
+import { can, getCurrentUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
@@ -29,6 +27,7 @@ export default async function DeskPage({ params, searchParams }: PageProps<"/edi
   const me = await getCurrentUser();
   // Published questions are gone from editors' lists (founder, 12 Dec 2026); the founder still sees every tab.
   const tabs = me?.isSuperAdmin ? TABS : TABS.filter((t) => t.key !== "published");
+  const canPublish = !!me && can(me, "questions.publish");
   const db = await createClient();
   const [counts, { data, error }] = await Promise.all([
     getDeskCounts(desk),
@@ -58,22 +57,7 @@ export default async function DeskPage({ params, searchParams }: PageProps<"/edi
       {error ? <p className="text-sm text-danger">Questions could not be loaded.</p> : null}
       <p className="mb-3 text-sm text-muted-foreground">{res.total} question{res.total === 1 ? "" : "s"}{pages > 1 ? ` · page ${page} of ${pages}` : ""}. Questions are grouped by paper and year.</p>
       {res.rows.length === 0 && !error ? <p className="text-sm text-muted-foreground">Nothing here.</p> : (
-        <ul className="divide-y divide-border rounded-2xl border border-border">
-          {res.rows.map((r) => (
-            <li key={r.id}>
-              <Link href={`/editor/${desk}/q/${r.id}?tab=${tab}`} className="block p-4 hover:bg-muted">
-                <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                  <Badge tone={STATUS_TONES[r.status]}>{STATUS_LABELS[r.status]}</Badge>
-                  {r.flagged ? <Badge tone="warning">Flagged</Badge> : null}
-                  {r.needs_answer ? <Badge tone="danger">Needs answer</Badge> : null}
-                  <span>{r.stage} · {[r.paper ?? r.subject, r.specialisation, r.source_year].filter(Boolean).join(" · ")} · {TYPE_LABELS[r.question_type as keyof typeof TYPE_LABELS] ?? r.question_type}</span>
-                </span>
-                <span className="mt-1 line-clamp-2 block text-ink">{r.stem}</span>
-                {r.flagged && r.flag_note ? <span className="mt-1 line-clamp-2 block text-xs text-warning">Why flagged: {r.flag_note}</span> : null}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <DeskList rows={res.rows} desk={desk} tab={tab} canPublish={canPublish} />
       )}
       {pages > 1 ? (
         <nav className="mt-6 flex items-center justify-between text-sm" aria-label="Pages">

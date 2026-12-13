@@ -52,7 +52,7 @@ begin
   end loop;
 end $$;
 insert into public.question_options (question_id, label, body, is_correct, position)
-select q.id, l, b, c, p from public.questions q, (values ('A', 'Right', true, 1), ('B', 'Wrong', false, 2)) o(l, b, c, p) where q.stem like 'PP mix %';
+select q.id, l, b, c, p from public.questions q, (values ('A', 'Right', true, 1), ('B', 'Wrong', false, 2), ('C', 'Wrong', false, 3), ('D', 'Wrong', false, 4)) o(l, b, c, p) where q.stem like 'PP mix %';
 do $$
 declare _id uuid;
 begin

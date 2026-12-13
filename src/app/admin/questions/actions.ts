@@ -151,6 +151,8 @@ const REVIEW_MESSAGES: Record<string, string> = {
   SUBJECT_REQUIRED: "Choose a subject before verifying.",
   "a subject-paper question needs its specialisation": "Choose the specialisation (subject) before publishing a Paper III question.",
   "a group-paper question needs its subject group": "Choose the Paper II subject group before publishing.",
+  "an ME question needs marks above 0": "Give the question marks above 0 before publishing.",
+  "an ME multiple-choice question has exactly 4 options": "An ME multiple-choice question must have exactly 4 options before publishing.",
   "an ME question needs its paper": "Choose the ME paper before publishing.",
   "the specialisation is not in that subject group": "The specialisation and the Paper II subject group do not match.",
   QUESTION_IN_PUBLISHED_EXAM: "This question is in a published examination. Unpublish the examination first.",
