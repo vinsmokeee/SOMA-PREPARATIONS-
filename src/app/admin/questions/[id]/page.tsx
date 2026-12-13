@@ -88,7 +88,7 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
   const str = (v: unknown) => (typeof v === "string" ? v : "");
   const queue: EditorQueue | undefined = sp.queue === "review" && str(sp.section)
     ? { kind: "review", section: str(sp.section).slice(0, 120), batch: str(sp.batch).slice(0, 120) || null, show: sp.show === "flagged" || sp.show === "passed" ? sp.show : "all" }
-    : sp.queue === "unit" && /^[0-9a-f-]{36}$/.test(str(sp.paper)) ? { kind: "unit", paper: str(sp.paper), spec: /^[0-9a-f-]{36}$/.test(str(sp.spec)) ? str(sp.spec) : "", grp: /^[0-9a-f-]{36}$/.test(str(sp.grp)) ? str(sp.grp) : "", tab: sp.utab === "flagged" || sp.utab === "published" ? sp.utab : "waiting" }
+    : sp.queue === "unit" && /^[0-9a-f-]{36}$/.test(str(sp.paper)) ? { kind: "unit", paper: str(sp.paper), spec: /^[0-9a-f-]{36}$/.test(str(sp.spec)) ? str(sp.spec) : "", grp: /^[0-9a-f-]{36}$/.test(str(sp.grp)) ? str(sp.grp) : "", tab: sp.utab === "flagged" || sp.utab === "published" || sp.utab === "ready" ? sp.utab : "waiting" }
     : sp.queue === "bank" ? { kind: "bank", f: bankFromParams(sp) } : undefined;
   // Opened some other way (question bank, a link): if it belongs to an AI batch, use that batch as its list.
   const ownBatch = ((q.ai_review as { batch?: string } | null)?.batch ?? "").slice(0, 120);

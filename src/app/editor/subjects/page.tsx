@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "ME by subject" };
 
-type Unit = { paper_id: string; specialisation_id: string | null; subject_group_id: string | null; paper_code: string; paper_title: string; unit_name: string; waiting: number; flagged: number; published: number };
+type Unit = { paper_id: string; specialisation_id: string | null; subject_group_id: string | null; paper_code: string; paper_title: string; unit_name: string; waiting: number; flagged: number; published: number; ready: number };
 
 const CATEGORY: Record<string, string> = { general: "General", technical: "Technical", dzongkha: "Dzongkha category", bed: "B.Ed" };
 const ROMAN = ["", "I", "II", "III"];
@@ -25,15 +25,17 @@ export default async function SubjectsPage() {
   if (!me || !can(me, "questions.publish")) notFound();
   const db = await createClient();
   const { data } = await db.rpc("me_subject_units");
-  const units = ((data ?? []) as Unit[]).map((u) => ({ ...u, waiting: Number(u.waiting), flagged: Number(u.flagged), published: Number(u.published) }));
+  const units = ((data ?? []) as Unit[]).map((u) => ({ ...u, waiting: Number(u.waiting), flagged: Number(u.flagged), published: Number(u.published), ready: Number(u.ready) }));
   const papers = [...new Set(units.map((u) => u.paper_code))];
-  const total = units.reduce((a, u) => ({ waiting: a.waiting + u.waiting, flagged: a.flagged + u.flagged, published: a.published + u.published }), { waiting: 0, flagged: 0, published: 0 });
-  const Pill = ({ u }: { u: Unit }) => u.waiting === 0
+  const total = units.reduce((a, u) => ({ waiting: a.waiting + u.waiting, ready: a.ready + u.ready, published: a.published + u.published }), { waiting: 0, ready: 0, published: 0 });
+  const Pill = ({ u }: { u: Unit }) => u.ready > 0
+    ? <span className="shrink-0 rounded-full bg-success-soft px-3 py-1 text-xs font-semibold tabular-nums text-success">{nf(u.ready)} ready</span>
+    : u.waiting === 0
     ? <span className="shrink-0 rounded-full bg-success-soft px-3 py-1 text-xs font-medium text-success">All done</span>
     : <span className="shrink-0 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold tabular-nums text-primary">{nf(u.waiting)} waiting</span>;
   const Meta = ({ u }: { u: Unit }) => (
     <span className="mt-0.5 block text-xs text-muted-foreground">
-      {nf(u.published)} published{u.flagged ? <> · <span className="text-warning">{nf(u.flagged)} flagged</span></> : null}
+      {u.waiting ? `${nf(u.waiting)} waiting · ` : ""}{nf(u.published)} published{u.flagged ? <> · <span className="text-warning">{nf(u.flagged)} flagged</span></> : null}
     </span>
   );
   const href = (u: Unit) => `/editor/subjects/list?${new URLSearchParams({ paper: u.paper_id, ...(u.specialisation_id ? { spec: u.specialisation_id } : {}), ...(u.subject_group_id ? { grp: u.subject_group_id } : {}) }).toString()}`;
@@ -41,7 +43,7 @@ export default async function SubjectsPage() {
     <>
       <PageTitle title="ME by subject" description="Pick a subject, tick its waiting questions and publish." />
       <dl className="mb-8 grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-background py-4 text-center">
-        {[{ l: "Waiting", v: total.waiting, c: "text-primary" }, { l: "Flagged", v: total.flagged, c: "text-warning" }, { l: "Published", v: total.published, c: "text-ink" }].map((s) => (
+        {[{ l: "Waiting", v: total.waiting, c: "text-primary" }, { l: "Ready to publish", v: total.ready, c: "text-success" }, { l: "Published", v: total.published, c: "text-ink" }].map((s) => (
           <div key={s.l}>
             <dd className={cn("text-xl font-semibold tabular-nums sm:text-2xl", s.c)}>{nf(s.v)}</dd>
             <dt className="mt-0.5 text-xs text-muted-foreground">{s.l}</dt>

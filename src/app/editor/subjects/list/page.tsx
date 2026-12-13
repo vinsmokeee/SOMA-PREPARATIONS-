@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = { title: "ME subject list" };
 
 const WAITING = ["awaiting_review", "draft", "ai_generated"];
-const TABS = [{ key: "waiting", label: "Waiting" }, { key: "flagged", label: "Flagged" }, { key: "published", label: "Published" }] as const;
+const TABS = [{ key: "waiting", label: "Waiting" }, { key: "ready", label: "Ready to publish" }, { key: "flagged", label: "Flagged" }, { key: "published", label: "Published" }] as const;
 const uuid = (v: unknown) => (typeof v === "string" && /^[0-9a-f-]{36}$/.test(v) ? v : "");
 const PAGE = 50;
 
@@ -30,7 +30,7 @@ export default async function SubjectListPage({ searchParams }: PageProps<"/edit
     .order("created_at").order("id").range((page - 1) * PAGE, page * PAGE - 1);
   q = spec ? q.eq("specialisation_id", spec) : q.is("specialisation_id", null);
   q = grp ? q.eq("subject_group_id", grp) : q.is("subject_group_id", null);
-  q = tab === "published" ? q.eq("status", "published") : q.in("status", WAITING);
+  q = tab === "published" ? q.eq("status", "published") : tab === "ready" ? q.eq("status", "verified") : q.in("status", WAITING);
   if (tab === "flagged") q = q.eq("flagged", true);
   const { data, count, error } = await q;
   type Raw = Omit<DeskRow, "paper" | "specialisation" | "subject" | "needs_answer"> & { exam_papers: { title: string } | null; specialisations: { name: string } | null; subject_groups: { name: string } | null };

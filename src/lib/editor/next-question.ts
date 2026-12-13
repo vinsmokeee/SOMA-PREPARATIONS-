@@ -19,7 +19,7 @@ const UUID = /^[0-9a-f-]{36}$/;
 export const queueSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("desk"), desk: z.string().refine(isDeskCode), tab: z.enum(TABS.map((t) => t.key) as [string, ...string[]]) }),
   z.object({ kind: z.literal("bank"), f: bankFilter }),
-  z.object({ kind: z.literal("unit"), paper: z.string().regex(UUID), spec: z.string().regex(UUID).or(z.literal("")), grp: z.string().regex(UUID).or(z.literal("")), tab: z.enum(["waiting", "flagged", "published"]) }),
+  z.object({ kind: z.literal("unit"), paper: z.string().regex(UUID), spec: z.string().regex(UUID).or(z.literal("")), grp: z.string().regex(UUID).or(z.literal("")), tab: z.enum(["waiting", "ready", "flagged", "published"]) }),
   z.object({ kind: z.literal("review"), section: z.string().min(1).max(120), batch: z.string().max(120).nullable(), show: z.enum(["all", "flagged", "passed"]) }),
 ]);
 export type QueueCtx = z.infer<typeof queueSchema>;
@@ -60,7 +60,7 @@ function unitParams(c: Extract<QueueCtx, { kind: "unit" }>) {
   return p;
 }
 /** The query string the "ME by subject" list puts on its question links. */
-export function unitQueueQuery(paper: string, spec: string, grp: string, tab: "waiting" | "flagged" | "published"): string {
+export function unitQueueQuery(paper: string, spec: string, grp: string, tab: "waiting" | "ready" | "flagged" | "published"): string {
   return unitParams({ kind: "unit", paper, spec, grp, tab }).toString();
 }
 
@@ -133,7 +133,7 @@ export async function adjacentUnitId(ctx: Extract<QueueCtx, { kind: "unit" }>, c
     .order("created_at", { ascending: fwd }).order("id", { ascending: fwd }).limit(1);
   q = ctx.spec ? q.eq("specialisation_id", ctx.spec) : q.is("specialisation_id", null);
   q = ctx.grp ? q.eq("subject_group_id", ctx.grp) : q.is("subject_group_id", null);
-  q = ctx.tab === "published" ? q.eq("status", "published") : q.in("status", ["awaiting_review", "draft", "ai_generated"]);
+  q = ctx.tab === "published" ? q.eq("status", "published") : ctx.tab === "ready" ? q.eq("status", "verified") : q.in("status", ["awaiting_review", "draft", "ai_generated"]);
   if (ctx.tab === "flagged") q = q.eq("flagged", true);
   const { data } = await q;
   return data?.[0]?.id ?? null;
