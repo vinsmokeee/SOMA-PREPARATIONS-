@@ -7,6 +7,7 @@ Everything here is free and runs inside the existing Supabase database and Verce
 |---|---|---|
 | Server errors (pages, server actions, API routes) | `src/instrumentation.ts` -> `log_app_error` -> table `app_errors` | every error |
 | Browser policy (CSP) reports | `report-uri /api/csp-report` -> `app_errors` (source `csp`) | when a browser reports |
+| Browser crashes and server crashes, with browser/device type (Sentry, optional) | `src/instrumentation-client.ts`, `src/instrumentation.ts`, `src/app/error.tsx`; rules in `src/lib/monitoring/sentry.ts` | every crash, once switched on |
 | Health check | `system_health()`; public at `/api/health` (200 = fine, 503 = problem; codes only) | on request (cached 30 s) |
 | Alerts to super admins | pg_cron `soma-monitoring` -> `system_alerts_check()` -> notifications (in-app, e-mail once the mail sender is set) | every 15 min, one alert per problem per Bhutan day |
 | Clean-up | errors > 30 days (inside the alert job); pg_cron run log > 7 days (`soma-cron-log-cleanup`, daily 03:25 UTC) | daily |
@@ -44,3 +45,11 @@ GitHub Actions in `checks.yml` are pinned to exact commits.
 ## CSP
 Still report-only. After about a week of reports with nothing legitimate in "Recent errors" (source: Browser
 policy), set `CSP_ENFORCE=1` in Vercel and redeploy (undo: remove it).
+
+## Sentry (browser crash reports) - built 13 Dec 2026, OFF until a DSN is set
+Server errors were already recorded in `app_errors`; Sentry adds what only the browser sees (a page that crashes on a student's phone).
+- **Switch on:** create a free Sentry account and a Next.js project (choose the EU data region), copy the project's DSN (an address like `https://<key>@o123.ingest.de.sentry.io/456`), then in Vercel -> Settings -> Environment Variables add `NEXT_PUBLIC_SENTRY_DSN` (Production) and redeploy. The DSN is not a secret (it is public in any website that uses Sentry); never share the Sentry login or auth tokens.
+- **Switch off:** delete that variable and redeploy. With no DSN nothing is loaded or sent (the Sentry code is a separate lazy file that is only fetched when a DSN exists).
+- **Privacy:** no user, cookie, header, IP, form data, query string, breadcrumb, replay, tracing, source line or variable is sent; messages are masked with the same `scrub` as `app_errors`. Test: `tests/unit/sentry.test.ts`, `sentry-sdk.test.ts` (real SDK, fake network). The privacy page has an "Error reports" section. In the Sentry project also turn ON Settings -> Security & Privacy -> "Prevent Storing of IP Addresses" (the code does not send one, but Sentry can note the connecting address unless this is on).
+- **Content-Security-Policy:** `connect-src` allows the Sentry host taken from the DSN (`sentryIngestOrigin`).
+- **Not done (optional later):** readable stack traces need source-map upload (`withSentryConfig` + a Sentry auth token in Vercel); `src/app/global-error.tsx` (root-layout crashes) does not exist, so those are not reported. Free plan: about 5,000 errors a month, one user (check sentry.io/pricing).

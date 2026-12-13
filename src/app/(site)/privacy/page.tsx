@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Privacy" };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy" updated="12 December 2026">
+    <LegalPage title="Privacy" updated="13 December 2026">
       <p>This notice explains what personal information Merit Guide collects and how it is used.</p>
       <h2>What we collect</h2>
       <ul>
@@ -28,6 +28,8 @@ export default function PrivacyPage() {
       <p>For purchases we keep your orders, the amount paid, transaction references, any payment screenshot you upload and subscription history. Screenshots are stored privately and seen only by staff who verify payments. Card or bank-login details are handled by the bank or payment provider, never stored by Merit Guide.</p>
       <h2>Account security</h2>
       <p>To protect your account and enforce the <a href="/account-policy">account-sharing policy</a>, we record the devices you use (browser and system type, a random device identifier), approximate country from your internet connection, and sign-in times. We do not use GPS location.</p>
+      <h2>Error reports</h2>
+      <p>If something breaks, Merit Guide can send a short error report to Sentry, a service we use to find and fix bugs. A report holds the page address (without anything after it), the error message with personal details removed, and your browser and device type. We set it up so it does not include your name, email, Citizen ID, account, cookies, answers or IP address, and we do not use screen recordings.</p>
       <h2>Notifications</h2>
       <p>We send account, payment, subscription and security messages inside Merit Guide, and by e-mail where e-mail sending is set up.</p>
       <h2>How long we keep it</h2>

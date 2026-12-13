@@ -8,9 +8,11 @@
  * (nonces would disable the cached/prerendered pages); the policy still blocks
  * plugins, foreign form targets, <base> hijacking, framing and unknown hosts.
  */
+import { sentryIngestOrigin } from "./monitoring/sentry";
+
 export type HeaderPair = { key: string; value: string };
 
-export function contentSecurityPolicy(supabaseUrl: string | undefined, isDev: boolean, upgradeInsecure = false, turnstile = false): string {
+export function contentSecurityPolicy(supabaseUrl: string | undefined, isDev: boolean, upgradeInsecure = false, turnstile = false, sentryOrigin: string | null = null): string {
   let supabase = "";
   let supabaseWs = "";
   try {
@@ -28,7 +30,7 @@ export function contentSecurityPolicy(supabaseUrl: string | undefined, isDev: bo
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob: ${supabase}`.trim(),
     "font-src 'self' data:",
-    `connect-src 'self' ${supabase} ${supabaseWs}${turnstile ? " https://challenges.cloudflare.com" : ""}`.replace(/\s+/g, " ").trim(),
+    `connect-src 'self' ${supabase} ${supabaseWs}${turnstile ? " https://challenges.cloudflare.com" : ""}${sentryOrigin ? ` ${sentryOrigin}` : ""}`.replace(/\s+/g, " ").trim(),
     // Cloudflare Turnstile (CAPTCHA) shows its check in a frame; only allowed when it is switched on.
     ...(turnstile ? ["frame-src https://challenges.cloudflare.com"] : []),
     "media-src 'self' blob:",
@@ -46,8 +48,8 @@ export function contentSecurityPolicy(supabaseUrl: string | undefined, isDev: bo
   return directives.join("; ");
 }
 
-export function securityHeaders(opts: { supabaseUrl?: string; isDev: boolean; enforceCsp: boolean; turnstile?: boolean }): HeaderPair[] {
-  const csp = contentSecurityPolicy(opts.supabaseUrl, opts.isDev, opts.enforceCsp, opts.turnstile);
+export function securityHeaders(opts: { supabaseUrl?: string; isDev: boolean; enforceCsp: boolean; turnstile?: boolean; sentryDsn?: string }): HeaderPair[] {
+  const csp = contentSecurityPolicy(opts.supabaseUrl, opts.isDev, opts.enforceCsp, opts.turnstile, sentryIngestOrigin(opts.sentryDsn));
   return [
     { key: opts.enforceCsp ? "Content-Security-Policy" : "Content-Security-Policy-Report-Only", value: csp },
     { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
