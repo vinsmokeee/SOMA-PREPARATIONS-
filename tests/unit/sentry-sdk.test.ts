@@ -8,6 +8,7 @@ describe("Sentry SDK with our options (no network)", () => {
     const sent: string[] = [];
     Sentry.init({
       ...sentryOptions("https://key@o1.ingest.de.sentry.io/2"),
+      release: "test-release", // a release switches session messages on, as on GitHub and Vercel
       transport: () => ({ send: async (env: unknown) => { sent.push(JSON.stringify(env)); return {}; }, flush: async () => true }),
     });
     Sentry.setUser({ id: "u1", email: "jigme@example.bt", ip_address: "1.2.3.4" });
@@ -19,6 +20,8 @@ describe("Sentry SDK with our options (no network)", () => {
     expect(event.exception.values[0].value).toBe("Login failed for [email] (CID [number])");
     expect(event.user).toBeUndefined();
     expect(all).not.toContain("1.2.3.4");
+    expect(all).not.toContain('"type":"session"');
+    expect(all).not.toContain("u1");
     expect(all).not.toContain('"modules"');
     // no source lines or local variables around the error
     for (const f of event.exception.values[0].stacktrace?.frames ?? []) {

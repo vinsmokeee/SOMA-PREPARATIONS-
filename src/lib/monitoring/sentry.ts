@@ -57,7 +57,7 @@ export function sentryOptions(dsn: string) {
     beforeSend: <E extends SentryLikeEvent>(event: E): E | null => scrubSentryEvent(event),
     beforeBreadcrumb: () => null,
     // Not needed to find a bug, and they can carry personal data: source lines around the error, values of
-    // local variables, and the list of installed packages.
-    integrations: <I extends { name: string }>(defaults: I[]): I[] => defaults.filter((i) => !["ContextLines", "LocalVariablesAsync", "LocalVariables", "Modules"].includes(i.name)),
+    // local variables, the list of installed packages, and the separate session (release health) messages.
+    integrations: <I extends { name: string }>(defaults: I[]): I[] => defaults.filter((i) => !["ContextLines", "LocalVariablesAsync", "LocalVariables", "Modules", "ProcessSession", "BrowserSession"].includes(i.name)),
   };
 }
