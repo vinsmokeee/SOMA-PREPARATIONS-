@@ -15,9 +15,11 @@ const bankFilter = z.object({
 export type BankFilter = z.infer<typeof bankFilter>;
 const BANK_KEYS = ["status", "stage", "type", "difficulty", "origin", "subject", "q"] as const;
 
+const UUID = /^[0-9a-f-]{36}$/;
 export const queueSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("desk"), desk: z.enum(DESKS.map((d) => d.code) as [string, ...string[]]), tab: z.enum(TABS.map((t) => t.key) as [string, ...string[]]) }),
   z.object({ kind: z.literal("bank"), f: bankFilter }),
+  z.object({ kind: z.literal("unit"), paper: z.string().regex(UUID), spec: z.string().regex(UUID).or(z.literal("")), grp: z.string().regex(UUID).or(z.literal("")), tab: z.enum(["waiting", "flagged", "published"]) }),
   z.object({ kind: z.literal("review"), section: z.string().min(1).max(120), batch: z.string().max(120).nullable(), show: z.enum(["all", "flagged", "passed"]) }),
 ]);
 export type QueueCtx = z.infer<typeof queueSchema>;
@@ -51,7 +53,19 @@ export function bankQueueQuery(f: Partial<BankFilter>): string {
   return bankParams(bankFilter.parse(f)).toString();
 }
 
+function unitParams(c: Extract<QueueCtx, { kind: "unit" }>) {
+  const p = new URLSearchParams({ queue: "unit", paper: c.paper, utab: c.tab });
+  if (c.spec) p.set("spec", c.spec);
+  if (c.grp) p.set("grp", c.grp);
+  return p;
+}
+/** The query string the "ME by subject" list puts on its question links. */
+export function unitQueueQuery(paper: string, spec: string, grp: string, tab: "waiting" | "flagged" | "published"): string {
+  return unitParams({ kind: "unit", paper, spec, grp, tab }).toString();
+}
+
 export function questionUrl(ctx: QueueCtx, id: string): string {
+  if (ctx.kind === "unit") return `/admin/questions/${id}?${unitParams(ctx).toString()}&next=1`;
   if (ctx.kind === "bank") return `/admin/questions/${id}?${bankParams(ctx.f).toString()}&next=1`;
   if (ctx.kind === "desk") return `/editor/${ctx.desk}/q/${id}?tab=${ctx.tab}&next=1`;
   const p = reviewParams(ctx);
@@ -60,6 +74,7 @@ export function questionUrl(ctx: QueueCtx, id: string): string {
 }
 
 export function listUrl(ctx: QueueCtx): string {
+  if (ctx.kind === "unit") return `/editor/subjects/list?${new URLSearchParams({ paper: ctx.paper, ...(ctx.spec ? { spec: ctx.spec } : {}), ...(ctx.grp ? { grp: ctx.grp } : {}), tab: ctx.tab }).toString()}`;
   if (ctx.kind === "bank") {
     const p = new URLSearchParams();
     for (const k of BANK_KEYS) if (ctx.f[k]) p.set(k, ctx.f[k]);
@@ -102,7 +117,26 @@ export async function findNextId(ctx: QueueCtx, currentId: string): Promise<stri
   }
 
   if (ctx.kind === "bank") return adjacentBankId(ctx, currentId, "next");
+  if (ctx.kind === "unit") return adjacentUnitId(ctx, currentId, "next");
   return adjacentReviewId(ctx, currentId, "next");
+}
+
+/** Neighbour in an "ME by subject" list (same order as the list: oldest first). */
+export async function adjacentUnitId(ctx: Extract<QueueCtx, { kind: "unit" }>, currentId: string, dir: "next" | "prev"): Promise<string | null> {
+  const db = await createClient();
+  const { data: cur } = await db.from("questions").select("created_at").eq("id", currentId).maybeSingle();
+  if (!cur) return null;
+  const fwd = dir === "next";
+  let q = db.from("questions").select("id")
+    .or(`created_at.${fwd ? "gt" : "lt"}."${cur.created_at}",and(created_at.eq."${cur.created_at}",id.${fwd ? "gt" : "lt"}.${currentId})`)
+    .eq("stage", "ME").eq("paper_id", ctx.paper)
+    .order("created_at", { ascending: fwd }).order("id", { ascending: fwd }).limit(1);
+  q = ctx.spec ? q.eq("specialisation_id", ctx.spec) : q.is("specialisation_id", null);
+  q = ctx.grp ? q.eq("subject_group_id", ctx.grp) : q.is("subject_group_id", null);
+  q = ctx.tab === "published" ? q.eq("status", "published") : q.in("status", ["awaiting_review", "draft", "ai_generated"]);
+  if (ctx.tab === "flagged") q = q.eq("flagged", true);
+  const { data } = await q;
+  return data?.[0]?.id ?? null;
 }
 
 /** Neighbour in the Question bank list (same filters, newest-changed first). */
