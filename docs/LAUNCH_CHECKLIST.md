@@ -47,6 +47,7 @@ Students buy a **45-day package (PE or ME) whenever they want**, so the site sel
 
 ### 0. Domain and e-mail, in this order (founder, 6 Dec 2026: "I'll buy the domain after a few weeks")
 The e-mail sender needs the domain first, so do these in order. Nothing here is urgent before March 2027 unless the founder wants it sooner.
+- [ ] 0. **Founder's plan (13 Dec 2026): the telecom says `meritguide.bt` is available; founder will buy it in about two weeks (around 27 Dec 2026). Before paying, ask the telecom: price and years, registered in the founder's or business name, can the founder edit DNS records (or send them to the telecom), can name servers be changed. Remind the founder when this date comes. The name could be taken before then.**
 - [ ] 1. **Choose a name and check it is free** (Claude can help check). `.bt` names go through the Bhutan registry; `.com` through any seller. Founder asks the registry or seller for the current price and rules.
 - [ ] 2. **Buy the domain** (founder; yearly fee; use the business card).
 - [ ] 3. **Connect the domain to the website in Vercel** (Claude guides step by step; the old `soma-preparations.vercel.app` address keeps working).
