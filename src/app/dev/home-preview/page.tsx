@@ -150,7 +150,9 @@ export default async function FlowPreviewPage({ searchParams }: PageProps<"/dev/
           <ScoreStatusCard final status={scoreStatus(parseScoreSummary({ max: 100, total: 68, final: true, mcq_max: 10, mcq_score: 7, written_max: 90, written_score: 61,
             waiting: 0, to_check: 0, marking: 0, delayed: 0, failed: 0, feedback_only: 0, marked: 5, not_answered: 0, items: [] })!)} />
         </div>
-        <ResultReview questions={writtenDemo(true)} />
+        <ResultReview
+          questions={[...writtenDemo(true), { ...writtenDemo(false)[0], exam_question_id: "5d000000-0000-4000-8000-000000000009", number: 12, stem: "Describe the role of the Bhutan Election Commission. (You did not choose this question.)", answer: null }]}
+          notChosen={["5d000000-0000-4000-8000-000000000009"]} />
       </div>
     ),
     "me-result": (

@@ -26,7 +26,8 @@ const METHOD = {
   expert: { label: "Expert evaluation", Icon: UserCheck },
 } as const;
 
-export function ResultReview({ questions }: { questions: ResultQuestion[] }) {
+export function ResultReview({ questions, notChosen = [] }: { questions: ResultQuestion[]; notChosen?: string[] }) {
+  const skipped = new Set(notChosen);
   const [filter, setFilter] = useState<Filter>("all");
   const hasWritten = questions.some((q) => q.type !== "mcq");
   const hasMcq = questions.some((q) => q.type === "mcq");
@@ -73,13 +74,13 @@ export function ResultReview({ questions }: { questions: ResultQuestion[] }) {
       </div>
       {visible.length === 0 ? <p className="mt-6 text-sm text-muted-foreground">No questions in this view.</p> : null}
       <ol className="mt-6 space-y-5">
-        {visible.map((q) => <QuestionCard key={q.exam_question_id} q={q} />)}
+        {visible.map((q) => <QuestionCard key={q.exam_question_id} q={q} notChosen={skipped.has(q.exam_question_id)} />)}
       </ol>
     </section>
   );
 }
 
-function QuestionCard({ q }: { q: ResultQuestion }) {
+function QuestionCard({ q, notChosen }: { q: ResultQuestion; notChosen: boolean }) {
   const o = outcome(q);
   const tone = {
     correct: "border-l-success",
@@ -95,6 +96,7 @@ function QuestionCard({ q }: { q: ResultQuestion }) {
         {o === "incorrect" ? <span className="inline-flex items-center gap-1 text-danger"><X className="size-3.5" aria-hidden /> Incorrect</span> : null}
         {o === "unanswered" ? <span>{q.answer?.mark_quality === "outside" ? "Not counted: shading went outside the circle" : q.answer?.mark_quality === "too_light" ? "Not counted: too little shading" : "Not answered"}</span> : null}
         {o === "written" ? <span>{TYPE_LABELS[q.type]}</span> : null}
+        {notChosen ? <span className="rounded-full bg-muted px-2 py-0.5 font-semibold text-ink">Not chosen: not counted</span> : null}
         {q.answer?.flagged ? <span className="inline-flex items-center gap-1 text-warning"><Flag className="size-3" aria-hidden /> Marked</span> : null}
         <span>· {q.subject ?? "Unclassified"}{q.topic ? ` › ${q.topic}` : ""}</span>
         <span>· {q.answer?.time_spent_seconds ? formatDuration(q.answer.time_spent_seconds) : "no time recorded"}</span>
@@ -134,6 +136,9 @@ function QuestionCard({ q }: { q: ResultQuestion }) {
         </ul>
       ) : (
         <div className="mt-4 space-y-4">
+          {notChosen ? (
+            <p className="rounded-lg bg-muted/70 p-3 text-sm text-foreground">You did not choose this question, so it is not marked and does not count. You can still study its model answer and marking criteria below.</p>
+          ) : (<>
           <div>
             <p className="text-sm font-semibold text-ink">Your answer{q.answer?.word_count ? ` · ${q.answer.word_count} words` : ""}</p>
             <p className="mt-1.5 whitespace-pre-wrap rounded-lg bg-muted/70 p-3 text-[15px] leading-relaxed text-foreground">
@@ -159,6 +164,7 @@ function QuestionCard({ q }: { q: ResultQuestion }) {
               ? <p className="text-sm text-muted-foreground">Not marked yet: your mark and feedback appear here when the AI has marked this answer. Meanwhile, compare it with the model answer and marking criteria below.</p>
               : null
           )}
+          </>)}
           {q.model_answer ? (
             <div>
               <p className="text-sm font-semibold text-ink">Model answer</p>
