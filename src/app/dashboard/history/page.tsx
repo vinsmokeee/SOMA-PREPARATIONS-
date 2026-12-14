@@ -36,6 +36,13 @@ export default async function HistoryPage({ searchParams }: PageProps<"/dashboar
     .order("started_at", { ascending: false })
     .limit(100);
   const rows = (data ?? []) as unknown as Row[];
+  // ME papers with written questions: the same total as the result page (multiple choice + written marks so far).
+  const done = rows.filter((r) => r.status !== "in_progress").map((r) => r.id);
+  const { data: totalsRaw } = stage === "ME" && done.length
+    ? await supabase.rpc("my_attempt_totals", { _ids: done })
+    : { data: null };
+  const totals = new Map(((totalsRaw ?? []) as { attempt_id: string; total: number; max: number; final: boolean; has_written: boolean }[])
+    .filter((t) => t.has_written).map((t) => [t.attempt_id, t]));
   const now = requestTimeMs();
 
   return (
@@ -67,7 +74,11 @@ export default async function HistoryPage({ searchParams }: PageProps<"/dashboar
                   ) : (
                     <>
                       {r.status === "auto_submitted" ? <Badge>Auto-submitted</Badge> : null}
-                      {r.max_score ? (
+                      {totals.get(r.id) ? (
+                        <span className="text-sm tabular-nums text-ink">
+                          {Number(totals.get(r.id)!.total)} / {Number(totals.get(r.id)!.max)} marks{totals.get(r.id)!.final ? "" : " so far"}
+                        </span>
+                      ) : r.max_score ? (
                         <span className="text-sm tabular-nums text-ink">
                           {Number(r.score)} marks{attempted ? ` · ${Math.round(((r.correct_count ?? 0) / attempted) * 100)}% accuracy` : ""}
                         </span>

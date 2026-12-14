@@ -17,9 +17,11 @@ export function cutoffComparison(score: number, max: number, c: CutoffRef): { li
 }
 
 /** The colourful summary at the top of a results page. */
-export function ResultHero({ title, score, max, correct, incorrect, unanswered, time, stage, cutoff, marksLabel = "marks" }: {
+export function ResultHero({ title, score, max, correct, incorrect, unanswered, time, stage, cutoff, marksLabel = "marks", tilesTitle, showTiles = true }: {
   title: string; score: number; max: number; correct: number; incorrect: number; unanswered: number; time: string;
   stage: "PE" | "ME"; cutoff: CutoffRef; marksLabel?: string;
+  /** A caption over the correct / wrong / skipped tiles (e.g. "Multiple-choice questions" on a mixed paper). */
+  tilesTitle?: string; showTiles?: boolean;
 }) {
   const pct = max > 0 ? Math.round((score / max) * 100) : 0;
   const cmp = stage === "PE" ? cutoffComparison(score, max, cutoff) : null;
@@ -42,7 +44,9 @@ export function ResultHero({ title, score, max, correct, incorrect, unanswered, 
           <p className="mt-2 flex items-center gap-1 text-sm text-white/85"><Clock className="size-4" aria-hidden /> {time}</p>
         </div>
       </div>
-      <div className="relative mt-5 grid grid-cols-3 gap-2 text-center">
+      {showTiles && tilesTitle ? <p className="relative mt-5 text-xs font-semibold uppercase tracking-wider text-white/80">{tilesTitle}</p> : null}
+      {showTiles ? (
+      <div className={cn("relative grid grid-cols-3 gap-2 text-center", tilesTitle ? "mt-2" : "mt-5")}>
         {[
           { n: correct, label: "correct", icon: CheckCircle2 },
           { n: incorrect, label: "wrong", icon: XCircle },
@@ -55,6 +59,7 @@ export function ResultHero({ title, score, max, correct, incorrect, unanswered, 
           </div>
         ))}
       </div>
+      ) : null}
       {cmp ? (
         <div className={cn("relative mt-4 rounded-2xl p-3 text-sm", cmp.above ? "bg-white text-[#14532d]" : "bg-white/15 text-white")}>
           <p className="font-bold">{cmp.above ? "Above last year's cut-off" : "Below last year's cut-off — keep practising"}</p>
