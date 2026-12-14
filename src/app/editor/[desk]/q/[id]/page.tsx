@@ -14,6 +14,7 @@ import { Alert } from "@/components/ui/alert";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
 import { EditHistory } from "@/components/admin/edit-history";
+import { parseMarkCheck } from "@/lib/admin/mark-check";
 import { reviewQuestionAction } from "@/app/admin/questions/actions";
 import { setFlagAction } from "../../../actions";
 
@@ -42,13 +43,14 @@ export default async function EditorQuestionPage({ params, searchParams }: PageP
   const sp = await searchParams;
   const back = `/editor/${desk}${typeof sp.tab === "string" ? `?tab=${encodeURIComponent(sp.tab)}` : ""}`;
   const db = await createClient();
-  const [{ data: q }, { data: options }, { data: rubric }, { data: refs }, { data: reviews }, lookups] = await Promise.all([
+  const [{ data: q }, { data: options }, { data: rubric }, { data: refs }, { data: reviews }, lookups, { data: markRaw }] = await Promise.all([
     db.from("questions").select("*").eq("id", id).maybeSingle(),
     db.from("question_options").select("id, body, is_correct, position").eq("question_id", id).order("position"),
     db.from("rubric_criteria").select("id, label, description, max_marks, position").eq("question_id", id).order("position"),
     db.from("question_references").select("citation, url").eq("question_id", id),
     db.from("content_reviews").select("id, action, from_status, to_status, comment, created_at").eq("entity_type", "question").eq("entity_id", id).order("created_at", { ascending: false }),
     loadQuestionLookups(),
+    db.rpc("question_mark_check", { _id: id }),
   ]);
   if (!q || !(q.desks as string[]).includes(desk)) notFound();
   const initial: EditorQuestion = {
@@ -94,7 +96,7 @@ export default async function EditorQuestionPage({ params, searchParams }: PageP
         </p>
       ) : null}
       <div className="grid gap-8 grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_320px]">
-        <QuestionEditor key={q.updated_at} initial={initial} lookups={lookups} canPublish={canPublish} queue={{ kind: "desk", desk, tab: isTab(sp.tab) ? sp.tab : "flagged" }} />
+        <QuestionEditor key={q.updated_at} initial={initial} lookups={lookups} canPublish={canPublish} markCheck={parseMarkCheck(markRaw)} queue={{ kind: "desk", desk, tab: isTab(sp.tab) ? sp.tab : "flagged" }} />
         <aside className="min-w-0 space-y-6 [overflow-wrap:anywhere] xl:sticky xl:top-8 xl:self-start">
           <section className={q.flagged ? "rounded-xl border border-warning/40 bg-warning-soft/40 p-4 text-sm" : "rounded-xl border border-border p-4 text-sm"}>
             <h2 className="font-semibold text-ink">{q.flagged ? "Flagged: please check" : "Not flagged"}</h2>

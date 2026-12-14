@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { findSimilarAction, saveQuestionAction, type SimilarQuestion } from "@/app/admin/questions/actions";
 import { Alert } from "@/components/ui/alert";
+import { markWarning, type MarkCheck } from "@/lib/admin/mark-check";
 import { Button } from "@/components/ui/button";
 import { Field, FieldHint, Input, Label, Select, Textarea } from "@/components/ui/input";
 import { TYPE_LABELS } from "@/lib/exam/types";
@@ -92,7 +93,7 @@ let savedFlash: { id: string; message: string } | null = null;
 /** The list this question was opened from; after a save the next question of that list opens (see src/lib/editor/next-question.ts). */
 export type EditorQueue = { kind: "unit"; paper: string; spec: string; grp: string; tab: "waiting" | "ready" | "flagged" | "published" } | { kind: "desk"; desk: string; tab: string } | { kind: "bank"; f: { status: string; stage: string; type: string; difficulty: string; origin: string; subject: string; q: string } } | { kind: "review"; section: string; batch: string | null; show: "all" | "flagged" | "passed" };
 
-export function QuestionEditor({ initial, lookups, readOnlyReason, queue, canPublish }: { initial: EditorQuestion; lookups: EditorLookups; readOnlyReason?: string; queue?: EditorQueue; canPublish?: boolean }) {
+export function QuestionEditor({ initial, lookups, readOnlyReason, queue, canPublish, markCheck }: { initial: EditorQuestion; lookups: EditorLookups; readOnlyReason?: string; queue?: EditorQueue; canPublish?: boolean; markCheck?: MarkCheck | null }) {
   const router = useRouter();
   const [q, setQ] = useState<EditorQuestion>(initial);
   const [pending, start] = useTransition();
@@ -108,6 +109,8 @@ export function QuestionEditor({ initial, lookups, readOnlyReason, queue, canPub
 
   const set = <K extends keyof EditorQuestion>(key: K, value: EditorQuestion[K]) => setQ((s) => ({ ...s, [key]: value }));
   const isMcq = q.question_type === "mcq";
+  // Marks that do not match the subject's RCSC layout keep a question out of mocks: say so here, live as they type.
+  const markWarn = markWarning(markCheck ?? null, q.marks, q.question_type);
   const subjects = lookups.subjects.filter((s) => s.stage === q.stage);
   const topics = lookups.topics.filter((t) => t.subject_id === q.subject_id);
   const papers = lookups.papers.filter((p) => p.stage === q.stage);
@@ -162,6 +165,7 @@ export function QuestionEditor({ initial, lookups, readOnlyReason, queue, canPub
   return (
     <div className="space-y-8">
       {readOnlyReason ? <Alert tone="warning">{readOnlyReason}</Alert> : null}
+      {markWarn ? <Alert tone="warning" title={markWarn.title}>{markWarn.body}</Alert> : null}
 
       <Field>
         <Label htmlFor="stem">Question</Label>
@@ -313,7 +317,8 @@ export function QuestionEditor({ initial, lookups, readOnlyReason, queue, canPub
         </Field>
         <Field>
           <Label htmlFor="marks">Marks</Label>
-          <Input id="marks" type="number" min="0.5" step="0.5" value={q.marks} disabled={disabled} onChange={(e) => set("marks", e.target.value)} className="h-10" />
+          <Input id="marks" type="number" min="0.5" step="0.5" value={q.marks} disabled={disabled} onChange={(e) => set("marks", e.target.value)} className="h-10" aria-invalid={markWarn ? true : undefined} aria-describedby={markWarn ? "marks-warn" : undefined} />
+          {markWarn ? <p id="marks-warn" className="text-[13px] font-medium text-warning">Not the RCSC marks for this paper. See the note at the top.</p> : null}
         </Field>
         <Field>
           <Label htmlFor="difficulty">Difficulty</Label>

@@ -13,6 +13,7 @@ import { loadQuestionLookups, STATUS_LABELS, STATUS_TONES } from "@/lib/admin/qu
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
 import { EditHistory } from "@/components/admin/edit-history";
+import { parseMarkCheck } from "@/lib/admin/mark-check";
 import { reviewQuestionAction } from "../actions";
 import { adjacentBankId, adjacentReviewId, adjacentUnitId, bankFromParams, listUrl, questionUrl } from "@/lib/editor/next-question";
 
@@ -44,7 +45,7 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
   const sp = await searchParams;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const db = await createClient();
-  const [{ data: q }, { data: options }, { data: rubric }, { data: refs }, { data: reviews }, { data: usage }, lookups] = await Promise.all([
+  const [{ data: q }, { data: options }, { data: rubric }, { data: refs }, { data: reviews }, { data: usage }, lookups, { data: markRaw }] = await Promise.all([
     db.from("questions").select("*").eq("id", id).maybeSingle(),
     db.from("question_options").select("id, body, is_correct, position").eq("question_id", id).order("position"),
     db.from("rubric_criteria").select("id, label, description, max_marks, position").eq("question_id", id).order("position"),
@@ -52,6 +53,7 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
     db.from("content_reviews").select("id, action, from_status, to_status, comment, created_at, reviewer_id").eq("entity_type", "question").eq("entity_id", id).order("created_at", { ascending: false }),
     db.from("exam_questions").select("exams!inner(title, status, owner_id)").eq("question_id", id).is("exams.owner_id", null),
     loadQuestionLookups(),
+    db.rpc("question_mark_check", { _id: id }),
   ]);
   if (!q) notFound();
   const aiNote = q.ai_job_id && can(user, "ai.run") ? await loadAiNote(db, q.ai_job_id, q.id) : null;
@@ -155,6 +157,7 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
           lookups={lookups}
           queue={nav}
           canPublish={can(user, "questions.publish")}
+          markCheck={parseMarkCheck(markRaw)}
           readOnlyReason={locked ? "This question has been verified. Only reviewers can change its content." : undefined}
         />
         <aside className="min-w-0 space-y-6 [overflow-wrap:anywhere] xl:sticky xl:top-8 xl:self-start">
