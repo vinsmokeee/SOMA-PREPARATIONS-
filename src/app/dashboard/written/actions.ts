@@ -171,12 +171,21 @@ export async function startAttemptMarkingAction(attemptId: string): Promise<Resu
   if (error || !data) return { ok: false, message: message(error, "Marking could not be started.") };
   const r = data as { queued: string[]; no_allowance: boolean };
   const ids = [...new Set(r.queued ?? [])];
-  if (ids.length) {
-    after(() => Promise.all(ids.map((id) => runEvaluation(id).catch((e) => {
-      console.error("auto marking failed", id, e instanceof Error ? e.message : e);
-    }))));
-  }
+  // At most 6 at once (the AI limit); as soon as one finishes the next starts, instead of waiting a minute for the
+  // scheduler (founder, 14 Dec 2026: "takes a lot of time to tell the final marks"). If other students' work fills the
+  // limit, an answer stays queued and the scheduler starts it within a minute, as before.
+  if (ids.length) after(() => runInTurn(ids, 6));
   return { ok: true, data: { queued: ids.length, noAllowance: Boolean(r.no_allowance) } };
+}
+
+async function runInTurn(ids: string[], atOnce: number): Promise<void> {
+  const next = [...ids];
+  const lane = async () => {
+    for (let id = next.shift(); id; id = next.shift()) {
+      await runEvaluation(id).catch((e) => console.error("auto marking failed", id, e instanceof Error ? e.message : e));
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(atOnce, ids.length) }, lane));
 }
 
 export async function improvedAnswerAction(evaluationId: string, answerId: string): Promise<Result> {
