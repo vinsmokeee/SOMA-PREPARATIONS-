@@ -215,16 +215,28 @@ async function WrittenPanel({ attemptId, stage, written, closedAt, deadline, sum
   const windowEnds = Math.min(new Date(closedAt).getTime(), new Date(deadline).getTime()) + windowMin * 60 * 1000;
   const windowOpen = requestTimeMs() <= windowEnds;
   const canUpload = (q: ResultQuestion) => uploadAllowed(stage, q.type, q.stem);
-  const anyUpload = written.some(canUpload);
+  // The list is only for answers that need the student (founder, 14 Dec 2026: the list below repeated what the answers
+  // section already shows): a handwritten answer to check, a marking that failed or did not start, or a blank question
+  // that can still get handwritten pages. Typed answers that are marked, being marked or waiting are shown further down.
+  const needs = written.filter((q) => {
+    const it = summary?.items.find((x) => x.exam_question_id === q.exam_question_id);
+    if (it?.state === "not_counted") return false;
+    if (it?.state === "to_check" || it?.state === "failed" || it?.state === "to_evaluate") return true;
+    const pages = q.answer?.id ? info.get(q.answer.id)?.answer_pages?.[0]?.count ?? 0 : 0;
+    const hasContent = Boolean(q.answer?.text_answer?.trim()) || pages > 0;
+    return !hasContent && windowOpen && canUpload(q);
+  });
+  if (needs.length === 0) return null;
+  const anyUpload = needs.some(canUpload);
   return (
     <section className="mt-6 rounded-xl border border-border p-5" aria-labelledby="written-h">
-      <h2 id="written-h" className="font-semibold text-ink">Written answers — AI marking</h2>
+      <h2 id="written-h" className="font-semibold text-ink">{needs.length === 1 ? "1 written answer needs you" : `${needs.length} written answers need you`}</h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Your written answers are marked by AI automatically. Open an answer to see its feedback; scroll down to see every answer with the model answer and marking criteria. AI marks are a guide, not official RCSC marks.
+        Your other written answers are marked by AI automatically; scroll down to see them with the model answers and marking criteria. AI marks are a guide, not official RCSC marks.
         {windowOpen && anyUpload ? ` You can still add handwritten answer-sheet photos for about ${Math.max(1, Math.round((windowEnds - requestTimeMs()) / 60000))} minutes.` : ""}
       </p>
       <ul className="mt-3 divide-y divide-border">
-        {written.map((q) => {
+        {needs.map((q) => {
           const r = q.answer?.id ? info.get(q.answer.id) : undefined;
           const ev = r?.evaluations.find((e) => e.method === "ai_feedback" && e.status !== "failed");
           const pages = r?.answer_pages?.[0]?.count ?? 0;

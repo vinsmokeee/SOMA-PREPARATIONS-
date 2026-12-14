@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Bot, Calculator, Check, ExternalLink, Flag, UserCheck, X, Repeat } from "lucide-react";
 import { formatDuration } from "@/lib/exam/logic";
 import { originLabel } from "@/lib/exam/origin";
@@ -147,6 +148,9 @@ function QuestionCard({ q }: { q: ResultQuestion }) {
                   <p className="flex items-center gap-2 text-sm font-semibold text-ink"><m.Icon className="size-4 text-primary" aria-hidden /> {m.label}</p>
                   {ev.score !== null ? <p className="mt-1 text-sm tabular-nums">{Number(ev.score)} / {Number(ev.max_score ?? q.marks)} (Merit Guide practice mark — not an RCSC mark)</p> : null}
                   {ev.feedback ? <p className="mt-1 whitespace-pre-wrap text-sm text-foreground">{ev.feedback}</p> : null}
+                  {ev.method === "ai_feedback" && q.answer?.id ? (
+                    <Link href={`/dashboard/written/${q.answer.id}`} className="mt-2 inline-block text-sm font-medium text-primary hover:underline">More options: improved answer, report an unfair mark</Link>
+                  ) : null}
                 </div>
               );
             })
