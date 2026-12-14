@@ -46,7 +46,7 @@ select tests.assert(not public.paper_mock_ready(:'p3'), 'no mock without a patte
 select tests.assert_fails(format($$select public.start_paper_mock(%L)$$, :'p3'), 'no mock without a pattern (start)');
 reset role;
 insert into public.paper_blueprint_sections (paper_id, sort_order, title, question_type, question_count, marks_each, answer_any, source)
-values (:'p3', 1, 'Essays', 'essay', 2, 20, 1, 'test');
+values (:'p3', 1, 'Essays', 'essay', 2, 10, 1, 'test');  -- the test essays are worth 10 marks; mocks take only exact marks
 set local role authenticated;
 select tests.login(:'a');
 select tests.assert(public.paper_mock_ready(:'p3'), 'mock ready once the pattern is known and the bank is big enough');
@@ -88,7 +88,7 @@ select tests.assert(not public.paper_mock_ready(:'p3'), 'not ready when the bank
 select tests.assert_fails(format($$select public.start_paper_mock(%L)$$, :'p3'), 'not enough questions for the pattern');
 -- Parts of one RCSC question (passage_group) go into a mock together and in order; practice gives one part
 reset role;
-update public.paper_blueprint_sections set question_count = 1, answer_any = null where paper_id = :'p3';
+update public.paper_blueprint_sections set question_count = 1, answer_any = null, marks_each = 20 where paper_id = :'p3';  -- one two-part question of 2 x 10 marks
 update public.questions set passage_group = 'me-test-grp', passage_position = n - 2 from qs where qs.id = questions.id and n in (3, 4);
 update public.questions set passage_group = 'me-test-grp2', passage_position = n from qs where qs.id = questions.id and n in (1, 2);
 set local role authenticated;

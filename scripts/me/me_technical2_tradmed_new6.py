@@ -19,7 +19,8 @@ SOURCE = {"title": "Merit Guide new questions", "year": None, "url": None}
 PATTERN = [
     {"title": "Section Ka, Q1: Multiple choice (སྡེ་ཚན་ཀ)", "type": "mcq", "count": 55, "marks_each": 1, "answer_any": None},
     {"title": "Section Ka, Q2-Q4: Fill in, true or false, matching", "type": "short_answer", "count": 3, "marks_each": 5, "answer_any": None},
-    {"title": "Section Kha: Written questions (སྡེ་ཚན་ཁ)", "type": "descriptive", "count": 9, "marks_each": 3, "answer_any": None},
+    {"title": "Section Kha: Written questions, 3 marks each (སྡེ་ཚན་ཁ)", "type": "descriptive", "count": 6, "marks_each": 3, "answer_any": None},
+    {"title": "Section Kha: Written questions, 4 marks each (སྡེ་ཚན་ཁ)", "type": "descriptive", "count": 3, "marks_each": 4, "answer_any": None},  # 2025 paper: Q1, Q2, Q6 = 4 marks
 ]
 TOPIC = "Traditional Medicine: general subject knowledge"
 ISS = ["Traditional Medicine: written by Claude from the Faculty of Traditional Medicine textbook Jorwa_mengi_ned (founder's reference, in Dzongkha) - a Drungtsho MUST check before publishing.", "Source: Faculty of Traditional Medicine, Khesar Gyalpo University of Medical Sciences of Bhutan, textbook Jorwa_mengi_ned (ftm.edu.bt)"]
