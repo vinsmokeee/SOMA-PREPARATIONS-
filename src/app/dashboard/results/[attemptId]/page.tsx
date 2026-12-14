@@ -17,6 +17,7 @@ import { ensureWrittenAnswerAction } from "@/app/dashboard/written/actions";
 import { uploadAllowed } from "@/lib/exam/upload";
 import type { ResultQuestion } from "@/lib/exam/types";
 import { MeResultPanel } from "@/components/exam/me-result-panel";
+import { parseScoreSummary, scoreStatus, writtenLabel, type ScoreSummary } from "@/lib/exam/score-summary";
 import { retrySummary, type Compare, type Mistake } from "@/lib/exam/retry";
 
 export const metadata: Metadata = { title: "Examination results" };
@@ -26,10 +27,11 @@ export default async function ResultsPage({ params }: PageProps<"/dashboard/resu
   await requireUser(`/dashboard/results/${attemptId}`);
   if (!/^[0-9a-f-]{36}$/i.test(attemptId)) notFound();
   const supabase = await createClient();
-  const [{ data, error }, { data: cut }, { data: repeats }] = await Promise.all([
+  const [{ data, error }, { data: cut }, { data: repeats }, { data: sumRaw }] = await Promise.all([
     supabase.rpc("get_attempt_result", { _attempt_id: attemptId }),
     supabase.from("pe_cutoff_history").select("year, value, unit").order("year", { ascending: false }).limit(1).maybeSingle(),
     supabase.rpc("attempt_repeat_years", { _attempt_id: attemptId }),
+    supabase.rpc("attempt_score_summary", { _attempt_id: attemptId }),
   ]);
   const { data: peAccess } = await supabase.rpc("has_stage_access", { _stage: "PE" });
   if (error?.message?.includes("ATTEMPT_IN_PROGRESS")) redirect(`/exam/${attemptId}`);
@@ -42,6 +44,9 @@ export default async function ResultsPage({ params }: PageProps<"/dashboard/resu
   const mcqs = r.questions.filter((q) => q.type === "mcq");
   const written = r.questions.filter((q) => q.type !== "mcq");
   const mcqMax = mcqs.reduce((s, q) => s + Number(q.marks), 0);
+  // Papers with written questions: one score out of the paper's full marks, "so far" until every written answer is marked.
+  const sum = written.length > 0 ? parseScoreSummary(sumRaw) : null;
+  const status = sum ? scoreStatus(sum) : null;
   const attempted = a.correct_count + a.incorrect_count;
   const accuracy = attempted > 0 ? Math.round((a.correct_count / attempted) * 100) : null;
   const subjects = breakdownBy(r.questions, "subject");
@@ -58,19 +63,26 @@ export default async function ResultsPage({ params }: PageProps<"/dashboard/resu
       <Link href={`/dashboard/history?stage=${r.exam.stage}`} className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-ink">
         <ChevronLeft className="size-4" aria-hidden /> {r.exam.stage} test history
       </Link>
-      {mcqs.length > 0 ? (
+      {mcqs.length > 0 || sum ? (
         <div className="mt-3">
           <ResultHero
-            title={r.exam.title} score={Number(a.score)} max={mcqMax} correct={a.correct_count} incorrect={a.incorrect_count}
+            title={r.exam.title}
+            score={sum ? sum.total : Number(a.score)} max={sum ? sum.max : mcqMax}
+            correct={a.correct_count} incorrect={a.incorrect_count}
             unanswered={mcqs.filter((q) => !q.answer?.selected_option_id).length}
             time={`${formatDuration(a.time_spent_seconds)} of ${r.exam.duration_minutes} min`}
             stage={r.exam.stage as "PE" | "ME"}
+            marksLabel={sum ? (sum.final ? "final marks" : "marks so far") : undefined}
+            tilesTitle={sum && mcqs.length > 0 ? "Multiple-choice questions" : undefined}
+            showTiles={mcqs.length > 0}
             cutoff={cut ? { year: cut.year, value: Number(cut.value), unit: cut.unit as "percent" | "marks" } : null}
           />
+          {status ? <ScoreStatusCard final={sum!.final} status={status} /> : null}
           <p className="mt-2 text-xs text-muted-foreground">
             {a.status === "auto_submitted" ? "Submitted automatically when time ran out" : "Submitted"} on {formatDate(a.submitted_at)}
             {accuracy !== null ? ` · ${accuracy}% of the questions you answered were correct` : ""}
           </p>
+          {mcqs.length > 0 ? (
           <div className="mt-6">
             <CoachCard advice={coach({
               sections: subjects, total: mcqs.length, correct: a.correct_count, wrong: a.incorrect_count,
@@ -83,6 +95,7 @@ export default async function ResultsPage({ params }: PageProps<"/dashboard/resu
               },
             })} />
           </div>
+          ) : null}
         </div>
       ) : (
         <>
@@ -90,7 +103,7 @@ export default async function ResultsPage({ params }: PageProps<"/dashboard/resu
           <p className="mt-1 text-sm text-muted-foreground">Submitted on {formatDate(a.submitted_at)} · time used {formatDuration(a.time_spent_seconds)}</p>
         </>
       )}
-      {written.length > 0 ? <WrittenPanel attemptId={a.id} stage={r.exam.stage} written={written} closedAt={a.submitted_at ?? a.deadline_at} deadline={a.deadline_at} /> : null}
+      {written.length > 0 ? <WrittenPanel attemptId={a.id} stage={r.exam.stage} written={written} closedAt={a.submitted_at ?? a.deadline_at} deadline={a.deadline_at} summary={sum} /> : null}
       {r.exam.negative_mark_per_wrong > 0 && mcqs.length > 0 ? (
         <p className="mt-3 text-xs text-muted-foreground">This practice examination deducted {Number(r.exam.negative_mark_per_wrong)} mark per wrong answer.</p>
       ) : null}
@@ -177,7 +190,7 @@ async function MeResultActions({ attemptId, examId, kind }: { attemptId: string;
   return <MeResultPanel attemptId={attemptId} sum={sum} rows={isRetry ? rows : []} back={back} paperNumber={paperNumber} />;
 }
 
-async function WrittenPanel({ attemptId, stage, written, closedAt, deadline }: { attemptId: string; stage: string; written: ResultQuestion[]; closedAt: string; deadline: string }) {
+async function WrittenPanel({ attemptId, stage, written, closedAt, deadline, summary }: { attemptId: string; stage: string; written: ResultQuestion[]; closedAt: string; deadline: string; summary: ScoreSummary | null }) {
   const db = await createClient();
   const ids = written.map((q) => q.answer?.id).filter(Boolean) as string[];
   const [{ data: rows }, { data: cfg }] = await Promise.all([
@@ -210,7 +223,11 @@ async function WrittenPanel({ attemptId, stage, written, closedAt, deadline }: {
           return (
             <li key={q.exam_question_id} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center">
               <span className="flex-1 text-sm"><span className="font-medium text-ink">Question {q.number}</span> <span className="text-muted-foreground">· {Number(q.marks)} marks</span></span>
-              <Badge tone={ev?.status === "completed" ? "green" : hasContent ? "warning" : "neutral"}>{label}</Badge>
+              {(() => {
+                const it = summary?.items.find((x) => x.exam_question_id === q.exam_question_id);
+                const l = writtenLabel(it?.state, it?.score ?? 0, it?.max ?? Number(q.marks));
+                return l ? <Badge tone={l.tone}>{l.text}</Badge> : <Badge tone={ev?.status === "completed" ? "green" : hasContent ? "warning" : "neutral"}>{label}</Badge>;
+              })()}
               {q.answer?.id && hasContent ? (
                 <Link href={`/dashboard/written/${q.answer.id}`} className="text-sm font-medium text-primary hover:underline">Open</Link>
               ) : windowOpen && canUpload(q) ? (
@@ -222,6 +239,18 @@ async function WrittenPanel({ attemptId, stage, written, closedAt, deadline }: {
           );
         })}
       </ul>
+    </section>
+  );
+}
+
+/** Under the score: final or "so far", the multiple-choice and written parts, and what is still to be marked. */
+function ScoreStatusCard({ final, status }: { final: boolean; status: ReturnType<typeof scoreStatus> }) {
+  return (
+    <section className={final ? "mt-3 rounded-xl border border-border bg-white p-4 text-sm" : "mt-3 rounded-xl border border-[#f0e0b8] bg-warning-soft p-4 text-sm"} aria-label="Your marks">
+      <p className="text-base font-bold text-ink">{status.title}</p>
+      <p className="mt-1 text-ink">{status.parts}</p>
+      {status.todo.length ? <ul className="mt-2 list-disc space-y-1 pl-5 text-ink">{status.todo.map((t) => <li key={t}>{t}</li>)}</ul> : null}
+      {status.notes.map((n) => <p key={n} className="mt-1 text-muted-foreground">{n}</p>)}
     </section>
   );
 }
