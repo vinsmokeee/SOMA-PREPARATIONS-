@@ -17,9 +17,9 @@ export function cutoffComparison(score: number, max: number, c: CutoffRef): { li
 }
 
 /** The colourful summary at the top of a results page. */
-export function ResultHero({ title, score, max, correct, incorrect, unanswered, time, stage, cutoff }: {
+export function ResultHero({ title, score, max, correct, incorrect, unanswered, time, stage, cutoff, marksLabel = "marks" }: {
   title: string; score: number; max: number; correct: number; incorrect: number; unanswered: number; time: string;
-  stage: "PE" | "ME"; cutoff: CutoffRef;
+  stage: "PE" | "ME"; cutoff: CutoffRef; marksLabel?: string;
 }) {
   const pct = max > 0 ? Math.round((score / max) * 100) : 0;
   const cmp = stage === "PE" ? cutoffComparison(score, max, cutoff) : null;
@@ -38,7 +38,7 @@ export function ResultHero({ title, score, max, correct, incorrect, unanswered, 
         </div>
         <div>
           <p className="text-4xl font-black leading-none">{score}<span className="text-xl font-bold text-white/75"> / {max}</span></p>
-          <p className="mt-1 text-sm text-white/85">marks</p>
+          <p className="mt-1 text-sm text-white/85">{marksLabel}</p>
           <p className="mt-2 flex items-center gap-1 text-sm text-white/85"><Clock className="size-4" aria-hidden /> {time}</p>
         </div>
       </div>

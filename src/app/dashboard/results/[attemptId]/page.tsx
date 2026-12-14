@@ -65,8 +65,15 @@ export default async function ResultsPage({ params }: PageProps<"/dashboard/resu
             unanswered={mcqs.filter((q) => !q.answer?.selected_option_id).length}
             time={`${formatDuration(a.time_spent_seconds)} of ${r.exam.duration_minutes} min`}
             stage={r.exam.stage as "PE" | "ME"}
+            marksLabel={written.length > 0 ? "marks, multiple-choice part only" : undefined}
             cutoff={cut ? { year: cut.year, value: Number(cut.value), unit: cut.unit as "percent" | "marks" } : null}
           />
+          {written.length > 0 ? (
+            <p className="mt-3 rounded-lg bg-primary-soft p-3 text-sm text-ink">
+              The score above counts only the multiple-choice questions ({mcqMax} of the paper&apos;s {Number(a.max_score)} marks).
+              The written questions ({Math.max(Number(a.max_score) - mcqMax, 0)} marks) are marked separately, below.
+            </p>
+          ) : null}
           <p className="mt-2 text-xs text-muted-foreground">
             {a.status === "auto_submitted" ? "Submitted automatically when time ran out" : "Submitted"} on {formatDate(a.submitted_at)}
             {accuracy !== null ? ` · ${accuracy}% of the questions you answered were correct` : ""}
