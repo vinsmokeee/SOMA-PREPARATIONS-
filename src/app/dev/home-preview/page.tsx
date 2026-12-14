@@ -14,6 +14,10 @@ import { ChooserInfo } from "@/components/student/exam-info";
 import { CaPracticeBox } from "@/components/student/ca-practice-box";
 import { coach } from "@/lib/exam/coach";
 import { ResultHero, SectionBars } from "@/components/exam/result-hero";
+import { ResultReview } from "@/components/exam/result-review";
+import { ScoreStatusCard } from "@/components/exam/score-status-card";
+import { parseScoreSummary, scoreStatus } from "@/lib/exam/score-summary";
+import type { ResultQuestion } from "@/lib/exam/types";
 import { studentNav } from "@/components/app/student-nav";
 import { ConfirmSubject } from "@/components/student/confirm-subject";
 import { EntryPicker, ExamArea, ExamChooser, FREE_POINTS, MeLocked, PackageChoice, type AreaData } from "@/components/student/exam-flow";
@@ -131,6 +135,24 @@ export default async function FlowPreviewPage({ searchParams }: PageProps<"/dev/
         })} />
       </div>
     ),
+    "me-marking": (
+      <div className="mx-auto max-w-2xl space-y-6">
+        <ResultHero title="Mock test: General Paper II" score={7} max={100} correct={7} incorrect={2} unanswered={1} time="2h 40m of 180 min" stage="ME" cutoff={null}
+          marksLabel="marks so far" tilesTitle="Multiple-choice questions" evaluating />
+        <ResultReview questions={writtenDemo(false)} />
+      </div>
+    ),
+    "me-marked": (
+      <div className="mx-auto max-w-2xl space-y-6">
+        <div>
+          <ResultHero title="Mock test: General Paper II" score={68} max={100} correct={7} incorrect={2} unanswered={1} time="2h 40m of 180 min" stage="ME" cutoff={null}
+            marksLabel="final marks" tilesTitle="Multiple-choice questions" />
+          <ScoreStatusCard final status={scoreStatus(parseScoreSummary({ max: 100, total: 68, final: true, mcq_max: 10, mcq_score: 7, written_max: 90, written_score: 61,
+            waiting: 0, to_check: 0, marking: 0, delayed: 0, failed: 0, feedback_only: 0, marked: 5, not_answered: 0, items: [] })!)} />
+        </div>
+        <ResultReview questions={writtenDemo(true)} />
+      </div>
+    ),
     "me-result": (
       <div className="mx-auto max-w-2xl space-y-6">
         <ResultHero title="Practice paper: General Paper II" score={34} max={50} correct={0} incorrect={0} unanswered={0} time="1h 40m of 180 min" stage="ME" cutoff={null} />
@@ -171,4 +193,25 @@ export default async function FlowPreviewPage({ searchParams }: PageProps<"/dev/
       {content}
     </AppShell>
   );
+}
+
+/** One written question for the result previews (before and after AI marking). */
+function writtenDemo(marked: boolean): ResultQuestion[] {
+  return [{
+    exam_question_id: "5d000000-0000-4000-8000-000000000001", number: 11, section: "Section B", marks: 20, type: "essay",
+    stem: "Discuss how Gross National Happiness guides public policy in Bhutan. Give two examples.",
+    word_limit: 400, explanation: null, subject: "General Paper II", topic: "Governance", difficulty: "medium", options: [], references: [],
+    model_answer: "Gross National Happiness (GNH) is Bhutan's guiding development philosophy. New policies are checked with a GNH policy screening tool against its four pillars: good governance, sustainable socio-economic development, preservation and promotion of culture, and environmental conservation.\n\nExamples: (1) the constitutional requirement to keep at least 60% of the land under forest cover; (2) free basic education and health care as part of equitable development.",
+    rubric: [
+      { label: "Meaning of GNH", description: "Explains GNH and its four pillars", max_marks: 6 },
+      { label: "Policy link", description: "Shows how GNH is used to screen and shape policy", max_marks: 8 },
+      { label: "Examples", description: "Two relevant, correct examples", max_marks: 6 },
+    ],
+    answer: {
+      id: "5d000000-0000-4000-8000-000000000002", selected_option_id: null, text_answer: "GNH means development that balances material progress with well-being. It has four pillars: good governance, sustainable development, culture and environment. Policies are checked with a screening tool before approval.\n\nExample 1: 60% forest cover is kept by the Constitution.\nExample 2: free health care for all citizens.",
+      word_count: 54, flagged: false, is_correct: null, marks_awarded: null, time_spent_seconds: 1500,
+      evaluations: marked ? [{ method: "ai_feedback", score: 15, max_score: 20, completed_at: "2026-12-14T10:00:00Z",
+        feedback: "Good: you named all four pillars and gave two correct examples. To score higher, explain how the GNH screening tool works (who uses it and what happens to a policy that scores low) and link each example to a pillar." }] : [],
+    },
+  }];
 }

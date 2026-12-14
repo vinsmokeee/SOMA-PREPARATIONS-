@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock, MinusCircle, XCircle } from "lucide-react";
+import { CheckCircle2, Clock, Loader2, MinusCircle, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type CutoffRef = { year: number; value: number; unit: "percent" | "marks" } | null;
@@ -17,11 +17,13 @@ export function cutoffComparison(score: number, max: number, c: CutoffRef): { li
 }
 
 /** The colourful summary at the top of a results page. */
-export function ResultHero({ title, score, max, correct, incorrect, unanswered, time, stage, cutoff, marksLabel = "marks", tilesTitle, showTiles = true }: {
+export function ResultHero({ title, score, max, correct, incorrect, unanswered, time, stage, cutoff, marksLabel = "marks", tilesTitle, showTiles = true, evaluating = false }: {
   title: string; score: number; max: number; correct: number; incorrect: number; unanswered: number; time: string;
   stage: "PE" | "ME"; cutoff: CutoffRef; marksLabel?: string;
   /** A caption over the correct / wrong / skipped tiles (e.g. "Multiple-choice questions" on a mixed paper). */
   tilesTitle?: string; showTiles?: boolean;
+  /** Written answers are being marked: a loading sign instead of the total until they are done (founder, 14 Dec 2026). */
+  evaluating?: boolean;
 }) {
   const pct = max > 0 ? Math.round((score / max) * 100) : 0;
   const cmp = stage === "PE" ? cutoffComparison(score, max, cutoff) : null;
@@ -32,6 +34,18 @@ export function ResultHero({ title, score, max, correct, incorrect, unanswered, 
       <span className="absolute -right-10 -top-10 size-40 rounded-full bg-white/10" aria-hidden />
       <p className="relative text-sm font-semibold uppercase tracking-wider text-white/80">Your result</p>
       <h1 className="relative mt-1 text-xl font-extrabold leading-snug text-white sm:text-2xl">{title}</h1>
+      {evaluating ? (
+        <div className="relative mt-5 flex items-center gap-5" role="status" aria-live="polite">
+          <div className="flex size-28 shrink-0 items-center justify-center rounded-full bg-white/15">
+            <Loader2 className="size-12 animate-spin text-yellow-100" aria-hidden />
+          </div>
+          <div>
+            <p className="text-2xl font-black leading-tight">Evaluating your answers…</p>
+            <p className="mt-1 text-sm text-white/85">Your total marks will appear here in a minute or two.</p>
+            <p className="mt-2 flex items-center gap-1 text-sm text-white/85"><Clock className="size-4" aria-hidden /> {time}</p>
+          </div>
+        </div>
+      ) : (
       <div className="relative mt-5 flex items-center gap-5">
         <div className="flex size-28 shrink-0 items-center justify-center rounded-full" style={{ background: ring }} role="img" aria-label={`${pct} percent`}>
           <div className={cn("flex size-[5.5rem] flex-col items-center justify-center rounded-full", stage === "PE" ? "bg-[#9a3412]" : "bg-[#5b1530]")}>
@@ -44,6 +58,7 @@ export function ResultHero({ title, score, max, correct, incorrect, unanswered, 
           <p className="mt-2 flex items-center gap-1 text-sm text-white/85"><Clock className="size-4" aria-hidden /> {time}</p>
         </div>
       </div>
+      )}
       {showTiles && tilesTitle ? <p className="relative mt-5 text-xs font-semibold uppercase tracking-wider text-white/80">{tilesTitle}</p> : null}
       {showTiles ? (
       <div className={cn("relative grid grid-cols-3 gap-2 text-center", tilesTitle ? "mt-2" : "mt-5")}>

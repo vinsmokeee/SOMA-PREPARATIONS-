@@ -21,7 +21,7 @@ function outcome(q: ResultQuestion): "correct" | "incorrect" | "unanswered" | "w
 
 const METHOD = {
   automated: { label: "Automated scoring", Icon: Calculator },
-  ai_feedback: { label: "AI-assisted feedback (indicative only)", Icon: Bot },
+  ai_feedback: { label: "AI marking", Icon: Bot },
   expert: { label: "Expert evaluation", Icon: UserCheck },
 } as const;
 
@@ -151,7 +151,9 @@ function QuestionCard({ q }: { q: ResultQuestion }) {
               );
             })
           ) : (
-            <p className="text-sm text-muted-foreground">Written answers are not marked automatically. Compare your answer with the model answer and rubric below.</p>
+            q.answer?.text_answer?.trim()
+              ? <p className="text-sm text-muted-foreground">Not marked yet: your mark and feedback appear here when the AI has marked this answer. Meanwhile, compare it with the model answer and marking criteria below.</p>
+              : null
           )}
           {q.model_answer ? (
             <div>
@@ -161,7 +163,7 @@ function QuestionCard({ q }: { q: ResultQuestion }) {
           ) : null}
           {q.rubric.length ? (
             <div>
-              <p className="text-sm font-semibold text-ink">Marking rubric</p>
+              <p className="text-sm font-semibold text-ink">Marking criteria</p>
               <ul className="mt-1.5 divide-y divide-border rounded-lg border border-border text-sm">
                 {q.rubric.map((r) => (
                   <li key={r.label} className="flex gap-3 p-3">
