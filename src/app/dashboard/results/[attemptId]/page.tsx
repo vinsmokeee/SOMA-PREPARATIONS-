@@ -17,10 +17,14 @@ import { ensureWrittenAnswerAction } from "@/app/dashboard/written/actions";
 import { uploadAllowed } from "@/lib/exam/upload";
 import type { ResultQuestion } from "@/lib/exam/types";
 import { MeResultPanel } from "@/components/exam/me-result-panel";
-import { parseScoreSummary, scoreStatus, writtenLabel, type ScoreSummary } from "@/lib/exam/score-summary";
+import { isEvaluating, parseScoreSummary, scoreStatus, writtenLabel, type ScoreSummary } from "@/lib/exam/score-summary";
+import { AutoMarking } from "@/components/exam/auto-marking";
+import { ScoreStatusCard } from "@/components/exam/score-status-card";
 import { retrySummary, type Compare, type Mistake } from "@/lib/exam/retry";
 
 export const metadata: Metadata = { title: "Examination results" };
+// Automatic marking runs in the background after the page answers (up to 2 minutes per answer, in parallel).
+export const maxDuration = 300;
 
 export default async function ResultsPage({ params }: PageProps<"/dashboard/results/[attemptId]">) {
   const { attemptId } = await params;
@@ -46,7 +50,12 @@ export default async function ResultsPage({ params }: PageProps<"/dashboard/resu
   const mcqMax = mcqs.reduce((s, q) => s + Number(q.marks), 0);
   // Papers with written questions: one score out of the paper's full marks, "so far" until every written answer is marked.
   const sum = written.length > 0 ? parseScoreSummary(sumRaw) : null;
-  const status = sum ? scoreStatus(sum) : null;
+  // AI markings left: only asked when answers are still waiting (to say "about to be marked" or "no markings left").
+  const markingsLeft = sum && sum.waiting > 0
+    ? Number(((await supabase.rpc("my_evaluation_allowance")).data as { remaining?: number } | null)?.remaining ?? 0)
+    : 0;
+  const evaluating = isEvaluating(sum, markingsLeft);
+  const status = sum ? scoreStatus(sum, sum.waiting > 0 ? markingsLeft : undefined) : null;
   const attempted = a.correct_count + a.incorrect_count;
   const accuracy = attempted > 0 ? Math.round((a.correct_count / attempted) * 100) : null;
   const subjects = breakdownBy(r.questions, "subject");
@@ -75,9 +84,11 @@ export default async function ResultsPage({ params }: PageProps<"/dashboard/resu
             marksLabel={sum ? (sum.final ? "final marks" : "marks so far") : undefined}
             tilesTitle={sum && mcqs.length > 0 ? "Multiple-choice questions" : undefined}
             showTiles={mcqs.length > 0}
+            evaluating={evaluating}
             cutoff={cut ? { year: cut.year, value: Number(cut.value), unit: cut.unit as "percent" | "marks" } : null}
           />
-          {status ? <ScoreStatusCard final={sum!.final} status={status} /> : null}
+          {sum ? <AutoMarking attemptId={a.id} start={sum.waiting > 0 && markingsLeft > 0} watch={evaluating} /> : null}
+          {status && !evaluating ? <ScoreStatusCard final={sum!.final} status={status} /> : null}
           <p className="mt-2 text-xs text-muted-foreground">
             {a.status === "auto_submitted" ? "Submitted automatically when time ran out" : "Submitted"} on {formatDate(a.submitted_at)}
             {accuracy !== null ? ` · ${accuracy}% of the questions you answered were correct` : ""}
@@ -207,9 +218,9 @@ async function WrittenPanel({ attemptId, stage, written, closedAt, deadline, sum
   const anyUpload = written.some(canUpload);
   return (
     <section className="mt-6 rounded-xl border border-border p-5" aria-labelledby="written-h">
-      <h2 id="written-h" className="font-semibold text-ink">Written answers — AI-assisted evaluation</h2>
+      <h2 id="written-h" className="font-semibold text-ink">Written answers — AI marking</h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Open each answer to check handwritten text and get indicative AI feedback. AI marks are not official RCSC marks.
+        Your written answers are marked by AI automatically. Open an answer to see its feedback; scroll down to see every answer with the model answer and marking criteria. AI marks are a guide, not official RCSC marks.
         {windowOpen && anyUpload ? ` You can still add handwritten answer-sheet photos for about ${Math.max(1, Math.round((windowEnds - requestTimeMs()) / 60000))} minutes.` : ""}
       </p>
       <ul className="mt-3 divide-y divide-border">
@@ -239,18 +250,6 @@ async function WrittenPanel({ attemptId, stage, written, closedAt, deadline, sum
           );
         })}
       </ul>
-    </section>
-  );
-}
-
-/** Under the score: final or "so far", the multiple-choice and written parts, and what is still to be marked. */
-function ScoreStatusCard({ final, status }: { final: boolean; status: ReturnType<typeof scoreStatus> }) {
-  return (
-    <section className={final ? "mt-3 rounded-xl border border-border bg-white p-4 text-sm" : "mt-3 rounded-xl border border-[#f0e0b8] bg-warning-soft p-4 text-sm"} aria-label="Your marks">
-      <p className="text-base font-bold text-ink">{status.title}</p>
-      <p className="mt-1 text-ink">{status.parts}</p>
-      {status.todo.length ? <ul className="mt-2 list-disc space-y-1 pl-5 text-ink">{status.todo.map((t) => <li key={t}>{t}</li>)}</ul> : null}
-      {status.notes.map((n) => <p key={n} className="mt-1 text-muted-foreground">{n}</p>)}
     </section>
   );
 }

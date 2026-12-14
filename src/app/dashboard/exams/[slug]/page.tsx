@@ -38,7 +38,7 @@ export default async function ExamInstructionsPage({ params }: PageProps<"/dashb
         "Write your answers in the answer boxes. Word counts are shown as a guide.",
         "Answers are saved automatically while you type.",
         "Move between questions freely and use “Mark for review” to flag answers to revisit.",
-        "After submission you will see model answers and marking rubrics. Written answers are not marked automatically.",
+        "After you submit, written answers are marked by AI automatically, and you will see your marks, the model answers and the marking criteria.",
       ];
 
   return (

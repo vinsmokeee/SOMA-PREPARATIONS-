@@ -138,6 +138,10 @@ export async function confirmTranscriptAction(answerId: string, text: string): P
   const db = await signedIn();
   const { data, error } = await db.rpc("confirm_transcript", { _answer_id: answerId, _text: text });
   if (error) return { ok: false, message: message(error, "Could not save the text.") };
+  // Marking starts by itself once the text is confirmed (founder, 14 Dec 2026). If it cannot start (no AI markings
+  // left, examination still open), the Evaluate button stays as before.
+  const { data: evId } = await db.rpc("request_answer_evaluation", { _answer_id: answerId });
+  if (evId) after(() => runEvaluation(evId as string));
   revalidatePath(`/dashboard/written/${answerId}`);
   return { ok: true, data: { editRatio: Number((data as { edit_ratio: number }).edit_ratio) } };
 }
@@ -153,6 +157,26 @@ export async function requestEvaluationAction(answerId: string): Promise<Result>
   if (ev?.status === "queued") after(() => runEvaluation(evId as string));
   revalidatePath(`/dashboard/written/${answerId}`);
   return { ok: true, data: undefined };
+}
+
+/**
+ * Automatic marking (founder, 14 Dec 2026): the results page calls this once after an examination is submitted. Every
+ * written answer that is ready is put in the AI queue AS THE STUDENT (start_attempt_marking uses the same checks and the
+ * same allowance as pressing Evaluate), then marking starts at once; what the limits hold back is started by the scheduler.
+ */
+export async function startAttemptMarkingAction(attemptId: string): Promise<Result<{ queued: number; noAllowance: boolean }>> {
+  if (!uuid.safeParse(attemptId).success) return { ok: false, message: "Invalid request." };
+  const db = await signedIn();
+  const { data, error } = await db.rpc("start_attempt_marking", { _attempt_id: attemptId });
+  if (error || !data) return { ok: false, message: message(error, "Marking could not be started.") };
+  const r = data as { queued: string[]; no_allowance: boolean };
+  const ids = [...new Set(r.queued ?? [])];
+  if (ids.length) {
+    after(() => Promise.all(ids.map((id) => runEvaluation(id).catch((e) => {
+      console.error("auto marking failed", id, e instanceof Error ? e.message : e);
+    }))));
+  }
+  return { ok: true, data: { queued: ids.length, noAllowance: Boolean(r.no_allowance) } };
 }
 
 export async function improvedAnswerAction(evaluationId: string, answerId: string): Promise<Result> {

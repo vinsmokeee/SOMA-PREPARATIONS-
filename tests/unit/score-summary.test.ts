@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseScoreSummary, scoreStatus, writtenLabel } from "@/lib/exam/score-summary";
+import { isEvaluating, parseScoreSummary, scoreStatus, writtenLabel } from "@/lib/exam/score-summary";
 
 const raw = {
   max: 100, total: 7, final: false, mcq_max: 10, mcq_score: 1, written_max: 90, written_score: 6,
@@ -35,5 +35,22 @@ describe("one score out of the paper's full marks", () => {
   it("ignores anything that is not a summary", () => {
     expect(parseScoreSummary(null)).toBeNull();
     expect(parseScoreSummary({ total: 1 })).toBeNull();
+  });
+
+  it("shows the loading sign only while answers are being marked or about to be", () => {
+    const base = { ...raw, waiting: 0, marking: 0 };
+    expect(isEvaluating(parseScoreSummary({ ...base, marking: 2 }), 0)).toBe(true);
+    expect(isEvaluating(parseScoreSummary({ ...base, waiting: 1 }), 5)).toBe(true);
+    expect(isEvaluating(parseScoreSummary({ ...base, waiting: 1 }), 0)).toBe(false);
+    expect(isEvaluating(parseScoreSummary({ ...base, delayed: 1 }), 5)).toBe(false);
+    expect(isEvaluating(parseScoreSummary({ ...base, final: true }), 5)).toBe(false);
+  });
+
+  it("explains answers waiting for the student, the daily limit or the allowance", () => {
+    const base = { ...raw, waiting: 0, marking: 0 };
+    expect(scoreStatus(parseScoreSummary({ ...base, to_check: 1 })!).todo[0]).toMatch(/handwritten answer needs your check/);
+    expect(scoreStatus(parseScoreSummary({ ...base, delayed: 2 })!).todo[0]).toMatch(/2 answers wait for the daily AI limit/);
+    expect(scoreStatus(parseScoreSummary({ ...base, waiting: 1 })!, 0).todo[0]).toMatch(/used all the AI markings/);
+    expect(writtenLabel("delayed", 0, 10)?.tone).toBe("warning");
   });
 });
