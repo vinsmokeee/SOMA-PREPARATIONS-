@@ -165,7 +165,7 @@ export default async function ResultsPage({ params }: PageProps<"/dashboard/resu
         </div>
       </section>
 
-      <ResultReview questions={r.questions} />
+      <ResultReview questions={r.questions} notChosen={sumRaw ? parseScoreSummary(sumRaw)?.items.filter((i) => i.state === "not_counted").map((i) => i.exam_question_id) : []} />
 
       {r.exam.stage === "PE" && (r.exam.kind === "mock" || r.exam.kind === "sample" || r.exam.kind === "historical") ? (
         <div className="mt-10"><MockCta premium={Boolean(peAccess)} /></div>
