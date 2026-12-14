@@ -13,7 +13,7 @@ import { priceView } from "@/lib/commerce/launch-offer";
 import { ChooserInfo } from "@/components/student/exam-info";
 import { CaPracticeBox } from "@/components/student/ca-practice-box";
 import { coach } from "@/lib/exam/coach";
-import { ResultHero, SectionBars } from "@/components/exam/result-hero";
+import { mixedTiles, ResultHero, SectionBars } from "@/components/exam/result-hero";
 import { ResultReview } from "@/components/exam/result-review";
 import { ScoreStatusCard } from "@/components/exam/score-status-card";
 import { parseScoreSummary, scoreStatus } from "@/lib/exam/score-summary";
@@ -138,7 +138,7 @@ export default async function FlowPreviewPage({ searchParams }: PageProps<"/dev/
     "me-marking": (
       <div className="mx-auto max-w-2xl space-y-6">
         <ResultHero title="Mock test: General Paper II" score={7} max={100} correct={7} incorrect={2} unanswered={1} time="2h 40m of 180 min" stage="ME" cutoff={null}
-          marksLabel="marks so far" tilesTitle="Multiple-choice questions" evaluating />
+          marksLabel="marks so far" evaluating tiles={mixedTiles({ mcqScore: 7, mcqMax: 10, writtenScore: 0, writtenMax: 90, wrong: 2, skipped: 1 })} />
         <ResultReview questions={writtenDemo(false)} />
       </div>
     ),
@@ -146,7 +146,7 @@ export default async function FlowPreviewPage({ searchParams }: PageProps<"/dev/
       <div className="mx-auto max-w-2xl space-y-6">
         <div>
           <ResultHero title="Mock test: General Paper II" score={68} max={100} correct={7} incorrect={2} unanswered={1} time="2h 40m of 180 min" stage="ME" cutoff={null}
-            marksLabel="final marks" tilesTitle="Multiple-choice questions" />
+            marksLabel="final marks" tiles={mixedTiles({ mcqScore: 7, mcqMax: 10, writtenScore: 61, writtenMax: 90, wrong: 2, skipped: 1 })} />
           <ScoreStatusCard final status={scoreStatus(parseScoreSummary({ max: 100, total: 68, final: true, mcq_max: 10, mcq_score: 7, written_max: 90, written_score: 61,
             waiting: 0, to_check: 0, marking: 0, delayed: 0, failed: 0, feedback_only: 0, marked: 5, not_answered: 0, items: [] })!)} />
         </div>
