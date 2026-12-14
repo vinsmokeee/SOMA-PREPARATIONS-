@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { redirect, RedirectType } from "next/navigation";
 import { z } from "zod";
 import { getActionUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
@@ -130,5 +130,7 @@ export async function resumeAttemptAction(formData: FormData): Promise<void> {
   const { error } = await supabase.rpc("resume_attempt", { _attempt_id: parsed.data });
   if (error) redirect(`/dashboard/results/${parsed.data}`);
   revalidatePath("/dashboard", "layout");
-  redirect(`/exam/${parsed.data}`);
+  // Replace the Paused exam page in the history: after the exam is submitted, Back must not lead to Paused exam again
+  // (founder, 14 Dec 2026: "After submission I was taken to this page and couldn't click back").
+  redirect(`/exam/${parsed.data}`, RedirectType.replace);
 }
