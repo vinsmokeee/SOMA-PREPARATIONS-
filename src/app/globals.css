@@ -110,3 +110,11 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Result tiles drop in once the marks are ready (founder, 14 Dec 2026). */
+@keyframes tile-drop {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+.tile-drop { animation: tile-drop 0.45s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .tile-drop { animation: none; } }

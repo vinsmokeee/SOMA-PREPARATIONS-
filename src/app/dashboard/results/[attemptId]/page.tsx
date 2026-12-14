@@ -5,7 +5,7 @@ import { ChevronLeft } from "lucide-react";
 import { CoachCard } from "@/components/exam/coach-card";
 import { FreeLimitNote, MockCta } from "@/components/exam/mock-cta";
 import { coach } from "@/lib/exam/coach";
-import { ResultHero, SectionBars } from "@/components/exam/result-hero";
+import { mixedTiles, ResultHero, SectionBars } from "@/components/exam/result-hero";
 import { ResultReview } from "@/components/exam/result-review";
 import { requireUser } from "@/lib/auth/dal";
 import { breakdownBy, formatDuration, revisionSuggestions } from "@/lib/exam/logic";
@@ -83,7 +83,11 @@ export default async function ResultsPage({ params }: PageProps<"/dashboard/resu
             stage={r.exam.stage as "PE" | "ME"}
             marksLabel={sum ? (sum.final ? "final marks" : "marks so far") : undefined}
             tilesTitle={sum && mcqs.length > 0 ? "Multiple-choice questions" : undefined}
-            showTiles={mcqs.length > 0}
+            showTiles={mcqs.length > 0 || Boolean(sum)}
+            tiles={sum ? mixedTiles({
+              mcqScore: sum.mcq_score, mcqMax: sum.mcq_max, writtenScore: sum.written_score, writtenMax: sum.written_max,
+              wrong: a.incorrect_count, skipped: mcqs.filter((q) => !q.answer?.selected_option_id).length + sum.not_answered,
+            }) : undefined}
             evaluating={evaluating}
             cutoff={cut ? { year: cut.year, value: Number(cut.value), unit: cut.unit as "percent" | "marks" } : null}
           />

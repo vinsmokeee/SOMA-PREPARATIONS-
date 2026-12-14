@@ -1,5 +1,20 @@
-import { CheckCircle2, Clock, Loader2, MinusCircle, XCircle } from "lucide-react";
+import { CheckCircle2, Clock, Loader2, MinusCircle, PenLine, XCircle, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+/** One small box in the score card. */
+export type HeroTile = { label: string; value: string; icon: LucideIcon };
+
+/** The four boxes of a paper with written questions (founder, 14 Dec 2026): multiple-choice marks, written marks, wrong
+ *  answers, skipped questions. A paper without multiple choice shows only written marks and skipped. */
+export function mixedTiles(t: { mcqScore: number; mcqMax: number; writtenScore: number; writtenMax: number; wrong: number; skipped: number }): HeroTile[] {
+  const f = (n: number) => String(Math.round(n * 100) / 100);
+  return [
+    t.mcqMax > 0 ? { label: "MCQ marks", value: `${f(t.mcqScore)}/${f(t.mcqMax)}`, icon: CheckCircle2 } : null,
+    { label: "written marks", value: `${f(t.writtenScore)}/${f(t.writtenMax)}`, icon: PenLine },
+    t.mcqMax > 0 ? { label: "wrong", value: String(t.wrong), icon: XCircle } : null,
+    { label: "skipped", value: String(t.skipped), icon: MinusCircle },
+  ].filter(Boolean) as HeroTile[];
+}
 
 export type CutoffRef = { year: number; value: number; unit: "percent" | "marks" } | null;
 
@@ -17,13 +32,15 @@ export function cutoffComparison(score: number, max: number, c: CutoffRef): { li
 }
 
 /** The colourful summary at the top of a results page. */
-export function ResultHero({ title, score, max, correct, incorrect, unanswered, time, stage, cutoff, marksLabel = "marks", tilesTitle, showTiles = true, evaluating = false }: {
+export function ResultHero({ title, score, max, correct, incorrect, unanswered, time, stage, cutoff, marksLabel = "marks", tilesTitle, showTiles = true, evaluating = false, tiles }: {
   title: string; score: number; max: number; correct: number; incorrect: number; unanswered: number; time: string;
   stage: "PE" | "ME"; cutoff: CutoffRef; marksLabel?: string;
   /** A caption over the correct / wrong / skipped tiles (e.g. "Multiple-choice questions" on a mixed paper). */
   tilesTitle?: string; showTiles?: boolean;
   /** Written answers are being marked: a loading sign instead of the total until they are done (founder, 14 Dec 2026). */
   evaluating?: boolean;
+  /** Boxes to show instead of correct / wrong / skipped (papers with written questions). */
+  tiles?: HeroTile[];
 }) {
   const pct = max > 0 ? Math.round((score / max) * 100) : 0;
   const cmp = stage === "PE" ? cutoffComparison(score, max, cutoff) : null;
@@ -40,7 +57,7 @@ export function ResultHero({ title, score, max, correct, incorrect, unanswered, 
             <Loader2 className="size-12 animate-spin text-yellow-100" aria-hidden />
           </div>
           <div>
-            <p className="text-2xl font-black leading-tight">Evaluating your answers…</p>
+            <p className="text-xl font-black leading-tight sm:text-2xl">Evaluating your answers…</p>
             <p className="mt-1 text-sm text-white/85">Your total marks will appear here in a minute or two.</p>
             <p className="mt-2 flex items-center gap-1 text-sm text-white/85"><Clock className="size-4" aria-hidden /> {time}</p>
           </div>
@@ -59,22 +76,29 @@ export function ResultHero({ title, score, max, correct, incorrect, unanswered, 
         </div>
       </div>
       )}
-      {showTiles && tilesTitle ? <p className="relative mt-5 text-xs font-semibold uppercase tracking-wider text-white/80">{tilesTitle}</p> : null}
-      {showTiles ? (
-      <div className={cn("relative grid grid-cols-3 gap-2 text-center", tilesTitle ? "mt-2" : "mt-5")}>
-        {[
-          { n: correct, label: "correct", icon: CheckCircle2 },
-          { n: incorrect, label: "wrong", icon: XCircle },
-          { n: unanswered, label: "skipped", icon: MinusCircle },
-        ].map((s) => (
-          <div key={s.label} className="rounded-2xl bg-white/15 px-2 py-3">
-            <s.icon className="mx-auto size-5 text-yellow-100" aria-hidden />
-            <p className="mt-1 text-xl font-extrabold leading-none">{s.n}</p>
-            <p className="text-xs text-white/85">{s.label}</p>
+      {showTiles && tilesTitle && !tiles ? <p className="relative mt-5 text-xs font-semibold uppercase tracking-wider text-white/80">{tilesTitle}</p> : null}
+      {showTiles ? (() => {
+        const list: HeroTile[] = tiles ?? [
+          { value: String(correct), label: "correct", icon: CheckCircle2 },
+          { value: String(incorrect), label: "wrong", icon: XCircle },
+          { value: String(unanswered), label: "skipped", icon: MinusCircle },
+        ];
+        return (
+          <div className={cn("relative grid gap-2 text-center", list.length === 4 ? "grid-cols-4" : list.length === 2 ? "grid-cols-2" : "grid-cols-3", tilesTitle && !tiles ? "mt-2" : "mt-5")}>
+            {list.map((t, i) => (
+              <div key={t.label} className={cn("rounded-2xl bg-white/15 px-1.5 py-3", !evaluating && tiles ? "tile-drop" : "")} style={!evaluating && tiles ? { animationDelay: `${i * 90}ms` } : undefined}>
+                <t.icon className="mx-auto size-5 text-yellow-100" aria-hidden />
+                {evaluating ? (
+                  <Loader2 className="mx-auto mt-1.5 size-5 animate-spin text-white/85" aria-label="Loading" />
+                ) : (
+                  <p className={cn("mt-1 font-extrabold leading-none tabular-nums", list.length === 4 ? "text-base sm:text-xl" : "text-xl")}>{t.value}</p>
+                )}
+                <p className="mt-1 text-[11px] leading-tight text-white/85 sm:text-xs">{t.label}</p>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-      ) : null}
+        );
+      })() : null}
       {cmp ? (
         <div className={cn("relative mt-4 rounded-2xl p-3 text-sm", cmp.above ? "bg-white text-[#14532d]" : "bg-white/15 text-white")}>
           <p className="font-bold">{cmp.above ? "Above last year's cut-off" : "Below last year's cut-off — keep practising"}</p>
