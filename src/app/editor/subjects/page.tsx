@@ -20,14 +20,17 @@ function paperLabel(code: string) {
 const nf = (n: number) => n.toLocaleString("en");
 
 /** Every ME paper and subject in one list, so the founder can check and publish subject by subject (founder, 13 Dec 2026). */
-export default async function SubjectsPage() {
+export default async function SubjectsPage({ searchParams }: PageProps<"/editor/subjects">) {
+  const onlyReady = (await searchParams).show === "ready";
   const me = await getCurrentUser();
   if (!me || !can(me, "questions.publish")) notFound();
   const db = await createClient();
   const { data } = await db.rpc("me_subject_units");
-  const units = ((data ?? []) as Unit[]).map((u) => ({ ...u, waiting: Number(u.waiting), flagged: Number(u.flagged), published: Number(u.published), ready: Number(u.ready) }));
+  const all = ((data ?? []) as Unit[]).map((u) => ({ ...u, waiting: Number(u.waiting), flagged: Number(u.flagged), published: Number(u.published), ready: Number(u.ready) }));
+  // "Ready to publish" box: only the subjects that have saved questions, opening straight on that tab.
+  const units = onlyReady ? all.filter((u) => u.ready > 0) : all;
   const papers = [...new Set(units.map((u) => u.paper_code))];
-  const total = units.reduce((a, u) => ({ waiting: a.waiting + u.waiting, ready: a.ready + u.ready, published: a.published + u.published }), { waiting: 0, ready: 0, published: 0 });
+  const total = all.reduce((a, u) => ({ waiting: a.waiting + u.waiting, ready: a.ready + u.ready, published: a.published + u.published }), { waiting: 0, ready: 0, published: 0 });
   const Pill = ({ u }: { u: Unit }) => u.ready > 0
     ? <span className="shrink-0 rounded-full bg-success-soft px-3 py-1 text-xs font-semibold tabular-nums text-success">{nf(u.ready)} ready</span>
     : u.waiting === 0
@@ -38,18 +41,23 @@ export default async function SubjectsPage() {
       {u.waiting ? `${nf(u.waiting)} waiting · ` : ""}{nf(u.published)} published{u.flagged ? <> · <span className="text-warning">{nf(u.flagged)} flagged</span></> : null}
     </span>
   );
-  const href = (u: Unit) => `/editor/subjects/list?${new URLSearchParams({ paper: u.paper_id, ...(u.specialisation_id ? { spec: u.specialisation_id } : {}), ...(u.subject_group_id ? { grp: u.subject_group_id } : {}) }).toString()}`;
+  const href = (u: Unit) => `/editor/subjects/list?${new URLSearchParams({ paper: u.paper_id, ...(u.specialisation_id ? { spec: u.specialisation_id } : {}), ...(u.subject_group_id ? { grp: u.subject_group_id } : {}), ...(onlyReady ? { tab: "ready" } : {}) }).toString()}`;
   return (
     <>
-      <PageTitle title="ME by subject" description="Pick a subject, tick its waiting questions and publish." />
+      <PageTitle title={onlyReady ? "Ready to publish" : "ME by subject"} description={onlyReady ? "Subjects with questions saved by an editor. Pick one to see them." : "Pick a subject, tick its waiting questions and publish."} />
+      {onlyReady ? <Link href="/editor/subjects" className="mb-4 inline-block text-sm font-medium text-primary hover:underline">← All subjects</Link> : null}
       <dl className="mb-8 grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-background py-4 text-center">
-        {[{ l: "Waiting", v: total.waiting, c: "text-primary" }, { l: "Ready to publish", v: total.ready, c: "text-success" }, { l: "Published", v: total.published, c: "text-ink" }].map((s) => (
-          <div key={s.l}>
-            <dd className={cn("text-xl font-semibold tabular-nums sm:text-2xl", s.c)}>{nf(s.v)}</dd>
-            <dt className="mt-0.5 text-xs text-muted-foreground">{s.l}</dt>
-          </div>
-        ))}
+        {[{ l: "Waiting", v: total.waiting, c: "text-primary", to: null }, { l: "Ready to publish", v: total.ready, c: "text-success", to: onlyReady ? "/editor/subjects" : "/editor/subjects?show=ready" }, { l: "Published", v: total.published, c: "text-ink", to: null }].map((s) => {
+          const inner = (
+            <>
+              <dd className={cn("text-xl font-semibold tabular-nums sm:text-2xl", s.c)}>{nf(s.v)}</dd>
+              <dt className="mt-0.5 text-xs text-muted-foreground">{s.l}{s.to ? " ›" : ""}</dt>
+            </>
+          );
+          return s.to ? <Link key={s.l} href={s.to} className="block rounded-xl transition-colors hover:bg-muted">{inner}</Link> : <div key={s.l}>{inner}</div>;
+        })}
       </dl>
+      {units.length === 0 ? <p className="text-sm text-muted-foreground">Nothing saved by editors is waiting to be published.</p> : null}
       <div className="space-y-5">
         {papers.map((code) => {
           const list = units.filter((u) => u.paper_code === code);
