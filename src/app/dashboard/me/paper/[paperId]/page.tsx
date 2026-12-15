@@ -4,6 +4,7 @@ import { PaperHome } from "@/components/student/paper-home";
 import { can, requireUser } from "@/lib/auth/dal";
 import { loadMeProgress } from "@/lib/student/area";
 import { loadExamState } from "@/lib/student/exam-state";
+import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "ME paper" };
 
@@ -14,7 +15,9 @@ export default async function MePaperPage({ params }: { params: Promise<{ paperI
   const state = await loadExamState(user.id);
   if (!state.premium.ME) redirect("/dashboard/me#join-me");
   if (!state.entry.confirmed && !can(user, "users.manage")) redirect("/dashboard/me"); // confirm the subject first
-  const paper = (await loadMeProgress(paperId)).find((p) => p.id === paperId);
+  const db = await createClient();
+  const [progress, { data: limitReached }] = await Promise.all([loadMeProgress(paperId), db.rpc("my_ai_limit_reached")]);
+  const paper = progress.find((p) => p.id === paperId);
   if (!paper) notFound();
-  return <PaperHome p={paper} />;
+  return <PaperHome p={paper} aiLimitReached={limitReached === true} />;
 }
