@@ -1,7 +1,7 @@
 import type { NavSection } from "./app-nav";
 
 /** The student menu (left side on computers; behind the round profile button on phones). */
-export function studentNav(isStaff: boolean): NavSection[] {
+export function studentNav(isStaff: boolean, isEditor = false): NavSection[] {
   return [
     {
       items: [
@@ -39,6 +39,7 @@ export function studentNav(isStaff: boolean): NavSection[] {
         { href: "/contact", label: "Contact & support" },
         { href: "/terms", label: "Terms of use" },
         { href: "/privacy", label: "Privacy" },
+        ...(isEditor ? [{ href: "/editor", label: "Editor desk" }] : []),
         ...(isStaff ? [{ href: "/admin", label: "Administration" }] : []),
       ],
     },
