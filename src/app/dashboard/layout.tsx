@@ -12,15 +12,17 @@ export const instant = false;
 
 export default async function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
   const user = await requireUser("/dashboard");
-  const sections = studentNav(user.isStaff || user.needsTwoStep);
   const primaryRole = user.roles.find((r) => r !== "student") ?? "student";
   const db = await createClient();
-  const [{ data: profile }, { count: unread }, { data: pkgs }, { count: owned }] = await Promise.all([
+  const [{ data: profile }, { count: unread }, { data: pkgs }, { count: owned }, { data: desks }] = await Promise.all([
     db.from("profiles").select("pathway, pe_exam_date, me_exam_date").eq("id", user.id).maybeSingle(),
     db.from("notifications").select("id", { count: "exact", head: true }).is("read_at", null),
     db.from("packages").select("status, sale_starts_at").in("slug", ["pe-premium", "me-premium"]),
     db.from("entitlements").select("id", { count: "exact", head: true }).eq("user_id", user.id).is("revoked_at", null),
+    db.rpc("my_desks"),
   ]);
+  // Editors (invited by the founder) get an "Editor desk" link in the menu.
+  const sections = studentNav(user.isStaff || user.needsTwoStep, ((desks ?? []) as string[]).length > 0);
   // Before the packages open: tell students who have none yet when they will (hidden while no date is set).
   const opensOn = owned ? null : packagesOpeningOn(pkgs ?? []);
   // PE comes first; once a student has started ME, the tabs follow the ME.
