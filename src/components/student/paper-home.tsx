@@ -52,7 +52,7 @@ export function areas(p: MeProgressPaper) {
  * One ME paper (Paper I, II or III): a timed mock paper, practise by question type, and progress for this paper only.
  * Past papers and their years are not shown to students (founder, 20 Nov 2026).
  */
-export function PaperHome({ p }: { p: MeProgressPaper }) {
+export function PaperHome({ p, aiLimitReached = false }: { p: MeProgressPaper; aiLimitReached?: boolean }) {
   const n = roman(p.number);
   const { strong, weak } = areas(p);
   const mocks = [...p.mocks].reverse(); // newest first
@@ -82,6 +82,11 @@ export function PaperHome({ p }: { p: MeProgressPaper }) {
               <li key={b.title}>· {b.title}: {b.answer_any ? `answer any ${b.answer_any} of ${b.count}` : `${b.count} question${b.count === 1 ? "" : "s"}`}{b.marks_each ? `, ${Number(b.marks_each)} marks each` : ""}</li>
             ))}
           </ul>
+        ) : null}
+        {p.mock_ready && aiLimitReached ? (
+          <p role="status" className="mt-4 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200">
+            You have used today&apos;s AI markings. You can still take a mock now, but its written answers will be marked after midnight (Bhutan time), so your final total comes tomorrow.
+          </p>
         ) : null}
         {p.mock_ready ? <MockButton paper={p.id} again={p.mocks.length > 0} /> : (
           <p className="mt-4 rounded-2xl bg-slate-100 p-4 text-sm text-muted-foreground">Mock papers for this paper are being prepared.</p>
