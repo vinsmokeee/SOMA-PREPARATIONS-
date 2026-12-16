@@ -22,8 +22,11 @@ def target_words(item):
     nums = [int("".join(str("༠༡༢༣༤༥༦༧༨༩".index(c)) for c in g)) for g in re.findall(r"[༠-༩]+", hint)]
     if nums:
         return max(nums)
-    if item["marks"] >= 30:
+    marks = int(float(item["marks"]))
+    if marks >= 30:
         return 500
+    if marks <= 15:
+        return 300
     return 400
 
 
