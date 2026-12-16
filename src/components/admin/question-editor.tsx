@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { findSimilarAction, saveQuestionAction, type SimilarQuestion } from "@/app/admin/questions/actions";
 import { Alert } from "@/components/ui/alert";
@@ -95,6 +95,9 @@ export type EditorQueue = { kind: "unit"; paper: string; spec: string; grp: stri
 
 export function QuestionEditor({ initial, lookups, readOnlyReason, queue, canPublish, markCheck }: { initial: EditorQuestion; lookups: EditorLookups; readOnlyReason?: string; queue?: EditorQueue; canPublish?: boolean; markCheck?: MarkCheck | null }) {
   const router = useRouter();
+  // Radio buttons outside a form share one group per page by name. Next.js keeps the previous question's page alive while the next
+  // one opens, so a fixed name made the new question's ticked answer vanish. Each editor gets its own group name.
+  const radioName = useId();
   const [q, setQ] = useState<EditorQuestion>(initial);
   const [pending, start] = useTransition();
   const [result, setResult] = useState<{ tone: "success" | "danger"; message: string; issues?: string[] } | null>(() => {
@@ -204,7 +207,7 @@ export function QuestionEditor({ initial, lookups, readOnlyReason, queue, canPub
                 <label className="mt-2.5 flex items-center gap-2 text-sm font-semibold">
                   <input
                     type="radio"
-                    name="correct"
+                    name={`correct-${radioName}`}
                     checked={o.is_correct}
                     disabled={disabled}
                     onChange={() => set("options", q.options.map((x, j) => ({ ...x, is_correct: j === i })))}
