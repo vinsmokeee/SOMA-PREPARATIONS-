@@ -43,7 +43,9 @@ def check(item, out):
     tgt = target_words(item)
     form = out.get("form", "essay")
     low = 0.55 if form != "essay" else 0.7
-    if words < tgt * low:
+    # LENGTH_OK=id1,id2: items whose short length was checked by hand (e.g. an office order)
+    length_ok = set(filter(None, __import__("os").environ.get("LENGTH_OK", "").split(",")))
+    if words < tgt * low and item["id"] not in length_ok:
         problems.append(f"too short ({words} words, target {tgt})")
     if words > tgt * 1.6:
         problems.append(f"too long ({words} words, target {tgt})")
