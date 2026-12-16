@@ -8,7 +8,6 @@ import { requirePermission } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 import { formatNu } from "@/lib/utils";
 import { createPackage, updatePackage } from "../actions";
-import { PACKAGE_FEATURES } from "@/lib/commerce/features";
 
 export const metadata: Metadata = { title: "Packages & pricing" };
 
@@ -84,12 +83,6 @@ export default async function AdminPackagesPage() {
                   <label className="flex items-center gap-2"><input type="checkbox" name="includes_me" defaultChecked={p.includes_me} /> Includes ME (Main)</label>
                   <label className="flex items-center gap-2"><input type="checkbox" name="renewable" defaultChecked={p.renewable ?? true} /> Can be renewed (adds time to the current expiry)</label>
                   <label className="flex items-center gap-2"><input type="checkbox" name="promo_allowed" defaultChecked={p.promo_allowed ?? true} /> Coupon codes allowed</label>
-                </fieldset>
-                <fieldset className="grid gap-2 text-sm sm:grid-cols-2">
-                  <legend className="mb-1 text-sm font-medium text-ink">Included features</legend>
-                  {Object.entries(PACKAGE_FEATURES).map(([k, label]) => (
-                    <label key={k} className="flex items-center gap-2"><input type="checkbox" name="feature_keys" value={k} defaultChecked={(p.feature_keys ?? []).includes(k)} /> {label}</label>
-                  ))}
                 </fieldset>
                 <AreaField name="features" label="Features shown to students (one per line)" rows={6} defaultValue={(Array.isArray(p.features) ? p.features : []).join("\n")} />
                 <AreaField name="terms" label="Access terms shown to students" rows={3} defaultValue={p.terms} />

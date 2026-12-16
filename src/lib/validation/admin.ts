@@ -160,7 +160,6 @@ export const packageUpdateSchema = z
     programme: z.string().trim().regex(/^[a-z0-9_-]{2,40}$/, "Programme: lower-case letters, numbers or dashes.").default("bcse"),
     category_id: z.preprocess(emptyNullEarly, z.uuid().nullable()),
     ai_evaluations: z.preprocess((v) => (v === undefined || v === "" || v === null ? null : Number(v)), z.number().int().min(0).max(10000).nullable()),
-    feature_keys: z.array(z.string().regex(/^[a-z_]{2,40}$/)).max(20).default([]),
   })
   .refine((p) => p.promo_price === null || p.promo_price < p.price, { path: ["promo_price"], message: "Promotional price must be lower than the regular price." })
   .refine((p) => p.promo_seats === null || p.promo_price !== null, { path: ["promo_seats"], message: "Set the launch price first, then the number of students." })
