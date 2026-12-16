@@ -114,6 +114,12 @@ The Anthropic account is **"Jigme's Individual Org"** (the site's key `merit-gui
 - [ ] Weekly: Admin -> **AI spend** (and "AI funds left"). If AI stops (no credit) students' requests wait safely and run after you top up; you also get an admin notice.
 
 ### 6. Facts and legal
+- [x] **Business licence received** (founder, 16 Dec 2026): Cottage Industries Registration Certificate, business name **MERIT GUIDE**, Thimphu, issued 12 Dec 2026, valid to 12 Dec 2029. (Owner details and certificate number are on the licence: kept off this public repo.)
+- [ ] **TPN (tax number): register at the nearest RRCO within 3 months of the licence, so by 12 Mar 2027** (licence condition 10). Needed before the bank account and payments are finished.
+- [ ] **A second licence is needed (founder, 16 Dec 2026).** The founder was told the current licence (data hosting) does not cover an online exam-preparation service. **Step 1: permission from the Ministry of Education; step 2: the new licence from the Department of Industry.** Starting from scratch. Do this BEFORE the bank account, payment gateway and first real payment. The website, questions, editors and testing are not held up. Claude can help write the service description for the application (what Merit Guide is and does).
+- [ ] (older note, same issue) **Check the licensed activity with the bank / Department of Industry before taking payments.** The licence says "Other data processing, hosting and related activities (Data Centre...)", BSIC 63119, and condition 9 says the business must engage only in the activity written on the licence. Merit Guide is an online exam-preparation (education) service, so ask whether the activity must be added or changed. Do this before the bank account and payment gateway, because they may check it.
+- [ ] Other clearances: condition 7 says all other required clearances must be obtained before operations start. Ask the Department of Industry what applies to an online education service (for example from the education or information and communications authorities).
+- [ ] Put the registered name **Merit Guide** (and address) on the terms, privacy notice and packages page once the bank account and domain are decided.
 - [ ] **RCSC facts confirmed** against the official announcement: paper marks and times, PE exemptions, Paper II
       groups (Admin → Examination structure; unknown values stay empty, never guessed).
 - [x] Approve the **terms, privacy notice and disclaimer** (fill the blanks; a legal check is advised).
