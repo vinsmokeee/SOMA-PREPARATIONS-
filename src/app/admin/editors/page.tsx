@@ -20,6 +20,9 @@ export default async function EditorsPage() {
   const desks = await getDesks();
   const { data } = await db.rpc("list_editors");
   const rows = (data ?? []) as { email: string; desk: string; status: string; since: string }[];
+  // Subjects with every question published are marked "Done" so the founder knows they need no more editing.
+  const { data: prog } = await db.rpc("desk_progress");
+  const progress = new Map(((prog ?? []) as { desk: string; waiting: number; published: number }[]).map((r) => [r.desk, r]));
   const list = [...desks].sort((a, b) => label(a).localeCompare(label(b)));
   return (
     <>
@@ -32,7 +35,13 @@ export default async function EditorsPage() {
             {list.map((d) => (
               <label key={d.code} className="flex items-center gap-3 text-[15px] text-ink">
                 <input type="checkbox" name="desk" value={d.code} className="size-5 shrink-0 accent-[var(--primary)]" />
-                {label(d)}
+                <span className="flex flex-wrap items-center gap-x-2">
+                  {label(d)}
+                  {(() => {
+                    const p = progress.get(d.code);
+                    return p && p.waiting === 0 && p.published > 0 ? <span className="rounded-full bg-success-soft px-2 py-0.5 text-xs font-semibold text-success">Done · {p.published.toLocaleString("en")} published</span> : null;
+                  })()}
+                </span>
               </label>
             ))}
           </fieldset>
