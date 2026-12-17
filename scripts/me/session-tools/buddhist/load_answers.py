@@ -53,8 +53,11 @@ def main():
             probs = check(it, o) if o else ["no answer"]
             if probs:
                 rep.append(f"{it['id']}: SKIPPED - " + "; ".join(probs)); continue
+            if o["answer"].strip() == it["old"].strip():
+                rep.append(f"{it['id']}: unchanged, skipped"); continue
             src = "; ".join(o["src"])
-            note = (f"Full model answer written by Claude ({TODAY}) from the founder's source books (private reference "
+            head = ("Answer rechecked and revised by Claude" if __import__("os").environ.get("REDO") == "1" else "Full model answer written by Claude")
+            note = (f"{head} ({TODAY}) from the founder's source books (private reference "
                     f"repo, buddhist/): {src}. Confidence {o.get('conf','low')}. A Lopon must check it before publishing.")
             if (o.get("notes") or "").strip():
                 note += " Writer's notes: " + o["notes"].strip()
