@@ -315,3 +315,28 @@ export async function publishCheckedPastPapersAction(): Promise<ActionState> {
   revalidatePath("/admin/questions");
   return { status: done ? "success" : "error", message: done ? `${done} past-paper questions are now published for students.` : "Nothing was published. Please try again." };
 }
+
+const removeSchema = z.object({ ids: z.array(z.uuid()).min(1).max(200) });
+
+/**
+ * "Remove" on the current-affairs list (founder, 17 Dec 2026: "remove those unnecessary"): unpublished questions are
+ * rejected, published ones archived. Nothing is deleted; students' answers stay. Each question is checked by review_question.
+ */
+export async function bulkRemoveAction(input: z.input<typeof removeSchema>): Promise<{ done: number; failed: { id: string; message: string }[] }> {
+  const user = await getActionUser();
+  const parsed = removeSchema.safeParse(input);
+  if (!parsed.success || !can(user, "questions.publish")) return { done: 0, failed: (input.ids ?? []).map((id) => ({ id, message: "Not allowed." })) };
+  const supabase = await createClient();
+  let done = 0;
+  const failed: { id: string; message: string }[] = [];
+  for (const id of parsed.data.ids) {
+    const { data: cur } = await supabase.from("questions").select("status").eq("id", id).maybeSingle();
+    const action = cur?.status === "published" ? "archive" : "reject";
+    const { error } = await supabase.rpc("review_question", { _id: id, _action: action, _comment: "Removed from the current-affairs list." });
+    if (error) failed.push({ id, message: `Could not be removed (${error.message.slice(0, 80)}).` });
+    else done++;
+  }
+  revalidatePath("/editor/current-affairs");
+  revalidatePath("/admin/questions");
+  return { done, failed };
+}

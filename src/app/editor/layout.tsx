@@ -14,7 +14,7 @@ export default async function EditorLayout({ children }: LayoutProps<"/editor">)
   if (mine.length === 0) redirect("/dashboard?notice=forbidden");
   const sections: NavSection[] = [
     ...(user.isSuperAdmin ? [] : [{ title: "My subjects", items: desks.map((d) => ({ href: `/editor/${d.code}`, label: d.kind === "group" ? `${d.name} (Paper II)` : d.name })) }]),
-    { items: user.isSuperAdmin ? [{ href: "/editor/subjects", label: "ME by subject" }, { href: "/admin/editors", label: "Editors" }, { href: "/admin", label: "Administration" }] : [{ href: "/dashboard", label: "Student view" }] },
+    { items: user.isSuperAdmin ? [{ href: "/editor/subjects", label: "ME by subject" }, { href: "/editor/current-affairs", label: "Current affairs questions" }, { href: "/admin/editors", label: "Editors" }, { href: "/admin", label: "Administration" }] : [{ href: "/dashboard", label: "Student view" }] },
   ];
   return (
     <AppShell area="admin" home="/editor" sections={sections} user={{ name: user.fullName, email: user.email, roleLabel: user.isSuperAdmin ? "Super administrator" : "Editor" }}>
