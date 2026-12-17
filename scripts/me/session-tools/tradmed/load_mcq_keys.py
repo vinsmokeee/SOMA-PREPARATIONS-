@@ -8,6 +8,7 @@ For ans == null: only a note (what was found), the key stays blank. Writes SQL; 
 usage: load_mcq_keys.py -o out.sql out_a.json [out_b.json ...]
 """
 import json, sys, datetime, os
+# env FLAGSRC: short source name for flag_note (e.g. "the Four Tantras").
 # env SRCNAME overrides the source wording (e.g. the Last Tantra commentaries book, second pass)
 SRCNAME = os.environ.get("SRCNAME", "the founder's Traditional Medicine textbooks")
 SRCNAME8 = os.environ.get("SRCNAME", "the founder's eight Traditional Medicine textbooks")
@@ -29,7 +30,7 @@ for i, o in items.items():
         note = (f"Key set by Claude ({TODAY}) from {SRCNAME}: option {o['ans']}. "
                 f"Confidence {o.get('conf','low')}. Sources: {src}. The Drungtsho must check it before publishing."
                 + (f" Doubt: {o['flaw']}" if o.get("flaw") else "") + (f" Notes: {o['notes']}" if o.get("notes") else ""))
-        fn = f"Drungtsho must check the key (Claude, from {'the Last Tantra' if 'SRCNAME' in os.environ else 'textbooks'}, confidence {o.get('conf','low')})."
+        fn = f"Drungtsho must check the key (Claude, from {os.environ.get('FLAGSRC', 'textbooks')}, confidence {o.get('conf','low')})."
         sql.append(
             f"with g as (select id from public.questions where id='{i}' and status<>'published' and not exists "
             f"(select 1 from public.question_options where question_id='{i}' and is_correct)), "
