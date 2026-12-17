@@ -10,7 +10,8 @@ Run the SQL with scripts/me/session-tools/q.sh.
 """
 import json, re, sys
 
-TODAY = "16 Dec 2026"
+import datetime
+TODAY = datetime.date.today().strftime("%-d %b %Y")
 KEY_HEAD = "གནད་དོན་གཙོ་བོ། (key points)"
 NOTE = (f"Full model answer written by Claude ({TODAY}) from the earlier outline (kept below as key points); "
         "spelling and case endings checked in the DDC Dzongkha-English Dictionary and The Grammar of Dzongkha. "
@@ -92,14 +93,23 @@ def main():
                 report.append(f"{item['id']}: SKIPPED - " + "; ".join(probs))
                 bad += 1
                 continue
-            new = o["answer"].strip() + "\n\n" + KEY_HEAD + "\n" + old_points(item["old"])
-            note = NOTE + (f" Writer's notes: {o['notes'].strip()}" if (o.get("notes") or "").strip() else "")
+            # NO_KEY_POINTS=1: do not keep the old outline (e.g. live questions whose old text had wrong facts)
+            if __import__("os").environ.get("NO_KEY_POINTS") == "1":
+                new = o["answer"].strip()
+            else:
+                new = o["answer"].strip() + "\n\n" + KEY_HEAD + "\n" + old_points(item["old"])
+            base = NOTE
+            if __import__("os").environ.get("NO_KEY_POINTS") == "1":
+                base = (NOTE.replace(" (kept below as key points)", " (old text replaced, not kept)")
+                        .replace("A Dzongkha editor must check style and accuracy before publishing.",
+                                 "Already published: rewritten at the founder's request; a Dzongkha editor should still check it."))
+            note = base + (f" Writer's notes: {o['notes'].strip()}" if (o.get("notes") or "").strip() else "")
             tag = f"x{n:02d}"
             sql.append(
                 f"with u as (update public.questions set model_answer = ${tag}a${new}${tag}a$, "
                 f"ai_review = coalesce(ai_review, '{{}}'::jsonb) || jsonb_build_object('issues', "
                 f"coalesce(ai_review->'issues', '[]'::jsonb) || to_jsonb(array[${tag}n${note}${tag}n$])) "
-                f"where id = '{item['id']}' and model_answer = ${tag}o${item['old']}${tag}o$ and status <> 'published' "
+                f"where id = '{item['id']}' and model_answer = ${tag}o${item['old']}${tag}o$ " + ("" if __import__("os").environ.get("ALLOW_PUBLISHED") == "1" else "and status <> 'published' ") +
                 f"returning 1) insert into _c select count(*) from u;")
             ok += 1
     sql.append("select json_build_object('updated', (select coalesce(sum(n), 0) from _c));")
