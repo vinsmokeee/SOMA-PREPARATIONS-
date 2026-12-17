@@ -118,9 +118,14 @@ export function buildQuestionsPrompt(note: CaNote, count: number, includeWritten
   ].filter(Boolean).join("\n");
 }
 
+const SOURCE_REFERENCE = /\b(?:the|this) (?:available |only )?(?:note|study note|study material|material|reports?|article|headlines?|summary|story|sources?|item|information provided|background provided)\b|\b(?:information|material|sources?|reports?|reporting|details) (?:is |are )?available\b|\bavailable (?:information|reports?|reporting|material|sources?)\b|\baccording to (?:the|this) (?:note|reports?|article|headline|summary|story)\b|\bthe reported details\b|\bheadline\b|\bwas titled\b|\bwhat does (?:this|the) wording\b/i;
+
 /** Validates an objective CA question; written formats need a model answer. */
 export function checkCaQuestion(q: CaQuestion): string | null {
   if (q.stem.trim().length < 15) return "Question too short";
+  // PE audit 17 Dec 2026: questions that test what our source says ("the available information confirms…",
+  // "according to the note") cannot be answered by a student who has not seen the story.
+  if (SOURCE_REFERENCE.test(q.stem)) return "Refers to the source instead of asking a fact";
   if (q.format === "short_answer" || q.format === "analytical") return q.model_answer.trim().length >= 40 ? null : "Model answer missing";
   const n = q.format === "true_false" ? 2 : 4;
   if (q.options.length !== n) return `Expected ${n} options`;

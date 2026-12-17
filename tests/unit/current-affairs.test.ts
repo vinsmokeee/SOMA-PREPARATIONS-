@@ -88,6 +88,17 @@ describe("current-affairs AI checks", () => {
     expect(checkCaQuestion({ ...mcq, format: "fill_blank" })).toMatch(/no blank/);
     expect(checkCaQuestion({ ...mcq, format: "short_answer", model_answer: "" })).toMatch(/Model answer/);
   });
+  it("rejects questions about what the source says (PE audit, 17 Dec 2026)", () => {
+    for (const stem of [
+      "True or false: The available information on the plan states the full cost.",
+      "According to the note, who approved the plan?",
+      "True or false: The only material available on the prize was a short item.",
+      "As of 19 November 2026, a Kuensel report headline stated how much was handed over?",
+      "The city is described as 'planned'. What does this wording imply about the project?",
+    ]) expect(checkCaQuestion({ ...mcq, stem })).toMatch(/source/);
+    expect(checkCaQuestion({ ...mcq, stem: "As of December 2026, which country won the Earthshot Prize for nature?" })).toBeNull();
+    expect(checkCaQuestion({ ...mcq, stem: "Which body published the World Happiness Report in 2026?" })).toBeNull();
+  });
   it("note prompt numbers sources and forbids outside facts", () => {
     const p = buildNotePrompt([{ n: 1, outlet: "Kuensel", tier: "established", title: "TEST headline", date: "2026-11-15T00:00:00Z", url: "https://example.test", text: "TEST body" }]);
     expect(p).toMatch(/\[1\] Kuensel \(established, 2026-11-15\) — TEST headline/);
