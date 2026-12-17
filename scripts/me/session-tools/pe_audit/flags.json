@@ -1,0 +1,2483 @@
+[
+{
+"id": "2fbb8d2f-7712-4962-8cf2-042f9d2db526",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item with 2 options; PE paper uses 4.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "29937163-367a-4ed8-b4a8-2e8de32669a8",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item with 2 options; PE paper uses 4.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "48660c14-3b8b-44b3-997f-39624ea96264",
+"v": "potential",
+"c": [
+"wording",
+"format"
+],
+"note": "'the reported temperature record' is undefined for a student who has not seen the story (should say global temperatures exceeding 2 degrees, Dec 2026); also a quote-recall item and true/false with 2 options.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "d97347a5-62c2-4e79-bf09-7ee00aaf4957",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "'2 degrees' has no baseline (above pre-industrial levels); the story itself says the baseline and measuring body are not stated, so the stem is vague.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "9e7742e2-cbbf-4e1b-b744-f0e89c24400b",
+"v": "potential",
+"c": [
+"format",
+"stale"
+],
+"note": "True/false with 2 options; tests bill-vs-law status which will change once the bill is passed.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "1c3ca966-f5a7-45a5-b598-80bcb2b57f99",
+"v": "potential",
+"c": [
+"stale"
+],
+"note": "Tests an expectation ('expected to be signed' during Modi's Brussels visit) dated 22 Nov; after 16 Dec the signing will have happened or not, so the item ages quickly.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "f1b47eca-07d5-4d45-b65f-249b6455c823",
+"v": "potential",
+"c": [
+"format",
+"stale"
+],
+"note": "True/false with 2 options; 'late 2026' is vague and becomes wrong if the FTA was signed on 16 December 2026.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "994bc9aa-a439-4f3e-aa30-f0f26d734752",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item with 2 options; PE paper uses 4.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "006dc7ad-dde4-4ce2-bc31-0536fac4c4c0",
+"v": "error",
+"c": [
+"wording"
+],
+"note": "Tests what 'the available information' does or does not contain, not a fact; meaningless to a student who has not seen the source. Should be dropped or replaced.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "bfbf00aa-746c-4851-a1f9-4339af6d43fc",
+"v": "potential",
+"c": [
+"format",
+"wording"
+],
+"note": "True/false with 2 options; 'reviewed wide-ranging bilateral ties' is a generic statement that is trivially true and overlaps the previous item.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "edfb1ffb-e055-4107-b168-90eae6f47870",
+"v": "dup",
+"of": "996fd092-773a-4f8b-9eb8-4a1eeacc320f",
+"chunk": "ca30"
+},
+{
+"id": "c0dd396a-5cb2-4b95-b738-e270a745dcf4",
+"v": "error",
+"c": [
+"wording"
+],
+"note": "Tests what 'the available reporting' did or did not make clear, not a fact; meaningless to a student who has not seen the sources.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "f6868333-f8e3-4dca-ba20-aeeb9351c3e1",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "Asks how a report 'should be treated' (source-reliability judgement) rather than a fact; also the key rests on the news being only headlines, which may change once official confirmation appears.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "83cd4843-ab77-453f-b044-28b8c7060aea",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item with 2 options; PE paper uses 4.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "09240ea3-9f11-462c-9b34-34e6371af7aa",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item with 2 options; same fact (no details on institutionalising the dialogue) is also asked in 1c2e3c9a.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "1c2e3c9a-7f64-4087-96b3-4e3db081c92c",
+"v": "dup",
+"of": "09240ea3-9f11-462c-9b34-34e6371af7aa",
+"chunk": "ca30"
+},
+{
+"id": "402ce0b3-fe9a-4185-9b94-b6dc16a25736",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "'As reported' with no date or source; story date is null, so the item cannot be dated. Give the minister's full name (Swarnim Wagle) and a date.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "e41df89e-653f-4a45-9fbe-1a27b9c07978",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "No date in stem and story date is null; a 'what the minister said' item with no time anchor.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "6ac17761-3b9a-4a04-a619-066129a06e60",
+"v": "dup",
+"of": "994bc9aa-a439-4f3e-aa30-f0f26d734752",
+"chunk": "ca30"
+},
+{
+"id": "7975ff3d-e0c1-45cd-b681-01b290971deb",
+"v": "error",
+"c": [
+"wording"
+],
+"note": "Tests whether the report 'came with full details' (what the source contains), not a fact; meaningless to a student who has not seen the source.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "0f18a69c-0e62-43d0-8c92-e74e99b054eb",
+"v": "error",
+"c": [
+"wording"
+],
+"note": "Tests what 'the available information' confirms, not a fact; meaningless to a student who has not seen the source.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "54f9509b-a21c-4400-9687-4f0583634ebf",
+"v": "error",
+"c": [
+"wording"
+],
+"note": "Asks what the word 'planned' in a headline implies; 'the mindfulness city' is not named (Gelephu Mindfulness City) and the item tests source wording, not a fact.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "144ec87f-beb0-4e9c-8b98-522c014b49e8",
+"v": "potential",
+"c": [
+"format",
+"stale"
+],
+"note": "True/false with 2 options; bill-status item that is overtaken by later news (President's assent to delimitation Bills on 14 Dec, item 13d2d24a). Overlaps 9e7742e2.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "40ac8c0b-a936-4a41-ba32-9fef280e242b",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "Asks how to 'describe the claim' (source-reliability judgement) rather than a fact; key depends on the joint statement 'as described' in our note.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "49d8e878-6096-45b4-8796-44e628bce61e",
+"v": "potential",
+"c": [
+"language"
+],
+"note": "Key fine; explanation says 'the note gives no support', which refers to our internal note; reword for students.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "d6642d58-ab95-43e0-ac79-e5624cd9d19d",
+"v": "dup",
+"of": "2420dcbf-103b-4a8e-9a9f-3c35e113b62e",
+"chunk": "ca30"
+},
+{
+"id": "64485613-ab97-46b7-b878-28e05af1bfae",
+"v": "potential",
+"c": [
+"fact"
+],
+"note": "'First time the ICJ held a State responsible for genocide' is the story's wording, but in Bosnia v. Serbia (2007) the ICJ already held Serbia responsible for failing to prevent genocide; the key should say 'responsible for committing genocide' to be safe.",
+"ev": "ICJ judgment, Bosnia and Herzegovina v. Serbia and Montenegro, 26 Feb 2007",
+"chunk": "ca30"
+},
+{
+"id": "e761fb02-c2f4-40ad-83f4-151497e669ad",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item with 2 options; PE paper uses 4.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "a09dc0a9-d4e5-4ade-bd29-947628bfb256",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "Tests a headline's descriptive term; the official name is Gelephu Mindfulness City, so name it and ask a fact instead. Overlaps ccfbf726.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "a1b6e3a3-4125-41fa-988e-40a6f77594fb",
+"v": "error",
+"c": [
+"wording"
+],
+"note": "Tests what 'the available material' gave, not a fact; meaningless to a student who has not seen the source.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "13d2d24a-3334-434e-b7e4-f2c04deeac0a",
+"v": "potential",
+"c": [
+"language"
+],
+"note": "Key fine; explanation mentions 'the study material' (internal); reword.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "4a049085-7dad-454e-a064-2d01731bbab3",
+"v": "dup",
+"of": "c7b369e2-16a0-4b11-a716-1a6910b6ec3f",
+"chunk": "ca30"
+},
+{
+"id": "fab0deb3-9d14-4a21-aa9a-e3d344ed9720",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item with 2 options; PE paper uses 4.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "d72ef1e0-bdd2-4b3f-91bc-7179abde5a3f",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "No date in stem and story date is null; deal not yet signed, so it ages once signed.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "dfbcd954-871c-44ee-a2e3-7bbebe710d5e",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "No date in stem and story date is null.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "21801c37-97a3-40d8-803d-addd25c5d5b3",
+"v": "potential",
+"c": [
+"fact"
+],
+"note": "Key 69.05 km matches the story, but the stem calls it a line 'in Assam'; 69.05 km is the whole route, of which about 66.66 km is in India and 2.39 km in Bhutan. Say 'the Kokrajhar-Gelephu line' instead.",
+"ev": "Sentinel Assam (land acquisition, 69.05 km); ForumIAS India-Bhutan Railway Link (66.66 km India / 2.39 km Bhutan)",
+"chunk": "ca30"
+},
+{
+"id": "ca570dc2-25bd-4215-8286-e647301b8de2",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item with 2 options; compound statement (two facts).",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "1d58cbe0-37f8-47b3-b5db-366f4d504f5f",
+"v": "potential",
+"c": [
+"format",
+"wording"
+],
+"note": "True/false with 2 options; tests who supplied the information and in what form (source detail), not a fact students need.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "4cea4e07-9e24-437b-b45a-8ac8b33a6a13",
+"v": "potential",
+"c": [
+"format",
+"stale"
+],
+"note": "True/false with 2 options; signing expectation will be overtaken in 2027.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "f65a82da-5f11-45d5-9305-b5d123883cde",
+"v": "error",
+"c": [
+"wording"
+],
+"note": "Tests whether 'the reported details' confirm the project name and client (what the source contains), not a fact.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "b2b05506-2a19-4368-91a4-9dfecbf8b1d7",
+"v": "potential",
+"c": [
+"format",
+"wording"
+],
+"note": "True/false with 2 options; venue detail from one report only, trivial for PE.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "f9319011-b711-40da-bc78-461c8c566772",
+"v": "dup",
+"of": "0bebc7b2-fe68-4540-94b4-f595b6be27b2",
+"chunk": "ca30"
+},
+{
+"id": "2781efa1-f37e-4229-a363-be4eb790ff62",
+"v": "error",
+"c": [
+"wording"
+],
+"note": "Unnamed 'the report' and tests what the report indicated about a deal (headline-only source), not a fact.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "8e4042f2-a976-4ad8-a251-1a0537d2b99d",
+"v": "dup",
+"of": "28c70c16-201b-4540-93aa-07cad7b90d68",
+"chunk": "ca30"
+},
+{
+"id": "af7b196e-9125-4b2f-968a-5fd1d9ea62c3",
+"v": "potential",
+"c": [
+"format",
+"stale"
+],
+"note": "True/false with 2 options; proposal-status item that ages once the RMA adopts the rules.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "0fa3f856-3b51-4c05-8215-19b3264c6f04",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item with 2 options; general-knowledge statement, trivially true.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "c2e2d28f-db8d-4e90-8232-b1e17291fd79",
+"v": "error",
+"c": [
+"wording"
+],
+"note": "Quotes a publication title in the stem and then asks what the title links; the answer is given away in the stem and the item tests source wording, not a fact.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "c51ce4f1-eaf7-4ba1-a0e9-90a6b50f6146",
+"v": "error",
+"c": [
+"wording"
+],
+"note": "Tests what 'the only source available' gives, not a fact.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "0328a3ea-30f6-41c5-b053-27113d10dbe7",
+"v": "error",
+"c": [
+"wording"
+],
+"note": "Tests what 'the available report' states, not a fact.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "e4ec0434-1297-43cb-99b8-34ee369173e5",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item with 2 options; overlaps a4fce4dc.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "7f1c671d-ab05-45ab-b41d-700f341205ce",
+"v": "potential",
+"c": [
+"format",
+"stale"
+],
+"note": "True/false with 2 options; status item that ages if a decision is later made.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "875153bf-45cb-4ae2-a3e0-504150169e19",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item with 2 options; general-knowledge statement.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "9c109172-a493-49bc-a1ec-b8c840519050",
+"v": "potential",
+"c": [
+"language"
+],
+"note": "Option B 'International Court of Justice at The Hague only' is oddly worded ('only'); use a clean distractor.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "919a426b-3bc9-41c5-9032-cdff9ea0f14c",
+"v": "dup",
+"of": "a1507f8f-1d32-489f-bfba-bc1ef177f118",
+"chunk": "ca30"
+},
+{
+"id": "e200458b-4dd2-4c3c-9325-94685dd1ede4",
+"v": "potential",
+"c": [
+"wording",
+"stale"
+],
+"note": "No date in stem and story date is null; a travel-plan item that ages once the trip happens.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "12a730c6-6ffc-462c-a29c-7cd73d17126f",
+"v": "dup",
+"of": "745ca66f-a5c6-4041-a8b5-b7b07a057985",
+"chunk": "ca30"
+},
+{
+"id": "b9986c42-d3b8-4267-81cc-2ed466b0d59b",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false with 2 options; status item (explored vs concluded).",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "ff4ea423-94a6-4d09-91f2-88021a5a5542",
+"v": "potential",
+"c": [
+"format",
+"stale"
+],
+"note": "True/false with 2 options; status item that ages if a decision is made.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "336b3832-a0c5-4d15-99a1-9ed30d85c2f2",
+"v": "dup",
+"of": "965bced4-1966-4278-b0bc-de27ac079e90",
+"chunk": "ca30"
+},
+{
+"id": "32705867-4658-43e0-8aa2-0ea682060a6d",
+"v": "dup",
+"of": "0a0c45a7-fbb6-4e02-8b28-3acc4f8a0c73",
+"chunk": "ca30"
+},
+{
+"id": "89f16894-55e3-475f-866f-6d70fc396a0d",
+"v": "dup",
+"of": "a1507f8f-1d32-489f-bfba-bc1ef177f118",
+"chunk": "ca30"
+},
+{
+"id": "60a83ae3-cb7f-4b61-9cbc-bfa08dd0191b",
+"v": "potential",
+"c": [
+"format",
+"wording"
+],
+"note": "True/false with 2 options; 'Based on the report' and asks how an approval 'can be treated' (judgement); overlaps f6868333 and e5688e63.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "0c9db741-bc3d-4543-9308-b0413983099d",
+"v": "error",
+"c": [
+"wording"
+],
+"note": "Tests what 'the available report' explains, not a fact.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "319b135e-841e-4be9-9505-faaca46dedf3",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false with 2 options; compound statement; overlaps 763b18a4 (G20 in US).",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "7fd07246-6d1e-4e12-84e9-7e0cc7b03b92",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "'As of the latest report' is vague and the story date is null; give a date.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "9de81620-0ff9-47c9-9448-c9c5d127c7e2",
+"v": "potential",
+"c": [
+"wording",
+"format",
+"stale"
+],
+"note": "True/false judgement on how truces 'should be treated', not a fact; goes stale once the holidays pass.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "a8f51521-40cb-45c6-bd9d-fc1bc673cac7",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item with 2 options; status item.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "393e53cf-f759-4fde-b4b4-40e8b038cbd0",
+"v": "potential",
+"c": [
+"language"
+],
+"note": "Key correct (UN Charter Art. 97); 'As of December 2026' is unneeded for a standing rule, and explanation cites 'the background provided'.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "e350d643-587a-437b-97c2-7a30e58b2e8f",
+"v": "potential",
+"c": [
+"format",
+"stale"
+],
+"note": "True/false with 2 options; goes stale once a successor is chosen.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "3f653f10-11c9-41ec-8246-f07507bccbc6",
+"v": "potential",
+"c": [
+"format",
+"stale"
+],
+"note": "True/false with 2 options; delivery-status item that ages once the radar is delivered.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "03964b0b-e3a3-42ca-81d3-03fd47be5139",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false with 2 options; compound statement (cause and effect) is less clean than a single fact.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "f7e857db-63c7-4351-80a9-f4771a5418de",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "Asks how to characterise a headline-only report (source reliability), not a fact; key lists what is 'not confirmed' in our source.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "017e4055-b3e5-4dd3-a0fc-c327d1550094",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "Tests the wording of an article excerpt ('vision conceived decades ago'), not a hard fact. Better fact to ask: category (Protect and Restore Nature, for Restore Bhutan), first country to win, ceremony in Mumbai 17 Nov 2026.",
+"ev": "Mongabay 'Bhutan wins $1.3m Earthshot Prize' (Nov 2026); Daily Bhutan 'Bhutan Wins 2026 Earthshot Prize for National Restoration Programme'",
+"chunk": "ca30"
+},
+{
+"id": "5e19de55-4975-4d9d-accd-4caa3ee539a9",
+"v": "dup",
+"of": "285abebe-5598-4711-b91d-16889d605a06",
+"chunk": "ca30"
+},
+{
+"id": "0ddb16f8-6e94-42e4-a5ea-afd3df405460",
+"v": "potential",
+"c": [
+"language"
+],
+"note": "Key correct (Trashigang is in eastern Bhutan); explanation says 'where the note places it' (internal wording).",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "c9140964-a661-4439-9ad2-0dbabea316cf",
+"v": "error",
+"c": [
+"wording"
+],
+"note": "Tests whether a headline 'provides full details', not a fact.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "4605b34b-c460-4c01-8733-0295f0156e97",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "Overlaps d2aa2a62 (Rs 4,534 crore) and 9aa48b7e (Patel L1 for Dorjilung); also these reports call Rs 4,534 crore a 'bid' while c44c6b58 calls it an 'order secured', so award status is unclear.",
+"ev": "",
+"chunk": "ca30"
+},
+{
+"id": "5ee3aa54-ae3a-4542-86be-d8d936449dee",
+"v": "dup",
+"of": "6f19a359-83dd-44ca-8547-2e684e4547be",
+"chunk": "ca30"
+},
+{
+"id": "7028db96-df6b-4bf3-89d2-1100375083e0",
+"v": "dup",
+"of": "f6868333-f8e3-4dca-ba20-aeeb9351c3e1",
+"chunk": "ca30"
+},
+{
+"id": "85703efe-d187-4ee0-9df1-6eabf1a1e4c3",
+"v": "dup",
+"of": "e5688e63-d197-4013-bc93-36c493bd1c57",
+"chunk": "ca30"
+},
+{
+"id": "a7b824c2-1ae7-43ef-9913-f8b775ad0682",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "d784bf65-b909-401e-a02c-5489e0ac04f5",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "87cbaf04-8150-468a-a336-a38f0ed50337",
+"v": "error",
+"c": [
+"wording",
+"format"
+],
+"note": "Tests what 'the information available' does/does not contain, not a fact; T/F with 2 options.",
+"ev": "Stem: 'The information available on the India-U.S. joint statement sets out the specific tariff rates'.",
+"chunk": "ca31"
+},
+{
+"id": "69aa9eef-5e0a-4198-88fa-423a0acb5a0c",
+"v": "error",
+"c": [
+"wording",
+"format"
+],
+"note": "Tests what 'the reports' do/don't say (unnamed sources), not a fact; T/F with 2 options.",
+"ev": "Summary: 'The sources provide only headlines, so ... approving authority ... not stated'.",
+"chunk": "ca31"
+},
+{
+"id": "5fbba232-96f6-476f-b1b6-ec616cc83ad4",
+"v": "potential",
+"c": [
+"fact"
+],
+"note": "The EUR 93.5 billion figure is not in the story; it is the widely quoted Horizon Europe budget so likely correct, but unsupported by source.",
+"ev": "Summary mentions Horizon Europe but no amount.",
+"chunk": "ca31"
+},
+{
+"id": "3f3872cd-49ed-48d4-b460-495a82f3f37e",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "bd1da9b1-9576-4f43-8f30-eb951c78e19b",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "1fc06846-1a2c-4c46-8dac-2267f9ce1b07",
+"v": "potential",
+"c": [
+"fact"
+],
+"note": "Story is dated 16 Nov 2026 but says the Trump-Putin bilateral was on 19 Nov; date inconsistency, the 19 Nov date may be wrong.",
+"ev": "d=2026-11-16; summary 'On 19 November Trump and Putin first held a bilateral meeting'.",
+"chunk": "ca31"
+},
+{
+"id": "f18e73d0-f7c8-408c-a2e4-d54137b12a0f",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "ef1d8827-e6c6-453f-a879-11922cfb2e98",
+"v": "potential",
+"c": [
+"stale"
+],
+"note": "Stem 'As of the latest plans' gives no date; the July 2035 date may change. Give the report date (Nov 2026).",
+"ev": "Stem wording.",
+"chunk": "ca31"
+},
+{
+"id": "b8210dbb-3a38-49ad-83ce-fab9885409be",
+"v": "dup",
+"of": "9dba6f3d-340c-4e0c-b86d-07f68531df4d",
+"chunk": "ca31"
+},
+{
+"id": "e50378e6-5467-4f65-a0ba-6cc993a2a4dc",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "19641a23-5379-4a8c-95f2-a2d5cb37fa60",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "792c4261-cf31-4829-8524-0a08af222b66",
+"v": "error",
+"c": [
+"wording",
+"format"
+],
+"note": "Tests what 'the available reports' state, not a fact a student can know; T/F with 2 options.",
+"ev": "Stem: 'the available reports ... stated its membership, funding and timeline'.",
+"chunk": "ca31"
+},
+{
+"id": "3eac910c-a2ef-4add-bcbe-a624e774c270",
+"v": "error",
+"c": [
+"wording",
+"format"
+],
+"note": "Meta question about whether 'the headline alone' was sufficient; not answerable as a current-affairs fact; T/F.",
+"ev": "Stem: 'The headline alone ... was sufficient to establish the purpose'.",
+"chunk": "ca31"
+},
+{
+"id": "76cb95ef-2da9-4f4d-a3b1-02993766be09",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "Answer is given away by the headline quoted in the stem ('India hands over ... to Bhutan'); trivial item.",
+"ev": "Stem quotes headline.",
+"chunk": "ca31"
+},
+{
+"id": "b7a55c03-2eab-49fa-bb6d-94d7b6869818",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "47e3d58d-46a3-4a45-a516-af36ed3a244c",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "'Shah' is not identified (full name, country, office) and no year/month context; story has no date.",
+"ev": "Stem: 'Shah was scheduled to begin a state visit to India'; d=null.",
+"chunk": "ca31"
+},
+{
+"id": "dbaa3136-a863-4db3-9b1d-84b2b7a0ddbd",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "'Shah' not identified (name, country); student cannot place the visit.",
+"ev": "Stem: 'talks between Shah and Modi'.",
+"chunk": "ca31"
+},
+{
+"id": "8e97de56-5bc4-43ac-badd-f838342fa2d6",
+"v": "error",
+"c": [
+"wording",
+"format"
+],
+"note": "Tests whether 'the available report' explains reasons, not a fact; T/F.",
+"ev": "Stem: 'The available report ... explains the reasons'.",
+"chunk": "ca31"
+},
+{
+"id": "23f3ba04-b0d7-4680-9471-36bc7329651d",
+"v": "dup",
+"of": "fe05756c-a7a9-4ef0-90ff-60d333fed02b",
+"chunk": "ca31"
+},
+{
+"id": "a8cbbac7-25c5-4c4b-a0e2-f4b26b730e7f",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "5118ce72-577a-4ce3-879f-14d7ac89b208",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "'TER' is never defined; a student cannot know what figure is meant (the story itself says what TER stands for is not known). Name the figure or drop.",
+"ev": "Summary: 'no further detail, such as what TER stands for, the unit ... can be confirmed'.",
+"chunk": "ca31"
+},
+{
+"id": "6bdc9158-f610-40e5-9b95-47cb387d13f6",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "Undefined acronym 'TER' (meaning unknown even in the story).",
+"ev": "Same story as 5118ce72.",
+"chunk": "ca31"
+},
+{
+"id": "efdded1c-c1ac-4bf4-ad97-afa59289fdc4",
+"v": "potential",
+"c": [
+"wording",
+"format"
+],
+"note": "Undefined 'TER'; T/F with 2 options; mostly restates the previous item.",
+"ev": "Same story as 5118ce72.",
+"chunk": "ca31"
+},
+{
+"id": "4fbca7d7-306a-4ec6-9448-5563d0b52f8d",
+"v": "dup",
+"of": "69aa9eef-5e0a-4198-88fa-423a0acb5a0c",
+"chunk": "ca31"
+},
+{
+"id": "b9b0a7a1-adbf-4167-b315-bcfc0f3d6b73",
+"v": "dup",
+"of": "fe05756c-a7a9-4ef0-90ff-60d333fed02b",
+"chunk": "ca31"
+},
+{
+"id": "df6b8441-d147-47f8-be5f-63a8ac6e521b",
+"v": "error",
+"c": [
+"wording",
+"format"
+],
+"note": "Tests what 'the available report' states, not a fact; T/F. Fuller reports do name the category (Protect and Restore Nature; Bhutan won as a country), so the 'False' key is about our source only.",
+"ev": "WebSearch: euronews.com 2026-11-17, natureworldnews 'Bhutan becomes first country to win Earthshot Prize'.",
+"chunk": "ca31"
+},
+{
+"id": "5ab4aadb-a6c2-44e1-8747-a8b4f1a5b251",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "b2a2414f-e82e-48aa-824c-4838e5c03d46",
+"v": "potential",
+"c": [
+"key",
+"language"
+],
+"note": "Explanation misreads 'call on President Petr Pavel' as a phone call; 'call on' means a courtesy visit/meeting, so distractor 'President Petr Pavel' is weaker than claimed. Stem asks who he would 'hold talks with' so key is acceptable, but fix explanation.",
+"ev": "Summary: 'He will also call on President Petr Pavel'; X: 'Pavel was to receive a call from him'.",
+"chunk": "ca31"
+},
+{
+"id": "320b42b6-1496-409c-949c-f1012593feea",
+"v": "potential",
+"c": [
+"key"
+],
+"note": "Distractor C includes 'a collapse of the 2022 truce', which the story does report (calm after 2022 truce collapsed); partly true distractor.",
+"ev": "Summary: 'the relative calm that followed the 2022 truce has collapsed'.",
+"chunk": "ca31"
+},
+{
+"id": "d0dbe324-6823-43df-947e-063e7bd47a14",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "1f826898-d0fc-4a31-9934-cdbeeb76bf49",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "07d5baac-9b99-4a2f-8ffc-2aad023c149a",
+"v": "potential",
+"c": [
+"wording",
+"format"
+],
+"note": "Vague: 'a Prime Minister's visit' with no name, country or date; tests the planned/completed framing rather than a fact; T/F.",
+"ev": "Story date null; summary: 'does not give ... the dates of the visit or the name of the Prime Minister'.",
+"chunk": "ca31"
+},
+{
+"id": "6839a4c0-1e7d-4bd9-938a-a189616d033c",
+"v": "error",
+"c": [
+"wording",
+"format",
+"fact"
+],
+"note": "Meta item about what 'the only material available' contained; not a fact. Fuller reports exist: Bhutan won the Protect and Restore Nature category, GBP 1 million, Mumbai 17 Nov 2026.",
+"ev": "WebSearch: euronews.com 2026/11/17 Earthshot winners; natureworldnews 'Bhutan becomes first country to win Earthshot Prize'.",
+"chunk": "ca31"
+},
+{
+"id": "b9b25b61-de91-4dd4-98d5-8a0dc0c37ef3",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "2e3dc019-d790-4931-9ea6-23b7807c680c",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "972b70d6-b27c-4bb4-82b6-3ca3ab0d0c01",
+"v": "error",
+"c": [
+"language"
+],
+"note": "Option D reads 'A agreement'; should be 'An agreement'.",
+"ev": "Option D text.",
+"chunk": "ca31"
+},
+{
+"id": "abbd402e-308a-4345-9db3-b1775dbd3be1",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "fc8b6ec7-b9e7-41cf-8beb-c73b20441d13",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "aefecc21-9912-4783-aa12-fc73472144ad",
+"v": "dup",
+"of": "acdce336-ebd3-4090-bef8-1f06d84e27b1",
+"chunk": "ca31"
+},
+{
+"id": "b8f665ef-972d-4835-92a0-1a4097436af2",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "c00c411c-bee6-4617-9581-eed9096fae9b",
+"v": "dup",
+"of": "e99a14ed-942e-445f-abc5-97c4b7c64862",
+"chunk": "ca31"
+},
+{
+"id": "4763a4df-9043-41bc-8461-a71a7485907b",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "063ba7f0-3dfc-4277-b5aa-c1cf62d3d217",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "Stem says 'which cryptocurrency exchange' and only one option is an exchange; answer is given away. Also repeats the Binance in-principle approval covered by fe05756c.",
+"ev": "Options: 'A Malaysian domestic bank', 'A global credit card network', 'A regional stock exchange'.",
+"chunk": "ca31"
+},
+{
+"id": "ce7b492e-eb30-4b48-9dac-dd132005f6bd",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "26964bdc-c6e6-4899-af32-7c5db813b48c",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "6afdf1f5-3e46-4e9a-9a97-ec7e492cc0f6",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "'Prime Minister Shah' not identified as Nepal's PM; no date; story date null.",
+"ev": "Stem; d=null.",
+"chunk": "ca31"
+},
+{
+"id": "2ce7cf34-e27e-4b98-9492-0a5d4598e019",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "e45f8e87-876c-48f7-84ff-00673421b150",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "62d45b5a-ae94-455a-927b-3aa23649ab79",
+"v": "error",
+"c": [
+"wording",
+"format"
+],
+"note": "Tests what 'the available information' specifies, not a fact; T/F.",
+"ev": "Stem: 'The available information about ... specifies exactly what changes'.",
+"chunk": "ca31"
+},
+{
+"id": "cebe6b85-2d8d-4e17-8d5c-f1d0db4f5db7",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "6ff6701c-9a21-4fb3-8bd8-8da67976c07b",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "0fb92950-ceba-45ed-958e-4254af93cdef",
+"v": "dup",
+"of": "fe05756c-a7a9-4ef0-90ff-60d333fed02b",
+"chunk": "ca31"
+},
+{
+"id": "f22da387-2b10-488d-bbd6-220c6373eb21",
+"v": "dup",
+"of": "fe05756c-a7a9-4ef0-90ff-60d333fed02b",
+"chunk": "ca31"
+},
+{
+"id": "25db5d3b-43db-416c-a2af-a2415157f146",
+"v": "error",
+"c": [
+"wording",
+"format"
+],
+"note": "Tests what 'the available report' confirms, not a fact; T/F.",
+"ev": "Stem: 'Based on the available report, the cost and completion timeline ... have been publicly confirmed'.",
+"chunk": "ca31"
+},
+{
+"id": "9b088a03-9518-4d32-941b-6c847fd21686",
+"v": "potential",
+"c": [
+"wording",
+"stale"
+],
+"note": "'As of the latest available report' is undated/vague; distractor '014MW' is not a real-looking value.",
+"ev": "Stem and option C.",
+"chunk": "ca31"
+},
+{
+"id": "672bb8d3-814e-4e95-b226-06b9e5bbf696",
+"v": "error",
+"c": [
+"wording",
+"format"
+],
+"note": "Stem says 'According to the note' (our study note) and 'in September' without a year; T/F.",
+"ev": "Stem: 'According to the note, the UN declared in September'.",
+"chunk": "ca31"
+},
+{
+"id": "1f76ee95-342d-4487-9e21-ebfb495e1d91",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "Generic reasoning about 'a report' rather than a current-affairs fact; does not name the Dorjilung project.",
+"ev": "Stem: 'A report says a hydropower project has received a bid ... by that report alone'.",
+"chunk": "ca31"
+},
+{
+"id": "919d5697-094d-4219-b213-b3b912e64d7e",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "d306d1c1-c3f2-4302-9862-6f781f48ab05",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "33b9f804-789d-4213-9142-776a0dd63d97",
+"v": "potential",
+"c": [
+"key",
+"fact"
+],
+"note": "Key says 'no confirmed agreement', but other stories in this set (28-30 Nov) report Binance already had in-principle approval from the Gelephu Central Bank; a student who knows that could pick B or reject A. Also another Binance status item (see fe05756c).",
+"ev": "Story 0fb92950: 'Gelephu Central Bank has given ... Binance an in-principle approval' (28 Nov 2026).",
+"chunk": "ca31"
+},
+{
+"id": "d8f0b17a-ed98-4c32-9a27-6970800a9e24",
+"v": "potential",
+"c": [
+"key",
+"format"
+],
+"note": "By 30 Nov other reports said Binance had in-principle approval in Bhutan; 'False' depends only on this one headline. T/F.",
+"ev": "Stories 23f3ba04 / 0fb92950 (28 Nov 2026).",
+"chunk": "ca31"
+},
+{
+"id": "1e307cfb-c4c5-4929-8048-cbff99c0bc50",
+"v": "potential",
+"c": [
+"stale",
+"fact"
+],
+"note": "Visit dates 16-17 September do not fit a story dated 25 Nov 2026; year unconfirmed (story says so). Likely an old or misdated item.",
+"ev": "Summary: 'source is dated 2026-11-25 while the visit dates refer to September, so the year of the visit is not confirmed'.",
+"chunk": "ca31"
+},
+{
+"id": "8e15af20-df69-40b4-8da7-a1c408e81fe5",
+"v": "potential",
+"c": [
+"stale",
+"fact"
+],
+"note": "Same unconfirmed-year problem: 16-17 September visit in a story dated 25 Nov 2026, no year in stem.",
+"ev": "Same story as 1e307cfb.",
+"chunk": "ca31"
+},
+{
+"id": "658a2d40-45c8-4820-adad-639f407c3f27",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "0fcbebb2-44c2-45c7-8ca3-b5fd6f388d97",
+"v": "error",
+"c": [
+"wording",
+"format"
+],
+"note": "Tests whether 'the report' gave full details, not a fact; T/F.",
+"ev": "Stem: 'The report of Jaishankar's meeting ... gave full details of the venue and the topics'.",
+"chunk": "ca31"
+},
+{
+"id": "31d8f3fe-19b2-4e27-9ef8-758110011224",
+"v": "dup",
+"of": "3eeadfd5-a205-4c58-b858-bb36985eed04",
+"chunk": "ca31"
+},
+{
+"id": "c8e40122-6d99-4b75-a4fc-a7ac0d2581ab",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "'after the visit' - stem never says whose visit (Nepal PM Shah to India) or when; story undated.",
+"ev": "Stem; d=null.",
+"chunk": "ca31"
+},
+{
+"id": "f1f76a14-57ef-4013-b2fb-d5b315a96811",
+"v": "potential",
+"c": [
+"wording"
+],
+"note": "'Shah' not identified and currency 'Rs' ambiguous (Nepali or Indian rupees); story undated.",
+"ev": "Stem; d=null.",
+"chunk": "ca31"
+},
+{
+"id": "9ff419ec-adc3-4a22-a77a-728cdee21e89",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "637cf6ea-3531-4248-ae8c-0b2396bc9c83",
+"v": "potential",
+"c": [
+"language"
+],
+"note": "Stem asks 'how many visits' but options are ordinals ('Third', 'Seventh'); reword as 'which visit ... would this be'.",
+"ev": "Options: Third, Fifth, Seventh, Tenth.",
+"chunk": "ca31"
+},
+{
+"id": "f4b00b03-3c8f-4fd7-99e1-14dc34a5a412",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "4e2a966c-f12b-41a0-a554-864f19331ee7",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "True/false item (2 options); PE paper uses 4.",
+"ev": "",
+"chunk": "ca31"
+},
+{
+"id": "2e92f1b0-a427-4f0e-ac3f-ab2eec9d8684",
+"v": "dup",
+"of": "1b892cf9-0ec3-4c7c-9076-da7691446ad5",
+"note": "near: same question (under-15 share 26% to 17%, fall of 9 points) with the same numbers and key; only the attached chart differs and is not needed",
+"chunk": "data01"
+},
+{
+"id": "41dd45de-cfca-45e7-a34b-a3edff694eb9",
+"v": "dup",
+"of": "3512fe10-ec2a-4867-9085-47a813d5347a",
+"note": "near: same 'share of a budget -> pie chart' question, same key",
+"chunk": "data02"
+},
+{
+"id": "468e192b-1c8c-4044-890c-49903bd1ce77",
+"v": "dup",
+"of": "3b0c0257-ada5-48b8-bdfb-289d77963664",
+"note": "near: same 'height of a plant over weeks -> line graph' question, same key",
+"chunk": "data02"
+},
+{
+"id": "5272727b-a4b0-4bda-81e0-a4dcfe6dc3cb",
+"v": "error",
+"c": [
+"chart"
+],
+"note": "Stem says 'Study the pie chart' but the attached chart shows NC 2023 voter turnout (Voted 54.64% / Did not vote 45.36%), not the 20 elected + 5 eminent members; the picture is unrelated to the question. Key 80% itself is correct from the stem.",
+"ev": "b29-nc.png title 'Voter Turnout, National Council Election 2023'; 20/25 = 80%.",
+"chunk": "data03"
+},
+{
+"id": "5ee3e335-2faa-4b75-9da9-d6200a8a3c6d",
+"v": "potential",
+"c": [
+"chart"
+],
+"note": "Stem says 'Study the pie chart' but the pie (seats won, PDP 30 / BTP 17) is not needed; all data for the answer is in the stem text. Key 66% is correct.",
+"ev": "326,775 / 498,135 = 65.6%; b14-election.png shows only seats.",
+"chunk": "data03"
+},
+{
+"id": "65a5d579-5241-4887-b122-5b851bb24265",
+"v": "potential",
+"c": [
+"ambiguity"
+],
+"note": "Historical item with a later-written key. 'Histogram' is also a defensible answer (it is the graph most often described as similar to a bar graph); 'column graph' is just a vertical bar graph. Check the official key if available.",
+"ev": "Both a histogram and a column graph use bars; the question does not say similar in what way.",
+"chunk": "data03"
+},
+{
+"id": "70ae9af4-f646-4420-a460-fafc7eff57e8",
+"v": "potential",
+"c": [
+"explanation",
+"chart"
+],
+"note": "Key 2003-04 is right, but the explanation says the surplus line is above zero only in 2003-04; in the picture the purple line also rises just above zero in 2006-07.",
+"ev": "Zoomed chart: purple point at 2006/07 sits slightly above the 0 gridline (about +200), 2003/04 about +700.",
+"chunk": "data04"
+},
+{
+"id": "7f52fc11-c084-4d59-909c-bb2b96ac9890",
+"v": "error",
+"c": [
+"ambiguity",
+"key"
+],
+"note": "Two options are true by the graph: November is highest (66) but January is also the lowest point (10), so option B is true as well. Needs an editor to change option B or the question.",
+"ev": "Graph values: Nov 66, Dec 24, Jan 10, Feb 14, Mar 40, Apr 46, May 49, Jun 24, Jul 26, Aug 13, Sep 30, Oct 57. Lowest is January (10), so 'The fewest tourists visited Bhutan in January 2008' is also true; option C false (Aug 13, Sep 30, Oct 57).",
+"chunk": "data04"
+},
+{
+"id": "80165078-c705-4df5-9919-d6092df356f9",
+"v": "error",
+"c": [
+"ambiguity"
+],
+"note": "Option A 'January to April' is also a fall of 70 units (220 to 150), the same as the keyed February to March (250 to 180), so two options are correct.",
+"ev": "Jan 220 - Apr 150 = 70; Feb 250 - Mar 180 = 70. Replacing A with 'January to March' (fall of 40) removes the tie.",
+"fix": [
+{
+"f": "option_A",
+"old": "January to April",
+"new": "January to March"
+}
+],
+"chunk": "data04"
+},
+{
+"id": "92b3fb57-abef-468a-828c-377595581851",
+"v": "potential",
+"c": [
+"ambiguity"
+],
+"note": "Values on the chart are percentages, so 'by what percentage did occupancy fall' can be read as the fall in percentage points (45%, an option) or the relative fall (53%, the key).",
+"ev": "Chart: Apr 85%, Jun 40%; 85-40 = 45 points (option D '45%'); 45/85 = 52.9% (key). Suggest wording 'by about what percent of its April level' or 'percentage points'.",
+"chunk": "data05"
+},
+{
+"id": "cdd29a89-a75c-4fbc-bcaa-dd325c098b64",
+"v": "potential",
+"c": [
+"fact"
+],
+"note": "Chart labels 727,145 as the 2017 census population, but question cccb0430 in the same bank gives the 2017 census total as 735,553; students may see two different 2017 census figures.",
+"ev": "NSB PHCB 2017 headline total is 735,553 (used in cccb0430); 727,145 appears to be the resident base of the NSB projection, not the census total. Arithmetic 784,043 - 727,145 = 56,898 is correct.",
+"chunk": "data07"
+},
+{
+"id": "db350b32-0272-4e2e-8749-9143d0502bd1",
+"v": "potential",
+"c": [
+"ambiguity",
+"language"
+],
+"note": "\"Which guest house had fewer guests every month?\" can also be read as \"had the fewest guests in every month\"; on that reading C (option A) is right, because C had the fewest guests in January, February and March.",
+"ev": "B: 200, 180, 160 (falls each month, the intended key). Fewest per month: Jan C 90, Feb C 120, Mar C 150. Suggested wording: \"Which guest house had fewer guests each month than in the month before?\"",
+"chunk": "data07"
+},
+{
+"id": "faa4758a-1d38-46e3-b952-77bb0b75d7e0",
+"v": "potential",
+"c": [
+"chart"
+],
+"note": "Stem says 'Study the bar chart' but the chart shows only totals (28,406 and 30,159); the men/women figures needed come from the stem, so the picture is not used. Answer 4,887 is correct.",
+"ev": "Chart b28-civil.png has two bars: 31 Dec 2023 = 28,406, 31 Dec 2025 = 30,159; 17,523 + 12,636 = 30,159 consistent.",
+"chunk": "data09"
+},
+{
+"id": "029ae22f-2990-4db0-bb17-01633d2b4278",
+"v": "review",
+"c": [
+"dzongkha"
+],
+"note": "Usual antonym of ཁེ་ཕན (profit) is གྱོང / གྱོང་ཁ (loss); key རྒུད་པ means decline/decadence (DDC p.167). Option ཁེ་སང is not in the DDC dictionary. Expert should confirm key and distractor.",
+"chunk": "dzon10"
+},
+{
+"id": "098413a9-f351-42f3-973e-cac826e2d909",
+"v": "review",
+"c": [
+"dzongkha"
+],
+"note": "Past sentence (ད་རེས་ ... ཡི) uses འཐོབ, which DDC lists as the future/present stem (past ཐོབ); expert should confirm the verb form. Answer meaning is right.",
+"chunk": "dzon10"
+},
+{
+"id": "0c26e2b5-5790-4330-9efa-16d5592de43d",
+"v": "review",
+"c": [
+"dzongkha"
+],
+"note": "Key སྤྱན is right, but the stem pairs the honorific noun with the plain verb ན་ཡི; honorific usage normally takes སྙུང. Expert to decide whether the stem verb should be honorific.",
+"chunk": "dzon10"
+},
+{
+"id": "0cd2c7e3-3729-4efb-b986-36cb866358db",
+"v": "error",
+"c": [
+"language",
+"format"
+],
+"note": "English gloss in the stem is missing its closing bracket.",
+"ev": "Stem ends '(This is my ___ (hand work)' with one ')' for two '('.",
+"fix": [
+{
+"f": "stem",
+"old": "(hand work)",
+"new": "(hand work).)"
+}
+],
+"chunk": "dzon10"
+},
+{
+"id": "101e3392-e6c9-4bbe-afa4-d2156c2df9e3",
+"v": "potential",
+"c": [
+"ambiguity"
+],
+"note": "Distractor གཟིམ་དཀྲོག is built on the common honorific of sleep (གཟིམ) and could be defended as an honorific too; DDC p.301 gives only མནལ་དཀྲོག, so key stands.",
+"ev": "DDC p.301: དཀྲོགས [HON] མནལ་དཀྲོག; གཟིམ་དཀྲོག not listed.",
+"chunk": "dzon10"
+},
+{
+"id": "147a1d99-1092-48b4-b73b-693dc497b2f5",
+"v": "review",
+"c": [
+"dzongkha"
+],
+"note": "ཁ་སང (yesterday) is not in the DDC dictionary (only ཁ་ཙ is); it is a Choekey/Tibetan word. Expert to confirm it is accepted as a Dzongkha synonym.",
+"chunk": "dzon10"
+},
+{
+"id": "1a7fc87d-a097-4776-8ac0-fd730d378292",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "Option C repeats the stem word གུས་ཞབས itself; a weak, give-away distractor. Key is right.",
+"ev": "Stem word = option C text.",
+"chunk": "dzon10"
+},
+{
+"id": "1b608100-f508-41a2-809b-c0df0343023f",
+"v": "review",
+"c": [
+"dzongkha"
+],
+"note": "Key སྐུ་པར is right, but the stem refers to His Majesty with the plain word རྒྱལ་པོ་གི་; honorific usage for the King (e.g. མི་དབང་མངའ་བདག་རིན་པོ་ཆེ) and the genitive after a vowel (རྒྱལ་པོའི) should be checked by an expert.",
+"chunk": "dzon10"
+},
+{
+"id": "1f862d63-c6dd-402f-8bb5-8f365a860341",
+"v": "review",
+"c": [
+"dzongkha"
+],
+"note": "Stem verb བྱང་སོང་ཡི for 'lost' is not in the DDC dictionary; the usual Dzongkha is བརླག་སོ / ཤོར་སོ. Key ལྷམ is right; expert to check the stem verb.",
+"chunk": "dzon10"
+},
+{
+"id": "270f0972-8030-42f5-a286-2431286c25ba",
+"v": "potential",
+"c": [
+"dzongkha",
+"explanation"
+],
+"note": "DDC gives བརྡ་དོན = signal, information (p.472) and གོ་དོན = meaning, sense (p.110); they are not listed as synonyms, and the explanation glosses བརྡ་དོན as 'meaning'.",
+"ev": "DDC p.472 and p.110.",
+"chunk": "dzon10"
+},
+{
+"id": "2ae44700-06cf-4bf4-92c0-795a01f57cf5",
+"v": "review",
+"c": [
+"dzongkha"
+],
+"note": "Key ཐུགས་བསམ་བཞེས is not in the DDC dictionary (honorific of think is usually དགོངས / ཐུགས་བསམ); distractor མནོ་བཞས looks like a misspelling of བཞེས. Expert to confirm the key form and distractors.",
+"chunk": "dzon10"
+},
+{
+"id": "33378039-df18-492a-af4c-23fa7a07b344",
+"v": "potential",
+"c": [
+"language"
+],
+"note": "English gloss renders ཉི་མ (daytime) as 'in the afternoon' and ཕྱི་རུ as 'in the evening'; slightly loose translation. Key འཛུལ is right.",
+"ev": "ཉི་མ = day/daytime.",
+"chunk": "dzon10"
+},
+{
+"id": "361ddd62-5013-43d8-b00c-4aabd72f9c18",
+"v": "review",
+"c": [
+"dzongkha"
+],
+"note": "Genitive written རྒྱལ་པོ་གི་ after an open syllable; standard written form is རྒྱལ་པོའི་ (other items in this set offer འི for vowel endings). Expert to confirm.",
+"chunk": "dzon11"
+},
+{
+"id": "3a02aa42-a16d-4c07-b5ab-3b314c6ad527",
+"v": "potential",
+"c": [
+"language"
+],
+"note": "English gloss 'Saints ___ (hair) is white.' is ungrammatical; should read 'The saint's ___ (hair) is white.'",
+"ev": "Missing article and possessive apostrophe in the English line of the stem.",
+"chunk": "dzon11"
+},
+{
+"id": "5aaf4ec6-8bf9-4fd4-85a2-6cb6ddb1adfa",
+"v": "dup",
+"of": "5458420a-d073-492f-bb07-69df00818e35",
+"note": "near: same sentence བླམ་གྱིས་ ___ གནང་ཡི། with the same answer གསུང་ཆོས; only distractors differ",
+"chunk": "dzon11"
+},
+{
+"id": "5f74ef8e-d10b-4841-837a-723d94736c1a",
+"v": "dup",
+"of": "55f2b966-cb96-470b-b6fa-e4f52d593cf7",
+"note": "near: same test point (སློབ་ཕྲུག + ergative གིས), same options, only the rest of the sentence differs",
+"chunk": "dzon11"
+},
+{
+"id": "64d8c58d-50e3-4490-b2f8-de1a1f832ecb",
+"v": "dup",
+"of": "36b0e2fc-7c44-4fcc-bb2b-1b0b0d31dd7e",
+"note": "near: same test point (ཡབ + ergative ཀྱིས), same options, only the rest of the sentence differs",
+"chunk": "dzon11"
+},
+{
+"id": "653d7a3b-5761-4d92-a353-354d702545e7",
+"v": "potential",
+"c": [
+"key",
+"ambiguity"
+],
+"note": "དེང་རབས (modern) is an equally or more defensible opposite of སྔོན་རབས (ancient times) than the keyed ཕྱི་རབས.",
+"ev": "dzref DDC p.225: སྔོན་རབས = ancient history; p.399: དེང་རབས = modern; ཕྱི་རབས has no DDC entry. Replace distractor དེང་རབས or rekey after expert check.",
+"chunk": "dzon11"
+},
+{
+"id": "73f60e3b-0455-4164-8624-4462ade3c8ef",
+"v": "error",
+"c": [
+"language"
+],
+"note": "English gloss says dzongdag but the Dzongkha word is རྫོང་དཔོན (dzongpon)",
+"ev": "རྫོང་བདག = dzongdag; རྫོང་དཔོན = dzongpon",
+"fix": [
+{
+"f": "stem",
+"old": "the dzongdag’s office",
+"new": "the dzongpon’s office"
+}
+],
+"chunk": "dzon12"
+},
+{
+"id": "787f84b5-7554-43b1-b523-3aad34813a06",
+"v": "potential",
+"c": [
+"key",
+"dzongkha"
+],
+"note": "རི་དྭགས and གཅན་གཟན are not true synonyms: DDC gives རི་དྭགས = wildlife, གཅན་གཟན = carnivore (beast of prey)",
+"ev": "DDC p.915 རི་དྭགས wildlife; p.229 གཅན་གཟན carnivore",
+"chunk": "dzon12"
+},
+{
+"id": "7b20d1ab-3194-45b7-9014-390f112dec13",
+"v": "review",
+"c": [
+"dzongkha"
+],
+"note": "Zhemgang is written both གཞམ་སྒང (option A) and གཞལམ་སྒང (key) in published sources; an expert should confirm the official spelling and that option A is really wrong",
+"chunk": "dzon12"
+},
+{
+"id": "891488f7-fa69-4d45-b26c-1f0a5c1291c7",
+"v": "dup",
+"of": "72f426eb-8bff-4bfd-a741-061a30172604",
+"note": "near: same white/black opposite question (དཀར་པོ/ནག་པོ vs དཀརཔོ/ནགཔོ, only spelling differs)",
+"chunk": "dzon12"
+},
+{
+"id": "a6e9974b-e8fd-452c-a3d1-803fb77a6396",
+"v": "review",
+"c": [
+"dzongkha"
+],
+"note": "ཁ་ཤུགས་ཆེ for 'noisy' is not in the DDC dictionary; expert should confirm the stem wording (key ཁུ་སིམ་སི 'quiet' is in DDC p.69).",
+"chunk": "dzon13"
+},
+{
+"id": "b5701f5f-d42d-4c31-b0e8-cfc70daf07d0",
+"v": "review",
+"c": [
+"dzongkha"
+],
+"note": "Keyed synonym རྩོམ་བྲིས་པ is not in the DDC dictionary (DDC has རྩོམ་པ་པོ 'author'); expert should confirm it is a standard word.",
+"chunk": "dzon13"
+},
+{
+"id": "b9df0031-4311-435e-9236-892a2eee82b8",
+"v": "potential",
+"c": [
+"explanation"
+],
+"note": "Explanation names the village 'Tsaris (ཚ་རིས)', but the passage and option ག in the picture read ཚ་སྦྲིས (or ཚ་སྤྲིས); key ག is right, the spelling in the explanation does not match the paper.",
+"ev": "Picture pe-2010/dz-q26, option ག: ཚ་སྦྲིས་ལས་ཨིན།",
+"chunk": "dzon13"
+},
+{
+"id": "d5944579-9757-4b7f-9611-2b0add0410c6",
+"v": "review",
+"c": [
+"dzongkha"
+],
+"note": "Key བཞད as honorific of laugh is not listed in the DDC dictionary (it lists ཞལ་གད laughter, ཞལ་འཛུམ smile); expert should confirm བཞད་ཡི is standard Dzongkha.",
+"chunk": "dzon14"
+},
+{
+"id": "d5be8a05-a5d4-4c67-acb0-3a4b5922d068",
+"v": "review",
+"c": [
+"dzongkha"
+],
+"note": "ཨེམ་ཆི is not in the DDC dictionary (Tibetan/Mongolian term for traditional doctor); expert should confirm it is an accepted Dzongkha synonym of སྨན་པ.",
+"chunk": "dzon14"
+},
+{
+"id": "e10a8d3c-d200-4823-88cb-cb780f23077a",
+"v": "potential",
+"c": [
+"language"
+],
+"note": "English gloss reads 'The lama had (saw) a ___ (dream)', which is ungrammatical.",
+"ev": "Should be e.g. 'The lama had a ___ (dream).'",
+"chunk": "dzon14"
+},
+{
+"id": "e45583ff-9750-49b7-8ba9-c68a33bd6029",
+"v": "error",
+"c": [
+"explanation"
+],
+"note": "Explanation says ཐབ means kitchen; the DDC dictionary gives ཐབ = fireplace/stove (kitchen is ཐབ་ཚང). Key itself is right.",
+"ev": "DDC p.354: ཐབ noun [HON] གསོལ་ཐབ fireplace, oven, stove; ཐབ་ཚང [HON] གསོལ་ཐབ kitchen",
+"fix": [
+{
+"f": "explanation",
+"old": "means kitchen",
+"new": "means stove, fireplace"
+}
+],
+"chunk": "dzon14"
+},
+{
+"id": "e7267d75-8633-4c2d-b3cc-40426d002b52",
+"v": "review",
+"c": [
+"dzongkha"
+],
+"note": "རླངས་འཁོར is not in the DDC dictionary (Tibetan word for car); expert should confirm it is accepted Dzongkha as a synonym of སྣུམ་འཁོར.",
+"chunk": "dzon14"
+},
+{
+"id": "fe2f84de-e116-4d59-bab2-408228297448",
+"v": "error",
+"c": [
+"explanation"
+],
+"note": "Key is right but the explanation glosses the pair as 'feeling fresh and well / feeling unwell'; the DDC dictionary gives clean, fresh / dirty, filthy.",
+"ev": "DDC p.67: ཁམས་དྭངས་ཏོག་ཏོ adj [OPP] ཁམས་ལོག་སི་སི clean, appealing, fresh; ཁམས་ལོག་སི་སི dirty, nauseating, filthy",
+"fix": [
+{
+"f": "explanation",
+"old": "(feeling fresh and well / feeling unwell)",
+"new": "(clean, fresh / dirty, filthy)"
+}
+],
+"chunk": "dzon14"
+},
+{
+"id": "4de1d52f-2df5-4e43-b593-ea946f6fff96",
+"v": "review",
+"c": [
+"dzongkha"
+],
+"note": "Shared speech says students did well in 'རྒྱལ་ཡོངས་ ཆོས་ཚན་ནང' and the explanation calls it the national examination; ཆོས་ཚན means subject/course (DDC p.261), examination is ཡིག་རྒྱུགས. Expert should check the passage wording (affects the whole group 150-154).",
+"chunk": "dzon14"
+},
+{
+"id": "3b8b0986-2e1a-41d0-9388-d1bc655fbb5d",
+"v": "error",
+"c": [
+"dzongkha",
+"language"
+],
+"note": "Sherubtse is misspelled ཤེར་རབ་རྩེ in the letter passage; standard spelling is ཤེས་རབ་རྩེ (DDC dictionary has ཤེས་རབ, no ཤེར་རབ; passage of the Kunley group uses ཤེས་རབ་རྩེ). Also in option B.",
+"ev": "dzref dict ཤེར་རབ: 0 entries; ཤེས་རབ: noun wisdom",
+"fix": [
+{
+"f": "stem",
+"old": "ཤེར་རབ་རྩེ",
+"new": "ཤེས་རབ་རྩེ"
+},
+{
+"f": "option_B",
+"old": "ཤེར་རབ་རྩེ",
+"new": "ཤེས་རབ་རྩེ"
+}
+],
+"chunk": "dzon15"
+},
+{
+"id": "0b5ec8e2-d66b-4501-b15a-b3f77d83d0ee",
+"v": "error",
+"c": [
+"dzongkha"
+],
+"note": "Sherubtse is misspelled ཤེར་རབ་རྩེ in the letter passage; standard spelling is ཤེས་རབ་རྩེ (DDC dictionary has ཤེས་རབ, no ཤེར་རབ; passage of the Kunley group uses ཤེས་རབ་རྩེ).",
+"ev": "dzref dict ཤེར་རབ: 0 entries",
+"fix": [
+{
+"f": "stem",
+"old": "ཤེར་རབ་རྩེ",
+"new": "ཤེས་རབ་རྩེ"
+}
+],
+"chunk": "dzon15"
+},
+{
+"id": "ffe28b33-4d22-4e86-bbfd-e8249a33785a",
+"v": "error",
+"c": [
+"dzongkha"
+],
+"note": "Sherubtse is misspelled ཤེར་རབ་རྩེ in the letter passage; standard spelling is ཤེས་རབ་རྩེ (DDC dictionary has ཤེས་རབ, no ཤེར་རབ; passage of the Kunley group uses ཤེས་རབ་རྩེ).",
+"ev": "dzref dict ཤེར་རབ: 0 entries",
+"fix": [
+{
+"f": "stem",
+"old": "ཤེར་རབ་རྩེ",
+"new": "ཤེས་རབ་རྩེ"
+}
+],
+"chunk": "dzon15"
+},
+{
+"id": "f5d7f43a-bdc2-42fe-9390-3ae2cddcf2f4",
+"v": "error",
+"c": [
+"dzongkha"
+],
+"note": "Sherubtse is misspelled ཤེར་རབ་རྩེ in the letter passage; standard spelling is ཤེས་རབ་རྩེ (DDC dictionary has ཤེས་རབ, no ཤེར་རབ; passage of the Kunley group uses ཤེས་རབ་རྩེ).",
+"ev": "dzref dict ཤེར་རབ: 0 entries",
+"fix": [
+{
+"f": "stem",
+"old": "ཤེར་རབ་རྩེ",
+"new": "ཤེས་རབ་རྩེ"
+}
+],
+"chunk": "dzon15"
+},
+{
+"id": "3ee5e644-d745-42ad-ab70-1cd6c77a554f",
+"v": "error",
+"c": [
+"dzongkha",
+"language"
+],
+"note": "Sherubtse is misspelled ཤེར་རབ་རྩེ in the letter passage; standard spelling is ཤེས་རབ་རྩེ (DDC dictionary has ཤེས་རབ, no ཤེར་རབ; passage of the Kunley group uses ཤེས་རབ་རྩེ). Also in option D (the key).",
+"ev": "dzref dict ཤེར་རབ: 0 entries",
+"fix": [
+{
+"f": "stem",
+"old": "ཤེར་རབ་རྩེ",
+"new": "ཤེས་རབ་རྩེ"
+},
+{
+"f": "option_D",
+"old": "ཤེར་རབ་རྩེ",
+"new": "ཤེས་རབ་རྩེ"
+}
+],
+"chunk": "dzon15"
+},
+{
+"id": "3ce9bf6b-591b-4eab-912b-ca1f82ac1515",
+"v": "error",
+"c": [
+"dzongkha"
+],
+"note": "Punakha is spelled པུ་ན་ཁ (missing prefix ས) in this news passage; standard spelling is སྤུ་ན་ཁ (The Grammar of Dzongkha uses སྤུ་ན་ཁ throughout; this bank's Karmo item also uses སྤུ་ན་ཁ). Replace every occurrence. Also in option D (key) and explanation.",
+"ev": "grammar.txt: སྤུ་ན་ཁ attested (e.g. སྤུ་ན་ཁ་རྫོང་ཁག), པུ་ན་ཁ 0 hits",
+"fix": [
+{
+"f": "stem",
+"old": "པུ་ན་ཁ",
+"new": "སྤུ་ན་ཁ"
+},
+{
+"f": "option_D",
+"old": "པུ་ན་ཁ",
+"new": "སྤུ་ན་ཁ"
+},
+{
+"f": "explanation",
+"old": "པུ་ན་ཁ",
+"new": "སྤུ་ན་ཁ"
+}
+],
+"chunk": "dzon15"
+},
+{
+"id": "e9639797-c628-42dc-afb3-9e3b0c5969cd",
+"v": "error",
+"c": [
+"dzongkha"
+],
+"note": "Punakha is spelled པུ་ན་ཁ (missing prefix ས) in this news passage; standard spelling is སྤུ་ན་ཁ (The Grammar of Dzongkha uses སྤུ་ན་ཁ throughout; this bank's Karmo item also uses སྤུ་ན་ཁ). Replace every occurrence.",
+"ev": "grammar.txt: སྤུ་ན་ཁ attested (e.g. སྤུ་ན་ཁ་རྫོང་ཁག), པུ་ན་ཁ 0 hits",
+"fix": [
+{
+"f": "stem",
+"old": "པུ་ན་ཁ",
+"new": "སྤུ་ན་ཁ"
+}
+],
+"chunk": "dzon15"
+},
+{
+"id": "4591af0a-1df0-4a47-9874-194c56f76621",
+"v": "error",
+"c": [
+"dzongkha"
+],
+"note": "Punakha is spelled པུ་ན་ཁ (missing prefix ས) in this news passage; standard spelling is སྤུ་ན་ཁ (The Grammar of Dzongkha uses སྤུ་ན་ཁ throughout; this bank's Karmo item also uses སྤུ་ན་ཁ). Replace every occurrence.",
+"ev": "grammar.txt: སྤུ་ན་ཁ attested (e.g. སྤུ་ན་ཁ་རྫོང་ཁག), པུ་ན་ཁ 0 hits",
+"fix": [
+{
+"f": "stem",
+"old": "པུ་ན་ཁ",
+"new": "སྤུ་ན་ཁ"
+}
+],
+"chunk": "dzon15"
+},
+{
+"id": "41731a82-bd08-4aa5-b5db-5ad947a244ee",
+"v": "error",
+"c": [
+"dzongkha"
+],
+"note": "Punakha is spelled པུ་ན་ཁ (missing prefix ས) in this news passage; standard spelling is སྤུ་ན་ཁ (The Grammar of Dzongkha uses སྤུ་ན་ཁ throughout; this bank's Karmo item also uses སྤུ་ན་ཁ). Replace every occurrence.",
+"ev": "grammar.txt: སྤུ་ན་ཁ attested (e.g. སྤུ་ན་ཁ་རྫོང་ཁག), པུ་ན་ཁ 0 hits",
+"fix": [
+{
+"f": "stem",
+"old": "པུ་ན་ཁ",
+"new": "སྤུ་ན་ཁ"
+}
+],
+"chunk": "dzon15"
+},
+{
+"id": "729a24fd-f154-4668-9648-0a4b21cfbd98",
+"v": "error",
+"c": [
+"dzongkha"
+],
+"note": "Punakha is spelled པུ་ན་ཁ (missing prefix ས) in this news passage; standard spelling is སྤུ་ན་ཁ (The Grammar of Dzongkha uses སྤུ་ན་ཁ throughout; this bank's Karmo item also uses སྤུ་ན་ཁ). Replace every occurrence.",
+"ev": "grammar.txt: སྤུ་ན་ཁ attested (e.g. སྤུ་ན་ཁ་རྫོང་ཁག), པུ་ན་ཁ 0 hits",
+"fix": [
+{
+"f": "stem",
+"old": "པུ་ན་ཁ",
+"new": "སྤུ་ན་ཁ"
+}
+],
+"chunk": "dzon15"
+},
+{
+"id": "71f498bc-96f4-4ab3-8394-b854d3a2a4ce",
+"v": "error",
+"c": [
+"ambiguity",
+"language"
+],
+"note": "The question asks which dance was watched 'in the morning' (སྔ་དྲོ), but this copy of the diary passage dropped སྔ་དྲོ (the sibling items 126,127,129,130 have it). Answer still C, but the passage should say morning.",
+"ev": "Passage here: 'འགྱོ་ཡི། ང་བཅས་ཀྱིས་ ཞྭ་ནག་འཆམ་' vs siblings 'འགྱོ་ཡི། སྔ་དྲོ་ ང་བཅས་ཀྱིས་ ཞྭ་ནག་འཆམ་'",
+"fix": [
+{
+"f": "stem",
+"old": "འགྱོ་ཡི། ང་བཅས་ཀྱིས་ ཞྭ་ནག་འཆམ་",
+"new": "འགྱོ་ཡི། སྔ་དྲོ་ ང་བཅས་ཀྱིས་ ཞྭ་ནག་འཆམ་"
+}
+],
+"chunk": "dzon15"
+},
+{
+"id": "6754450b-a0a7-461a-ae5b-2ac372da358b",
+"v": "dup",
+"of": "c4b912e4-fe3a-4669-8951-10e9fbebed15",
+"note": "near: same Four Harmonious Friends story, same 'what lesson' question, same key (respect elders); only passage wording differs",
+"chunk": "dzon15"
+},
+{
+"id": "197dc791-9f30-44e0-af9e-802932aad88b",
+"v": "error",
+"c": [
+"explanation"
+],
+"note": "Explanation cites 2019 but the stem says 2017.",
+"ev": "Stem: 'teaching in Gasa ______ 2017'; explanation: 'starting point in time (2019)'.",
+"fix": [
+{
+"f": "explanation",
+"old": "(2019)",
+"new": "(2017)"
+}
+],
+"chunk": "engl16"
+},
+{
+"id": "21c0d96f-c619-4697-8660-cde0eadf4a98",
+"v": "dup",
+"of": "04e0a5d8-0b25-4834-b933-9ed4695188c6",
+"note": "near",
+"chunk": "engl16"
+},
+{
+"id": "289ca560-64a4-4309-b5ae-36b5507d02c9",
+"v": "potential",
+"c": [
+"ambiguity"
+],
+"note": "'Inflates' also fits: terrain inflates (raises) road construction costs.",
+"ev": "'Inflate' = increase (costs, prices); both Augments and Inflates give a natural sentence.",
+"chunk": "engl16"
+},
+{
+"id": "5f8bdf45-3fdb-4519-b490-867e46769616",
+"v": "potential",
+"c": [
+"ambiguity"
+],
+"note": "Option C \"whenever we\" also gives a grammatical sentence; A is the best answer but C is not clearly wrong.",
+"ev": "\"The poverty rates will fall whenever we focus on rural development\" is grammatical (whenever + present, will in main clause).",
+"chunk": "engl17"
+},
+{
+"id": "638da849-0073-4eca-b812-57b907388789",
+"v": "potential",
+"c": [
+"ambiguity",
+"format"
+],
+"note": "No direct speech given, so 'am living' (reporting a still-true fact, backshift optional) is also defensible; option B 'live?' carries a stray question mark.",
+"ev": "Backshift is optional when the reported fact is still true (e.g. 'asked me where I am living now'); with no context the keyed 'lived' is the conventional but not the only acceptable answer.",
+"chunk": "engl18"
+},
+{
+"id": "989380cc-d611-4f02-9ed4-7cf182205c95",
+"v": "potential",
+"c": [
+"ambiguity"
+],
+"note": "\"Influences\" also fits grammatically and in meaning; \"Effect\" is the best answer but D is defensible.",
+"ev": "\"What influences have the new administration’s policies had on investor confidence?\" is grammatical, standard English (influence on).",
+"chunk": "engl18"
+},
+{
+"id": "b489267e-751f-41e5-91b5-27a3ae276166",
+"v": "error",
+"c": [
+"explanation"
+],
+"note": "Explanation misdefines 'duplicate' as 'dull and unoriginal'; a duplicate is an exact copy, which is why it is the opposite of original. Key D is fine.",
+"ev": "Standard dictionaries: duplicate = an exact copy of something; original = the first form from which copies are made.",
+"fix": [
+{
+"f": "explanation",
+"old": "Original (in the sense of new and creative) is the opposite of duplicate (dull and unoriginal).",
+"new": "Original means the first form of something, not a copy; a duplicate is an exact copy. Authentic and genuine are close in meaning to original."
+}
+],
+"chunk": "engl19"
+},
+{
+"id": "b64186f3-6156-443d-ba51-073cce0f82c3",
+"v": "dup",
+"of": "a72ec938-37ac-482c-81a0-58350cf6267c",
+"note": "near: same 'has worked at ... ___ 2019' item, only names/place changed, same options and key",
+"chunk": "engl19"
+},
+{
+"id": "0c03b929-daa4-4169-a588-ac0d0d44cb9a",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "Lying passage is split: shared text stops mid-word at 'out of long' and the rest of the passage is stored inside this question's stem (repeated in every question of the group, starting ' standing habit' / '-standing habit'). Students may see a broken or duplicated passage; move the tail into the shared passage and keep only the question in the stem.",
+"ev": "shared ends '...out of long'; stem begins with the passage tail before 'Question:'",
+"chunk": "engl19"
+},
+{
+"id": "35bbcfe4-8d17-4f09-9117-532186555c20",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "Lying passage is split: shared text stops mid-word at 'out of long' and the rest of the passage is stored inside this question's stem (repeated in every question of the group, starting ' standing habit' / '-standing habit'). Students may see a broken or duplicated passage; move the tail into the shared passage and keep only the question in the stem.",
+"ev": "shared ends '...out of long'; stem begins with the passage tail before 'Question:'",
+"chunk": "engl19"
+},
+{
+"id": "b2663bee-8a8f-4d49-8887-f3639da6a856",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "Lying passage is split: shared text stops mid-word at 'out of long' and the rest of the passage is stored inside this question's stem (repeated in every question of the group, starting ' standing habit' / '-standing habit'). Students may see a broken or duplicated passage; move the tail into the shared passage and keep only the question in the stem.",
+"ev": "shared ends '...out of long'; stem begins with the passage tail before 'Question:'",
+"chunk": "engl19"
+},
+{
+"id": "d6fbc4b8-a56a-4f9b-8a67-7a7192198930",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "Lying passage is split: shared text stops mid-word at 'out of long' and the rest of the passage is stored inside this question's stem (repeated in every question of the group, starting ' standing habit' / '-standing habit'). Students may see a broken or duplicated passage; move the tail into the shared passage and keep only the question in the stem.",
+"ev": "shared ends '...out of long'; stem begins with the passage tail before 'Question:'",
+"chunk": "engl19"
+},
+{
+"id": "e477369d-65e4-4767-82dd-8c7eebf20ff3",
+"v": "potential",
+"c": [
+"format"
+],
+"note": "Lying passage is split: shared text stops mid-word at 'out of long' and the rest of the passage is stored inside this question's stem (repeated in every question of the group, starting ' standing habit' / '-standing habit'). Students may see a broken or duplicated passage; move the tail into the shared passage and keep only the question in the stem.",
+"ev": "shared ends '...out of long'; stem begins with the passage tail before 'Question:'",
+"chunk": "engl19"
+},
+{
+"id": "c4fdf2e3-dda6-47f3-a69d-565e8b4c7633",
+"v": "dup",
+"of": "b3c54507-4830-4450-97a3-9ccb40483ede",
+"note": "near: both ask the opposite of 'transparent', key opaque",
+"chunk": "engl19"
+},
+{
+"id": "d0a77527-d4fe-45da-8e52-4bdb61091b9c",
+"v": "dup",
+"of": "bef724de-7446-4e9a-a46e-4195368fe29c",
+"note": "near: 'Each of the ___ ___ given a ...' with key 'was'; only nouns changed",
+"chunk": "engl19"
+},
+{
+"id": "dbb19a30-2ecc-4b60-8da9-24e975ddb686",
+"v": "potential",
+"c": [
+"ambiguity",
+"explanation"
+],
+"note": "All four options look plural but are singular; the explanation itself says so, so the single key Ballistics is not defensible against the others.",
+"ev": "Billiards, darts and fives (games) and ballistics (science) all take a singular verb, as stated in x.",
+"chunk": "engl20"
+},
+{
+"id": "173c234e-e070-431d-9ac2-618475654481",
+"v": "potential",
+"c": [
+"ambiguity"
+],
+"note": "NARCE = CRANE; a crane is also a lifting machine, so 'Tool' is arguably defensible (bird is the intended answer)",
+"ev": "CRANE = bird or lifting machine",
+"chunk": "logi23"
+},
+{
+"id": "19f38fa8-7ca9-4fdf-b9b3-4c5bd8d23fea",
+"v": "dup",
+"of": "13baeaf2-1023-4f76-9a13-d275b372f115",
+"note": "near: same series Z X U Q ? with answer L, only wording differs",
+"chunk": "logi23"
+},
+{
+"id": "1f36d1a1-e9bc-414d-91a2-c7b606e0f0cb",
+"v": "dup",
+"of": "00766538-68df-4709-be6a-6dd44fb697eb",
+"note": "near: same 40% pass, 180 scored, failed by 20, answer 500",
+"chunk": "logi23"
+},
+{
+"id": "56bbbcf9-ddf0-41dc-84bc-b3bdc327bc56",
+"v": "potential",
+"c": [
+"fact"
+],
+"note": "Gelephu Mindfulness City area may be outdated: first announced as about 1,000 km2, later official reports give about 2,500 km2 for the Gelephu SAR. Arithmetic and key are fine as framed (\"news reports describe\").",
+"ev": "1,000 / 0.025 = 40,000 (key B correct); present tense \"covers about 1,000 km2\" may not match current official figure.",
+"chunk": "logi24"
+},
+{
+"id": "60d73e3e-8c56-4726-bfcb-0faeb6563e08",
+"v": "error",
+"c": [
+"language"
+],
+"note": "Article 'a' clashes with options 'Insect' and 'Musical instrument' (a insect).",
+"ev": "Stem ends 'name of a:' but option B is 'Insect'.",
+"fix": [
+{
+"f": "stem",
+"old": "name of a:",
+"new": "name of a(n):"
+}
+],
+"chunk": "logi25"
+},
+{
+"id": "6bc8de8f-0d74-4f8b-985d-ae6385604448",
+"v": "error",
+"c": [
+"language"
+],
+"note": "Article 'an' clashes with options 'Fruit', 'Country', 'River' (an fruit).",
+"ev": "Stem ends 'name of an:' but options A, C, D start with consonants.",
+"fix": [
+{
+"f": "stem",
+"old": "name of an:",
+"new": "name of a(n):"
+}
+],
+"chunk": "logi25"
+},
+{
+"id": "6d36460a-7eca-49f0-b5d7-ca164a6e3287",
+"v": "error",
+"c": [
+"language"
+],
+"note": "Article 'an' clashes with option 'Fruit' (an fruit).",
+"ev": "Stem ends 'name of an:' but option B is 'Fruit'.",
+"fix": [
+{
+"f": "stem",
+"old": "name of an:",
+"new": "name of a(n):"
+}
+],
+"chunk": "logi25"
+},
+{
+"id": "9080f6de-2e81-40db-9a33-6755e01ce1e4",
+"v": "dup",
+"of": "839644d9-d243-4176-a515-2fbefbb8a156",
+"note": "near: same 5 km and 12 km legs, answer 13 km; only direction and name changed",
+"chunk": "logi26"
+},
+{
+"id": "9872d734-5b18-484b-b5e9-dd4417b90f43",
+"v": "dup",
+"of": "8fb0df2e-6e1a-4800-abf9-9b59a39b49d5",
+"note": "near: same clockwise-walk pattern on 3x3 grid, same four figures and answer bottom-right (dot instead of shaded square). Also the ? in Figure 5 sits in the centre cell, which is one of the options.",
+"chunk": "logi26"
+},
+{
+"id": "b6eafaba-34c0-4650-9ca2-33c8b66ef001",
+"v": "potential",
+"c": [
+"language"
+],
+"note": "Stem ends 'the name of an:' but options Planet/Fruit need 'a'; use 'a(n)'.",
+"ev": "'an Planet', 'an Fruit' are ungrammatical.",
+"chunk": "logi27"
+},
+{
+"id": "b8654a99-a1b3-4d08-becf-3b7c22d5d438",
+"v": "potential",
+"c": [
+"ambiguity"
+],
+"note": "'Drink' (a noun: a drink quenches thirst) is also defensible beside 'Water'.",
+"ev": "Hunger:food :: thirst:drink is a common textbook pairing; explanation has to argue it away.",
+"chunk": "logi27"
+},
+{
+"id": "c9378b5f-73c1-424d-8c70-a9f93b6b0d0b",
+"v": "potential",
+"c": [
+"ambiguity"
+],
+"note": "2 is also an odd one out (the only even number) besides 9 (the only non-prime).",
+"ev": "3, 5, 9, 11 are all odd; 2 is even. Two defensible answers, 9 is the usual intended one.",
+"chunk": "logi27"
+},
+{
+"id": "ca9053b3-e358-419d-a60a-6fb71f4a2e35",
+"v": "dup",
+"of": "c859eae3-7776-4c7c-984e-4edda493e90c",
+"note": "near: same numbers (41 people, 17th from one end -> 25th), only class vs queue wording differs",
+"chunk": "logi27"
+},
+{
+"id": "d96bc232-9350-44e9-9c88-6d9cd2ba1110",
+"v": "dup",
+"of": "b760d096-3e9c-4588-b7e9-a5a0a959af44",
+"note": "near: same circle-sector series 2,4,6,8 -> 10, same options, only the picture file differs",
+"chunk": "logi27"
+},
+{
+"id": "da5d10f0-9ab2-49c5-bb63-7761ae6f70bf",
+"v": "dup",
+"of": "b6eafaba-34c0-4650-9ca2-33c8b66ef001",
+"note": "near: same TIGER anagram (GERIT vs RGTEI), same key; also 'name of an:' does not fit Country/City",
+"chunk": "logi27"
+},
+{
+"id": "deab6077-6d18-4180-8307-116d048a1e62",
+"v": "dup",
+"of": "e1633a14-42f4-542a-88c1-f3aed09f606e",
+"note": "near: same four-person age chain (A>B>C, D younger than C, who is youngest) with only the names changed",
+"chunk": "logi28"
+},
+{
+"id": "e1633a14-42f4-542a-88c1-f3aed09f606e",
+"v": "potential",
+"c": [
+"explanation"
+],
+"note": "Explanation says Dorji 'is younger than everyone else', which is not true (Sonam is younger than Dorji); key Sonam is right",
+"ev": "Order Pema > Karma > Dorji > Sonam; Dorji is only younger than Pema and Karma",
+"chunk": "logi28"
+}
+]
