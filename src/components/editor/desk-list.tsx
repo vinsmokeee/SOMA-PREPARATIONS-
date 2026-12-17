@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { bulkReviewAction } from "@/app/admin/questions/actions";
+import { bulkRemoveAction, bulkReviewAction } from "@/app/admin/questions/actions";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,18 +14,30 @@ export type DeskRow = { id: string; stage: string; question_type: string; stem: 
   needs_answer: boolean; subject: string | null; paper: string | null; specialisation: string | null; source_year: number | null };
 
 /** The editor desk list. People who may publish (the founder) can tick questions and verify + publish them in one tap (founder, 13 Dec 2026). */
-export function DeskList({ rows, desk, tab, canPublish, linkBase, linkQuery }: { rows: DeskRow[]; desk: string; tab: string; canPublish: boolean; linkBase?: string; linkQuery?: string }) {
+export function DeskList({ rows, desk, tab, canPublish, linkBase, linkQuery, canRemove = false }: { rows: DeskRow[]; desk: string; tab: string; canPublish: boolean; linkBase?: string; linkQuery?: string; canRemove?: boolean }) {
   const router = useRouter();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [result, setResult] = useState<{ tone: "success" | "warning"; message: string; details: string[] } | null>(null);
   const [pending, start] = useTransition();
-  const pickable = rows.filter((r) => r.status !== "published");
+  // With "Remove" (current-affairs list) published questions can be ticked too: they are archived, not deleted.
+  const pickable = canRemove ? rows : rows.filter((r) => r.status !== "published");
+  const toPublish = rows.filter((r) => selected.has(r.id) && r.status !== "published").map((r) => r.id);
   const all = pickable.length > 0 && pickable.every((r) => selected.has(r.id));
   const toggle = (id: string) => setSelected((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
-  const run = () => {
+  const remove = () => {
     const ids = [...selected];
+    if (!ids.length || !window.confirm(`Remove ${ids.length} question${ids.length === 1 ? "" : "s"}? They are taken out of practice (not deleted) and can be brought back from the Question bank.`)) return;
+    start(async () => {
+      const r = await bulkRemoveAction({ ids });
+      setResult({ tone: r.failed.length ? "warning" : "success", message: `${r.done} removed${r.failed.length ? `, ${r.failed.length} not changed` : ""}.`, details: r.failed.slice(0, 10).map((f) => f.message) });
+      setSelected(new Set());
+      router.refresh();
+    });
+  };
+  const run = () => {
+    const ids = toPublish;
     if (!ids.length) return;
-    const flagged = rows.filter((r) => selected.has(r.id) && (r.flagged || r.needs_answer)).length;
+    const flagged = rows.filter((r) => ids.includes(r.id) && (r.flagged || r.needs_answer)).length;
     const warn = flagged ? `\n\n${flagged} of them ${flagged === 1 ? "is" : "are"} flagged or need an answer.` : "";
     if (!window.confirm(`Verify and publish ${ids.length} question${ids.length === 1 ? "" : "s"} for students?${warn}`)) return;
     start(async () => {
@@ -46,7 +58,8 @@ export function DeskList({ rows, desk, tab, canPublish, linkBase, linkQuery }: {
           </label>
           <span className="text-muted-foreground">{selected.size} selected</span>
           <span className="flex-1" />
-          <Button type="button" size="sm" onClick={run} disabled={pending || selected.size === 0}>{pending ? "Working…" : `Verify and publish ${selected.size || ""}`.trim()}</Button>
+          {canRemove ? <Button type="button" size="sm" variant="secondary" onClick={remove} disabled={pending || selected.size === 0}>{`Remove ${selected.size || ""}`.trim()}</Button> : null}
+          {toPublish.length || !canRemove ? <Button type="button" size="sm" onClick={run} disabled={pending || toPublish.length === 0}>{pending ? "Working…" : `Verify and publish ${toPublish.length || ""}`.trim()}</Button> : null}
         </div>
       ) : null}
       {result ? (
@@ -57,7 +70,7 @@ export function DeskList({ rows, desk, tab, canPublish, linkBase, linkQuery }: {
       <ul className="divide-y divide-border rounded-2xl border border-border">
         {rows.map((r) => (
           <li key={r.id} className="flex items-start gap-3 hover:bg-muted">
-            {canPublish && r.status !== "published" ? (
+            {canPublish && (canRemove || r.status !== "published") ? (
               <input type="checkbox" className="ml-4 mt-5 size-5 shrink-0 accent-[var(--primary)]" checked={selected.has(r.id)} aria-label="Select question" onChange={() => toggle(r.id)} />
             ) : canPublish ? <span className="ml-4 size-5 shrink-0" /> : null}
             <Link href={linkBase ? `${linkBase}/${r.id}${linkQuery ? `?${linkQuery}` : ""}` : `/editor/${desk}/q/${r.id}?tab=${tab}`} className={canPublish ? "block min-w-0 flex-1 py-4 pr-4" : "block min-w-0 flex-1 p-4"}>
