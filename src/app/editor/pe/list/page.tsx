@@ -33,7 +33,7 @@ export default async function PeListPage({ searchParams }: PageProps<"/editor/pe
   q = tab === "published" ? q.eq("status", "published") : tab === "ready" ? q.eq("status", "verified") : q.in("status", WAITING);
   if (tab === "flagged") q = db.from("questions")
     .select("id, stage, question_type, stem, status, flagged, flag_note, source_year, subjects(name)", { count: "exact" })
-    .eq("stage", "PE").eq("subject_id", section).neq("origin", "current_affairs").eq("question_type", "mcq").eq("flagged", true).in("status", [...WAITING, "verified", "published"])
+    .eq("stage", "PE").eq("subject_id", section).neq("origin", "current_affairs").eq("question_type", "mcq").eq("flagged", true).in("status", [...WAITING, "verified"])
     .order("created_at").order("id").range((page - 1) * PAGE, page * PAGE - 1);
   const { data, count, error } = await q;
   type Raw = Pick<DeskRow, "id" | "stage" | "question_type" | "stem" | "status" | "flagged" | "flag_note" | "source_year"> & { subjects: { name: string } | null };

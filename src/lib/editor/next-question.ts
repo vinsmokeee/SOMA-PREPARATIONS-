@@ -162,7 +162,7 @@ export async function adjacentPeId(ctx: Extract<QueueCtx, { kind: "pe" }>, curre
     .eq("stage", "PE").eq("subject_id", ctx.section).neq("origin", "current_affairs").eq("question_type", "mcq")
     .order("created_at", { ascending: fwd }).order("id", { ascending: fwd }).limit(1);
   q = ctx.tab === "published" ? q.eq("status", "published") : ctx.tab === "ready" ? q.eq("status", "verified")
-    : ctx.tab === "flagged" ? q.eq("flagged", true).in("status", [...WAITING, "verified", "published"]) : q.in("status", WAITING);
+    : ctx.tab === "flagged" ? q.eq("flagged", true).in("status", [...WAITING, "verified"]) : q.in("status", WAITING);
   const { data } = await q;
   return data?.[0]?.id ?? null;
 }
