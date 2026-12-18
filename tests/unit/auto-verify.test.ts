@@ -38,4 +38,18 @@ describe("autoVerifyAfterSave", () => {
       expect(calls).toEqual([]);
     }
   });
+  it("removes the flag when a verified or published flagged question is edited and saved (18 Dec 2026)", async () => {
+    for (const st of ["verified", "published"]) {
+      const { db, calls } = fake(st, true);
+      expect((await autoVerifyAfterSave(db, "q1")).state).toBe("unchanged");
+      expect(calls).toEqual(["set_question_flag:false"]);
+    }
+  });
+  it("does not touch the flag of rejected or archived questions", async () => {
+    for (const st of ["rejected", "archived"]) {
+      const { db, calls } = fake(st, true);
+      await autoVerifyAfterSave(db, "q1");
+      expect(calls).toEqual([]);
+    }
+  });
 });
