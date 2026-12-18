@@ -33,7 +33,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
         ...item("/admin/ai", "AI question drafts", "ai.run"),
         ...item("/admin/ai-spend", "AI spend", "ai.run"),
         ...item("/admin/current-affairs", "Current affairs", "ca.manage"),
-        ...(user.isSuperAdmin ? [{ href: "/editor/subjects", label: "ME by subject" }, { href: "/editor/current-affairs", label: "Current affairs questions" }] : []),
+        ...(user.isSuperAdmin ? [{ href: "/editor/subjects", label: "ME by subject" }, { href: "/editor/pe", label: "PE questions" }, { href: "/editor/current-affairs", label: "Current affairs questions" }] : []),
       ],
     },
     {

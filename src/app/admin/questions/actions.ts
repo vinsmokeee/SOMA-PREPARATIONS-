@@ -337,6 +337,7 @@ export async function bulkRemoveAction(input: z.input<typeof removeSchema>): Pro
     else done++;
   }
   revalidatePath("/editor/current-affairs");
+  revalidatePath("/editor/pe");
   revalidatePath("/admin/questions");
   return { done, failed };
 }
