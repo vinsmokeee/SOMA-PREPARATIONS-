@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageTitle } from "@/components/app/app-shell";
 import { DeskList, type DeskRow } from "@/components/editor/desk-list";
-import { bankQueueQuery } from "@/lib/editor/next-question";
+import { peQueueQuery } from "@/lib/editor/next-question";
 import { can, getCurrentUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -29,19 +29,18 @@ export default async function PeListPage({ searchParams }: PageProps<"/editor/pe
   let q = db.from("questions")
     .select("id, stage, question_type, stem, status, flagged, flag_note, source_year, subjects(name)", { count: "exact" })
     .eq("stage", "PE").eq("subject_id", section).neq("origin", "current_affairs").eq("question_type", "mcq")
-    .order("updated_at", { ascending: false }).order("id", { ascending: false }).range((page - 1) * PAGE, page * PAGE - 1);
+    .order("created_at").order("id").range((page - 1) * PAGE, page * PAGE - 1);
   q = tab === "published" ? q.eq("status", "published") : tab === "ready" ? q.eq("status", "verified") : q.in("status", WAITING);
   if (tab === "flagged") q = db.from("questions")
     .select("id, stage, question_type, stem, status, flagged, flag_note, source_year, subjects(name)", { count: "exact" })
     .eq("stage", "PE").eq("subject_id", section).neq("origin", "current_affairs").eq("question_type", "mcq").eq("flagged", true).in("status", [...WAITING, "verified", "published"])
-    .order("updated_at", { ascending: false }).order("id", { ascending: false }).range((page - 1) * PAGE, page * PAGE - 1);
+    .order("created_at").order("id").range((page - 1) * PAGE, page * PAGE - 1);
   const { data, count, error } = await q;
   type Raw = Pick<DeskRow, "id" | "stage" | "question_type" | "stem" | "status" | "flagged" | "flag_note" | "source_year"> & { subjects: { name: string } | null };
   const rows: DeskRow[] = ((data ?? []) as unknown as Raw[]).map((r) => ({ ...r, paper: null, specialisation: null, subject: r.subjects?.name ?? null, needs_answer: false }));
   const total = count ?? 0;
   const pages = Math.max(1, Math.ceil(total / PAGE));
   const href = (t: string, p = 1) => `/editor/pe/list?${new URLSearchParams({ section, tab: t, ...(p > 1 ? { page: String(p) } : {}) }).toString()}`;
-  const bankStatus = tab === "published" ? "published" : tab === "ready" ? "verified" : "awaiting_review";
   return (
     <>
       <PageTitle title={`PE · ${sub.name}`} description="Tick questions and publish them, or remove them. Open a question to edit it first." actions={<Link href="/editor/pe" className="text-sm font-medium text-primary hover:underline">All sections</Link>} />
@@ -55,7 +54,7 @@ export default async function PeListPage({ searchParams }: PageProps<"/editor/pe
       <p className="mb-3 text-sm text-muted-foreground">{total} question{total === 1 ? "" : "s"}{pages > 1 ? ` · page ${page} of ${pages}` : ""}. Removed questions are not deleted; they stay in the Question bank as rejected or archived.</p>
       {rows.length === 0 && !error ? <p className="text-sm text-muted-foreground">Nothing here.</p> : (
         <DeskList rows={rows} desk="pe" tab={tab} canPublish canRemove linkBase="/admin/questions"
-          linkQuery={bankQueueQuery({ stage: "PE", subject: section, status: bankStatus })} />
+          linkQuery={peQueueQuery(section, tab)} />
       )}
       {pages > 1 ? (
         <nav className="mt-6 flex items-center justify-between text-sm" aria-label="Pages">

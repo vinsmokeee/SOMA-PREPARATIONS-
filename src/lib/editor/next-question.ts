@@ -20,6 +20,7 @@ export const queueSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("desk"), desk: z.string().refine(isDeskCode), tab: z.enum(TABS.map((t) => t.key) as [string, ...string[]]) }),
   z.object({ kind: z.literal("bank"), f: bankFilter }),
   z.object({ kind: z.literal("unit"), paper: z.string().regex(UUID), spec: z.string().regex(UUID).or(z.literal("")), grp: z.string().regex(UUID).or(z.literal("")), tab: z.enum(["waiting", "ready", "flagged", "published"]) }),
+  z.object({ kind: z.literal("pe"), section: z.string().regex(UUID), tab: z.enum(["waiting", "ready", "flagged", "published"]) }),
   z.object({ kind: z.literal("review"), section: z.string().min(1).max(120), batch: z.string().max(120).nullable(), show: z.enum(["all", "flagged", "passed"]) }),
 ]);
 export type QueueCtx = z.infer<typeof queueSchema>;
@@ -59,6 +60,13 @@ function unitParams(c: Extract<QueueCtx, { kind: "unit" }>) {
   if (c.grp) p.set("grp", c.grp);
   return p;
 }
+function peParams(c: Extract<QueueCtx, { kind: "pe" }>) {
+  return new URLSearchParams({ queue: "pe", section: c.section, ptab: c.tab });
+}
+/** The query string the "PE questions" list puts on its question links (founder, 18 Dec 2026). */
+export function peQueueQuery(section: string, tab: "waiting" | "ready" | "flagged" | "published"): string {
+  return peParams({ kind: "pe", section, tab }).toString();
+}
 /** The query string the "ME by subject" list puts on its question links. */
 export function unitQueueQuery(paper: string, spec: string, grp: string, tab: "waiting" | "ready" | "flagged" | "published"): string {
   return unitParams({ kind: "unit", paper, spec, grp, tab }).toString();
@@ -66,6 +74,7 @@ export function unitQueueQuery(paper: string, spec: string, grp: string, tab: "w
 
 export function questionUrl(ctx: QueueCtx, id: string): string {
   if (ctx.kind === "unit") return `/admin/questions/${id}?${unitParams(ctx).toString()}&next=1`;
+  if (ctx.kind === "pe") return `/admin/questions/${id}?${peParams(ctx).toString()}&next=1`;
   if (ctx.kind === "bank") return `/admin/questions/${id}?${bankParams(ctx.f).toString()}&next=1`;
   if (ctx.kind === "desk") return `/editor/${ctx.desk}/q/${id}?tab=${ctx.tab}&next=1`;
   const p = reviewParams(ctx);
@@ -74,6 +83,7 @@ export function questionUrl(ctx: QueueCtx, id: string): string {
 }
 
 export function listUrl(ctx: QueueCtx): string {
+  if (ctx.kind === "pe") return `/editor/pe/list?${new URLSearchParams({ section: ctx.section, tab: ctx.tab }).toString()}`;
   if (ctx.kind === "unit") return `/editor/subjects/list?${new URLSearchParams({ paper: ctx.paper, ...(ctx.spec ? { spec: ctx.spec } : {}), ...(ctx.grp ? { grp: ctx.grp } : {}), tab: ctx.tab }).toString()}`;
   if (ctx.kind === "bank") {
     const p = new URLSearchParams();
@@ -118,6 +128,7 @@ export async function findNextId(ctx: QueueCtx, currentId: string): Promise<stri
 
   if (ctx.kind === "bank") return adjacentBankId(ctx, currentId, "next");
   if (ctx.kind === "unit") return adjacentUnitId(ctx, currentId, "next");
+  if (ctx.kind === "pe") return adjacentPeId(ctx, currentId, "next");
   return adjacentReviewId(ctx, currentId, "next");
 }
 
@@ -135,6 +146,23 @@ export async function adjacentUnitId(ctx: Extract<QueueCtx, { kind: "unit" }>, c
   q = ctx.grp ? q.eq("subject_group_id", ctx.grp) : q.is("subject_group_id", null);
   q = ctx.tab === "published" ? q.eq("status", "published") : ctx.tab === "ready" ? q.eq("status", "verified") : q.in("status", ["awaiting_review", "draft", "ai_generated"]);
   if (ctx.tab === "flagged") q = q.eq("flagged", true);
+  const { data } = await q;
+  return data?.[0]?.id ?? null;
+}
+
+/** Neighbour in a "PE questions" section list (same order as the list: oldest first, like ME by subject). */
+export async function adjacentPeId(ctx: Extract<QueueCtx, { kind: "pe" }>, currentId: string, dir: "next" | "prev"): Promise<string | null> {
+  const db = await createClient();
+  const { data: cur } = await db.from("questions").select("created_at").eq("id", currentId).maybeSingle();
+  if (!cur) return null;
+  const fwd = dir === "next";
+  const WAITING = ["awaiting_review", "draft", "ai_generated"];
+  let q = db.from("questions").select("id")
+    .or(`created_at.${fwd ? "gt" : "lt"}."${cur.created_at}",and(created_at.eq."${cur.created_at}",id.${fwd ? "gt" : "lt"}.${currentId})`)
+    .eq("stage", "PE").eq("subject_id", ctx.section).neq("origin", "current_affairs").eq("question_type", "mcq")
+    .order("created_at", { ascending: fwd }).order("id", { ascending: fwd }).limit(1);
+  q = ctx.tab === "published" ? q.eq("status", "published") : ctx.tab === "ready" ? q.eq("status", "verified")
+    : ctx.tab === "flagged" ? q.eq("flagged", true).in("status", [...WAITING, "verified", "published"]) : q.in("status", WAITING);
   const { data } = await q;
   return data?.[0]?.id ?? null;
 }
