@@ -138,8 +138,15 @@ def answer_positions(keys, seed):
 MCQ_KEYS = [x['key'] for x in ROWS if x['type'] == 'mcq']
 ANSWER_AT = answer_positions(MCQ_KEYS, b.BATCH)
 PUBLISH_AS = sys.argv[3] if len(sys.argv) > 3 else None  # SQL for a verifier id: carry over an approval already given
+UNCERTAIN = set(getattr(b, 'UNCERTAIN', []))  # question keys whose facts could not be confirmed: flagged for the expert
+def is_uncertain(key):
+    return key in UNCERTAIN or (key[-1:] in 'abcde' and key[:-1] in UNCERTAIN)
+assert all(any(is_uncertain(r['key']) for r in ROWS if r['key'].startswith(u)) for u in UNCERTAIN), 'UNCERTAIN names a missing key'
 for x in sorted(ROWS, key=lambda x: 0 if x.get('real') else 1):
-    review = {'verdict': 'pass', 'issues': x.get('issues', []), 'checker_notes': NOTE, 'batch': b.BATCH}
+    flag = is_uncertain(x['key'])
+    issues = list(x.get('issues', [])) + (['Uncertain: a fact in this answer could not be confirmed from a reliable source; '
+                                           'the subject expert must check it before publishing.'] if flag else [])
+    review = {'verdict': 'flag' if flag else 'pass', 'issues': issues, 'checker_notes': NOTE, 'batch': b.BATCH}
     if x.get('real'):
         review['source'] = b.SOURCE  # year kept here only, never shown to students
     else:
@@ -170,6 +177,18 @@ insert into me_q select {q(x['key'])}, id from nq;""")
         out.append(f"insert into public.question_options (question_id, label, body, is_correct, position) select me_q.id, v.label, v.body, v.ok, v.pos from me_q, (values {vals}) as v(label, body, ok, pos) where me_q.key = {q(x['key'])};")
     for i, (label, desc, mx) in enumerate(x.get('rubric', b.RUBRIC)):
         out.append(f"insert into public.rubric_criteria (question_id, label, description, max_marks, position) select id, {q(label)}, {q(desc)}, {mx}, {i + 1} from me_q where key = {q(x['key'])};")
+flag_keys = [x['key'] for x in ROWS if is_uncertain(x['key'])]
+if flag_keys:  # shows under Flagged on the editor desks (ME by subject) until the expert clears it
+    out.append(f"update public.questions set flagged = true, flag_note = {q('Uncertain fact: the subject expert must check the answer before publishing.')} "
+               f"where id in (select id from me_q where key in ({', '.join(q(k) for k in flag_keys)}));")
+# Questions of this paper that repeat a newer year's question are not loaded again: record this year on the newer one.
+# REPEATS = [(start of the newer question's text, newer year, label), ...]; the newer year must be loaded first.
+for prefix, newer, label in getattr(b, 'REPEATS', []):
+    assert SPEC and str(b.SOURCE.get('year', '')).isdigit(), 'REPEATS needs SPECIALISATION and SOURCE year'
+    out.append(f"insert into public.question_appearances (question_id, year, note) select q.id, {int(b.SOURCE['year'])}, "
+               f"{q('Also asked in ' + b.SOURCE['title'] + ' (' + label + ')')} from public.questions q "
+               f"where q.specialisation_id = {spec} and q.ai_review->'source'->>'year' = {q(str(newer))} "
+               f"and strpos(q.stem, {q(prefix.strip())}) > 0 on conflict do nothing;")
 if PUBLISH_AS:
     out.append("update public.questions set status = 'published' where id in (select id from me_q);")
 out.append('commit;')
