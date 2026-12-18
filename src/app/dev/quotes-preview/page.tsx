@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { BottomNav } from "@/components/app/bottom-nav";
 import { QuotesView } from "@/components/student/quotes-view";
 import { QUOTES } from "@/lib/quotes/data";
 import { bhutanDay, quoteIndexForDay } from "@/lib/quotes/pick";
@@ -20,7 +19,6 @@ export default async function QuotesPreviewPage() {
   return (
     <div className="px-4 pb-24 pt-8">
       <QuotesView quotes={QUOTES} start={start} step={step} />
-      <BottomNav />
     </div>
   );
 }
