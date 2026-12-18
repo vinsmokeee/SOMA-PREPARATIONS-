@@ -5,6 +5,8 @@ import { ROLE_LABELS, type Permission } from "@/lib/auth/permissions";
 
 export const instant = false;
 
+// Hidden from the menu at the founder's request (18 Dec 2026): AI question drafts, Imports, Historical papers, Permissions,
+// Examinations. The pages still exist (open by address); put the lines back to show them again.
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   const user = await requirePermission("admin.access", "/admin");
 
@@ -18,7 +20,6 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
       items: [
         ...item("/admin/exam-structure", "Examination structure", "exam_config.manage"),
         ...item("/admin/syllabus", "Subjects & topics", "syllabus.manage"),
-        ...item("/admin/exams", "Examinations", "exams.manage"),
         ...item("/admin/training", "Daily training", "reports.view"),
       ],
     },
@@ -26,14 +27,10 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
       title: "Content",
       items: [
         ...item("/admin/questions", "Question bank", "questions.create").concat(can(user, "questions.create") ? [] : item("/admin/questions", "Question bank", "questions.review")),
-        ...item("/admin/imports", "Imports", "imports.run"),
-        ...item("/admin/papers", "Historical papers", "papers.manage"),
-        ...item("/admin/permissions", "Permissions", "papers.manage"),
         ...item("/admin/evaluations", "Written-answer evaluation", "evaluations.assign"),
-        ...item("/admin/ai", "AI question drafts", "ai.run"),
         ...item("/admin/ai-spend", "AI spend", "ai.run"),
         ...item("/admin/current-affairs", "Current affairs", "ca.manage"),
-        ...(user.isSuperAdmin ? [{ href: "/editor/subjects", label: "ME by subject" }, { href: "/editor/current-affairs", label: "Current affairs questions" }] : []),
+        ...(user.isSuperAdmin ? [{ href: "/editor/subjects", label: "ME by subject" }, { href: "/editor/pe", label: "PE questions" }, { href: "/editor/current-affairs", label: "Current affairs questions" }] : []),
       ],
     },
     {
