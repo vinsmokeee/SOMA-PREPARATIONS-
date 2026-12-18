@@ -1,5 +1,7 @@
 import type { NavSection } from "./app-nav";
 
+// Hidden at the founder's request (18 Dec 2026): "Your coach (test results)" (same page as Exam history) and "Quotes" (page and
+// data are kept at /dashboard/quotes). The coach itself still shows on every test result.
 /** The student menu (left side on computers; behind the round profile button on phones). */
 export function studentNav(isStaff: boolean, isEditor = false): NavSection[] {
   return [
@@ -15,9 +17,7 @@ export function studentNav(isStaff: boolean, isEditor = false): NavSection[] {
         { href: "/dashboard/practice", label: "Practice" },
         { href: "/dashboard/exams", label: "Mock tests & papers" },
         { href: "/dashboard/written", label: "Written answers & AI marking" },
-        { href: "/dashboard/history", label: "Your coach (test results)" },
         { href: "/dashboard/current-affairs", label: "Current affairs" },
-        { href: "/dashboard/quotes", label: "Quotes" },
         { href: "/dashboard/papers", label: "Past papers" },
       ],
     },
