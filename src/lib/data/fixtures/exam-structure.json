@@ -1242,6 +1242,15 @@
       "sort_order": 43
     },
     {
+      "id": "b7d3c1a2-5e4f-4a6b-9c8d-0f1e2d3c4b5a",
+      "code": "pharmacy",
+      "name": "Pharmacy",
+      "category_id": "00000000-0000-4000-8000-000000000306",
+      "subject_group_id": "3ddd8b92-d56d-4963-8206-5886834ae88d",
+      "pe_required": null,
+      "sort_order": 43
+    },
+    {
       "id": "13b526a4-c054-46d5-810b-7737429e65c6",
       "code": "mining",
       "name": "Mining",
