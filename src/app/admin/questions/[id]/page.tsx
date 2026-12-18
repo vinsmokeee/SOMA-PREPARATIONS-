@@ -15,7 +15,7 @@ import { formatDate } from "@/lib/utils";
 import { EditHistory } from "@/components/admin/edit-history";
 import { parseMarkCheck } from "@/lib/admin/mark-check";
 import { reviewQuestionAction } from "../actions";
-import { adjacentBankId, adjacentReviewId, adjacentUnitId, bankFromParams, listUrl, questionUrl } from "@/lib/editor/next-question";
+import { adjacentBankId, adjacentReviewId, adjacentUnitId, adjacentPeId, bankFromParams, listUrl, questionUrl } from "@/lib/editor/next-question";
 
 export const metadata: Metadata = { title: "Edit question" };
 
@@ -91,6 +91,7 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
   const queue: EditorQueue | undefined = sp.queue === "review" && str(sp.section)
     ? { kind: "review", section: str(sp.section).slice(0, 120), batch: str(sp.batch).slice(0, 120) || null, show: sp.show === "flagged" || sp.show === "passed" ? sp.show : "all" }
     : sp.queue === "unit" && /^[0-9a-f-]{36}$/.test(str(sp.paper)) ? { kind: "unit", paper: str(sp.paper), spec: /^[0-9a-f-]{36}$/.test(str(sp.spec)) ? str(sp.spec) : "", grp: /^[0-9a-f-]{36}$/.test(str(sp.grp)) ? str(sp.grp) : "", tab: sp.utab === "flagged" || sp.utab === "published" || sp.utab === "ready" ? sp.utab : "waiting" }
+    : sp.queue === "pe" && /^[0-9a-f-]{36}$/.test(str(sp.section)) ? { kind: "pe", section: str(sp.section), tab: sp.ptab === "flagged" || sp.ptab === "published" || sp.ptab === "ready" ? sp.ptab : "waiting" }
     : sp.queue === "bank" ? { kind: "bank", f: bankFromParams(sp) } : undefined;
   // Opened some other way (question bank, a link): if it belongs to an AI batch, use that batch as its list.
   const ownBatch = ((q.ai_review as { batch?: string } | null)?.batch ?? "").slice(0, 120);
@@ -98,16 +99,17 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
   const [prevId, nextId] = nav?.kind === "review"
     ? await Promise.all([adjacentReviewId(nav, q.id, "prev"), adjacentReviewId(nav, q.id, "next")])
     : nav?.kind === "bank" ? await Promise.all([adjacentBankId(nav, q.id, "prev"), adjacentBankId(nav, q.id, "next")])
-    : nav?.kind === "unit" ? await Promise.all([adjacentUnitId(nav, q.id, "prev"), adjacentUnitId(nav, q.id, "next")]) : [null, null];
+    : nav?.kind === "unit" ? await Promise.all([adjacentUnitId(nav, q.id, "prev"), adjacentUnitId(nav, q.id, "next")])
+    : nav?.kind === "pe" ? await Promise.all([adjacentPeId(nav, q.id, "prev"), adjacentPeId(nav, q.id, "next")]) : [null, null];
   const navLink = (id: string | null) => (id && nav ? questionUrl(nav, id).replace("&next=1", "") : null);
   const exams = ((usage ?? []) as unknown as { exams: { title: string; status: string } | null }[]).map((u) => u.exams).filter(Boolean);
 
   return (
     <>
-      <Link href={nav?.kind === "unit" ? listUrl(nav) : "/admin/questions"} className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-ink">
-        <ChevronLeft className="size-4" aria-hidden /> {nav?.kind === "unit" ? "Back to the subject list" : "Question bank"}
+      <Link href={nav?.kind === "unit" || nav?.kind === "pe" ? listUrl(nav) : "/admin/questions"} className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-ink">
+        <ChevronLeft className="size-4" aria-hidden /> {nav?.kind === "unit" ? "Back to the subject list" : nav?.kind === "pe" ? "Back to the PE list" : "Question bank"}
       </Link>
-      {nav?.kind === "review" || nav?.kind === "bank" || nav?.kind === "unit" ? (
+      {nav?.kind === "review" || nav?.kind === "bank" || nav?.kind === "unit" || nav?.kind === "pe" ? (
         <nav aria-label="Move between questions" className="mt-3 flex flex-wrap items-center gap-2 text-sm font-medium">
           {navLink(prevId) ? <Link href={navLink(prevId)!} className="inline-flex h-10 items-center gap-1 rounded-md border border-border-strong px-3 hover:bg-muted"><ChevronLeft className="size-4" aria-hidden /> Previous</Link> : <span className="inline-flex h-10 items-center rounded-md border border-border px-3 text-muted-foreground">No previous</span>}
           {navLink(nextId) ? <Link href={navLink(nextId)!} className="inline-flex h-10 items-center gap-1 rounded-md bg-primary px-3 text-primary-foreground hover:bg-primary-hover">Next to check <ChevronRight className="size-4" aria-hidden /></Link> : <span className="inline-flex h-10 items-center rounded-md border border-border px-3 text-muted-foreground">Nothing more to check</span>}
