@@ -53,7 +53,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/dashbo
               <Link href="/dashboard/me" className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground">Go to your papers</Link>
             ) : (
               <>
-                <Link href="/dashboard/practice" className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground">Start practice</Link>
+                <Link href="/dashboard/practice?stage=PE" className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground">Start practice</Link>
                 <Link href="/dashboard/exams" className="inline-flex h-10 items-center rounded-md border border-border-strong px-4 text-sm font-medium">Examinations</Link>
               </>
             )}

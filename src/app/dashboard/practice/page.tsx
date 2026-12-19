@@ -3,7 +3,10 @@ import Link from "next/link";
 import { PageTitle } from "@/components/app/app-shell";
 import { PracticeBuilder, QuickPractice } from "@/components/student/practice-builder";
 import { Alert } from "@/components/ui/alert";
-import { requireUser } from "@/lib/auth/dal";
+import { redirect } from "next/navigation";
+import { can, requireUser } from "@/lib/auth/dal";
+import { loadExamState } from "@/lib/student/exam-state";
+import { allowedStages, practiceStage } from "@/lib/student/practice-stage";
 import type { PracticeOptions } from "@/lib/analytics";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -11,9 +14,13 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = { title: "Practice" };
 
 export default async function PracticePage({ searchParams }: PageProps<"/dashboard/practice">) {
-  await requireUser("/dashboard/practice");
+  const user = await requireUser("/dashboard/practice");
   const sp = await searchParams;
-  const stage = sp.stage === "ME" ? "ME" : "PE";
+  // A student practises only the exam they are in (PE or ME), never the other one (founder, 19 Dec 2026).
+  const state = await loadExamState(user.id);
+  const allowed = allowedStages(state.started, can(user, "users.manage"));
+  const stage = practiceStage(sp.stage, allowed, state.lastStage);
+  if (!stage) redirect("/dashboard?choose=1");
   const supabase = await createClient();
   const [{ data, error }, { data: access }, { data: peOver }] = await Promise.all([
     supabase.rpc("practice_options", { _stage: stage }),
@@ -25,13 +32,13 @@ export default async function PracticePage({ searchParams }: PageProps<"/dashboa
   return (
     <>
       <PageTitle title="Practice" description="Build a short practice set by subject, topic and difficulty. Results feed into your performance analytics." />
-      <nav className="mb-6 flex gap-2" aria-label="Stage">
-        {(["PE", "ME"] as const).map((s) => (
+      {allowed.length > 1 ? <nav className="mb-6 flex gap-2" aria-label="Stage">
+        {allowed.map((s) => (
           <Link key={s} href={`/dashboard/practice?stage=${s}`} className={cn("rounded-full border px-4 py-1.5 text-sm font-medium", stage === s ? "border-primary bg-primary text-white" : "border-border-strong hover:bg-muted")}>
             {s === "PE" ? "Preliminary (PE)" : "Main (ME)"}
           </Link>
         ))}
-      </nav>
+      </nav> : null}
       {stage === "PE" && peOver ? (
         <Alert tone="info" className="mb-6">
           The PE for this year is over, so PE Premium is now closed. Your results and history are kept. Continue with the ME.
