@@ -124,7 +124,7 @@ export async function getPublicPackages(): Promise<DataResult<PackageSummary[]>>
     const db = createPublicClient();
     const { data, error } = await db
       .from("packages")
-      .select("id, slug, name, tagline, description, price, promo_price, promo_seats, promo_starts_at, promo_ends_at, features, includes_pe, includes_me, status, sale_starts_at, access_days, access_ends_at, terms, sort_order, exam_cycles(name)")
+      .select("id, slug, name, tagline, description, price, promo_price, promo_seats, promo_starts_at, promo_ends_at, features, includes_pe, includes_me, status, sale_starts_at, sale_ends_at, access_days, access_ends_at, terms, sort_order, exam_cycles(name, year)")
       .in("status", ["available", "coming_soon"])
       .order("sort_order");
     if (error) throw error;
@@ -132,13 +132,15 @@ export async function getPublicPackages(): Promise<DataResult<PackageSummary[]>>
       ok: true,
       source,
       data: (data ?? []).map((p) => {
-        const cycle = p.exam_cycles as unknown as { name: string } | { name: string }[] | null;
+        const cyc = p.exam_cycles as unknown as { name: string; year: number } | { name: string; year: number }[] | null;
+        const cycle = Array.isArray(cyc) ? (cyc[0] ?? null) : cyc;
         return {
           ...p,
           price: Number(p.price),
           promo_price: p.promo_price === null ? null : Number(p.promo_price),
           features: Array.isArray(p.features) ? (p.features as string[]) : [],
-          cycle_name: Array.isArray(cycle) ? (cycle[0]?.name ?? null) : (cycle?.name ?? null),
+          cycle_name: cycle?.name ?? null,
+          cycle_year: cycle?.year ?? null,
         } as PackageSummary;
       }).map(withBadge),
     };

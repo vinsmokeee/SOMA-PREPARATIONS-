@@ -122,7 +122,14 @@ function PackageCard({ pkg, offer }: { pkg: PackageSummary; offer?: LaunchOffer 
         {pkg.terms ? <p className="mt-1">{pkg.terms}</p> : null}
       </div>
       )}
-      {comingSoon ? (
+      {badge?.tone === "closed" ? (
+        <>
+          <button type="button" disabled className="relative mt-5 h-12 rounded-2xl bg-white/25 text-base font-bold text-white">
+            {badge.label}
+          </button>
+          <p className="relative mt-2 text-center text-xs text-white/85">Sales closed after the exam. Create a free account and we will be ready when it opens again.</p>
+        </>
+      ) : comingSoon ? (
         <>
           <button type="button" disabled aria-describedby={`${pkg.slug}-soon`} className="relative mt-5 h-12 rounded-2xl bg-white/25 text-base font-bold text-white">
             Purchasing opens soon

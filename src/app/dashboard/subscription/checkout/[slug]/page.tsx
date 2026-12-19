@@ -5,7 +5,7 @@ import { Check, ChevronLeft } from "lucide-react";
 import { CheckoutForm } from "@/components/commerce/checkout-form";
 import { requireUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
-import { formatDate, formatNu } from "@/lib/utils";
+import { formatDate, formatNu, requestTimeMs } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Checkout" };
 
@@ -13,7 +13,7 @@ export default async function CheckoutPage({ params }: PageProps<"/dashboard/sub
   const { slug } = await params;
   await requireUser(`/dashboard/subscription/checkout/${slug}`);
   const db = await createClient();
-  const { data: p } = await db.from("packages").select("id, name, tagline, price, promo_price, promo_starts_at, promo_ends_at, features, access_days, access_ends_at, terms, status").eq("slug", slug).maybeSingle();
+  const { data: p } = await db.from("packages").select("id, name, tagline, price, promo_price, promo_starts_at, promo_ends_at, features, access_days, access_ends_at, terms, status, sale_ends_at").eq("slug", slug).maybeSingle();
   if (!p) notFound();
   // The database decides the price (launch seats, dates, renewals); the page only shows it.
   const { data: quote } = p.status === "available" ? await db.rpc("quote_order", { _package_id: p.id }) : { data: null };
@@ -25,7 +25,9 @@ export default async function CheckoutPage({ params }: PageProps<"/dashboard/sub
       <Link href="/packages" className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-ink"><ChevronLeft className="size-4" aria-hidden /> Packages</Link>
       <h1 className="mt-3 font-serif text-3xl font-semibold">{p.name}</h1>
       {p.tagline ? <p className="mt-1 text-muted-foreground">{p.tagline}</p> : null}
-      {p.status !== "available" ? (
+      {p.status === "available" && p.sale_ends_at && new Date(p.sale_ends_at).getTime() <= requestTimeMs() ? (
+        <p className="mt-6 rounded-lg bg-muted p-4 text-sm">Sales for this exam have closed. This package opens again for the next exam.</p>
+      ) : p.status !== "available" ? (
         <p className="mt-6 rounded-lg bg-muted p-4 text-sm">This package cannot be bought yet. Please check back soon.</p>
       ) : (
         <>

@@ -124,8 +124,10 @@ export type PackageSummary = {
   includes_me: boolean;
   status: "draft" | "coming_soon" | "available" | "retired";
   sale_starts_at?: string | null;
+  sale_ends_at?: string | null;
+  cycle_year?: number | null;
   /** "Available" / "Coming soon" / "Opens on <date>", worked out when the cached package list is built (so it refreshes hourly). */
-  badge?: { label: string; tone: "available" | "soon" | "opens" } | null;
+  badge?: { label: string; tone: "available" | "soon" | "opens" | "closed" } | null;
   access_days: number | null;
   access_ends_at: string | null;
   terms: string | null;
