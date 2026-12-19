@@ -21,7 +21,7 @@ export function BackButton() {
   const router = useRouter();
   const path = usePathname();
   const params = useSearchParams();
-  const query = params.toString();
+  const keys = Array.from(params.keys());
   // Pages the student has opened in this visit before the current one (the shell stays mounted while they click around).
   const depth = useRef(0);
   const last = useRef(path);
@@ -31,11 +31,11 @@ export function BackButton() {
 
   const q = params.get("stage");
   const stage: BackStage = q === "PE" || q === "ME" ? q : null;
-  const target = backTarget(path, stage ?? remembered(), query.length > 0);
+  const target = backTarget(path, stage ?? remembered(), keys);
   if (target.kind === "none") return null;
 
   function go() {
-    const t = backTarget(path, stage ?? remembered(), query.length > 0);
+    const t = backTarget(path, stage ?? remembered(), keys);
     if (t.kind === "go") return router.push(t.href);
     if (depth.current > 0 && window.history.length > 1) {
       depth.current -= 1;
