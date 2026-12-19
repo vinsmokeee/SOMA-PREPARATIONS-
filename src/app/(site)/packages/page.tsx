@@ -109,20 +109,21 @@ function PackageCard({ pkg, offer }: { pkg: PackageSummary; offer?: LaunchOffer 
           </li>
         ))}
       </ul>
-      {me && comingSoon ? (
-        <div className="relative mt-5 rounded-2xl bg-white/15 px-4 py-3 text-sm font-semibold text-white">{badge?.tone === "opens" ? ME_OPENING_NOTE_DATED : ME_OPENING_NOTE}</div>
-      ) : (
-      <div className="relative mt-5 rounded-2xl bg-white/15 px-4 py-3 text-sm text-white/90">
-        <span className="font-bold text-white">Access: </span>
-        {pkg.access_days
-          ? `${pkg.access_days} days from activation`
-          : pkg.access_ends_at
-            ? `until ${formatDate(pkg.access_ends_at)}`
-            : "to be confirmed before sales open"}
-        {pkg.terms ? <p className="mt-1">{pkg.terms}</p> : null}
+      <div className="relative mt-5 rounded-2xl bg-white/15 px-4 py-3 text-sm font-semibold text-white">
+        {comingSoon
+          ? me
+            ? (badge?.tone === "opens" ? ME_OPENING_NOTE_DATED : ME_OPENING_NOTE)
+            : "Once it opens, you will have access until the end of the PE exam."
+          : `Full access until the end of the ${me ? "ME" : "PE"} exam.`}
       </div>
-      )}
-      {comingSoon ? (
+      {badge?.tone === "closed" ? (
+        <>
+          <button type="button" disabled className="relative mt-5 h-12 rounded-2xl bg-white/25 text-base font-bold text-white">
+            {badge.label}
+          </button>
+          <p className="relative mt-2 text-center text-xs text-white/85">Sales closed after the exam. Create a free account and we will be ready when it opens again.</p>
+        </>
+      ) : comingSoon ? (
         <>
           <button type="button" disabled aria-describedby={`${pkg.slug}-soon`} className="relative mt-5 h-12 rounded-2xl bg-white/25 text-base font-bold text-white">
             Purchasing opens soon
