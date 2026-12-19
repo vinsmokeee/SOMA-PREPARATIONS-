@@ -1311,6 +1311,15 @@
       "sort_order": 49
     },
     {
+      "id": "d5f9b3c7-2e4a-4c8b-9f0d-3b6e7a8f9c0d",
+      "code": "fishery",
+      "name": "Fishery Science",
+      "category_id": "00000000-0000-4000-8000-000000000306",
+      "subject_group_id": "47692415-6e1b-4990-82b4-ddc74149aff2",
+      "pe_required": null,
+      "sort_order": 50
+    },
+    {
       "id": "bed31816-7682-42a4-8fa0-6a2f96b2a4b6",
       "name": "ICT"
     },
