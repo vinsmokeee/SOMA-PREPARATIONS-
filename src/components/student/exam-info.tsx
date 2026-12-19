@@ -8,10 +8,10 @@ type Benefit = { icon: LucideIcon; title: string; text: string };
 /** What each exam's preparation gives a student, in plain words. */
 export const BENEFITS: Record<Stage, Benefit[]> = {
   PE: [
-    { icon: ClipboardCheck, title: "Mock tests like the real PE", text: "Timed tests across English, Dzongkha, Aptitude and Data Interpretation. Premium gives a fresh test every time, built from past-paper style questions and new ones made from them." },
+    { icon: ClipboardCheck, title: "Mock tests like the real PE", text: "Timed tests across English, Dzongkha, Aptitude and Data Interpretation. Premium gives a fresh test every time, built from exam-style questions." },
     { icon: PencilLine, title: "OMR shading practice", text: "In the real PE you shade circles on an OMR sheet. Merit Guide's mock tests use shading circles too, OMR sketch practice shows you how to shade so the scanner reads it, and your coach tells you if any answer would not have been counted." },
     { icon: CalendarClock, title: "Exam countdown and last-minute summary", text: "Enter your exam date for a daily countdown. The day before, open your last-minute summary: your weak sections and the past-paper questions you got wrong, with answers." },
-    { icon: Brain, title: "AI assistance", text: "Every answer is marked instantly with an explanation. AI also helps us make new practice questions from past papers, and each one is checked before you see it." },
+    { icon: Brain, title: "AI assistance", text: "Every answer is marked instantly with an explanation. AI also helps us make new practice questions, and each one is checked before you see it." },
     { icon: MessageCircleHeart, title: "A coach after every test", text: "See where you lost marks, which sections to work on, how to approach each kind of question, and whether you are going too fast or too slow." },
     { icon: RotateCcw, title: "Your mistakes come back", text: "Questions you get wrong return in your revision and in later mock tests, so you get them right next time." },
     { icon: CalendarCheck, title: "A plan for every day", text: "Short daily practice, revision and the Question of the Day, with streaks to keep you going." },

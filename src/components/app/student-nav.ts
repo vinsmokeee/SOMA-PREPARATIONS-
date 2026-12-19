@@ -2,6 +2,10 @@ import type { NavSection } from "./app-nav";
 
 // Hidden at the founder's request (18 Dec 2026): "Your coach (test results)" (same page as Exam history) and "Quotes" (page and
 // data are kept at /dashboard/quotes). The coach itself still shows on every test result.
+// Removed from the menu at the founder's request (19 Dec 2026, circled screenshot): Practice, Mock tests & papers, Written answers &
+// AI marking, Past papers and Notifications. Students reach them from Home: PE has the mock button and a Practice tile; ME opens
+// Paper I/II/III, each with its mock paper and practice (written answers with AI marking); the bell opens Notifications. The pages
+// still exist (other buttons link to them). Past papers is deleted: real RCSC papers are not shown to students.
 /** The student menu (left side on computers; behind the round profile button on phones). */
 export function studentNav(isStaff: boolean, isEditor = false): NavSection[] {
   return [
@@ -14,11 +18,7 @@ export function studentNav(isStaff: boolean, isEditor = false): NavSection[] {
     {
       title: "Prepare",
       items: [
-        { href: "/dashboard/practice", label: "Practice" },
-        { href: "/dashboard/exams", label: "Mock tests & papers" },
-        { href: "/dashboard/written", label: "Written answers & AI marking" },
         { href: "/dashboard/current-affairs", label: "Current affairs" },
-        { href: "/dashboard/papers", label: "Past papers" },
       ],
     },
     {
@@ -34,7 +34,6 @@ export function studentNav(isStaff: boolean, isEditor = false): NavSection[] {
         { href: "/dashboard/profile", label: "My profile" },
         { href: "/dashboard/subscription", label: "My subscription" },
         { href: "/dashboard?choose=1", label: "Change exam (PE / ME)" },
-        { href: "/dashboard/notifications", label: "Notifications" },
         { href: "/dashboard/security", label: "Security" },
         { href: "/contact", label: "Contact & support" },
         { href: "/terms", label: "Terms of use" },

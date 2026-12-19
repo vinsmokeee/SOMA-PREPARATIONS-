@@ -72,7 +72,7 @@ export function LastMinuteSummary({ stage, s }: { stage: "PE" | "ME"; s: Summary
       {pastMistakes.length ? (
         <section aria-labelledby="lm-past">
           <h2 id="lm-past" className="mb-1 text-lg font-bold">Past-paper questions to revise</h2>
-          <p className="mb-3 text-sm text-muted-foreground">Real BCSE questions you got wrong. Read the answer and why.</p>
+          <p className="mb-3 text-sm text-muted-foreground">Questions you got wrong. Read the answer and why.</p>
           <ul className="space-y-3">{pastMistakes.map((q, i) => <QuestionCard key={i} q={q} />)}</ul>
         </section>
       ) : null}
@@ -83,7 +83,7 @@ export function LastMinuteSummary({ stage, s }: { stage: "PE" | "ME"; s: Summary
           {s.premium ? (
             s.key_past.length ? (
               <>
-                <p className="mb-3 text-sm text-muted-foreground">Questions from real BCSE papers you have not practised yet, with answers.</p>
+                <p className="mb-3 text-sm text-muted-foreground">Questions you have not practised yet, with answers.</p>
                 <ul className="space-y-3">{s.key_past.map((q, i) => <QuestionCard key={i} q={q} />)}</ul>
               </>
             ) : <p className="text-sm text-muted-foreground">You have already practised every past-paper question. Well done!</p>

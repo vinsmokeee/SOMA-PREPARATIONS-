@@ -38,11 +38,18 @@ describe("contact validation", () => {
 });
 
 describe("profile validation", () => {
+  const ok = { citizenId: "10102001234", fullName: "Tashi", phone: "", dzongkhag: "", targetCycle: "" };
   it("accepts empty optional fields as null and validates dzongkhag", () => {
-    const r = profileSchema.parse({ fullName: "Tashi", phone: "", dzongkhag: "", targetCycle: "" });
+    const r = profileSchema.parse(ok);
     expect(r.phone).toBeNull();
-    expect(profileSchema.safeParse({ fullName: "Tashi", phone: "", dzongkhag: "Atlantis", targetCycle: "" }).success).toBe(false);
-    expect(profileSchema.safeParse({ fullName: "Tashi", phone: "", dzongkhag: "Thimphu", targetCycle: "" }).success).toBe(true);
+    expect(profileSchema.safeParse({ ...ok, dzongkhag: "Atlantis" }).success).toBe(false);
+    expect(profileSchema.safeParse({ ...ok, dzongkhag: "Thimphu" }).success).toBe(true);
+  });
+  it("needs an 11-digit Citizen ID (spaces and dashes ignored)", () => {
+    expect(profileSchema.parse({ ...ok, citizenId: "101 0200-1234" }).citizenId).toBe("10102001234");
+    expect(profileSchema.safeParse({ ...ok, citizenId: "" }).success).toBe(false);
+    expect(profileSchema.safeParse({ ...ok, citizenId: "1010200123" }).success).toBe(false);
+    expect(profileSchema.safeParse({ ...ok, citizenId: "1010200123A" }).success).toBe(false);
   });
 });
 

@@ -13,6 +13,7 @@ export async function updateProfile(_prev: ProfileState, formData: FormData): Pr
   if (!user) return { status: "error", message: "Your session has expired. Please sign in again." };
 
   const parsed = profileSchema.safeParse({
+    citizenId: formData.get("citizenId") ?? "",
     fullName: formData.get("fullName"),
     phone: formData.get("phone"),
     dzongkhag: formData.get("dzongkhag"),
@@ -25,6 +26,7 @@ export async function updateProfile(_prev: ProfileState, formData: FormData): Pr
     .from("profiles")
     .update({
       full_name: parsed.data.fullName,
+      citizen_id: parsed.data.citizenId,
       phone: parsed.data.phone,
       dzongkhag: parsed.data.dzongkhag,
       target_cycle: parsed.data.targetCycle,
