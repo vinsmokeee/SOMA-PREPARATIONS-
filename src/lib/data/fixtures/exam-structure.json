@@ -1302,6 +1302,15 @@
       "name": "Engineering"
     },
     {
+      "id": "c4e8a2b6-1d3f-4b7a-8e9c-2a5d6f7e8b9c",
+      "code": "audiology",
+      "name": "Audiology and Speech Language Pathology",
+      "category_id": "00000000-0000-4000-8000-000000000306",
+      "subject_group_id": "3ddd8b92-d56d-4963-8206-5886834ae88d",
+      "pe_required": null,
+      "sort_order": 49
+    },
+    {
       "id": "bed31816-7682-42a4-8fa0-6a2f96b2a4b6",
       "name": "ICT"
     },
