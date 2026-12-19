@@ -3,6 +3,8 @@ import { cacheLife, cacheTag } from "next/cache";
 import { createPublicClient } from "@/lib/supabase/public";
 import { publicDataSource } from "./source";
 import type { LaunchOffer } from "@/lib/commerce/launch-offer";
+import { packageBadge } from "@/lib/student/package-badge";
+import { formatDate } from "@/lib/utils";
 import type { Cycle, DataResult, ExamStructure, PackageSummary } from "./types";
 
 export const CACHE_TAGS = {
@@ -103,6 +105,11 @@ export async function getExamStructure(): Promise<DataResult<ExamStructure>> {
   }
 }
 
+/** Adds the card label. Called inside the cached function, where reading the clock is allowed. */
+function withBadge(p: PackageSummary): PackageSummary {
+  return { ...p, badge: packageBadge(p, new Date(), formatDate) };
+}
+
 /** Packages visible to the public (available or coming soon). */
 export async function getPublicPackages(): Promise<DataResult<PackageSummary[]>> {
   "use cache";
@@ -111,13 +118,13 @@ export async function getPublicPackages(): Promise<DataResult<PackageSummary[]>>
 
   const source = publicDataSource();
   if (source === "none") return NOT_CONFIGURED;
-  if (source === "fixture") return { ok: true, data: await loadFixture<PackageSummary[]>("packages"), source };
+  if (source === "fixture") return { ok: true, data: (await loadFixture<PackageSummary[]>("packages")).map(withBadge), source };
 
   try {
     const db = createPublicClient();
     const { data, error } = await db
       .from("packages")
-      .select("id, slug, name, tagline, description, price, promo_price, promo_seats, promo_starts_at, promo_ends_at, features, includes_pe, includes_me, status, access_days, access_ends_at, terms, sort_order, exam_cycles(name)")
+      .select("id, slug, name, tagline, description, price, promo_price, promo_seats, promo_starts_at, promo_ends_at, features, includes_pe, includes_me, status, sale_starts_at, access_days, access_ends_at, terms, sort_order, exam_cycles(name)")
       .in("status", ["available", "coming_soon"])
       .order("sort_order");
     if (error) throw error;
@@ -133,7 +140,7 @@ export async function getPublicPackages(): Promise<DataResult<PackageSummary[]>>
           features: Array.isArray(p.features) ? (p.features as string[]) : [],
           cycle_name: Array.isArray(cycle) ? (cycle[0]?.name ?? null) : (cycle?.name ?? null),
         } as PackageSummary;
-      }),
+      }).map(withBadge),
     };
   } catch (e) {
     console.error("getPublicPackages failed", e);

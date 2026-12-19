@@ -89,7 +89,7 @@ export function PackageChoice({ stage, entryLabel, pkg, free, onFree = false }: 
         {pkg ? (
           <>
             {pkg.view ? <div className="relative mt-1"><LaunchPrice view={pkg.view} tone="dark" /></div> : <p className="relative mt-1 text-3xl font-black">Nu {Number(pkg.price).toLocaleString("en-IN")}</p>}
-            <p className="relative text-sm text-white/85">{pkg.accessDays ? `${pkg.accessDays} days of full access` : "Full access"}</p>
+            <p className="relative text-sm text-white/85">Full access until the end of the ME exam</p>
             <ul className="relative mt-3 space-y-1.5 text-sm">
               {pkg.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-yellow-200" aria-hidden />{f}</li>)}
             </ul>

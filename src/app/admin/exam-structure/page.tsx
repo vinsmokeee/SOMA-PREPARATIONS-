@@ -105,6 +105,9 @@ export default async function ExamStructurePage() {
                   ME Premium access ends on the &ldquo;ME ends&rdquo; day (end of that day, Bhutan time), and ME sales close then. Until you set it, ME Premium gives 60 days from purchase. Students who already bought are extended to that day, never shortened.
                 </p>
                 <p className="text-sm text-muted-foreground">
+                  ME Premium opens 2 months before the &ldquo;PE date&rdquo;. While that day is still ahead, the site shows &ldquo;Opens on &lt;date&gt;&rdquo; on its card and opens it by itself on that day (checked every 5 minutes). If the day has already passed, it stays &ldquo;Coming soon&rdquo; until you open it in Packages.
+                </p>
+                <p className="text-sm text-muted-foreground">
                   Student data deletion date (10 days after &ldquo;ME ends&rdquo;, set by you, never by students&rsquo; own dates):{" "}
                   <strong className="text-ink">{c.me_end_date ? deletionDate(c.me_end_date) : "not set - nothing will be deleted until you set \u201cME ends\u201d"}</strong>
                 </p>
