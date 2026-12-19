@@ -18,14 +18,14 @@ export function studentNav(isStaff: boolean, isEditor = false): NavSection[] {
     {
       title: "Prepare",
       items: [
-        { href: "/dashboard/current-affairs", label: "Current affairs" },
+        { href: "/dashboard/current-affairs", label: "Current affairs", stageAware: true },
       ],
     },
     {
       title: "My progress",
       items: [
-        { href: "/dashboard/analytics", label: "My scores" },
-        { href: "/dashboard/history", label: "Exam history" },
+        { href: "/dashboard/analytics", label: "My scores", stageAware: true },
+        { href: "/dashboard/history", label: "Exam history", stageAware: true },
       ],
     },
     {
