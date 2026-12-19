@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BarChart3, BookMarked, Pause, Check, ClipboardCheck, Crown, DoorOpen, ListChecks, Lock, Newspaper, PenLine, PencilLine } from "lucide-react";
+import { ArrowRight, BarChart3, BookMarked, Pause, Check, ClipboardCheck, Crown, DoorOpen, Lock, Newspaper, PenLine, PencilLine } from "lucide-react";
 import { chooseExamAction, startFreeAction, setMeEntryAction } from "@/app/dashboard/exam-actions";
 import { PlanDay } from "@/components/training/plan-day";
 import { TodayPlan } from "@/components/training/today-plan";
@@ -334,7 +334,6 @@ export function ExamArea({ d }: { d: AreaData }) {
   // Order (founder, 22 Nov 2026): Paused exam and Current affairs swapped; Last-minute summary next to Your notebook.
   const tiles = pe
     ? [
-        { href: "/dashboard/practice?stage=PE", label: "Practice", sub: "Questions by subject and topic", icon: ListChecks, tint: "from-amber-600 to-orange-500" },
         { href: "/dashboard/analytics?stage=PE", label: "My scores", sub: d.answered ? `${d.answered} answered` : "Your progress", icon: BarChart3, tint: "from-fuchsia-600 to-pink-500" },
         currentAffairs,
         { href: "/dashboard/omr-practice", label: "OMR sketch practice", sub: "Practise your shading for the RCSC PE", icon: PencilLine, tint: "from-slate-700 to-slate-500" },

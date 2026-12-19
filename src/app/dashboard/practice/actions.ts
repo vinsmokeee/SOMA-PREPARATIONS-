@@ -2,7 +2,9 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { getActionUser } from "@/lib/auth/dal";
+import { can, getActionUser } from "@/lib/auth/dal";
+import { loadExamState } from "@/lib/student/exam-state";
+import { allowedStages } from "@/lib/student/practice-stage";
 import { createClient } from "@/lib/supabase/server";
 
 export type PracticeState = { error?: string; freeLimit?: boolean };
@@ -34,8 +36,13 @@ export async function startPractice(_prev: PracticeState, formData: FormData): P
     mode: formData.get("mode") ?? "mixed",
   });
   if (!parsed.success) return { error: "Please check your choices." };
-  if (!(await getActionUser())) return { error: MESSAGES.NOT_SIGNED_IN };
+  const user = await getActionUser();
+  if (!user) return { error: MESSAGES.NOT_SIGNED_IN };
   const d = parsed.data;
+  // Only the student's own exam: a PE student cannot build ME practice and an ME student cannot build PE practice.
+  if (!allowedStages((await loadExamState(user.id)).started, can(user, "users.manage")).includes(d.stage)) {
+    return { error: "This practice belongs to the other exam. Please choose your own exam." };
+  }
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("create_practice_set", {
     _stage: d.stage,
