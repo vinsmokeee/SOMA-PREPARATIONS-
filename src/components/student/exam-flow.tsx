@@ -208,6 +208,9 @@ const CATEGORY_PAPERS: Record<string, string> = {
 /** Administrative, Finance and PGDE sit the same common papers (RCSC examination board, 20 Nov 2026): one box first. */
 const SERVICES = ["administrative", "finance", "pgde"];
 
+/** Subjects are listed A to Z (founder, 19 Dec 2026). */
+const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "en", { sensitivity: "base" });
+
 export function EntryPicker({ options, cat, error }: { options: EntryOptions; cat: string | null; spec: string | null; error?: string | null }) {
   const category = options.categories.find((c) => c.code === cat) ?? null;
   const specs = category ? options.specialisations.filter((s) => s.category_id === category.id) : [];
@@ -267,7 +270,7 @@ export function EntryPicker({ options, cat, error }: { options: EntryOptions; ca
           <h2 className="-mt-4 text-xl font-extrabold text-ink">Your specialisation</h2>
           <p className="text-sm text-muted-foreground">Based on RCSC&apos;s BCSE 2025 papers. Choose the specialisation of the position you are applying for; check this year&apos;s vacancy announcement.</p>
           <div className="grid gap-2">
-            {specs.map((s) => <EntryButton key={s.id} label={s.name} category={category.id} specialisation={s.id} />)}
+            {[...specs].sort(byName).map((s) => <EntryButton key={s.id} label={s.name} category={category.id} specialisation={s.id} />)}
           </div>
         </>
       ) : (

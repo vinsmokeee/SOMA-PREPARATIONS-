@@ -125,7 +125,7 @@ function OfficialMe({ structure, source }: { structure: ExamStructure; source: "
               {(() => {
                 const techIds = g.categories.filter((c) => c.code === "technical").map((c) => c.id);
                 const bedIds = g.categories.filter((c) => c.code === "bed").map((c) => c.id);
-                const tech = structure.specialisations.filter((s) => techIds.includes(s.category_id));
+                const tech = structure.specialisations.filter((s) => techIds.includes(s.category_id)).sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
                 const bed = structure.specialisations.filter((s) => bedIds.includes(s.category_id));
                 return (
                   <>

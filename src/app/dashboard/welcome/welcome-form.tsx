@@ -68,7 +68,7 @@ export function WelcomeForm({ categories, specialisations, defaults, locked }: {
               <span className="font-medium text-ink">My specialisation</span>
               <select name="specialisation_id" defaultValue={defaults.specialisationId} className="mt-1 block h-11 w-full rounded-md border border-border-strong bg-background px-2">
                 <option value="">Choose…</option>
-                {specialisations.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+                {[...specialisations].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" })).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
               </select>
               <span className="mt-1 block text-muted-foreground">You will only get specialisation questions for this specialisation.</span>
             </label>
