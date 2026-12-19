@@ -51,40 +51,6 @@ export type EditorLookups = {
   groups: { id: string; name: string }[];
 };
 
-export function emptyQuestion(stage: "PE" | "ME" = "PE"): EditorQuestion {
-  return {
-    id: null,
-    stage,
-    question_type: stage === "PE" ? "mcq" : "essay",
-    stem: "",
-    explanation: "",
-    model_answer: "",
-    word_limit: "",
-    subject_id: "",
-    topic_id: "",
-    paper_id: "",
-    category_id: "",
-    specialisation_id: "",
-    subject_group_id: "",
-    source_year: "",
-    source_page: "",
-    difficulty: "standard",
-    marks: "1",
-    estimated_seconds: "",
-    is_free_sample: false,
-    options: [
-      { id: null, body: "", is_correct: true },
-      { id: null, body: "", is_correct: false },
-      { id: null, body: "", is_correct: false },
-      { id: null, body: "", is_correct: false },
-    ],
-    rubric: [],
-    references: [],
-    key_points: [],
-    alternative_answers: "",
-  };
-}
-
 // After a save the page reloads the question and this editor is rebuilt (its key is the question's
 // updated time), which used to wipe the "saved" message: staff thought nothing had happened and pressed
 // Save again. The message is kept here, outside the component, and shown again after the rebuild.

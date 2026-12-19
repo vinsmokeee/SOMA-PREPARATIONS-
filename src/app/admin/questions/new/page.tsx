@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/app/app-shell";
-import { emptyQuestion, QuestionEditor } from "@/components/admin/question-editor";
+import { QuestionEditor } from "@/components/admin/question-editor";
+import { emptyQuestion } from "@/lib/admin/empty-question";
 import { requirePermission } from "@/lib/auth/dal";
 import { loadQuestionLookups } from "@/lib/admin/question-lookups";
 
