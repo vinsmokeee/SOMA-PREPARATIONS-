@@ -16,11 +16,12 @@ type TodayItem = { id: string; title: string; summary: string | null; area: stri
 type Today = { day: string; items: TodayItem[]; question: { id: string; stem: string; ca_item_id: string } | null };
 type ArchiveRow = TodayItem & { feature_date: string | null; questions: number };
 
-export default async function CurrentAffairsTodayPage() {
+export default async function CurrentAffairsTodayPage({ searchParams }: PageProps<"/dashboard/current-affairs">) {
   const user = await requireUser("/dashboard/current-affairs");
   const db = await createClient();
   // ME students read the news only; the Question of the Day and quizzes are for PE (founder, 20 Nov 2026).
-  const me = (await loadExamState(user.id)).lastStage === "ME";
+  const sp = await searchParams;
+  const me = (sp.stage === "PE" || sp.stage === "ME" ? sp.stage : (await loadExamState(user.id)).lastStage) === "ME";
   const [{ data: today }, { data: recent }, { data: catalogue }, { data: paid }, { data: qotd }] = await Promise.all([
     db.rpc("ca_today"),
     db.rpc("ca_archive", {}),
