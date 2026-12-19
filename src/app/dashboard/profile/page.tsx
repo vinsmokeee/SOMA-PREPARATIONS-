@@ -13,7 +13,7 @@ export default async function ProfilePage() {
   const user = await requireUser("/dashboard/profile");
   const supabase = await createClient();
   const [{ data: profile }, { data: cycles }, entry] = await Promise.all([
-    supabase.from("profiles").select("full_name, phone, dzongkhag, target_cycle").eq("id", user.id).maybeSingle(),
+    supabase.from("profiles").select("full_name, citizen_id, phone, dzongkhag, target_cycle").eq("id", user.id).maybeSingle(),
     supabase.from("exam_cycles").select("name, year").gte("year", 2026).order("year"),
     loadMyEntry(user.id),
   ]);
@@ -26,6 +26,7 @@ export default async function ProfilePage() {
             <ProfileForm
               values={{
                 fullName: profile?.full_name ?? "",
+                citizenId: profile?.citizen_id ?? "",
                 phone: profile?.phone ?? "",
                 dzongkhag: profile?.dzongkhag ?? "",
                 targetCycle: profile?.target_cycle ?? "",
@@ -44,7 +45,8 @@ export default async function ProfilePage() {
             <p className="font-medium text-ink">{entry.pathway === "both" ? "PE and ME" : entry.pathway ?? "Not chosen"}</p>
             <p className="pt-1 text-muted-foreground">ME entry</p>
             <p className="font-medium text-ink">{entryLabel(entry)}</p>
-            <Link href="/dashboard/welcome" className="inline-block pt-2 font-medium text-primary hover:underline">Change</Link>
+            {/* The subject cannot be changed once chosen (founder, 19 Dec 2026): no Change link here. Someone who has not chosen yet gets a way in. */}
+            {!entry.pathway ? <Link href="/dashboard/welcome" className="inline-block pt-2 font-medium text-primary hover:underline">Choose</Link> : null}
           </CardContent>
         </Card>
         <Card>

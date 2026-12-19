@@ -7,7 +7,7 @@ import { Field, FieldError, FieldHint, Input, Label, Select } from "@/components
 import { DZONGKHAGS } from "@/lib/validation/profile";
 import { updateProfile, type ProfileState } from "./actions";
 
-export type ProfileValues = { fullName: string; phone: string; dzongkhag: string; targetCycle: string };
+export type ProfileValues = { fullName: string; citizenId: string; phone: string; dzongkhag: string; targetCycle: string };
 
 export function ProfileForm({ values, cycles }: { values: ProfileValues; cycles: string[] }) {
   const [state, action, pending] = useActionState<ProfileState, FormData>(updateProfile, { status: "idle" });
@@ -20,6 +20,12 @@ export function ProfileForm({ values, cycles }: { values: ProfileValues; cycles:
         <Label htmlFor="fullName">Full name</Label>
         <Input id="fullName" name="fullName" defaultValue={values.fullName} autoComplete="name" aria-invalid={Boolean(fe.fullName)} aria-describedby="fullName-error" />
         <FieldError id="fullName-error">{fe.fullName}</FieldError>
+      </Field>
+      <Field>
+        <Label htmlFor="citizenId">Citizen ID number</Label>
+        <Input id="citizenId" name="citizenId" inputMode="numeric" autoComplete="off" maxLength={14} defaultValue={values.citizenId} aria-invalid={Boolean(fe.citizenId)} aria-describedby="citizenId-hint citizenId-error" />
+        <FieldHint id="citizenId-hint">11 digits, as on your CID card. It helps us find your account if you need support.</FieldHint>
+        <FieldError id="citizenId-error">{fe.citizenId}</FieldError>
       </Field>
       <Field>
         <Label htmlFor="phone">Phone (optional)</Label>
