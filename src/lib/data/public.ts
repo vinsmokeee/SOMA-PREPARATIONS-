@@ -124,7 +124,7 @@ export async function getPublicPackages(): Promise<DataResult<PackageSummary[]>>
     const db = createPublicClient();
     const { data, error } = await db
       .from("packages")
-      .select("id, slug, name, tagline, description, price, promo_price, promo_seats, promo_starts_at, promo_ends_at, features, includes_pe, includes_me, status, sale_starts_at, sale_ends_at, access_days, access_ends_at, terms, sort_order, exam_cycles(name, year)")
+      .select("id, slug, name, tagline, description, price, promo_price, promo_seats, promo_starts_at, promo_ends_at, features, includes_pe, includes_me, status, sale_starts_at, sale_ends_at, opening_note, access_days, access_ends_at, terms, sort_order, exam_cycles(name, year)")
       .in("status", ["available", "coming_soon"])
       .order("sort_order");
     if (error) throw error;

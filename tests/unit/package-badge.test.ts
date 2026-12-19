@@ -14,5 +14,6 @@ describe("packageBadge", () => {
     expect(packageBadge({ status: "available", sale_ends_at: "2027-02-07T18:00:00Z" }, new Date("2027-03-01T00:00:00Z"), fmt)?.label).toBe("Opens next year");
   });
   it("before the exam it is still available", () => expect(packageBadge({ status: "available", sale_ends_at: "2027-02-07T18:00:00Z", cycle_year: 2027 }, now, fmt)?.label).toBe("Available"));
+  it("a note replaces Coming soon", () => expect(packageBadge({ status: "coming_soon", opening_note: "Opens in 2027" }, now, fmt)?.label).toBe("Opens in 2027"));
   it("retired shows nothing", () => expect(packageBadge({ status: "retired" }, now, fmt)).toBeNull());
 });

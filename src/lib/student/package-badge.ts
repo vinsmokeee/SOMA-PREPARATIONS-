@@ -6,7 +6,7 @@ export type BadgeTone = "available" | "soon" | "opens" | "closed";
  * by itself on that day (pg_cron job soma-open-packages).
  */
 export function packageBadge(
-  p: { status: string; sale_starts_at?: string | null; sale_ends_at?: string | null; cycle_year?: number | null },
+  p: { status: string; sale_starts_at?: string | null; sale_ends_at?: string | null; cycle_year?: number | null; opening_note?: string | null },
   now: Date = new Date(),
   fmt: (iso: string) => string,
 ): { label: string; tone: BadgeTone } | null {
@@ -22,7 +22,7 @@ export function packageBadge(
   if (p.status === "coming_soon") {
     const t = p.sale_starts_at ? new Date(p.sale_starts_at).getTime() : NaN;
     if (!Number.isNaN(t) && t > now.getTime()) return { label: `Opens on ${fmt(p.sale_starts_at!)}`, tone: "opens" };
-    return { label: "Coming soon", tone: "soon" };
+    return { label: p.opening_note?.trim() || "Coming soon", tone: "soon" };
   }
   return null;
 }
