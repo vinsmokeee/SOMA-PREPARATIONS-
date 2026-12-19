@@ -50,7 +50,7 @@ export function areas(p: MeProgressPaper) {
 
 /**
  * One ME paper (Paper I, II or III): a timed mock paper, practise by question type, and progress for this paper only.
- * Past papers and their years are not shown to students (founder, 20 Nov 2026).
+ * Past papers and their years are not shown to students (founder, 20 Nov 2026); the Past papers page was deleted 19 Dec 2026.
  */
 export function PaperHome({ p, aiLimitReached = false }: { p: MeProgressPaper; aiLimitReached?: boolean }) {
   const n = roman(p.number);

@@ -23,7 +23,7 @@ test("analytics components render readably with keyboard-accessible tooltips", a
 });
 
 test("new student pages require sign-in", async ({ page }) => {
-  for (const path of ["/dashboard/practice", "/dashboard/analytics", "/dashboard/papers"]) {
+  for (const path of ["/dashboard/practice", "/dashboard/analytics"]) {
     await page.goto(path);
     await expect(page).toHaveURL(/\/login\?next=/);
   }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BarChart3, BookMarked, Pause, Check, ClipboardCheck, Crown, DoorOpen, Lock, Newspaper, PenLine, PencilLine } from "lucide-react";
+import { ArrowRight, BarChart3, BookMarked, Pause, Check, ClipboardCheck, Crown, DoorOpen, ListChecks, Lock, Newspaper, PenLine, PencilLine } from "lucide-react";
 import { chooseExamAction, startFreeAction, setMeEntryAction } from "@/app/dashboard/exam-actions";
 import { PlanDay } from "@/components/training/plan-day";
 import { TodayPlan } from "@/components/training/today-plan";
@@ -334,6 +334,7 @@ export function ExamArea({ d }: { d: AreaData }) {
   // Order (founder, 22 Nov 2026): Paused exam and Current affairs swapped; Last-minute summary next to Your notebook.
   const tiles = pe
     ? [
+        { href: "/dashboard/practice?stage=PE", label: "Practice", sub: "Questions by subject and topic", icon: ListChecks, tint: "from-amber-600 to-orange-500" },
         { href: "/dashboard/analytics?stage=PE", label: "My scores", sub: d.answered ? `${d.answered} answered` : "Your progress", icon: BarChart3, tint: "from-fuchsia-600 to-pink-500" },
         currentAffairs,
         { href: "/dashboard/omr-practice", label: "OMR sketch practice", sub: "Practise your shading for the RCSC PE", icon: PencilLine, tint: "from-slate-700 to-slate-500" },
@@ -407,7 +408,7 @@ export function ExamArea({ d }: { d: AreaData }) {
         <h2 id="sec-h" className="mb-3 text-lg font-bold">{pe ? "PE" : "ME"} sections</h2>
         <div className="grid grid-cols-2 gap-3">
           {tiles.map((s) => (
-            <Link key={s.href} href={s.href} className={`flex min-h-28 flex-col justify-between rounded-2xl bg-gradient-to-br ${s.tint} p-4 text-white shadow-md active:scale-[0.98]`}>
+            <Link key={s.href} href={s.href} className={`flex min-h-28 flex-col justify-between rounded-2xl bg-gradient-to-br ${s.tint} p-4 text-white shadow-md active:scale-[0.98] [&:last-child:nth-child(odd)]:col-span-2`}>
               <s.icon className="size-7" aria-hidden />
               <span>
                 <span className="block text-base font-extrabold">{s.label}</span>
