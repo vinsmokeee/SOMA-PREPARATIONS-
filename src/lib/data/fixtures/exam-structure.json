@@ -1320,6 +1320,15 @@
       "sort_order": 50
     },
     {
+      "id": "e6a0c4d8-3f5b-4d9c-8a1e-4c7f8b9a0d1e",
+      "code": "occupational-therapy",
+      "name": "Occupational Therapy",
+      "category_id": "00000000-0000-4000-8000-000000000306",
+      "subject_group_id": "3ddd8b92-d56d-4963-8206-5886834ae88d",
+      "pe_required": null,
+      "sort_order": 51
+    },
+    {
       "id": "bed31816-7682-42a4-8fa0-6a2f96b2a4b6",
       "name": "ICT"
     },
