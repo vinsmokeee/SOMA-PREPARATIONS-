@@ -1,4 +1,4 @@
-import { ME_OPENING_NOTE } from "@/lib/student/me-opening-note";
+import { ME_OPENING_NOTE, ME_OPENING_NOTE_DATED } from "@/lib/student/me-opening-note";
 import Link from "next/link";
 import { Suspense } from "react";
 import {
@@ -345,12 +345,10 @@ async function PackagesTeaser() {
                   <p className="font-serif text-xl font-semibold text-ink">{p.name}</p>
                   {p.tagline ? <p className="mt-1 text-sm text-muted-foreground">{p.tagline}</p> : null}
                 </div>
-                {p.status === "coming_soon" ? (
-                  <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">Coming soon</span>
-                ) : null}
+                {p.badge ? <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">{p.badge.label}</span> : null}
               </div>
               <div className="mt-5"><LaunchPrice view={priceView(p, offers[p.slug], null)} size="text-3xl" /></div>
-              {p.status === "coming_soon" && p.includes_me && !p.includes_pe ? <p className="mt-3 text-sm text-muted-foreground">{ME_OPENING_NOTE}</p> : null}
+              {p.status === "coming_soon" && p.includes_me && !p.includes_pe ? <p className="mt-3 text-sm text-muted-foreground">{p.badge?.tone === "opens" ? ME_OPENING_NOTE_DATED : ME_OPENING_NOTE}</p> : null}
             </div>
           ))}
         </div>

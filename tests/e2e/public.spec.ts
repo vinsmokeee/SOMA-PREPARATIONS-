@@ -53,7 +53,7 @@ test("ME page shows each category group with official weightages", async ({ page
   await expect(bed).toContainText("Academic Achievement 20%");
   await expect(page.getByText("None of it is an official RCSC mark.")).toBeVisible();
   await expect(page.getByText(/academic marks and the viva\/interview may also count/).first()).toBeVisible();
-  await expect(groups.filter({ hasText: "Technical Graduates" })).toContainText("Technical specialisations Merit Guide covers (47)");
+  await expect(groups.filter({ hasText: "Technical Graduates" })).toContainText("Technical specialisations Merit Guide covers (48)");
   await expect(bed).toContainText("General graduates and Dzongkha graduates write different");
   await expect(bed).not.toContainText("Merit Guide does not offer preparation for this category yet.");
 });

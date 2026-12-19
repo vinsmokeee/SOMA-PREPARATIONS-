@@ -1,4 +1,4 @@
-import { ME_OPENING_NOTE } from "@/lib/student/me-opening-note";
+import { ME_OPENING_NOTE, ME_OPENING_NOTE_DATED } from "@/lib/student/me-opening-note";
 import { ME_RESULT_NOTE } from "@/lib/exam/entry";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -81,6 +81,7 @@ function FreeTier() {
 function PackageCard({ pkg, offer }: { pkg: PackageSummary; offer?: LaunchOffer }) {
   const view = priceView(pkg, offer, null);
   const comingSoon = pkg.status === "coming_soon";
+  const badge = pkg.badge ?? null;
   const me = pkg.includes_me && !pkg.includes_pe;
   return (
     <div className={cn("relative flex flex-col overflow-hidden rounded-3xl bg-gradient-to-br p-6 text-white shadow-xl sm:p-7",
@@ -88,7 +89,7 @@ function PackageCard({ pkg, offer }: { pkg: PackageSummary; offer?: LaunchOffer 
       <span className="absolute -right-8 -top-8 size-36 rounded-full bg-white/10" aria-hidden />
       <div className="relative flex items-start justify-between gap-3">
         <p className="flex items-center gap-2 text-xl font-extrabold"><Crown className="size-5 text-yellow-200" aria-hidden />{pkg.name}</p>
-        {comingSoon ? <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-bold">Coming soon</span> : null}
+        {badge ? <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-bold">{badge.label}</span> : null}
       </div>
       {pkg.tagline ? <p className="relative mt-1 text-sm text-white/85">{pkg.tagline}</p> : null}
       <div className="relative mt-5"><LaunchPrice view={view} tone="dark" size="text-4xl" /></div>
@@ -109,7 +110,7 @@ function PackageCard({ pkg, offer }: { pkg: PackageSummary; offer?: LaunchOffer 
         ))}
       </ul>
       {me && comingSoon ? (
-        <div className="relative mt-5 rounded-2xl bg-white/15 px-4 py-3 text-sm font-semibold text-white">{ME_OPENING_NOTE}</div>
+        <div className="relative mt-5 rounded-2xl bg-white/15 px-4 py-3 text-sm font-semibold text-white">{badge?.tone === "opens" ? ME_OPENING_NOTE_DATED : ME_OPENING_NOTE}</div>
       ) : (
       <div className="relative mt-5 rounded-2xl bg-white/15 px-4 py-3 text-sm text-white/90">
         <span className="font-bold text-white">Access: </span>
