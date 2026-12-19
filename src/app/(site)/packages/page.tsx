@@ -1,3 +1,4 @@
+import { ME_OPENING_NOTE } from "@/lib/student/me-opening-note";
 import { ME_RESULT_NOTE } from "@/lib/exam/entry";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -121,6 +122,7 @@ function PackageCard({ pkg, offer }: { pkg: PackageSummary; offer?: LaunchOffer 
           <button type="button" disabled aria-describedby={`${pkg.slug}-soon`} className="relative mt-5 h-12 rounded-2xl bg-white/25 text-base font-bold text-white">
             Purchasing opens soon
           </button>
+          {me ? <p className="relative mt-3 text-center text-sm font-semibold text-white">{ME_OPENING_NOTE}</p> : null}
           <p id={`${pkg.slug}-soon`} className="relative mt-2 text-center text-xs text-white/85">
             Create a free account now — you can upgrade once sales open.
           </p>

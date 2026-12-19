@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ME_OPENING_NOTE } from "@/lib/student/me-opening-note";
 import { ArrowRight, BarChart3, BookMarked, Pause, Check, ClipboardCheck, Crown, DoorOpen, Lock, Newspaper, PenLine, PencilLine } from "lucide-react";
 import { chooseExamAction, startFreeAction, setMeEntryAction } from "@/app/dashboard/exam-actions";
 import { PlanDay } from "@/components/training/plan-day";
@@ -173,7 +174,7 @@ export function MeLocked({ entryLabel, papers, pkg }: { entryLabel: string | nul
                 Join ME Premium
               </Link>
             ) : (
-              <p className="relative mt-4 rounded-2xl bg-white/20 p-3 text-center text-sm font-semibold">ME Premium opens soon.</p>
+              <p className="relative mt-4 rounded-2xl bg-white/20 p-3 text-center text-sm font-semibold">{ME_OPENING_NOTE}</p>
             )}
           </>
         ) : (

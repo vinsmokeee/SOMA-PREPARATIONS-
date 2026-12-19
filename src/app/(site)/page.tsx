@@ -1,3 +1,4 @@
+import { ME_OPENING_NOTE } from "@/lib/student/me-opening-note";
 import Link from "next/link";
 import { Suspense } from "react";
 import {
@@ -349,6 +350,7 @@ async function PackagesTeaser() {
                 ) : null}
               </div>
               <div className="mt-5"><LaunchPrice view={priceView(p, offers[p.slug], null)} size="text-3xl" /></div>
+              {p.status === "coming_soon" && p.includes_me && !p.includes_pe ? <p className="mt-3 text-sm text-muted-foreground">{ME_OPENING_NOTE}</p> : null}
             </div>
           ))}
         </div>
