@@ -28,8 +28,13 @@ describe("backTarget", () => {
     expect(backTarget("/dashboard/written/abc", null, [])).toEqual({ kind: "go", href: "/dashboard/written" });
     expect(backTarget("/dashboard/subscription/order/1", null, [])).toEqual({ kind: "go", href: "/dashboard/subscription" });
   });
-  it("simple pages use one step back", () => {
-    expect(backTarget("/dashboard/history", "PE", ["stage"])).toEqual({ kind: "history" });
-    expect(backTarget("/dashboard/profile", null, [])).toEqual({ kind: "history" });
+  it("section pages go up to the exam home", () => {
+    expect(backTarget("/dashboard/history", "PE", ["stage"])).toEqual({ kind: "go", href: "/dashboard/pe" });
+    expect(backTarget("/dashboard/practice", "ME", ["stage"])).toEqual({ kind: "go", href: "/dashboard/me" });
+    expect(backTarget("/dashboard/profile", null, [])).toEqual({ kind: "go", href: "/dashboard" });
+    expect(backTarget("/dashboard/security", "PE", [])).toEqual({ kind: "go", href: "/dashboard/pe" });
+    expect(backTarget("/dashboard/subscription", "ME", [])).toEqual({ kind: "go", href: "/dashboard/me" });
   });
+  it("an exam's instructions go up to the list", () => expect(backTarget("/dashboard/exams/some-test", "PE", [])).toEqual({ kind: "go", href: "/dashboard/exams?stage=PE" }));
+  it("an unlisted page uses one step back", () => expect(backTarget("/dashboard/something-new", "PE", [])).toEqual({ kind: "history" }));
 });

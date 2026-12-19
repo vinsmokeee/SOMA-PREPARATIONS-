@@ -7,9 +7,17 @@ export type BackTarget =
 
 const homeOf = (stage: BackStage) => (stage === "PE" ? "/dashboard/pe" : stage === "ME" ? "/dashboard/me" : "/dashboard");
 
+const SECTION_PAGES = new Set([
+  "/dashboard/analytics", "/dashboard/history", "/dashboard/practice", "/dashboard/current-affairs", "/dashboard/notebook",
+  "/dashboard/last-minute", "/dashboard/omr-practice", "/dashboard/written", "/dashboard/training", "/dashboard/exams",
+  "/dashboard/notifications", "/dashboard/quotes", "/dashboard/security", "/dashboard/profile", "/dashboard/subscription",
+  "/dashboard/welcome",
+]);
+
 /**
- * Where "Back" goes. Pages that have a clear parent always go UP to it (so Back can never loop or leave
- * the site). Simple pages (reached from a menu or a Home tile) go one step back in the student's own clicks.
+ * Where "Back" goes (founder, 19 Dec 2026: "as good as any app's back button"). Every page has one fixed parent and Back goes
+ * UP to it: result -> exam home -> PE / ME choice; section page -> exam home; detail page -> its section. So it can never loop,
+ * re-open a finished exam, or leave the site. Only a page not listed here uses one step back.
  * `stage` is the exam named in the address, else the one the menu remembers.
  */
 export function backTarget(path: string, stage: BackStage, queryKeys: string[]): BackTarget {
@@ -33,6 +41,10 @@ export function backTarget(path: string, stage: BackStage, queryKeys: string[]):
   }
   if (p === "/dashboard/written/history" || /^\/dashboard\/written\/[^/]+$/.test(p)) return { kind: "go", href: "/dashboard/written" };
   if (p.startsWith("/dashboard/subscription/")) return { kind: "go", href: "/dashboard/subscription" };
-  // Everything else: one step back.
+  // An exam's instructions page: up to its list.
+  if (/^\/dashboard\/exams\/[^/]+$/.test(p)) return { kind: "go", href: stage ? `/dashboard/exams?stage=${stage}` : "/dashboard/exams" };
+  // Every section page (reached from the menu or a Home tile): up to the exam home, like any app's back arrow.
+  if (SECTION_PAGES.has(p)) return { kind: "go", href: homeOf(stage) };
+  // Anything not listed: one step back (and never out of the site; see back-button.tsx).
   return { kind: "history" };
 }
