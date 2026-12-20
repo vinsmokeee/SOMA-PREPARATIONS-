@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { SiteBackButton } from "@/components/site/back-button";
 import { Container, PageHeader } from "@/components/ui/container";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ const faqs: { q: string; a: React.ReactNode }[] = [
 export default function FaqPage() {
   return (
     <>
+      <Container className="pt-4"><SiteBackButton /></Container>
       <PageHeader eyebrow="FAQ" title="Frequently asked questions" />
       <Container className="max-w-3xl py-10 sm:py-14">
         <Accordion type="single" collapsible>
