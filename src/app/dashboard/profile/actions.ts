@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { CITIZEN_ID_TAKEN_MESSAGE, isCitizenIdTaken } from "@/lib/auth/citizen-id";
 import { getActionUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 import { toFieldErrors, type FieldErrors } from "@/lib/validation/auth";
@@ -21,6 +22,10 @@ export async function updateProfile(_prev: ProfileState, formData: FormData): Pr
   });
   if (!parsed.success) return { status: "error", fieldErrors: toFieldErrors(parsed.error) };
 
+  if (await isCitizenIdTaken(parsed.data.citizenId, user.id)) {
+    return { status: "error", fieldErrors: { citizenId: CITIZEN_ID_TAKEN_MESSAGE } };
+  }
+
   const supabase = await createClient();
   const { error } = await supabase
     .from("profiles")
@@ -32,6 +37,7 @@ export async function updateProfile(_prev: ProfileState, formData: FormData): Pr
       target_cycle: parsed.data.targetCycle,
     })
     .eq("id", user.id);
+  if (error?.code === "23505") return { status: "error", fieldErrors: { citizenId: CITIZEN_ID_TAKEN_MESSAGE } };
   if (error) return { status: "error", message: "Your profile could not be saved. Please try again." };
   revalidatePath("/dashboard", "layout");
   return { status: "success", message: "Profile saved." };

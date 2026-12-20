@@ -1,5 +1,6 @@
 "use server";
 
+import { CITIZEN_ID_TAKEN_MESSAGE, isCitizenIdTaken } from "@/lib/auth/citizen-id";
 import { redirect } from "next/navigation";
 import { clientIp, rateCheck, rateRecord } from "@/lib/abuse/rate-limit";
 import { waitMessage } from "@/lib/abuse/rules";
@@ -74,6 +75,10 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
   const gate = await rateCheck("register_ip", regIp);
   if (!gate.allowed) return { status: "error", message: waitMessage(gate.retryAfter) };
   if (!(await verifyTurnstile(formData, regIp))) return { status: "error", message: TURNSTILE_MESSAGE };
+
+  if (await isCitizenIdTaken(parsed.data.citizenId)) {
+    return { status: "error", fieldErrors: { citizenId: CITIZEN_ID_TAKEN_MESSAGE } };
+  }
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
