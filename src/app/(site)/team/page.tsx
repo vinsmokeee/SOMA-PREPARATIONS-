@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteBackButton } from "@/components/site/back-button";
-import { Container, PageHeader } from "@/components/ui/container";
+import { Container, Eyebrow } from "@/components/ui/container";
 import { team, teamNote } from "@/config/team";
 
 export const metadata: Metadata = {
@@ -13,7 +13,13 @@ export default function TeamPage() {
   return (
     <>
       <Container className="pt-4"><SiteBackButton /></Container>
-      <PageHeader eyebrow="The brains behind Merit Guide" title="Meet Our Team" description="The people who bring Merit Guide's vision, expertise, and commitment to life." />
+      <section className="border-b border-border bg-muted/60">
+        <Container className="py-10 sm:py-12">
+          <Eyebrow>The brains behind Merit Guide</Eyebrow>
+          <h1 className="mt-2 text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl">Meet Our Team</h1>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">The people who bring Merit Guide&apos;s vision, expertise, and commitment to life.</p>
+        </Container>
+      </section>
       <Container className="max-w-3xl py-10 sm:py-14">
         <ul className="space-y-10">
           {team.map((m) => (
