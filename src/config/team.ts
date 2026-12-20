@@ -26,3 +26,7 @@ export const team: TeamMember[] = [
     bio: "Mr. Ken oversees server security and infrastructure protection at Merit Guide, focusing on safeguarding user information, maintaining system integrity, and ensuring a secure and reliable digital learning environment. He supports the platform\u2019s commitment to data protection, operational stability, and cybersecurity.",
   },
 ];
+
+/** The note shown in its own box below the people (founder's wording; "a" added before "quality"). */
+export const teamNote =
+  "Behind Merit Guide is a dedicated team working across various departments, including academic research, content development, editorial and proofreading, marketing, finance, and student support. Each team member contributes their skills and expertise in maintaining the quality and reliability of Merit Guide. Together, we work towards one shared goal: making a quality online educational examination preparation platform accessible, effective, and dependable for Bhutanese graduates.";
