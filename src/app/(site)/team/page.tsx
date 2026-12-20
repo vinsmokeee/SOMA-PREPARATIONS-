@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteBackButton } from "@/components/site/back-button";
 import { Container, PageHeader } from "@/components/ui/container";
-import { team } from "@/config/team";
+import { team, teamNote } from "@/config/team";
 
 export const metadata: Metadata = {
   title: "Our team",
@@ -28,6 +28,9 @@ export default function TeamPage() {
             </li>
           ))}
         </ul>
+        <div className="mt-10 rounded-3xl bg-primary-soft p-5 ring-1 ring-border sm:p-7">
+          <p className="text-justify hyphens-auto text-[15px] leading-relaxed text-foreground">{teamNote}</p>
+        </div>
       </Container>
     </>
   );
