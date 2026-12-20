@@ -51,6 +51,7 @@ export const footerNav = {
   ],
   "Merit Guide": [
     { href: "/about", label: "About Merit Guide" },
+    { href: "/team", label: "Our team" },
     { href: "/packages", label: "Packages" },
     { href: "/faq", label: "FAQ" },
     { href: "/contact", label: "Contact & support" },

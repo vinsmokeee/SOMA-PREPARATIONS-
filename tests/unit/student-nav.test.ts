@@ -10,7 +10,7 @@ describe("student menu", () => {
       { title: null, items: ["Home"] },
       { title: "My account", items: ["My profile", "My subscription", "Change exam (PE / ME)"] },
       { title: "My progress", items: ["Today's plan & badges", "My scores", "Exam history", "Practice", "Current affairs"] },
-      { title: "About us", items: ["FAQ", "Contact & support", "Terms of use", "Security", "Privacy"] },
+      { title: "About us", items: ["Our team", "FAQ", "Contact & support", "Terms of use", "Security", "Privacy"] },
     ]);
   });
 
@@ -23,6 +23,6 @@ describe("student menu", () => {
     const items = studentNav(true, true).flatMap((s) => s.items);
     expect(new Set(items.map((i) => i.href)).size).toBe(items.length);
     expect(items.filter((i) => i.stageAware).map((i) => i.label)).toEqual(["My scores", "Exam history", "Practice", "Current affairs"]);
-    expect(items.map((i) => i.href)).toEqual(expect.arrayContaining(["/dashboard", "/dashboard/profile", "/dashboard/subscription", "/dashboard?choose=1", "/dashboard/training", "/dashboard/analytics", "/dashboard/history", "/dashboard/practice", "/dashboard/current-affairs", "/faq", "/contact", "/terms", "/dashboard/security", "/privacy", "/editor", "/admin"]));
+    expect(items.map((i) => i.href)).toEqual(expect.arrayContaining(["/dashboard", "/dashboard/profile", "/dashboard/subscription", "/dashboard?choose=1", "/dashboard/training", "/dashboard/analytics", "/dashboard/history", "/dashboard/practice", "/dashboard/current-affairs", "/team", "/faq", "/contact", "/terms", "/dashboard/security", "/privacy", "/editor", "/admin"]));
   });
 });

@@ -34,6 +34,7 @@ export function studentNav(isStaff: boolean, isEditor = false): NavSection[] {
     {
       title: "About us",
       items: [
+        { href: "/team", label: "Our team" },
         { href: "/faq", label: "FAQ" },
         { href: "/contact", label: "Contact & support" },
         { href: "/terms", label: "Terms of use" },
