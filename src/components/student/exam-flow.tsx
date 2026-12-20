@@ -94,7 +94,7 @@ export function PackageChoice({ stage, entryLabel, pkg, free, onFree = false }: 
               {pkg.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-yellow-200" aria-hidden />{f}</li>)}
             </ul>
             {pkg.available ? (
-              <Link href={`/dashboard/subscription/checkout/${pkg.slug}`} className="relative mt-4 flex h-12 items-center justify-center rounded-2xl bg-white text-base font-bold text-[var(--on-white,#9a3412)] active:scale-[0.98]">
+              <Link href={`/dashboard/subscription/checkout/${pkg.slug}`} className="relative mt-4 flex h-12 items-center justify-center rounded-2xl keep-white bg-white text-base font-bold text-[var(--on-white,#9a3412)] active:scale-[0.98]">
                 Get Premium
               </Link>
             ) : (
@@ -170,7 +170,7 @@ export function MeLocked({ entryLabel, papers, pkg }: { entryLabel: string | nul
               {pkg.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-yellow-200" aria-hidden />{f}</li>)}
             </ul>
             {pkg.available ? (
-              <Link href={`/dashboard/subscription/checkout/${pkg.slug}`} className="relative mt-4 flex h-12 items-center justify-center rounded-2xl bg-white text-base font-bold text-[#9b2c4b] active:scale-[0.98]">
+              <Link href={`/dashboard/subscription/checkout/${pkg.slug}`} className="relative mt-4 flex h-12 items-center justify-center rounded-2xl keep-white bg-white text-base font-bold text-[#9b2c4b] active:scale-[0.98]">
                 Join ME Premium
               </Link>
             ) : (

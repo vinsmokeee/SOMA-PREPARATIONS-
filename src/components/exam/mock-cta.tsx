@@ -77,7 +77,7 @@ function StartButton({ pending, label }: { pending: boolean; label: string }) {
             <a href="/dashboard/omr-practice" onClick={remember} className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-slate-700 text-base font-bold text-white shadow">
               <PencilLine className="size-5" aria-hidden /> Practise OMR shading
             </a>
-            <button type="submit" disabled={pending} onClick={remember} className="mt-2 h-12 w-full rounded-2xl border border-border-strong bg-white text-base font-bold text-[#9a3412] disabled:opacity-60">
+            <button type="submit" disabled={pending} onClick={remember} className="mt-2 h-12 w-full rounded-2xl border border-border-strong keep-white bg-white text-base font-bold text-[#9a3412] disabled:opacity-60">
               {pending ? "Preparing your test…" : "Start the test now"}
             </button>
             <label className="mt-3 flex items-center justify-center gap-2 text-sm text-muted-foreground">

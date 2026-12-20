@@ -85,7 +85,7 @@ export function TwoStepCard() {
           <p><strong>1.</strong> On this iPhone: tap the button below and choose to add the code to <strong>Passwords</strong>. On a computer: scan the picture with your phone camera.</p>
           <Button asChild variant="secondary"><a href={setup.uri}>Add to Passwords on this phone</a></Button>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={setup.qr} alt="Two-step login set-up code" width={180} height={180} className="rounded-lg border border-border bg-white p-2" />
+          <img src={setup.qr} alt="Two-step login set-up code" width={180} height={180} className="rounded-lg border border-border keep-white bg-white p-2" />
           <p className="text-xs text-muted-foreground">Or type this set-up key: <code className="break-all font-mono text-ink">{setup.secret}</code></p>
           <p><strong>2.</strong> Enter the 6-digit code that appears for Merit Guide:</p>
           <Input aria-label="6-digit code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required

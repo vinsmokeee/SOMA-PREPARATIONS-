@@ -58,7 +58,7 @@ export function QuestionStem({ stem, imageUrl, className, large = false }: { ste
     <div className={cn("space-y-3", className)}>
       {imageUrl ? (
         // eslint-disable-next-line @next/next/no-img-element -- static past-paper images of varying size
-        <img src={imageUrl} alt="Figure for this question" loading="lazy" className="w-full max-w-2xl rounded-xl bg-white ring-1 ring-border" />
+        <img src={imageUrl} alt="Figure for this question" loading="lazy" className="w-full max-w-2xl rounded-xl keep-white bg-white ring-1 ring-border" />
       ) : null}
       {stemBlocks(stem).map((b, i) =>
         b.kind === "heading" ? (
@@ -67,7 +67,7 @@ export function QuestionStem({ stem, imageUrl, className, large = false }: { ste
           <p key={i} className={cn("whitespace-pre-wrap leading-relaxed text-ink", large && "text-[17px] sm:text-lg")}>{b.text}</p>
         ) : (
           <div key={i} className="overflow-x-auto rounded-xl ring-1 ring-border">
-            <table className="w-full min-w-max border-collapse bg-white text-sm tabular-nums">
+            <table className="w-full min-w-max border-collapse keep-white bg-white text-sm tabular-nums">
               <thead className="bg-muted">
                 <tr>{b.rows[0].map((c, j) => <th key={j} scope="col" className="px-3 py-2 text-left font-semibold text-ink">{c}</th>)}</tr>
               </thead>

@@ -142,7 +142,7 @@ export default async function EditQuestionPage({ params, searchParams }: PagePro
       {q.image_url ? (
         <figure className="mb-6">
           {/* eslint-disable-next-line @next/next/no-img-element -- static past-paper image */}
-          <img src={q.image_url} alt="Figure shown with this question" className="w-full max-w-2xl rounded-xl bg-white ring-1 ring-border" />
+          <img src={q.image_url} alt="Figure shown with this question" className="w-full max-w-2xl rounded-xl keep-white bg-white ring-1 ring-border" />
           <figcaption className="mt-1 text-xs text-muted-foreground">Students see this picture above the question (from the original paper).</figcaption>
         </figure>
       ) : null}

@@ -80,7 +80,7 @@ export function OmrBubble({ label, quality, onShade, disabled }: {
   const showSaved = quality !== null && !drew;
   return (
     <span className="relative inline-block shrink-0" style={{ width: BOX, height: BOX }}>
-      <span aria-hidden className="absolute rounded-full border-2 border-ink/60 bg-white" style={{ left: BOX / 2 - R, top: BOX / 2 - R, width: R * 2, height: R * 2 }} />
+      <span aria-hidden className="absolute rounded-full border-2 border-ink/60 keep-white bg-white" style={{ left: BOX / 2 - R, top: BOX / 2 - R, width: R * 2, height: R * 2 }} />
       {showSaved ? (
         <span aria-hidden className={cn("absolute rounded-full",
           quality === "good" ? "bg-[#2b2b2b]" : quality === "too_light" ? "bg-[#2b2b2b]/35" : "bg-[#2b2b2b]")}

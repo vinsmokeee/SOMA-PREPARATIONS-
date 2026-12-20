@@ -1,3 +1,4 @@
+import { ThemeSwitch } from "@/components/app/theme-switch";
 import Link from "next/link";
 import { footerNav, officialLinks, siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/container";
@@ -39,6 +40,7 @@ export async function SiteFooter() {
         <Container className="flex flex-col gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
           <p>Prices are shown in Bhutanese Ngultrum (Nu.).</p>
+          <ThemeSwitch className="w-56" />
         </Container>
       </div>
     </footer>

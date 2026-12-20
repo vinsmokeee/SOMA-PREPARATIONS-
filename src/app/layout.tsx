@@ -4,6 +4,7 @@ import "@fontsource-variable/source-serif-4";
 import "@fontsource/noto-serif-tibetan/tibetan-400.css";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
+import { themeInitScript } from "@/lib/theme";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -24,15 +25,18 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",
-  // Light theme only: stops phone browsers (e.g. Samsung Internet dark mode) repainting the PE orange / ME maroon colours.
-  colorScheme: "only light",
+  // The page paints both themes itself (Light is the default), so phone browsers must not force their own dark repaint.
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" data-theme="light" suppressHydrationWarning className="h-full antialiased">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"

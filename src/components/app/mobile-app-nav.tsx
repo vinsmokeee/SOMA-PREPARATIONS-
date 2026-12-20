@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeSwitch } from "./theme-switch";
 import { useState } from "react";
 import { Dialog } from "radix-ui";
 import { Menu, X } from "lucide-react";
@@ -35,7 +36,8 @@ export function MobileAppNav({ sections, user, avatar = false }: { sections: Nav
           </div>
           <div className="border-t border-border p-4">
             <p className="text-xs text-muted-foreground">{user.email}</p>
-            <form action="/auth/signout" method="post" className="mt-2">
+            <ThemeSwitch className="mt-3" />
+            <form action="/auth/signout" method="post" className="mt-3">
               <button type="submit" className="text-sm font-medium text-ink">Sign out</button>
             </form>
           </div>

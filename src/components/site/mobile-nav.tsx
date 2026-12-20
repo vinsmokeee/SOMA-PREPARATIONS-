@@ -6,6 +6,7 @@ import { Dialog } from "radix-ui";
 import { Menu, X } from "lucide-react";
 import { mainNav } from "@/config/site";
 import { AccountLink } from "./account-link";
+import { ThemeSwitch } from "@/components/app/theme-switch";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -40,6 +41,7 @@ export function MobileNav() {
           </nav>
           <div className="border-t border-border p-4">
             <AccountLink onNavigate={close} stacked />
+            <ThemeSwitch className="mt-4" />
           </div>
         </Dialog.Content>
       </Dialog.Portal>

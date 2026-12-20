@@ -107,7 +107,7 @@ function ExamPreview() {
                   }
                 >
                   <span aria-hidden className="relative inline-block size-12 shrink-0">
-                    <span className={i === 1 ? "absolute left-[9px] top-[6px] size-[30px] rounded-full border-2 border-ink/60 bg-[#2b2b2b]" : "absolute left-[9px] top-[6px] size-[30px] rounded-full border-2 border-ink/60 bg-white"} />
+                    <span className={i === 1 ? "absolute left-[9px] top-[6px] size-[30px] rounded-full border-2 border-ink/60 bg-[#2b2b2b]" : "absolute left-[9px] top-[6px] size-[30px] rounded-full border-2 border-ink/60 keep-white bg-white"} />
                     <span className="absolute -bottom-0.5 left-0 right-0 text-center text-[10px] font-bold text-muted-foreground">{"ABCD"[i]}</span>
                   </span>
                   {o}
