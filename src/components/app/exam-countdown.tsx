@@ -35,9 +35,9 @@ function Chip({ saved, onClick, href }: { saved: SavedCountdown; onClick?: () =>
   if (minute === null) return null;
   const days = daysUntil(saved.date, new Date(minute * 60_000));
   if (days === null) return null;
-  const cls = cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold shadow-sm ring-1",
+  const cls = cn("inline-flex min-w-0 max-w-full items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold shadow-sm ring-1",
     days < 0 ? "bg-muted text-muted-foreground ring-border-strong" : "bg-primary text-primary-foreground ring-primary");
-  const body = <><CalendarClock className="size-3.5" aria-hidden /> {countdownLabel(saved.stage, days)}</>;
+  const body = <><CalendarClock className="size-3.5 shrink-0" aria-hidden /> <span className="truncate">{countdownLabel(saved.stage, days)}</span></>;
   if (href) return <Link href={href} className={cls} aria-label={`${countdownLabel(saved.stage, days)}. Open Merit Guide`}>{body}</Link>;
   return <button type="button" onClick={onClick} className={cls} aria-label={`${countdownLabel(saved.stage, days)}. Change your exam date`}>{body}</button>;
 }

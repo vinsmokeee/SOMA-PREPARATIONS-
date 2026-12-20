@@ -10,9 +10,9 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
       <Container className="flex h-16 items-center justify-between gap-6">
-        <div className="flex items-center gap-3">
-          <Logo />
-          <SavedCountdownChip />
+        <div className="flex min-w-0 items-center gap-3">
+          <Logo className="shrink-0" />
+          <div className="hidden min-w-0 sm:block"><SavedCountdownChip /></div>
         </div>
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {mainNav.map((item) => (
