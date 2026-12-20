@@ -13,7 +13,7 @@ export default function TeamPage() {
   return (
     <>
       <Container className="pt-4"><SiteBackButton /></Container>
-      <PageHeader eyebrow="Our team" title="The people behind Merit Guide" />
+      <PageHeader eyebrow="The brains behind Merit Guide" title="Meet Our Team" description="The people who bring Merit Guide's vision, expertise, and commitment to life." />
       <Container className="max-w-3xl py-10 sm:py-14">
         <ul className="space-y-10">
           {team.map((m) => (
