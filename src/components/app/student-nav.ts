@@ -8,26 +8,10 @@ import type { NavSection } from "./app-nav";
 // still exist (other buttons link to them). Past papers is deleted: real RCSC papers are not shown to students.
 /** The student menu (left side on computers; behind the round profile button on phones). */
 export function studentNav(isStaff: boolean, isEditor = false): NavSection[] {
+  // Order set by the founder (20 Dec 2026): Home, My account, My progress, About us. Editor desk and Administration stay last.
   return [
     {
-      items: [
-        { href: "/dashboard", label: "Home", exact: true },
-        { href: "/dashboard/training", label: "Today's plan & badges" },
-      ],
-    },
-    {
-      title: "Prepare",
-      items: [
-        { href: "/dashboard/practice", label: "Practice", stageAware: true },
-        { href: "/dashboard/current-affairs", label: "Current affairs", stageAware: true },
-      ],
-    },
-    {
-      title: "My progress",
-      items: [
-        { href: "/dashboard/analytics", label: "My scores", stageAware: true },
-        { href: "/dashboard/history", label: "Exam history", stageAware: true },
-      ],
+      items: [{ href: "/dashboard", label: "Home", exact: true }],
     },
     {
       title: "My account",
@@ -35,10 +19,25 @@ export function studentNav(isStaff: boolean, isEditor = false): NavSection[] {
         { href: "/dashboard/profile", label: "My profile" },
         { href: "/dashboard/subscription", label: "My subscription" },
         { href: "/dashboard?choose=1", label: "Change exam (PE / ME)" },
-        { href: "/dashboard/security", label: "Security" },
+      ],
+    },
+    {
+      title: "My progress",
+      items: [
+        { href: "/dashboard/training", label: "Today's plan & badges" },
+        { href: "/dashboard/analytics", label: "My scores", stageAware: true },
+        { href: "/dashboard/history", label: "Exam history", stageAware: true },
+        { href: "/dashboard/practice", label: "Practice", stageAware: true },
+        { href: "/dashboard/current-affairs", label: "Current affairs", stageAware: true },
+      ],
+    },
+    {
+      title: "About us",
+      items: [
         { href: "/faq", label: "FAQ" },
         { href: "/contact", label: "Contact & support" },
         { href: "/terms", label: "Terms of use" },
+        { href: "/dashboard/security", label: "Security" },
         { href: "/privacy", label: "Privacy" },
         ...(isEditor ? [{ href: "/editor", label: "Editor desk" }] : []),
         ...(isStaff ? [{ href: "/admin", label: "Administration" }] : []),
