@@ -244,3 +244,13 @@ html[data-theme="dark"] .border-white\/70 { border-color: rgb(255 255 255 / 0.12
 html[data-theme="dark"] .logo-light { display: none; }
 html[data-theme="dark"] .logo-dark { display: block; }
 html[data-theme="dark"] .logo-guide { color: #ff4d6d; }
+/* Admin Students page (light-blue glass design) in dark: dark blue gradient, see-through glass. */
+html[data-theme="dark"] .from-\[\#eef0ff\] { --tw-gradient-from: #1b1e3a; }
+html[data-theme="dark"] .via-\[\#e2e7fb\] { --tw-gradient-via: #15172e; }
+html[data-theme="dark"] .to-\[\#eaedfd\] { --tw-gradient-to: #191b35; }
+html[data-theme="dark"] .bg-\[\#cdd6fb\]\/70, html[data-theme="dark"] .bg-\[\#c9d4fa\]\/70 { background-color: rgb(70 82 190 / 0.3); }
+html[data-theme="dark"] .bg-\[\#12142b\] { background-color: #4a54b8; }
+html[data-theme="dark"] .bg-white\/60 { background-color: rgb(255 255 255 / 0.1); }
+html[data-theme="dark"] .hover\:bg-\[\#dcebe0\]:hover { background-color: #234a33; }
+html[data-theme="dark"] .hover\:bg-\[\#87201a\]:hover { background-color: #ef4444; }
+html[data-theme="dark"] .bg-white\/70, html[data-theme="dark"] .bg-white\/50 { background-color: rgb(255 255 255 / 0.08); }
