@@ -34,7 +34,7 @@ export default function FaqPage() {
           {faqs.map((f, i) => (
             <AccordionItem key={f.q} value={`q${i}`}>
               <AccordionTrigger>{f.q}</AccordionTrigger>
-              <AccordionContent>{f.a}</AccordionContent>
+              <AccordionContent className="text-justify hyphens-auto">{f.a}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

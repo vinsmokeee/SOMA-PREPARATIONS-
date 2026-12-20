@@ -18,7 +18,7 @@ export default function AboutPage() {
         description="Merit Guide is a Bhutanese education platform helping graduates prepare for the Bhutan Civil Service Examination with structure, realism and honesty."
       />
       <Container className="grid gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_1fr]">
-        <section className="space-y-5 text-[17px] leading-relaxed text-foreground">
+        <section className="space-y-5 text-justify hyphens-auto text-[17px] leading-relaxed text-foreground">
           <Wordmark className="mb-8 max-w-md" />
           <p>
             Every year, thousands of graduates sit the BCSE conducted by the Royal Civil Service Commission. Good preparation
