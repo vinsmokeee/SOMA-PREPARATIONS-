@@ -23,6 +23,7 @@ export default function TeamPage() {
                 <h2 className="font-serif text-2xl font-semibold text-ink">{m.name}</h2>
                 <p className="mt-1 text-sm font-semibold text-primary">{m.role}</p>
                 <p className="mt-4 text-justify hyphens-auto text-[15px] leading-relaxed text-foreground">{m.bio}</p>
+                {m.email ? <p className="mt-4 break-all text-sm text-muted-foreground">Email: <a href={`mailto:${m.email}`} className="font-semibold text-primary underline-offset-4 hover:underline">{m.email}</a></p> : null}
               </div>
             </li>
           ))}
