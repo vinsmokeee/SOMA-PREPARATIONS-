@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const PUBLIC_PAGES = ["/", "/about", "/pe", "/me", "/packages", "/practice", "/samples", "/current-affairs", "/resources", "/contact", "/faq", "/terms", "/privacy", "/disclaimer", "/login", "/register", "/forgot-password"];
+const PUBLIC_PAGES = ["/", "/about", "/team", "/pe", "/me", "/packages", "/practice", "/samples", "/current-affairs", "/resources", "/contact", "/faq", "/terms", "/privacy", "/disclaimer", "/login", "/register", "/forgot-password"];
 
 for (const path of PUBLIC_PAGES) {
   test(`${path} renders without errors or horizontal scrolling`, async ({ page }) => {
