@@ -9,10 +9,14 @@ export function Logo({ className, href = "/" }: { className?: string; href?: str
   return (
     <Link href={href} className={cn("inline-flex items-center gap-2.5", className)} aria-label={`${siteConfig.name} — home`}>
       {logo.src ? (
-        <Image src={logo.src} alt="" width={logo.width} height={logo.height} priority className="size-12 shrink-0" />
+        <>
+          <Image src={logo.src} alt="" width={logo.width} height={logo.height} priority className="logo-light size-12 shrink-0" />
+          {/* Brighter version of the same logo for dark mode (founder, 20 Dec 2026): the navy M disappears on a dark screen. */}
+          <Image src={logo.darkSrc} alt="" width={logo.width} height={logo.height} priority className="logo-dark hidden size-12 shrink-0" />
+        </>
       ) : null}
       <span className="whitespace-nowrap font-serif text-[1.3rem] font-semibold tracking-tight text-ink">
-        <span className="bg-gradient-to-b from-[#f88c10] to-[#f06804] bg-clip-text text-transparent">Merit</span> <span className="text-[#ac0428]">Guide</span>
+        <span className="bg-gradient-to-b from-[#f88c10] to-[#f06804] bg-clip-text text-transparent">Merit</span> <span className="logo-guide text-[#ac0428]">Guide</span>
       </span>
     </Link>
   );

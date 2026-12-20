@@ -19,6 +19,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   logo: {
     src: "/brand/merit-logo-256.png" as string | null, // the founder's logo, empty border trimmed only (original: /brand/merit-logo.png)
+    darkSrc: "/brand/merit-logo-dark-256.png", // brighter logo for dark mode (founder's PNG, 20 Dec 2026)
     width: 256,
     height: 256,
     alt: "Merit Guide",
