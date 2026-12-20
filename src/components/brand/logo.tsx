@@ -12,7 +12,7 @@ export function Logo({ className, href = "/" }: { className?: string; href?: str
         <Image src={logo.src} alt="" width={logo.width} height={logo.height} priority className="size-12 shrink-0" />
       ) : null}
       <span className="font-serif text-[1.3rem] font-semibold tracking-tight text-ink">
-        Merit <span className="text-primary">Guide</span>
+        <span className="text-[#ea6a0a]">Merit</span> <span className="text-primary">Guide</span>
       </span>
     </Link>
   );
