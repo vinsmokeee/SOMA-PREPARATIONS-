@@ -240,3 +240,7 @@ html[data-theme="dark"] .ring-\[\#8b97e6\] { --tw-ring-color: #5560b8; }
 html[data-theme="dark"] .bg-white\/55 { background-color: rgb(255 255 255 / 0.06); }
 html[data-theme="dark"] .hover\:bg-white\/75:hover { background-color: rgb(255 255 255 / 0.12); }
 html[data-theme="dark"] .border-white\/70 { border-color: rgb(255 255 255 / 0.12); }
+/* Logo in dark mode: the bright version of the logo, and a lighter crimson for "Guide" so it can be read. */
+html[data-theme="dark"] .logo-light { display: none; }
+html[data-theme="dark"] .logo-dark { display: block; }
+html[data-theme="dark"] .logo-guide { color: #ff4d6d; }
