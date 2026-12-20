@@ -18,4 +18,11 @@ export const team: TeamMember[] = [
     bio: "Mr. Wallace provides strategic guidance and professional insight to Merit Guide, contributing to its vision, academic standards, and long-term development. His advisory role supports our team in delivering quality examination preparation and empowering Bhutanese graduates to excel in the civil service examinations.",
     email: "busdriverpaulie@hotmail.com",
   },
+  {
+    name: "Mr. Ken Robertson",
+    role: "Head of Server Security | Merit Guide",
+    photo: "/team/ken-robertson.jpg",
+    photoAlt: "Mr. Ken Robertson, Head of Server Security of Merit Guide",
+    bio: "Mr. Ken oversees server security and infrastructure protection at Merit Guide, focusing on safeguarding user information, maintaining system integrity, and ensuring a secure and reliable digital learning environment. He supports the platform\u2019s commitment to data protection, operational stability, and cybersecurity.",
+  },
 ];
