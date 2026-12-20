@@ -10,7 +10,7 @@ export default async function AccessPage({ searchParams }: PageProps<"/access">)
   return (
     <main id="main" className="flex min-h-dvh items-center justify-center bg-muted/60 px-4">
       <div className="w-full max-w-sm rounded-xl border border-border bg-background p-6 shadow-sm">
-        <p className="font-serif text-xl"><b className="text-[#ea6a0a]">Merit</b> Guide</p>
+        <p className="font-serif text-xl"><b className="bg-gradient-to-b from-[#f88c10] to-[#f06804] bg-clip-text text-transparent">Merit</b> <b className="text-[#ac0428]">Guide</b></p>
         <h1 className="mt-4 text-lg font-semibold">Private preview</h1>
         <p className="mt-1 text-sm text-muted-foreground">This site is not open to the public yet. Enter the access code to continue.</p>
         <AccessForm next={next} />
