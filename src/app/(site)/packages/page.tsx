@@ -133,7 +133,7 @@ function PackageCard({ pkg, offer }: { pkg: PackageSummary; offer?: LaunchOffer 
           </p>
         </>
       ) : (
-        <Link href={`/dashboard/subscription/checkout/${pkg.slug}`} className={cn("relative mt-5 flex h-12 items-center justify-center rounded-2xl bg-white text-base font-bold", me ? "text-[#881337]" : "text-[#9a3412]")}>
+        <Link href={`/dashboard/subscription/checkout/${pkg.slug}`} className={cn("relative mt-5 flex h-12 items-center justify-center rounded-2xl keep-white bg-white text-base font-bold", me ? "text-[#881337]" : "text-[#9a3412]")}>
           Get {pkg.name}
         </Link>
       )}

@@ -7,7 +7,8 @@
  * contrast for reading.
  */
 :root {
-  color-scheme: only light;
+  color-scheme: light;
+  --card: #ffffff;
   --background: #fffaf3;          /* soft cream */
   --foreground: #2a1d17;          /* warm charcoal */
   --muted: #fdf1e2;               /* light saffron wash */
@@ -44,6 +45,7 @@
 }
 
 @theme inline {
+  --color-card: var(--card);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
@@ -118,3 +120,123 @@
 }
 .tile-drop { animation: tile-drop 0.45s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .tile-drop { animation: none; } }
+
+/* ===== Dark theme (founder, 20 Dec 2026). Chosen with the Light / Dark / Auto switch; saved as localStorage mg_theme. ===== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --card: #231d19;
+  --background: #15110e;
+  --foreground: #f1e8df;
+  --muted: #2a231e;
+  --muted-foreground: #b9aca0;
+  --subtle: #8f8277;
+  --border: #3a312a;
+  --border-strong: #4d4238;
+  --primary: #fb923c;
+  --primary-hover: #fdba74;
+  --primary-foreground: #1f1410;
+  --primary-soft: #3d2410;
+  --accent: #f0a0b6;
+  --ink: #fbf3ea;
+  --danger: #f87171;
+  --danger-soft: #3b1c1c;
+  --warning: #fbbf24;
+  --warning-soft: #3a2d12;
+  --info-soft: #172433;
+  --success: #4ade80;
+  --success-soft: #14301f;
+  --ring: #fb923c;
+}
+html[data-theme="dark"] [data-exam="ME"] {
+  --primary: #fb7185;
+  --primary-hover: #fda4af;
+  --primary-soft: #3f1520;
+  --ring: #fb7185;
+  --on-white: #881337;
+}
+/* Banners with a coloured gradient keep their colours; white buttons on them stay white. */
+html[data-theme="dark"] .bg-white:not(.keep-white) { background-color: var(--card); }
+html[data-theme="dark"] .keep-white { color-scheme: light; --primary: #c2410c; --ink: #1f1410; --foreground: #2a1d17; --border: #f0e2cf; --border-strong: #e2cdb2; --muted: #fdf1e2; }
+html[data-theme="dark"] [data-exam="ME"] .keep-white { --primary: #9f1239; }
+html[data-theme="dark"] .bg-primary.text-white, html[data-theme="dark"] .bg-danger.text-white, html[data-theme="dark"] .bg-warning.text-white, html[data-theme="dark"] .bg-success.text-white { color: #1f1410; }
+/* Dark "ink" panels (timer, hints, admin strip) stay dark with light text; pop-up overlays turn black. */
+html[data-theme="dark"] .bg-ink { background-color: #3a2e26; }
+html[data-theme="dark"] .bg-ink\/30, html[data-theme="dark"] .bg-ink\/40, html[data-theme="dark"] .bg-ink\/50 { background-color: rgb(0 0 0 / 0.6); }
+html[data-theme="dark"] .shadow-sm, html[data-theme="dark"] .shadow { --tw-shadow-color: rgb(0 0 0 / 0.5); }
+html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea { color-scheme: dark; }
+html[data-theme="dark"] img.keep-white, html[data-theme="dark"] .keep-white img { background-color: #fff; }
+html[data-theme="dark"] .bg-slate-100 { background-color: #2a2623; }
+html[data-theme="dark"] .bg-amber-50 { background-color: #33281a; }
+html[data-theme="dark"] .bg-amber-100 { background-color: #3d2d17; }
+html[data-theme="dark"] .bg-amber-200 { background-color: #4d3a1c; }
+html[data-theme="dark"] .bg-yellow-100 { background-color: #3a3216; }
+html[data-theme="dark"] .bg-rose-50 { background-color: #35191f; }
+html[data-theme="dark"] .bg-rose-100 { background-color: #3f1d25; }
+html[data-theme="dark"] .bg-orange-100 { background-color: #3f2412; }
+html[data-theme="dark"] .bg-emerald-50 { background-color: #142b1f; }
+html[data-theme="dark"] .bg-emerald-100 { background-color: #17341f; }
+html[data-theme="dark"] .bg-violet-100 { background-color: #2b2147; }
+html[data-theme="dark"] .bg-sky-100 { background-color: #16293d; }
+html[data-theme="dark"] .bg-\[\#f6ede4\] { background-color: #2a2623; }
+html[data-theme="dark"] .bg-\[\#faf3ec\] { background-color: #26211d; }
+html[data-theme="dark"] .bg-\[\#fbdcc2\] { background-color: #4a2b17; }
+html[data-theme="dark"] .bg-\[\#ecd3ee\] { background-color: #3a2340; }
+html[data-theme="dark"] .bg-\[\#e6e8f3\] { background-color: #24273a; }
+html[data-theme="dark"] .bg-\[\#e3dcf6\] { background-color: #2b2147; }
+html[data-theme="dark"] .bg-\[\#dcebe0\] { background-color: #173323; }
+html[data-theme="dark"] .bg-\[\#d3efdc\] { background-color: #173323; }
+html[data-theme="dark"] .bg-\[\#cfe0fa\] { background-color: #182c47; }
+html[data-theme="dark"] .bg-\[\#cfd6f6\] { background-color: #222a4d; }
+html[data-theme="dark"] .bg-\[\#cdeed3\] { background-color: #173323; }
+html[data-theme="dark"] .bg-\[\#cdd6fb\] { background-color: #222a4d; }
+html[data-theme="dark"] .bg-\[\#c9d4fa\] { background-color: #222a4d; }
+html[data-theme="dark"] .text-slate-700:not(.keep-white) { color: #d6cfc8; }
+html[data-theme="dark"] .text-slate-600:not(.keep-white) { color: #bdb4ab; }
+html[data-theme="dark"] .text-amber-900:not(.keep-white) { color: #fcd9a0; }
+html[data-theme="dark"] .text-amber-800:not(.keep-white) { color: #f9d08b; }
+html[data-theme="dark"] .text-amber-700:not(.keep-white) { color: #f4b860; }
+html[data-theme="dark"] .text-amber-950:not(.keep-white) { color: #fde6bd; }
+html[data-theme="dark"] .text-yellow-950:not(.keep-white) { color: #fdeaa0; }
+html[data-theme="dark"] .text-yellow-800:not(.keep-white) { color: #f6dd7a; }
+html[data-theme="dark"] .text-yellow-700:not(.keep-white) { color: #f1d25a; }
+html[data-theme="dark"] .text-rose-900:not(.keep-white) { color: #fbc3cc; }
+html[data-theme="dark"] .text-rose-700:not(.keep-white) { color: #fb9fae; }
+html[data-theme="dark"] .text-emerald-900:not(.keep-white) { color: #a7f0c2; }
+html[data-theme="dark"] .text-emerald-800:not(.keep-white) { color: #8fe8b0; }
+html[data-theme="dark"] .text-emerald-700:not(.keep-white) { color: #6fdc9a; }
+html[data-theme="dark"] .text-orange-700:not(.keep-white) { color: #fdba74; }
+html[data-theme="dark"] .text-purple-700:not(.keep-white) { color: #d8b4fe; }
+html[data-theme="dark"] .text-violet-700:not(.keep-white) { color: #c4b5fd; }
+html[data-theme="dark"] .text-sky-700:not(.keep-white) { color: #7dd3fc; }
+html[data-theme="dark"] .text-\[\#55597a\]:not(.keep-white) { color: #b4b8d6; }
+html[data-theme="dark"] .text-\[\#0f1330\]:not(.keep-white) { color: #e8e9f5; }
+html[data-theme="dark"] .text-\[\#2b2f55\]:not(.keep-white) { color: #c8cbea; }
+html[data-theme="dark"] .text-\[\#7b7fa0\]:not(.keep-white) { color: #9a9ec0; }
+html[data-theme="dark"] .text-\[\#4a4f72\]:not(.keep-white) { color: #b4b8d6; }
+html[data-theme="dark"] .text-\[\#46308a\]:not(.keep-white) { color: #cbbcf5; }
+html[data-theme="dark"] .text-\[\#2f5a85\]:not(.keep-white) { color: #9cc7ee; }
+html[data-theme="dark"] .text-\[\#166534\]:not(.keep-white) { color: #86efac; }
+html[data-theme="dark"] .text-\[\#14532d\]:not(.keep-white) { color: #86efac; }
+html[data-theme="dark"] .text-\[\#12142b\]:not(.keep-white) { color: #e8e9f5; }
+html[data-theme="dark"] .text-\[\#0b6b2a\]:not(.keep-white) { color: #86efac; }
+html[data-theme="dark"] .text-\[\#7c4a2d\]:not(.keep-white) { color: #e2b894; }
+html[data-theme="dark"] .text-\[\#5c3a22\]:not(.keep-white) { color: #e0c4a8; }
+html[data-theme="dark"] .text-\[\#9a3412\]:not(.keep-white) { color: #fdba74; }
+html[data-theme="dark"] .text-\[\#9b2c4b\]:not(.keep-white) { color: #fda4b8; }
+html[data-theme="dark"] .text-\[\#881337\]:not(.keep-white) { color: #fda4b8; }
+html[data-theme="dark"] .text-\[\#9f1239\]:not(.keep-white) { color: #fda4b8; }
+html[data-theme="dark"] .border-\[\#f0e0b8\] { border-color: #4d3f22; }
+html[data-theme="dark"] .border-\[\#f1cfca\] { border-color: #4f2b2b; }
+html[data-theme="dark"] .border-\[\#e7d6c6\] { border-color: #4a3d33; }
+html[data-theme="dark"] .border-\[\#d6e1ec\] { border-color: #2d3d4f; }
+html[data-theme="dark"] .border-\[\#cfe2d5\] { border-color: #2c4636; }
+html[data-theme="dark"] .border-slate-200 { border-color: #3a3430; }
+html[data-theme="dark"] .ring-amber-200 { --tw-ring-color: #5c4520; }
+html[data-theme="dark"] .ring-yellow-300 { --tw-ring-color: #6b5a1c; }
+html[data-theme="dark"] .ring-rose-200 { --tw-ring-color: #6b2c36; }
+html[data-theme="dark"] .ring-emerald-200 { --tw-ring-color: #245a3a; }
+html[data-theme="dark"] .ring-\[\#8b97e6\] { --tw-ring-color: #5560b8; }
+/* Admin students list uses see-through white "glass": make it see-through dark instead. */
+html[data-theme="dark"] .bg-white\/55 { background-color: rgb(255 255 255 / 0.06); }
+html[data-theme="dark"] .hover\:bg-white\/75:hover { background-color: rgb(255 255 255 / 0.12); }
+html[data-theme="dark"] .border-white\/70 { border-color: rgb(255 255 255 / 0.12); }

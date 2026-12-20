@@ -66,7 +66,7 @@ export function ExamCountdown({ dates: fromServer, interest }: { dates: Record<C
   return (
     <>
       {saved ? <Chip saved={saved} onClick={() => setManual(true)} /> : (
-        <button type="button" onClick={() => setManual(true)} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-primary shadow-sm ring-1 ring-border-strong">
+        <button type="button" onClick={() => setManual(true)} className="inline-flex items-center gap-1.5 rounded-full keep-white bg-white px-3 py-1 text-xs font-bold text-primary shadow-sm ring-1 ring-border-strong">
           <CalendarClock className="size-3.5" aria-hidden /> Set exam date
         </button>
       )}
@@ -148,7 +148,7 @@ function ExamDayNote({ saved }: { saved: SavedCountdown }) {
       <p className="relative mt-2 pr-6 text-xl font-extrabold">{note.title}</p>
       <p className="relative mt-1 text-sm leading-relaxed text-white/95">{note.body}</p>
       <div className="relative mt-4 flex justify-end">
-        <Link href={`/dashboard/last-minute?stage=${saved.stage}`} className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-[#9a3412] shadow">
+        <Link href={`/dashboard/last-minute?stage=${saved.stage}`} className="inline-flex items-center gap-1.5 rounded-full keep-white bg-white px-4 py-2 text-sm font-bold text-[#9a3412] shadow">
           Last-minute summary →
         </Link>
       </div>

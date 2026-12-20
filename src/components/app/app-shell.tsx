@@ -6,6 +6,7 @@ import { AppNav, type NavSection } from "./app-nav";
 import { BackButton } from "./back-button";
 import { ExamThemeRoot } from "./exam-theme-root";
 import { MobileAppNav } from "./mobile-app-nav";
+import { ThemeSwitch } from "./theme-switch";
 
 export function AppShell({
   sections,
@@ -82,6 +83,7 @@ export function UserBlock({ user }: { user: { name: string; email: string | null
       <p className="truncate text-sm font-semibold text-ink">{user.name || "Your account"}</p>
       {user.email ? <p className="truncate text-xs text-muted-foreground">{user.email}</p> : null}
       <p className="mt-0.5 text-xs text-primary">{user.roleLabel}</p>
+      <ThemeSwitch className="mt-3" />
       <form action="/auth/signout" method="post" className="mt-3">
         <button type="submit" className="text-sm font-medium text-muted-foreground hover:text-ink">Sign out</button>
       </form>
