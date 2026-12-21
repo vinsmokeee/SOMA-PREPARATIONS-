@@ -148,6 +148,8 @@ reports each line as passed / failed / not checked, with proof; nothing is skipp
 - [ ] **Clean-up before opening:** remove test accounts, test orders and test editors; remove the access code last; keep a backup copy of everything.
 
 ### 7. Final checks (Claude runs these, you watch)
+
+- [ ] **Trim the old activity log once, just before launch (founder asked 21 Dec 2026 for a recommendation; decision: do NOT delete now).** `audit_logs` is 657 MB (265k lines, 15 Nov to 20 Dec). Only the admin Audit page reads it (latest 200 lines); nothing else depends on it. When the founder says "delete the old activity log": keep the last 30 days, tell the founder the space freed, never touch students' answers, marks or history. Not needed for speed (Supabase disk is 8 GB; compute upgrade waits until about 500 students).
 - [ ] Full test run (lint, types, unit, database, browser tests) and a **health check** (speed of the main pages).
 - [ ] Test on an iPhone and an Android phone with a student account: sign up, choose exam, practise, mock exam,
       pause, results, notebook, payment.
