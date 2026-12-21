@@ -88,7 +88,7 @@ export async function generateVariations(db: Db, sourceId: string, types: Variat
     const check = checks.find((c) => c.number === i + 1);
     const verdict = reviewVerdict(isMcq ? "mcq" : "written", m ? m.correct_option : null, d.confidence, check, wordSimilarity(d.stem, src.stem));
     if (w) {
-      const extra = modelAnswerIssues(w.model_answer, w.word_limit);
+      const extra = modelAnswerIssues(w.model_answer, w.word_limit, Number(src.marks));
       if (extra.length) { verdict.issues.push(...extra); verdict.verdict = "flag"; }
     }
     const { data: qid, error } = await db.rpc("save_question", {

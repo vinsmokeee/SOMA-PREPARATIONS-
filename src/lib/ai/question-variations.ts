@@ -1,3 +1,4 @@
+import { suggestedLengthText, tooShortForMarks } from "@/lib/exam/answer-length";
 import { z } from "zod";
 import { mcqDraftSchema, writtenDraftSchema } from "./question-drafts";
 
@@ -60,7 +61,7 @@ Rules:
 - Factual accuracy is essential. Use only well-established, stable facts; if something must be checked, say exactly what in fact_check_notes and lower your confidence.
 - When changing numbers, recalculate every answer and option carefully.
 - Multiple choice: exactly four options, exactly one unambiguously correct answer, plausible distractors of similar length, no "all/none of the above". Explanations say why the answer is right and why each distractor is wrong.
-- Written questions: a clear task, a complete model answer that stays within the suggested length (finish every sentence), and a rubric whose marks add up to the question's total.
+- Written questions: a clear task, a complete model answer of the suggested length (full enough to earn every mark; finish every sentence), and a rubric whose marks add up to the question's total.
 - Stay within the same subject and examination level. Clear British English; respectful and neutral about people and institutions.`;
 
 export function buildVariationPrompt(s: VariationSource, types: VariationType[]): string {
@@ -72,7 +73,7 @@ export function buildVariationPrompt(s: VariationSource, types: VariationType[])
   });
   lines.push("");
   if (s.subject) lines.push(`Subject: ${s.subject}${s.topic ? `; topic: ${s.topic}` : ""}.`);
-  if (s.kind === "written") lines.push(`Each question is worth ${s.marks} marks${s.wordLimit ? `; suggested answer length about ${s.wordLimit} words` : ""}. Rubric marks must add up to ${s.marks}.`);
+  if (s.kind === "written") lines.push(`Each question is worth ${s.marks} marks${suggestedLengthText(s.marks, s.wordLimit)}. Rubric marks must add up to ${s.marks}.`);
   lines.push(s.origin === "historical_official"
     ? `The source is from a past RCSC paper${s.sourceYear ? ` (${s.sourceYear})` : ""}. Do not reproduce it.`
     : "The source is an existing practice question.");
@@ -120,12 +121,14 @@ export function buildCheckPrompt(subject: string | null, stage: "PE" | "ME", dra
 export type ReviewVerdict = { verdict: "pass" | "flag"; issues: string[] };
 
 /** Rule checks on a written draft's model answer that do not need AI. */
-export function modelAnswerIssues(modelAnswer: string, wordLimit: number | null | undefined): string[] {
+export function modelAnswerIssues(modelAnswer: string, wordLimit: number | null | undefined, marks?: number | null): string[] {
   const issues: string[] = [];
   const text = modelAnswer.trim();
   if (text && !/[.!?)"'’”]$/.test(text)) issues.push("Model answer seems unfinished (no final full stop)");
   const words = text.split(/\s+/).filter(Boolean).length;
   if (wordLimit && words > wordLimit * 1.3) issues.push(`Model answer is ${words} words, well over the ${wordLimit}-word limit`);
+  const short = tooShortForMarks(text, marks, wordLimit);
+  if (short) issues.push(short);
   return issues;
 }
 

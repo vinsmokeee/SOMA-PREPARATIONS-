@@ -77,3 +77,16 @@ describe("origin labels for students", () => {
     expect(originLabel(null)).toBeNull();
   });
 });
+
+describe("answer length for marks", () => {
+  it("suggests 35-45 words per mark unless the paper sets a word limit", async () => {
+    const { suggestedAnswerWords, tooShortForMarks } = await import("@/lib/exam/answer-length");
+    expect(suggestedAnswerWords(15)).toEqual({ min: 525, max: 675 });
+    expect(suggestedAnswerWords(15, 300)).toEqual({ min: 240, max: 300 });
+    expect(suggestedAnswerWords(1)).toBeNull();
+    expect(tooShortForMarks(Array(120).fill("w").join(" "), 15)).toMatch(/120 words for 15 marks/);
+    expect(tooShortForMarks(Array(400).fill("w").join(" "), 15)).toBeNull();
+    expect(tooShortForMarks("short", 15, 50)).toBeNull();
+    expect(modelAnswerIssues(Array(100).fill("w").join(" ") + ".", null, 10)[0]).toMatch(/100 words for 10 marks/);
+  });
+});
