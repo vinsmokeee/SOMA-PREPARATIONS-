@@ -31,7 +31,9 @@ export function BackButton() {
 
   // Shows "working" at once on a tap and ignores more taps until the next page arrives (founder, 21 Dec 2026: had to tap 3-4 times).
   const [busyFrom, setBusyFrom] = useState<string | null>(null);
-  const busy = busyFrom === path; // ends by itself as soon as the page changes
+  const [seenPath, setSeenPath] = useState(path);
+  if (seenPath !== path) { setSeenPath(path); setBusyFrom(null); } // a new page arrived: the tap is done (also when the same page is opened again later)
+  const busy = busyFrom === path;
   useEffect(() => {
     if (!busy) return;
     const t = window.setTimeout(() => setBusyFrom(null), 8000);
