@@ -1,0 +1,37 @@
+"""Load rewritten (longer) model answers into the live database.
+Usage: python3 load_rewritten_answers.py <batch label> out_1.json [out_2.json ...]
+Each file: [{"id": uuid, "model_answer": str, "note": str}]. Checks words-per-mark (>= 30 for 5+ marks) first,
+updates model_answer only (stem, key points and status are untouched) and records the rewrite in ai_review."""
+import json, subprocess, sys, uuid
+
+label, files = sys.argv[1], sys.argv[2:]
+rows = [r for f in files for r in json.load(open(f))]
+ids = [r["id"] for r in rows]
+assert len(ids) == len(set(ids)), "duplicate ids"
+for r in rows:
+    uuid.UUID(r["id"])
+    assert "**" not in r["model_answer"] and "\n#" not in r["model_answer"], r["id"]
+
+def run(sql):
+    return json.loads(subprocess.run(["python3", "/tmp/run.py", sql], capture_output=True, text=True, check=True).stdout)
+
+marks = {m["id"]: float(m["marks"]) for m in run("select id, marks from public.questions where id in (%s)" % ",".join("'%s'" % i for i in ids))}
+assert len(marks) == len(ids), "some ids not found"
+short = [(i, len(r["model_answer"].split()) / marks[i]) for r in rows for i in [r["id"]] if marks[i] >= 5 and len(r["model_answer"].split()) < 30 * marks[i]]
+assert not short, f"too short: {short}"
+
+def q(s):
+    tag = "$ma$"
+    assert tag not in s
+    return tag + s + tag
+
+for k in range(0, len(rows), 20):
+    stmts = []
+    for r in rows[k:k + 20]:
+        note = {"rewritten": "2026-12-21", "reason": "model answer rewritten to full length for its marks (founder, 21 Dec 2026)", "label": label}
+        if r.get("note"):
+            note["editor_note"] = r["note"]
+        stmts.append("update public.questions set model_answer = %s, ai_review = coalesce(ai_review,'{}'::jsonb) || jsonb_build_object('answer_rewrite', %s::jsonb), updated_at = now() where id = '%s';"
+                     % (q(r["model_answer"].strip()), q(json.dumps(note, ensure_ascii=False)), r["id"]))
+    run("\n".join(stmts))
+print("updated", len(rows))

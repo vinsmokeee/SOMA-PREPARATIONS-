@@ -1,3 +1,4 @@
+import { suggestedLengthText } from "@/lib/exam/answer-length";
 import { z } from "zod";
 
 /**
@@ -32,7 +33,7 @@ export const writtenDraftSchema = z.object({
       stem: z.string(),
       question_type: z.enum(["short_answer", "long_answer", "essay", "analytical", "descriptive"]),
       word_limit: z.number().int(),
-      model_answer: z.string().describe("A high-quality model answer of about the suggested length"),
+      model_answer: z.string().describe("A high-quality, complete model answer of about the suggested length, full enough to earn every mark"),
       rubric: z.array(z.object({ label: z.string(), description: z.string(), max_marks: z.number() })),
       references: z.array(reference),
       fact_check_notes: z.string(),
@@ -79,7 +80,7 @@ export function buildGenerationPrompt(r: GenerationRequest): string {
   if (r.subject.description) lines.push(`About this subject: ${r.subject.description}`);
   if (r.topic) lines.push(`Topic: ${r.topic}.`);
   lines.push(r.difficulty === "mixed" ? "Difficulty: a mix of foundation, standard and advanced." : `Difficulty: ${r.difficulty}.`);
-  if (r.kind === "written") lines.push(`Each question is worth ${r.marks} marks${r.wordLimit ? `; suggested answer length about ${r.wordLimit} words` : ""}. Rubric marks must add up to ${r.marks}.`);
+  if (r.kind === "written") lines.push(`Each question is worth ${r.marks} marks${suggestedLengthText(r.marks, r.wordLimit)}. Rubric marks must add up to ${r.marks}.`);
   if (r.guidance?.trim()) lines.push(`Additional guidance from the Merit Guide reviewer: ${r.guidance.trim()}`);
   if (r.styleExamples.length) {
     lines.push("", "Examples of existing questions, for style and level only — do not copy or closely reword:");
