@@ -1,0 +1,2 @@
+5f87ca47 (Optometry b236): question says 'male' then 'She' - fix stem wording at end
+35fd97a7 (Radiology b252): key point says tungsten K-shell 69.5 keV as characteristic X-ray; reword to binding energy 69.5 keV, K-alpha ~59 keV

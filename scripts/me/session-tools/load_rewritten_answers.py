@@ -2,6 +2,7 @@
 Usage: python3 load_rewritten_answers.py <batch label> out_1.json [out_2.json ...]
 Each file: [{"id": uuid, "model_answer": str, "note": str}]. Checks words-per-mark (>= 30 for 5+ marks) first,
 updates model_answer only (stem, key points and status are untouched) and records the rewrite in ai_review."""
+import re
 import json, subprocess, sys, uuid
 
 label, files = sys.argv[1], sys.argv[2:]
@@ -10,7 +11,8 @@ ids = [r["id"] for r in rows]
 assert len(ids) == len(set(ids)), "duplicate ids"
 for r in rows:
     uuid.UUID(r["id"])
-    assert "**" not in r["model_answer"] and "\n#" not in r["model_answer"], r["id"]
+    # markdown bold ("**word") or headings ("# ", "## "); "#include" lines and star-pattern output are not markdown
+    assert not re.search(r"\*\*[A-Za-z]|(^|\n)#{1,6} ", r["model_answer"]), r["id"]
 
 def run(sql):
     return json.loads(subprocess.run(["python3", "/tmp/run.py", sql], capture_output=True, text=True, check=True).stdout)
