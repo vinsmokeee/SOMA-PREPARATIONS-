@@ -5,6 +5,8 @@ loaded = set(open('loaded.txt').read().split()) if os.path.exists('loaded.txt') 
 for f in sorted(os.listdir('out')):
     b = f[:-5]
     if b in loaded: continue
+    import time
+    if time.time() - os.path.getmtime('out/' + f) < 120: print(b, 'still being written, skipped'); continue
     try:
         out = json.load(open('out/' + f)); inp = json.load(open('in/' + f))
     except Exception as e:
