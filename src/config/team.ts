@@ -24,6 +24,7 @@ export const team: TeamMember[] = [
     photo: "/team/ken-robertson.jpg",
     photoAlt: "Mr. Ken Robertson, Head of Server Security of Merit Guide",
     bio: "Mr. Ken oversees server security and infrastructure protection at Merit Guide, focusing on safeguarding user information, maintaining system integrity, and ensuring a secure and reliable digital learning environment. He supports the platform\u2019s commitment to data protection, operational stability, and cybersecurity.",
+    email: "Kenny.robertson40@live.co.uk",
   },
 ];
 
