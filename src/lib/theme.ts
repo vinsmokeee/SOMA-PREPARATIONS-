@@ -7,10 +7,14 @@ export function normaliseTheme(value: unknown): ThemePref {
   return value === "dark" || value === "auto" ? value : "light";
 }
 
-export function resolveTheme(pref: ThemePref, systemPrefersDark: boolean): "light" | "dark" {
-  if (pref === "auto") return systemPrefersDark ? "dark" : "light";
+/** Auto = by the clock on the phone (founder, 21 Dec 2026: "it is 9:58 am, why is it dark?"): light from 6 am, dark from 6 pm. */
+export const AUTO_LIGHT_FROM_HOUR = 6;
+export const AUTO_DARK_FROM_HOUR = 18;
+
+export function resolveTheme(pref: ThemePref, hour: number): "light" | "dark" {
+  if (pref === "auto") return hour >= AUTO_LIGHT_FROM_HOUR && hour < AUTO_DARK_FROM_HOUR ? "light" : "dark";
   return pref;
 }
 
 /** Runs in <head> before the page paints, so there is no white flash. Keep in step with normaliseTheme / resolveTheme. */
-export const themeInitScript = `(function(){try{var p=localStorage.getItem("${THEME_KEY}");var d=p==="dark"||(p==="auto"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){}})();`;
+export const themeInitScript = `(function(){try{var p=localStorage.getItem("${THEME_KEY}");var h=new Date().getHours();var d=p==="dark"||(p==="auto"&&(h<${AUTO_LIGHT_FROM_HOUR}||h>=${AUTO_DARK_FROM_HOUR}));document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){}})();`;

@@ -254,3 +254,5 @@ html[data-theme="dark"] .bg-white\/60 { background-color: rgb(255 255 255 / 0.1)
 html[data-theme="dark"] .hover\:bg-\[\#dcebe0\]:hover { background-color: #234a33; }
 html[data-theme="dark"] .hover\:bg-\[\#87201a\]:hover { background-color: #ef4444; }
 html[data-theme="dark"] .bg-white\/70, html[data-theme="dark"] .bg-white\/50 { background-color: rgb(255 255 255 / 0.08); }
+/* The area behind the page (iPhone bars, overscroll) is dark too, not cream. */
+html[data-theme="dark"] { background-color: var(--background); }

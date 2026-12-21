@@ -12,11 +12,16 @@ describe("theme choice", () => {
     expect(normaliseTheme("auto")).toBe("auto");
     expect(normaliseTheme("light")).toBe("light");
   });
-  it("Auto follows the phone, the others ignore it", () => {
-    expect(resolveTheme("auto", true)).toBe("dark");
-    expect(resolveTheme("auto", false)).toBe("light");
-    expect(resolveTheme("light", true)).toBe("light");
-    expect(resolveTheme("dark", false)).toBe("dark");
+  it("Auto is light by day (6 am to 6 pm) and dark at night; the others ignore the clock", () => {
+    expect(resolveTheme("auto", 9)).toBe("light");
+    expect(resolveTheme("auto", 6)).toBe("light");
+    expect(resolveTheme("auto", 17)).toBe("light");
+    expect(resolveTheme("auto", 18)).toBe("dark");
+    expect(resolveTheme("auto", 23)).toBe("dark");
+    expect(resolveTheme("auto", 0)).toBe("dark");
+    expect(resolveTheme("auto", 5)).toBe("dark");
+    expect(resolveTheme("light", 22)).toBe("light");
+    expect(resolveTheme("dark", 10)).toBe("dark");
   });
   it("the pre-paint script reads the same key", () => {
     expect(themeInitScript).toContain(THEME_KEY);

@@ -6,7 +6,7 @@ import { THEME_KEY, normaliseTheme, resolveTheme, type ThemePref } from "@/lib/t
 import { cn } from "@/lib/utils";
 
 function apply(pref: ThemePref) {
-  const dark = resolveTheme(pref, window.matchMedia("(prefers-color-scheme: dark)").matches) === "dark";
+  const dark = resolveTheme(pref, new Date().getHours()) === "dark";
   document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
 }
 
@@ -16,7 +16,7 @@ const options: { value: ThemePref; label: string; Icon: typeof Sun }[] = [
   { value: "auto", label: "Auto", Icon: Monitor },
 ];
 
-/** Light / Dark / Auto choice. Saved in this browser; Auto follows the phone's own setting. */
+/** Light / Dark / Auto choice. Saved in this browser; Auto is light by day (6 am to 6 pm) and dark at night. */
 export function ThemeSwitch({ className }: { className?: string }) {
   const [pref, setPref] = useState<ThemePref>("light");
 
@@ -29,10 +29,11 @@ export function ThemeSwitch({ className }: { className?: string }) {
 
   useEffect(() => {
     if (pref !== "auto") return;
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    // Auto follows the clock: look again every minute (and when the phone wakes up) so it switches at 6 am / 6 pm.
     const on = () => apply("auto");
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
+    const t = window.setInterval(on, 60_000);
+    document.addEventListener("visibilitychange", on);
+    return () => { window.clearInterval(t); document.removeEventListener("visibilitychange", on); };
   }, [pref]);
 
   function choose(next: ThemePref) {
@@ -62,6 +63,7 @@ export function ThemeSwitch({ className }: { className?: string }) {
           </button>
         ))}
       </div>
+      {pref === "auto" ? <p className="mt-1.5 text-[11px] text-muted-foreground">Auto: light from 6 am, dark from 6 pm.</p> : null}
     </div>
   );
 }

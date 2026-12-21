@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Loader2 } from "lucide-react";
 import { backTarget, type BackStage } from "@/lib/student/back-target";
 
 function remembered(): BackStage {
@@ -29,12 +29,23 @@ export function BackButton() {
     if (last.current !== path) { depth.current += 1; last.current = path; }
   }, [path]);
 
+  // Shows "working" at once on a tap and ignores more taps until the next page arrives (founder, 21 Dec 2026: had to tap 3-4 times).
+  const [busyFrom, setBusyFrom] = useState<string | null>(null);
+  const busy = busyFrom === path; // ends by itself as soon as the page changes
+  useEffect(() => {
+    if (!busy) return;
+    const t = window.setTimeout(() => setBusyFrom(null), 8000);
+    return () => window.clearTimeout(t);
+  }, [busy]);
+
   const q = params.get("stage");
   const stage: BackStage = q === "PE" || q === "ME" ? q : null;
   const target = backTarget(path, stage ?? remembered(), keys);
   if (target.kind === "none") return null;
 
   function go() {
+    if (busy) return;
+    setBusyFrom(path);
     const t = backTarget(path, stage ?? remembered(), keys);
     if (t.kind === "go") return router.push(t.href);
     if (depth.current > 0 && window.history.length > 1) {
@@ -49,9 +60,10 @@ export function BackButton() {
     <button
       type="button"
       onClick={go}
+      aria-busy={busy}
       className="mb-4 inline-flex h-10 items-center gap-1 rounded-full bg-white pl-2 pr-4 text-sm font-bold text-ink shadow-sm ring-1 ring-border active:scale-[0.97]"
     >
-      <ChevronLeft className="size-5 text-primary" aria-hidden /> Back
+      {busy ? <Loader2 className="size-5 animate-spin text-primary" aria-hidden /> : <ChevronLeft className="size-5 text-primary" aria-hidden />} Back
     </button>
   );
 }
