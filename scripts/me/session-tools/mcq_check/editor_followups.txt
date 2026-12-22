@@ -23,15 +23,13 @@ removed from all 21; 9 explanations rewritten with confirmed facts, 12 flagged.
 Two that may be WRONG ANSWERS (keys deliberately NOT changed - sources conflict):
  86e4dc3c - Trashigang's Yenlag Thromde keyed Kanglung; ECB/thromde listings suggest
             RANGJUNG (Shongpu Gewog). Needs the ECB delimitation notification.
- 2b43554d - "How many Yenlag Thromdes in Bhutan?" keyed 20. CONFIRMED AT SOURCE 22 Dec 2026:
-            The Bhutanese, 13 June 2015, reporting the joint sitting of Parliament, says
-            verbatim: "Deliberating on Yenlag Thromdes, the joint sitting endorsed a total
-            of 18 Yenlag Thromdes." (https://thebhutanese.bt/15-dzongkhag-thromdes-and-18-yenlag-thromdes/)
-            So the keyed 20 is WRONG - but 18 is NOT one of the options, so the question
-            cannot be answered correctly as written. It needs an option changed to 18, or
-            withdrawing. Re-keying cannot fix it. DO NOT guess a key.
-            (A government diagnostic study says 17 and an ADB paper says 20; the Parliament
-            report above is the primary source and beats both.)
+ 2b43554d - RESOLVED 22 Dec 2026. "How many Yenlag Thromdes in Bhutan?" was keyed 20 and
+            offered no 18. The founder confirmed on 22 Dec 2026 that there are 18, which
+            matches The Bhutanese of 13 June 2015 reporting the joint sitting of Parliament
+            ("the joint sitting endorsed a total of 18 Yenlag Thromdes") and BBS on the
+            Election Commission delimitation. Option A was changed from 20 to 18 and kept as
+            the key; the explanation now states 18 and explains that 4 is the number of
+            Dzongkhag Thromdes. Verified live: exactly one correct option. NOTHING TO DO.
 Still unsettled: National Land Use Plan urban threshold (25% vs 50% in primary industry);
  Spatial Planning Standards 2017 medium density band (80-300 pph); Structure Plan horizon
  and review interval; Dzongkhag Beautification Officer's supervisor and Dzongkha title;
@@ -52,12 +50,7 @@ Note: the source paper is on the RCSC site, which we do not fetch, so these cann
           and Readjustment Regulation 2018. POSSIBLE WRONG KEY.
 86e4dc3c  Trashigang Yenlag Thromde: keyed Kanglung, listings point to Rangjung
           (Shongpu Gewog). Unresolved. POSSIBLE WRONG KEY.
-2b43554d  "How many Yenlag Thromdes?" keyed 20. CONFIRMED WRONG by two
-          independent sources: The Bhutanese (13 June 2015) reporting the joint
-          sitting of Parliament endorsing 18, and BBS reporting the Election
-          Commission's final delimitation, also 18. BUT 18 is not among the
-          options, so re-keying cannot fix it: an option must be changed to 18
-          or the question withdrawn. Cannot be answered correctly as written.
+2b43554d  RESOLVED 22 Dec 2026 - option changed to 18 and keyed; see the entry above.
 50335f4c  Dzongkha translation of "Dzongkhag Beautification Officer", keyed
           "Dzongkhag Dumrig Gopoen". Hedge removed, but the official post title
           could not be confirmed. Needs a Dzongkha-speaking editor / the RCSC

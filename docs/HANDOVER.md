@@ -1351,3 +1351,8 @@ BEFORE LAUNCH (not built, destructive, needs founder go-ahead): (1) the automati
 - Checks: lint, typecheck and unit tests pass. `npm run test:db` could NOT be run in this container (no local Postgres) - the GitHub check on the PR runs it.
 - Database size after the load: 1,094 MB (Pro plan, 8 GB) - the rewritten explanations added about 13 MB.
 - Still open from earlier work: the Dzongkha-script MCQ pass (about 1,500 questions, deliberately left), the Dzongkha answer pass, the 8 safety-blocked answers needing an expert, and `scripts/me/session-tools/rewrite_all/followups.txt`.
+
+## 22 Dec 2026 - Yenlag Thromde count settled (18) and the question fixed
+- Founder, 22 Dec 2026: "There are 18 yenlag thromdes". That settles the one item of the MCQ check that needed a decision.
+- `2b43554d` ("How many Yenlag Thromdes are there in Bhutan?") was keyed 20 and offered 20 / 24 / 4 / 40, so no option was right and re-keying could not fix it. Option A changed from 20 to 18 and kept as the key. The explanation now states 18 plainly, cites the June 2015 joint sitting of Parliament, and explains that 4 is the number of Dzongkhag Thromdes (Thimphu, Phuentsholing, Gelephu, Samdrup Jongkhar) rather than Yenlag Thromdes. Applied live and verified: exactly one correct option.
+- Checked for others: only one ME question asks the count. Two name particular towns - `86e4dc3c` (Trashigang, keyed Kanglung, listings point to Rangjung) and `4d31ed07` (Thimphu, keyed Khasadrapchu). The founder confirmed the COUNT, not which towns, so those are unchanged and `86e4dc3c` stays on the editor list.
