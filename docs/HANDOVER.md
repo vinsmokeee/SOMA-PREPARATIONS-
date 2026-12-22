@@ -1373,3 +1373,8 @@ Ten confirmed as they stood: `47ee460c` (land pooling 30%), `c3e86c19` (first pr
 Every explanation on the six was rewritten to argue the new answer and to say why the other options are wrong; all sixteen were verified live (exactly one correct option, four options, no hedge text, founder confirmation recorded). Checked for the same facts elsewhere in the bank (mezzanine, land pooling, building colour, cadastral projection, density bands): no other question contradicts them.
 
 The "Still unsettled" block in `mcq_check/editor_followups.txt` is gone - every item in it was in this list. The file now opens with a "SETTLED BY THE FOUNDER" section so nobody works them again.
+
+## 22 Dec 2026 - the eight safety-blocked answers moved to review (founder: "Move them to review and flag them")
+- Live change: `2909f49e`, `0d554461` (Biotechnology 50-mark cases), `9805dd3d`, `92b5c846`, `3b8c0a15` (Microbiology cholera case), `163b950f`, `ddb04a4f`, `67dbeb68` (Microbiology urinary tract infection case) are now `awaiting_review` and `flagged`, with a flag note saying the answer is too short for the marks. Students cannot see them.
+- Whole case groups moved, none split; none was in a fixed exam. Paper III still has 39 published Microbiology cases and 38 Biotechnology cases (2 per mock, so well over 10 fresh mocks).
+- Still to do: a subject expert writes fuller answers (and checks the marking guides) on the Flagged tab of the Microbiology / Biotechnology desks, then they are published again. Do not publish them before that.

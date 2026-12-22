@@ -1,3 +1,4 @@
+# Update 22 Dec 2026: all 8 are now awaiting_review + flagged (founder). An expert writes them, then publishes.
 2909f49e-d94a-427d-ab5d-6c1bbdcea9b0 b039
 0d554461-e789-4421-812a-74ed46dd5efe b039
 b209 whole batch (15 Microbiology cases) - helper stopped by safety check; main session to write
