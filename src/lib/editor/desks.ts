@@ -21,7 +21,7 @@ export const isDesk = async (v: unknown): Promise<boolean> => isDeskCode(v) && (
 export const deskNameOf = (desks: Desk[], code: string) => desks.find((d) => d.code === code)?.name ?? code;
 
 export const TABS = [
-  { key: "flagged", label: "Flagged", hint: "Claude was not sure of these: check them first." },
+  { key: "flagged", label: "Flagged", hint: "Claude was not sure of these: check them first. Published ones are listed too." },
   { key: "needs_answers", label: "Needs answers", hint: "No correct option or model answer yet: please add it." },
   { key: "review", label: "To review", hint: "Not yet verified." },
   { key: "verified", label: "Ready to publish", hint: "Edited by an editor, waiting for the founder to publish." },

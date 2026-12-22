@@ -144,8 +144,8 @@ export async function adjacentUnitId(ctx: Extract<QueueCtx, { kind: "unit" }>, c
     .order("created_at", { ascending: fwd }).order("id", { ascending: fwd }).limit(1);
   q = ctx.spec ? q.eq("specialisation_id", ctx.spec) : q.is("specialisation_id", null);
   q = ctx.grp ? q.eq("subject_group_id", ctx.grp) : q.is("subject_group_id", null);
-  q = ctx.tab === "published" ? q.eq("status", "published") : ctx.tab === "ready" ? q.eq("status", "verified") : q.in("status", ["awaiting_review", "draft", "ai_generated"]);
-  if (ctx.tab === "flagged") q = q.eq("flagged", true);
+  q = ctx.tab === "published" ? q.eq("status", "published") : ctx.tab === "ready" ? q.eq("status", "verified") : ctx.tab === "flagged" ? q.eq("flagged", true).in("status", ["awaiting_review", "draft", "ai_generated", "verified", "published"])
+    : q.in("status", ["awaiting_review", "draft", "ai_generated"]);
   const { data } = await q;
   return data?.[0]?.id ?? null;
 }
@@ -162,7 +162,7 @@ export async function adjacentPeId(ctx: Extract<QueueCtx, { kind: "pe" }>, curre
     .eq("stage", "PE").eq("subject_id", ctx.section).neq("origin", "current_affairs").eq("question_type", "mcq")
     .order("created_at", { ascending: fwd }).order("id", { ascending: fwd }).limit(1);
   q = ctx.tab === "published" ? q.eq("status", "published") : ctx.tab === "ready" ? q.eq("status", "verified")
-    : ctx.tab === "flagged" ? q.eq("flagged", true).in("status", [...WAITING, "verified"]) : q.in("status", WAITING);
+    : ctx.tab === "flagged" ? q.eq("flagged", true).in("status", [...WAITING, "verified", "published"]) : q.in("status", WAITING);
   const { data } = await q;
   return data?.[0]?.id ?? null;
 }
