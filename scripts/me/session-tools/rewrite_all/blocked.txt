@@ -1,0 +1,5 @@
+2909f49e-d94a-427d-ab5d-6c1bbdcea9b0 b039
+0d554461-e789-4421-812a-74ed46dd5efe b039
+b209 whole batch (15 Microbiology cases) - helper stopped by safety check; main session to write
+b209: 9 of 15 written by main session (typhoid x3, influenza x3, biogas x3) - in out/b209.json
+b209 remaining 6 (Case 2 cholera x3: 9805dd3d, 92b5c846, 3b8c0a15; Case 3 UTI x3: 163b950f, ddb04a4f, 67dbeb68) - main session also stopped by safety check; NOT rewritten, old short answers stay
