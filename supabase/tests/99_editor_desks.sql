@@ -72,6 +72,12 @@ select tests.assert((select count(*) from unnest(public.my_desks()) d where d !~
 select tests.assert((public.desk_counts('microbiology') ->> 'needs_answers')::int = 1, 'question without an answer is listed under Needs answers');
 select tests.assert(public.review_question('00000000-0000-4000-8000-0000000d0001', 'publish') = 'published', 'super admin publishes');
 
+-- a flagged PUBLISHED question is listed and counted under Flagged too (founder, 22 Dec 2026)
+select public.set_question_flag('00000000-0000-4000-8000-0000000d0001', true, 'check again');
+select tests.assert((public.desk_counts('dzongkha') ->> 'flagged')::int = 1, 'published flagged question is counted');
+select tests.assert(public.desk_questions('dzongkha', 'flagged') -> 'rows' -> 0 ->> 'status' = 'published', 'published flagged question is listed');
+select public.set_question_flag('00000000-0000-4000-8000-0000000d0001', false);
+
 -- a desk editor can re-edit a question after it was published (founder, 12 Dec 2026)
 select tests.login(:'e');
 update public.questions set stem = stem || ' (edited again)' where id = '00000000-0000-4000-8000-0000000d0001';

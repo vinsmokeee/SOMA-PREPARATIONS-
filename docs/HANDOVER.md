@@ -1386,3 +1386,6 @@ The "Still unsettled" block in `mcq_check/editor_followups.txt` is gone - every 
 - Four doubts put to the founder: `5644762a`, `7bd93ef9` (published, B.Ed), `1c6f8ca7`, `b081caf3`.
 - Tools and record: `scripts/me/session-tools/dz_mcq_check/` (bulk_load.py saves a batch in one call; the row-by-row loader hits the API rate limit).
 - Founder, 22 Dec 2026: confirmed the marked answers of all four doubts (5644762a A, 7bd93ef9 C, 1c6f8ca7 C, b081caf3 A). Flags cleared, leftover 'Claude: check' notes removed. No keys changed.
+
+## 22 Dec 2026 - Flagged tab includes published questions (founder: "Ok")
+- Desk Flagged tab and count, the founder's editor-progress card, PE and ME-by-subject flagged lists and their next/previous now include PUBLISHED flagged questions (migration 20261231009200; apply live). Editors therefore see published flagged questions on their desk. 154 were published + flagged on 22 Dec.

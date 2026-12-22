@@ -25,7 +25,7 @@ export default async function PeQuestionsPage() {
     const [w, p, fl, r] = await Promise.all([
       mine().in("status", WAITING),
       mine().eq("status", "published"),
-      mine().eq("flagged", true).in("status", [...WAITING, "verified"]),
+      mine().eq("flagged", true).in("status", [...WAITING, "verified", "published"]),
       mine().eq("status", "verified"),
     ]);
     return { ...s, waiting: w.count ?? 0, published: p.count ?? 0, flagged: fl.count ?? 0, ready: r.count ?? 0 };
