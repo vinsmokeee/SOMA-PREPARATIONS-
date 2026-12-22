@@ -1389,3 +1389,12 @@ The "Still unsettled" block in `mcq_check/editor_followups.txt` is gone - every 
 
 ## 22 Dec 2026 - Flagged tab includes published questions (founder: "Ok")
 - Desk Flagged tab and count, the founder's editor-progress card, PE and ME-by-subject flagged lists and their next/previous now include PUBLISHED flagged questions (migration 20261231009200; apply live). Editors therefore see published flagged questions on their desk. 154 were published + flagged on 22 Dec.
+
+## 22 Dec 2026 - ALL PE questions checked (founder: "Check all PE questions and correct if any incorrect answers or options are there")
+- All 5,473 PE MCQs (5,426 published + 47 current affairs waiting) answered blind (key hidden), then compared with the key; every key, option and wording change looked at before saving. Verified live: 0 problems, exactly one answer each, no equal options.
+- 179 touched: 4 marked answers (all original RCSC Dzongkha picture questions: 2010 Q28 A->B, Q38 C->A, Q47 A->B, 2011 Q39 C->D; Q47 is also flagged for a Dzongkha reader), 39 options, 71 question wordings, 43 explanations, 22 only flagged. 26 PE questions are flagged now (22 Dzongkha, 2 English, 1 Aptitude, 1 Data Interpretation).
+- Facts corrected in shared texts: Thimphu Dzongkhag 2005 census 98,676 (was 92,928; growth answer now 41%); takin and red panda passages now name the Forest and Nature Conservation Act of Bhutan 2023 (takin Schedule I, red panda Schedule II); Bhutan was not the first country to win the Earthshot Prize (Costa Rica 2021); Kurigram SEZ has a 2024 MoU. Three draft news stories corrected (rail Rs 4,033 crore, awards date, Earthshot).
+- Dzongkha wording made the same everywhere: went = སོང་ཡི, in the morning = དྲོ་པ, noon = ཉིན་གུང, cold = ཁོད་སི་སི, འཇིགས་མེད for the Fourth King.
+- Founder doubts open (original RCSC papers, no official key): 64c09b62 (2011 "dramatic"), 8638e051 (2011 Nudge), 41be75c7 (2011 subtract 20 from 200), 7f52fc11 (2010 tourist graph).
+- Left as it is: 53 true/false current-affairs questions have 2 options; the real PE paper uses 4 (founder has not decided).
+- Tools and before/after record: `scripts/me/session-tools/pe_mcq_check/` (export -> helpers follow BRIEF.md -> reveal -> overlay -> load review/apply -> verify; work folder /tmp/pemcq).
