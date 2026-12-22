@@ -1,3 +1,27 @@
+=== SETTLED BY THE FOUNDER, 22 December 2026 - NOTHING TO DO ===
+These sixteen were sent to the founder as a list because no public source could settle
+them. He gave the answers on 22 Dec 2026. All are applied live and verified (one correct
+option each, explanations rewritten to match, no hedges left). Six keys moved; ten were
+confirmed as they stood. Treat the founder as the source for these facts.
+  47ee460c  land pooling maximum = 30% (option D, unchanged)
+  773c88e8  building colour decided by the Department of Human Settlement (key moved D -> A)
+  86e4dc3c  Trashigang's Yenlag Thromde = Rangjung (key moved A -> C)
+  cbdb3d52  cadastral projection = national grid projection (key moved D -> B)
+  c3e86c19  first protected area = 1966 (option A, unchanged)
+  0172ad2f  NLUP urban threshold = less than 25% in primary industry (key moved C -> A)
+  070dd7bc  80-300 pph = LOW band (key moved C -> B)
+  10de96d9  Structure Plan = 20 years with 5-year review (option B, unchanged)
+  d38ebb83  cinema parking = 1 space per 10 fixed seats (option A, unchanged)
+  fbf5b9ff  mezzanine = 25% of plinth area (key moved B -> C)
+  bfcc68ac  BBR 2018 rural limit = two plus Jamthog (option C, unchanged)
+  3378028d  13th FYP fencing crops = paddy, maize, potato, vegetables (option C, unchanged)
+  719fb45f  WHO Class II and III permitted (option B, unchanged)
+  50335f4c  Dzongkha title = Dzongkhag Dumrig Gopoen (option A, unchanged)
+  a438b490  post created 4 September 2018 (option A, unchanged)
+  3bd4030e  direct supervisor = Dasho Dzongdag (option C, unchanged)
+Also settled the same day: 2b43554d, 18 Yenlag Thromdes (option A changed from 20 to 18).
+Still open on these topics: nothing. The RCSC source paper was never needed in the end.
+
 b001 b005 b007 (and any batch finished before 23:0x) checked under the old brief: re-check their explanations for vacuous ones (phrasal-verb items)
 b004: Man Booker 2010 explanation ends with an editor's aside 'The paper misprinted the name as Kate Moss' that students see - trim
 b006 610925b4: option D is grammatical too; editor may replace it
@@ -21,7 +45,7 @@ BEAUTIFICATION OFFICER PAPER (batch b300) - 12 facts an editor must settle.
 These were all published with "(to be confirmed)" visible to students. That phrase is now
 removed from all 21; 9 explanations rewritten with confirmed facts, 12 flagged.
 Two that may be WRONG ANSWERS (keys deliberately NOT changed - sources conflict):
- 86e4dc3c - Trashigang's Yenlag Thromde keyed Kanglung; ECB/thromde listings suggest
+ 86e4dc3c - Trashigang's Yenlag Thromde keyed Kanglung; ECB/thromde listings suggest   <<< SETTLED BY THE FOUNDER 22 Dec 2026 - see the top of this file
             RANGJUNG (Shongpu Gewog). Needs the ECB delimitation notification.
  2b43554d - RESOLVED 22 Dec 2026. "How many Yenlag Thromdes in Bhutan?" was keyed 20 and
             offered no 18. The founder confirmed on 22 Dec 2026 that there are 18, which
@@ -30,28 +54,19 @@ Two that may be WRONG ANSWERS (keys deliberately NOT changed - sources conflict)
             Election Commission delimitation. Option A was changed from 20 to 18 and kept as
             the key; the explanation now states 18 and explains that 4 is the number of
             Dzongkhag Thromdes. Verified live: exactly one correct option. NOTHING TO DO.
-Still unsettled: National Land Use Plan urban threshold (25% vs 50% in primary industry);
- Spatial Planning Standards 2017 medium density band (80-300 pph); Structure Plan horizon
- and review interval; Dzongkhag Beautification Officer's supervisor and Dzongkha title;
- land pooling maximum contribution (no national 30% cap found); who decides building colour;
- BBR rural floor limit (and note a Bhutan Building Regulation 2023 now exists, stem says 2018);
- assembly-hall parking per seat; mezzanine share of plinth area (the one-third figure found
- online is Indian bye-laws, not Bhutan).
-Note: the source paper is on the RCSC site, which we do not fetch, so these cannot be
- settled from the paper itself.
 
 === Added 22 Dec 2026 (later batches) ===
-47ee460c  Land pooling maximum limit in Bhutan. Keyed 30%. A helper found BBS
+47ee460c  Land pooling maximum limit in Bhutan. Keyed 30%. A helper found BBS   <<< SETTLED BY THE FOUNDER 22 Dec 2026 - see the top of this file
           reporting a 28% maximum of an owner's land under a Local Area Plan
           (28% is one of the options); 30% appears in an ADB paper only as a
           modelled "30% contribution level". I could NOT reach the primary
           source from here (nlcs.gov.bt does not resolve), so the key was left
           as it is. Settle against the Land Pooling Rules 2009 / Land Pooling
           and Readjustment Regulation 2018. POSSIBLE WRONG KEY.
-86e4dc3c  Trashigang Yenlag Thromde: keyed Kanglung, listings point to Rangjung
+86e4dc3c  Trashigang Yenlag Thromde: keyed Kanglung, listings point to Rangjung   <<< SETTLED BY THE FOUNDER 22 Dec 2026 - see the top of this file
           (Shongpu Gewog). Unresolved. POSSIBLE WRONG KEY.
 2b43554d  RESOLVED 22 Dec 2026 - option changed to 18 and keyed; see the entry above.
-50335f4c  Dzongkha translation of "Dzongkhag Beautification Officer", keyed
+50335f4c  Dzongkha translation of "Dzongkhag Beautification Officer", keyed   <<< SETTLED BY THE FOUNDER 22 Dec 2026 - see the top of this file
           "Dzongkhag Dumrig Gopoen". Hedge removed, but the official post title
           could not be confirmed. Needs a Dzongkha-speaking editor / the RCSC
           position-title list.
@@ -90,11 +105,11 @@ bc4b8e48  IV drug for SVT: option D "Both of the above" sits last with THREE
 82001437  ETT cuff pressure: key 20-30 intended, but the standard unit is cmH2O, not mmHg as the stem says. Stem and options must change together.
 7e2e31b2  head/neck cancer: self-referential option C replaced with a plain distractor - check the original paper's option order.
 cd1768c4  option C almost certainly lost a substantive statement; "None of these" is a placeholder. Restore from the original paper.
-c3e86c19  Bhutan's first protected area year DISPUTED: DoFPS's own page says Manas Wildlife Sanctuary notified 1964; UNESCO and most sources say 1966. Key is 1966, and 1964 is option B. Editor must decide which year Merit Guide teaches (other questions may use the same fact).
-bfcc68ac  BBR 2018 rural floor limit, keyed "Two plus Jamthog" - explanation itself says "to be confirmed"; MoIT/FAOLEX copies did not give the limit. Engineer to confirm.
+c3e86c19  Bhutan's first protected area year DISPUTED: DoFPS's own page says Manas Wildlife Sanctuary notified 1964; UNESCO and most sources say 1966. Key is 1966, and 1964 is option B. Editor must decide which year Merit Guide teaches (other questions may use the same fact).   <<< SETTLED BY THE FOUNDER 22 Dec 2026 - see the top of this file
+bfcc68ac  BBR 2018 rural floor limit, keyed "Two plus Jamthog" - explanation itself says "to be confirmed"; MoIT/FAOLEX copies did not give the limit. Engineer to confirm.   <<< SETTLED BY THE FOUNDER 22 Dec 2026 - see the top of this file
 b45e4c6c  amblyopia occlusion hours: keyed 2-6 h, but PEDIG found 2 h as good as 6 h for moderate amblyopia and the stem says "full-time". Ophthalmology editor to decide.
-cbdb3d52  cadastral projection for Bhutan: keyed "local grid per Dzongkhag" (older practice); NLCS now uses the countrywide Bhutan National Grid BNG2023 for cadastre, which points to option B. NLCS surveyor to settle.
-d38ebb83  Bhutan Spatial Planning Standards parking per fixed seats, keyed "1 per 10 seats" - explanation says "(to be confirmed)"; not found in SPS 2017, Building Rules 2002, Thromde Rules 2011 or Thimphu Design Code 2024. Planner to check the standard.
+cbdb3d52  cadastral projection for Bhutan: keyed "local grid per Dzongkhag" (older practice); NLCS now uses the countrywide Bhutan National Grid BNG2023 for cadastre, which points to option B. NLCS surveyor to settle.   <<< SETTLED BY THE FOUNDER 22 Dec 2026 - see the top of this file
+d38ebb83  Bhutan Spatial Planning Standards parking per fixed seats, keyed "1 per 10 seats" - explanation says "(to be confirmed)"; not found in SPS 2017, Building Rules 2002, Thromde Rules 2011 or Thimphu Design Code 2024. Planner to check the standard.   <<< SETTLED BY THE FOUNDER 22 Dec 2026 - see the top of this file
 e13c1cfe  buffers as overlays - hedge removed, key C kept; editor to confirm wording against Bhutan development control regulations.
 e6694040 / dffebc1f  near-duplicate pair ("the mean of five numbers is 24"), different distractors, both correct. Editor may keep one.
 dc6eada8  Samtse TTI founded 1968 - worth one check against an RUB / Samtse College source.

@@ -1356,3 +1356,20 @@ BEFORE LAUNCH (not built, destructive, needs founder go-ahead): (1) the automati
 - Founder, 22 Dec 2026: "There are 18 yenlag thromdes". That settles the one item of the MCQ check that needed a decision.
 - `2b43554d` ("How many Yenlag Thromdes are there in Bhutan?") was keyed 20 and offered 20 / 24 / 4 / 40, so no option was right and re-keying could not fix it. Option A changed from 20 to 18 and kept as the key. The explanation now states 18 plainly, cites the June 2015 joint sitting of Parliament, and explains that 4 is the number of Dzongkhag Thromdes (Thimphu, Phuentsholing, Gelephu, Samdrup Jongkhar) rather than Yenlag Thromdes. Applied live and verified: exactly one correct option.
 - Checked for others: only one ME question asks the count. Two name particular towns - `86e4dc3c` (Trashigang, keyed Kanglung, listings point to Rangjung) and `4d31ed07` (Thimphu, keyed Khasadrapchu). The founder confirmed the COUNT, not which towns, so those are unchanged and `86e4dc3c` stays on the editor list.
+
+## 22 Dec 2026 - sixteen unsettled answers decided by the founder
+Before merging the MCQ-check PR the founder asked for the questions whose answer could not be settled from public sources, point by point, and sent the answers himself. All sixteen were Bhutan-specific facts (planning standards, building regulation, land pooling, Thromdes, the Beautification Officer post). He is the source for these facts; the notes in `ai_review.mcq_check` say so.
+
+Six keys moved:
+- `773c88e8` building colour: Dzongkhag -> **Department of Human Settlement** (D -> A)
+- `86e4dc3c` Trashigang's Yenlag Thromde: Kanglung -> **Rangjung** (A -> C)
+- `cbdb3d52` cadastral projection: local grid per Dzongkhag -> **national grid projection** (D -> B). This also makes the bank agree with itself: `4644ecbd` already said the National Cadastral Resurvey runs on Drukref 03 rather than per-Dzongkhag grids.
+- `0172ad2f` National Land Use Plan urban test: less than 50% -> **less than 25%** in primary industry (C -> A)
+- `070dd7bc` Spatial Planning Standards 2017: 80-300 pph is **low**, not medium (C -> B)
+- `fbf5b9ff` mezzanine: 30% -> **25% of plinth area** (B -> C)
+
+Ten confirmed as they stood: `47ee460c` (land pooling 30%), `c3e86c19` (first protected area 1966), `10de96d9` (Structure Plan 20 years / 5-year review), `d38ebb83` (1 parking space per 10 fixed seats), `bfcc68ac` (two plus Jamthog), `3378028d` (paddy, maize, potato, vegetables), `719fb45f` (WHO Class II and III), `50335f4c` (Dzongkhag Dumrig Gopoen), `a438b490` (4 September 2018), `3bd4030e` (Dasho Dzongdag).
+
+Every explanation on the six was rewritten to argue the new answer and to say why the other options are wrong; all sixteen were verified live (exactly one correct option, four options, no hedge text, founder confirmation recorded). Checked for the same facts elsewhere in the bank (mezzanine, land pooling, building colour, cadastral projection, density bands): no other question contradicts them.
+
+The "Still unsettled" block in `mcq_check/editor_followups.txt` is gone - every item in it was in this list. The file now opens with a "SETTLED BY THE FOUNDER" section so nobody works them again.
