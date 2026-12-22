@@ -1385,3 +1385,4 @@ The "Still unsettled" block in `mcq_check/editor_followups.txt` is gone - every 
 - Not done: 33 draft placeholders with no answer (picture questions to be keyed by a Drungtsho). PE Dzongkha MCQs were already checked in the 17 Dec PE audit. Written Dzongkha answers: long ones were rewritten 16-17 Dec; short (mostly 5-mark) ones not reviewed.
 - Four doubts put to the founder: `5644762a`, `7bd93ef9` (published, B.Ed), `1c6f8ca7`, `b081caf3`.
 - Tools and record: `scripts/me/session-tools/dz_mcq_check/` (bulk_load.py saves a batch in one call; the row-by-row loader hits the API rate limit).
+- Founder, 22 Dec 2026: confirmed the marked answers of all four doubts (5644762a A, 7bd93ef9 C, 1c6f8ca7 C, b081caf3 A). Flags cleared, leftover 'Claude: check' notes removed. No keys changed.
