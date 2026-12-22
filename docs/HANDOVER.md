@@ -1378,3 +1378,10 @@ The "Still unsettled" block in `mcq_check/editor_followups.txt` is gone - every 
 - Live change: `2909f49e`, `0d554461` (Biotechnology 50-mark cases), `9805dd3d`, `92b5c846`, `3b8c0a15` (Microbiology cholera case), `163b950f`, `ddb04a4f`, `67dbeb68` (Microbiology urinary tract infection case) are now `awaiting_review` and `flagged`, with a flag note saying the answer is too short for the marks. Students cannot see them.
 - Whole case groups moved, none split; none was in a fixed exam. Paper III still has 39 published Microbiology cases and 38 Biotechnology cases (2 per mock, so well over 10 fresh mocks).
 - Still to do: a subject expert writes fuller answers (and checks the marking guides) on the Flagged tab of the Microbiology / Biotechnology desks, then they are published again. Do not publish them before that.
+
+## 22 Dec 2026 - Dzongkha-script ME MCQs checked (founder: "Start the Dzongkha MCQs")
+- All 1,471 Dzongkha-script ME MCQs with a key checked (published, awaiting review and drafts) against the DDC dictionary, the Grammar and the Traditional Medicine textbooks: 386 unchanged, 904 explanations, 36 keys (25 high, 11 medium confidence; 1 published), 21 options, 18 stems, 106 flagged and left as they were. Verified live: 0 problems; no published question without exactly one answer.
+- Most explanation changes remove the student-visible "(Claude's answer: a Drungtsho must check it.)" note after a textbook check. Because that note was the only visible reminder, 1,057 unpublished questions that were changed or doubted are now `flagged` with a flag note (Drungtsho for Traditional Medicine, Dzongkha editor otherwise).
+- Not done: 33 draft placeholders with no answer (picture questions to be keyed by a Drungtsho). PE Dzongkha MCQs were already checked in the 17 Dec PE audit. Written Dzongkha answers: long ones were rewritten 16-17 Dec; short (mostly 5-mark) ones not reviewed.
+- Four doubts put to the founder: `5644762a`, `7bd93ef9` (published, B.Ed), `1c6f8ca7`, `b081caf3`.
+- Tools and record: `scripts/me/session-tools/dz_mcq_check/` (bulk_load.py saves a batch in one call; the row-by-row loader hits the API rate limit).
