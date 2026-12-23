@@ -22,3 +22,22 @@ CHECK|marking guides whose item marks add up to less than the question's marks (
 CHECK|stem line "(Marks: N - set to the latest RCSC layout; the YYYY paper gave M.)" shown to students -> "(Marks: N)"|all
 CHECK|stem note "ད་ལྟོའི་དྲི་ཤོག་གི་ གཞི་ཚད་དང་འཁྲིལ་ཏེ། RCSC 20YY ནང་ སྐུགས་ N ཡོད" -> marks only|all
 ཉོ་ལོག|ངན་ལྷད|corruption
+ལས་བླངས|ཁས་བླངས|volunteer
+ཡུད་སྡོད|འཛེམ|abstain
+ད་སུང|བདེ་སྲུང|Desuung
+ལ་ལོ་|ལ་ལུ་|some
+ལོ་བསར|ལོ་བསྟར|yearly
+ད་རིས་ནངས|ད་རེས་ནངས|nowadays
+ལོག་ཡོང|ལོག་འོང|come back
+ཀི་དུ|སྐྱིད་སྡུག|Kidu
+ཆུ་ལོག|ཆུ་རུད|flood
+སྟོང་མ་སྦེ|སྟོངམ་སྦེ|wasted
+ཐམ་ཨང|ས་ཁྲམ་ཨང|thram number
+མཐོ་བཅས|(remove)|doubtful respectful form
+གོང་འོག་ཏུ|(check)|doubtful letter opening
+ཉེ་གྲངས|ཉེ་ཆར|recently
+ཡིན་ཙང|དེ་འབདཝ་ལས|Tibetan "therefore"
+གནོད་པ་ཐོག|གནོད་པ་ཕོག|harm
+འཇོན་ཐངས|འཇོན་ཐང|ability (check, both may be used)
+ཕྱི་འགྱངས|ཕར་འགྱང|postponed
+CHECK|512e2a9c passage title ངོ་རྐྱང; 34f94886 passage ལ་ལོ་ཅིག and ལས་བླངས (and copies in sibling questions)|stems
