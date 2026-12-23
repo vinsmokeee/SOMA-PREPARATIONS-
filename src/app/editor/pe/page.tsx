@@ -7,6 +7,8 @@ import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "PE questions" };
+// Kept in the browser for 1 minute, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 60;
 
 /** The four PE sections, in the order of the real paper (founder, 18 Dec 2026: "Make a PE question menu"). */
 const PE_SECTIONS = ["english-communication", "logic-analytical-problem-solving", "data-interpretation", "dzongkha-communication"] as const;

@@ -85,6 +85,7 @@ export async function submitAttempt(attemptId: string): Promise<SubmitResult> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("submit_attempt", { _attempt_id: attemptId });
   if (error) return { ok: false, error: engineError(error.message) };
+  revalidatePath("/dashboard", "layout"); // pages kept in the phone's memory (home, scores, history) must show this result
   return { ok: true };
 }
 

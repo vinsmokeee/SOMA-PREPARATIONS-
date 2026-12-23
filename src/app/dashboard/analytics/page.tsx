@@ -17,6 +17,8 @@ import { createClient } from "@/lib/supabase/server";
 import { writtenAdvice, type WrittenPerformance } from "@/lib/written/insights";
 
 export const metadata: Metadata = { title: "Performance" };
+// Kept in the browser for 3 minutes, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 180;
 
 /** My scores for one exam: the one the student is preparing for, or ?stage=PE|ME (founder, 20 Nov 2026). */
 export default async function AnalyticsPage({ searchParams }: PageProps<"/dashboard/analytics">) {

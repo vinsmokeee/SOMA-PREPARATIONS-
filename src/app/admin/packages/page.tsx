@@ -10,6 +10,8 @@ import { formatNu } from "@/lib/utils";
 import { createPackage, updatePackage } from "../actions";
 
 export const metadata: Metadata = { title: "Packages & pricing" };
+// Kept in the browser for 1 minute, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 60;
 
 const STATUS_OPTIONS = [
   { value: "draft", label: "Draft (hidden)" },

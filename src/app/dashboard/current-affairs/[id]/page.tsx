@@ -11,6 +11,8 @@ import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Current affairs note" };
+// Kept in the browser for 3 minutes, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 180;
 
 export default async function StoryPage({ params }: PageProps<"/dashboard/current-affairs/[id]">) {
   const { id } = await params;

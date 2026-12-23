@@ -8,6 +8,8 @@ import { loadArea, loadMePapers, loadPackage } from "@/lib/student/area";
 import { entryComplete, loadExamState } from "@/lib/student/exam-state";
 
 export const metadata: Metadata = { title: "ME" };
+// Kept in the browser for 3 minutes, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 180;
 
 const ERRORS: Record<string, string> = {
   locked: "Your ME subject is confirmed and locked. Contact support if it needs correcting.",

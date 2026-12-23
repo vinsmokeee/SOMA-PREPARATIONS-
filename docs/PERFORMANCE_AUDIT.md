@@ -203,3 +203,9 @@ What can make the site slower later, and what now stops it:
 Measured limits and baselines are in `scripts/me/session-tools/perf/health.sql`. One finding: on the shared CPU of the current
 plan a single measurement sometimes comes out 5-15 times slower for a few seconds (seen once on 1 Dec 2026). Dedicated CPU (Large and up)
 removes this; it is one more reason to upgrade at launch.
+
+## 23 Dec 2026 - Page changes and Back
+
+Pages that are safe to show again for a short time export `unstable_dynamicStaleTime` (180 s for students, 60 s for staff lists). The
+browser then shows them again without asking the server; any server action that calls `revalidatePath` clears that memory. Never add it
+to an exam, a result, a paused exam, an order or payment, or an answer being marked. Measure with `bash scripts/me/session-tools/perf/nav/run.sh`.

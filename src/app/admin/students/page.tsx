@@ -4,6 +4,8 @@ import { requirePermission } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Students" };
+// Kept in the browser for 1 minute, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 60;
 
 /** Founder, 12 Dec 2026: tap "Students" on the admin home to see every student, labelled PE / ME / Free, and search them. */
 export default async function StudentsPage({ searchParams }: PageProps<"/admin/students">) {

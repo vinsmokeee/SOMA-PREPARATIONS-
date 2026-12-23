@@ -11,6 +11,8 @@ import { BADGES, PHASES, streakLabel, streakMessage, upcomingAssessments, type T
 import { cn, formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Today's training" };
+// Kept in the browser for 3 minutes, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 180;
 
 export default async function TrainingPage() {
   await requireUser("/dashboard/training");
