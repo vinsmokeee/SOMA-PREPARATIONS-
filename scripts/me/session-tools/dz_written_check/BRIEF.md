@@ -56,3 +56,6 @@ When done reply with ONE line: batch, checked, ok/change/flag counts, how many l
 
 ## Answers that are still in English (added 23 Dec 2026)
 These papers are answered in Dzongkha. If the question (or the picture it points to) is in Dzongkha and the model answer or marking guide is in English or in roman spelling (Wylie), do not mark it "ok": rewrite it as a full Dzongkha answer that is long enough for its marks, with the guide in Dzongkha too and the guide marks adding up. Check the facts in the founder's textbooks and the tantra texts (/home/user/soma-reference/tradmed/text) while rewriting. Keep an English or Latin term in brackets only where it helps, and keep English where the question itself asks for it (for example, English names of muscles or translation into English). Traditional Medicine answers keep their flag for a Drungtsho: write a flag_note.
+
+## Buddhist Studies: use the reference books
+The root texts and commentaries are in /home/user/soma-reference/buddhist (folders abhidharma, bhutan_history, bodhicaryavatara, grammar, kavyadarsha, letter_to_a_friend, madhyamaka, sakya_legshed; README.md explains them). Check each answer against them, and give the text and page or chapter as the source.
