@@ -41,3 +41,6 @@ CHECK|stem note "ད་ལྟོའི་དྲི་ཤོག་གི་ ག�
 འཇོན་ཐངས|འཇོན་ཐང|ability (check, both may be used)
 ཕྱི་འགྱངས|ཕར་འགྱང|postponed
 CHECK|512e2a9c passage title ངོ་རྐྱང; 34f94886 passage ལ་ལོ་ཅིག and ལས་བླངས (and copies in sibling questions)|stems
+CHECK|f9efa821: deity ལེགས་སྐྱེས་མགོན་པོ -> ལས་མགོན, wrong particle, page note in answer|one
+བོན་པོ|བློན་པོ|minister (not shaman): f10866c9 stem; look at each
+མགུ་ཏོག|མགུ་ཏོ|head (dict p.147); མགུ་ཏོག་གི -> མགུ་ཏོའི; ~24 places
