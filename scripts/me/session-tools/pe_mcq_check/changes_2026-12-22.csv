@@ -1,0 +1,960 @@
+id,section,origin,verdict,old_key,new_key,old_stem,new_stem,old_options,new_options,old_explanation,new_explanation,note
+cfac17af-dd25-453e-9bbd-f65676c2fda1,Aptitude,historical_official,explanation_wrong,D,D,,,,,"The arrow alternates up and down, so the next arrow points down. The down-arrow figures also alternate where the spiral ends (top-right, then bottom-left), so the next one ends at the top-right: (D)","The arrow alternates up and down, so the next arrow points down. The outer end of the spiral also moves a quarter turn clockwise each time: left, top, right, bottom, left, so next it is at the top. Only figure D has the arrow pointing down and the spiral ending at the top.","Key D is right. The old explanation gave wrong end positions (top-right / bottom-left); the picture shows top / bottom, with a full quarter-turn cycle over all figures."
+41be75c7-9de6-4797-8190-b97ba1db9a36,Aptitude,historical_official,flag,D,D,,,,,,,"Real 2011 RCSC trick question, so not reworded. Two options are defensible: the riddle answer is ""1 time only"" (D, the key), but the ordinary arithmetic answer 200 / 20 = 10 times (B) is also reasonable. Check the key against the official RCSC answer key; if there is none, decide whether to keep this item for practice."
+16ffc48a-fb11-43e0-96d3-84d18c96bbdc,Aptitude,ai_variation,option_wrong,C,C,,,A: Musical note | B: Colourless gas | C: Fruit | D: River,A: Musical note | B: Colourless gas | C: Fruit | D: Planet,,,"Orange is also a major river in southern Africa (Orange River), so option D ""River"" was also right; changed to ""Planet""."
+173c234e-e070-431d-9ac2-618475654481,Aptitude,ai_variation,option_wrong,A,A,,,A: Bird | B: River | C: Tool | D: Fruit,A: Bird | B: Country | C: Planet | D: Fruit,,,"A crane is also a lifting device, so ""Tool"" was arguable, and Rance (same letters) is a river in France, so ""River"" was also possible; replaced both distractors."
+1dfe157d-6b87-4b35-bbe2-912ba3a088f6,Aptitude,ai_variation,option_wrong,C,C,,,A: 14 | B: 64 | C: 49 | D: 28,A: 14 | B: 64 | C: 49 | D: 42,,,"Old option D (28) was also defensible: 4 x 4 = 16, so 7 x 4 = 28. Changed to 42 so only the square rule fits an option. Key C unchanged."
+1e0ecba3-149f-466f-b04f-5870874f604a,Aptitude,ai_variation,option_wrong,B,B,"Which number is the odd one out: 16, 36, 49, 72?","Which number is the odd one out: 16, 36, 49, 75?",A: 36 | B: 72 | C: 16 | D: 49,A: 36 | B: 75 | C: 16 | D: 49,"16, 36 and 49 are square numbers (4², 6², 7²); 72 is not.","16, 36 and 49 are square numbers (4², 6², 7²); 75 is not.","Old set 16, 36, 49, 72 had a second right answer: 49 is the only odd number. 72 changed to 75 (two even, two odd), so only the square rule works. Stem and option must change together. Key B unchanged."
+2db66905-937f-418f-9a16-06ed70752411,Aptitude,ai_variation,option_wrong,C,C,,,A: 3/8 | B: 2/3 | C: 3/4 | D: 4/6,A: 3/8 | B: 2/3 | C: 3/4 | D: 5/6,,,Options B (2/3) and D (4/6) had the same value.
+d935e4a7-70db-4c4d-861a-4c748deb174b,Aptitude,ai_variation,option_wrong,A,A,"Which letter group is the odd one out: BDF, HJL, MOQ, RTW?","Which letter group is the odd one out: BDF, HJL, LNP, RTW?",A: RTW | B: MOQ | C: BDF | D: HJL,A: RTW | B: LNP | C: BDF | D: HJL,"In BDF, HJL and MOQ each letter is two places after the one before (B+2=D, D+2=F); in RTW, T+3=W.","In BDF, HJL and LNP each letter is two places after the one before (B+2=D, D+2=F); in RTW, T+3=W.","MOQ was the only group containing a vowel (O), so option B was also defensible. Replaced MOQ by LNP (+2, +2, no vowel) in stem and option B; key A is unchanged and now the only answer."
+de9ffeeb-2f32-4382-b4cc-430ac79c44e6,Aptitude,ai_variation,option_wrong,B,B,,,A: 3 : 4 | B: 4 : 3 | C: 6 : 8 | D: 1 : 2,A: 3 : 4 | B: 4 : 3 | C: 2 : 3 | D: 1 : 2,,,Options A (3 : 4) and C (6 : 8) had the same value.
+4299a481-8e62-440c-9203-f12884e08afa,Aptitude,ai_variation,stem_wrong,A,A,"In a code, “blue” means “red”, “red” means “green” and “green” means “yellow”. In this code, what is the colour of fresh grass called?","In a code, “blue” is called “red”, “red” is called “green” and “green” is called “yellow”. In this code, what is the colour of fresh grass called?",,,,,"With ""means"", the code word ""red"" means green, so grass would be called ""red"" (C), not the key ""yellow"". Changing ""means"" to ""is called"" leaves only the key A right, and the explanation already fits."
+4aa4d794-31cb-44ab-8a30-9ea18586e1b9,Aptitude,ai_variation,stem_wrong,A,A,"Which month is the odd one out: April, June, September, December?","Which month is the odd one out: April, June, November, December?",A: December | B: April | C: September | D: June,A: December | B: April | C: November | D: June,"April, June and September each have 30 days; December has 31.","April, June and November each have 30 days; December has 31.","April was also a defensible odd one out: June, September and December are the last months of a quarter (and the solstice/equinox months), April is not. Replacing September by November, in the stem and in option C, leaves only December (31 days)."
+56990c3e-c8c0-41fd-8d2a-ee707038026a,Aptitude,ai_variation,stem_wrong,D,D,"If:
+4, 5 = 11
+6, 3 = 9
+7, 2 = 5
+then 9, 5 = ?","If:
+4, 5 = 11
+6, 3 = 9
+8, 2 = 6
+then 9, 5 = ?",,,"Rule: multiply the two numbers and subtract their sum. 20 − 9 = 11, 18 − 9 = 9, 14 − 9 = 5, so 45 − 14 = 31.","Rule: multiply the two numbers and subtract their sum. 20 − 9 = 11, 18 − 9 = 9, 16 − 10 = 6, so 45 − 14 = 31.","In all three examples the two numbers add up to 9, so the simpler rule ""multiply and subtract 9"" also fits and gives 36, which is option A. Changing the third example to 8, 2 = 6 rules that out; key D (31) stays."
+f02e309b-cff9-407a-8b2f-7e144acf928c,Aptitude,ai_variation,stem_wrong,B,B,"Which number is the odd one out: 27, 64, 81, 125?","Three of these numbers are perfect cubes. Which number is the odd one out: 27, 64, 81, 125?",,,,,"64 is also defensible in the old stem because it is the only even number. Naming the cube rule leaves only 81. Key, options and explanation unchanged."
+4709f282-61f5-4f36-b8d3-6e2b18980583,Current affairs (practice),current_affairs,explanation_wrong,C,C,,,,,"The Bills propose a 50% increase in Lok Sabha seats in each State. The 33% figure relates to women's reservation, not the increase in seats, which makes it a plausible but wrong distractor.","The Bills propose a 50% increase in Lok Sabha seats in each State. The 33% figure relates to women's reservation, not the increase in seats.",A question-writer remark was removed from the explanation.
+b39a3b99-9c19-48fa-9923-c7cceab39d28,Current affairs (practice),current_affairs,explanation_wrong,A,A,,,,,National Day is observed on 17 December each year. The other dates are not given as the date of National Day; 19 December is only the date of the Kuensel Online report.,National Day is observed on 17 December each year. It marks the day in 1907 when Gongsar Ugyen Wangchuck was crowned as the first King of Bhutan.,"Explanation referred to 19 December as the date of the Kuensel report, but the story is dated 18 December and this is not useful to a student."
+d7a09f15-0fb4-4fe3-8796-9b6b0a19b833,Current affairs (practice),current_affairs,explanation_wrong,A,A,,,,,The loan signed by DGPC with the ADB was USD 250 million. USD 180 is confused with the project's 180 MW capacity; the other figures are not stated.,"The loan signed by DGPC with the ADB was USD 250 million. The figure 180 is the project's capacity in megawatts (180 MW), not the loan amount; the other figures are not correct.","Old explanation had a broken sentence (""USD 180 is confused with""). Loan confirmed: https://www.adb.org/news/adb-approves-250-million-loan-bhutans-first-major-storage-hydropower-plant"
+55ed937a-24b5-4efa-9c19-7bf1ec3c5462,Current affairs (practice),current_affairs,option_wrong,A,A,"How should the proposed Bhutanese Special Economic Zone in Kurigram be described, based on what has been reported?","As of December 2026, how should the Bhutanese Special Economic Zone in Kurigram, Bangladesh, be described?","A: A proposal, as no approval or construction has been reported | B: An approved project awaiting construction | C: A completed zone that is now operating | D: A zone with agreed costs and a fixed timeline",A: A planned zone that is still being prepared and is not yet operating | B: A project that Bangladesh has formally cancelled | C: A completed zone that is now operating | D: A zone inside Bhutan reserved for Bangladeshi companies,"Only the ambassador's optimism is reported. No approval, construction, timelines, costs or agreements are given, so it is a proposal. The other options claim more than is stated.","The zone is still a plan. Bhutan and Bangladesh signed a memorandum of understanding on it in March 2024, and the Bhutanese Ambassador has expressed optimism about establishing it, but it is not yet operating. It is to be in Kurigram, Bangladesh, not in Bhutan.","Old key said no approval was reported, but Bangladesh and Bhutan signed an MoU on the zone on 25 March 2024 (https://www.tbsnews.net/node/815441 ; Bhutan MFA https://www.mfa.gov.bt/?p=14745) and a joint working group is preparing it (https://www.bssnews.net/js-session/373589, April 2026). So old option B (approved, awaiting construction) could also be argued. The story note should mention the MoU too."
+9e0385b9-c8c7-4d27-974e-667602c3be54,Current affairs (practice),current_affairs,option_wrong,A,A,"As of 19 November 2026, a report stated that Bhutan had achieved what distinction in relation to the Earthshot Prize?","In November 2026, what did Bhutan achieve in relation to the Earthshot Prize?",A: It became the first country to win the prize | B: It became the first country to host the prize ceremony | C: It became the first country to fund the prize | D: It became the first country to be disqualified from the prize,A: It won the prize in the Protect and Restore Nature category | B: It became the first country to host the prize ceremony | C: It became the first country to fund the prize | D: It became the first country to be disqualified from the prize,The report's headline said Bhutan became the first country to win the Earthshot Prize. The other options are not mentioned in the available material.,"Bhutan won the 2026 Earthshot Prize in the Protect and Restore Nature category. The winners were announced in Mumbai, India, on 17 November 2026, so Bhutan did not host the ceremony. It neither funded the prize nor was disqualified.","Costa Rica (the country) won an Earthshot Prize in 2021, same category: https://earthshotprize.org/winners-finalists/costa-rica/ so Bhutan is not the first country to win, although Nature World News said so. Bhutan won Protect and Restore Nature on 17 Nov 2026, ceremony in Mumbai: https://asianews.network/?p=316256 . The story title/summary (""first country to win"") needs the same correction."
+553d6e00-ba72-495e-918f-8cb8d40ed9bb,Current affairs (practice),current_affairs,stem_wrong,A,A,Bhutan will celebrate its 119th National Day on which date in 2026?,On which date in 2026 did Bhutan celebrate its 119th National Day?,,,,,Date has passed (17 Dec 2026); only the tense changed.
+59ebccb2-3a2e-4578-b87e-fa40ad5531ba,Current affairs (practice),current_affairs,stem_wrong,B,B,True or false: The reported optimism about a Bhutanese Special Economic Zone in Kurigram confirms that an agreement on the project has been signed.,"True or false: As of December 2026, the Bhutanese Special Economic Zone in Kurigram, Bangladesh, was already completed and operating.",,,"False. The report mentions only the ambassador's optimism and gives no details of any agreement, timeline or cost, so the project remains a proposal.","False. The zone is still a plan. Bhutan and Bangladesh signed a memorandum of understanding on it in March 2024, and the Bhutanese Ambassador has expressed optimism about establishing it, but it is not yet operating.","Old item and explanation suggested no agreement exists, but Bangladesh and Bhutan signed an MoU on the zone on 25 March 2024 (https://www.tbsnews.net/node/815441 ; Bhutan MFA https://www.mfa.gov.bt/?p=14745) and a joint working group is preparing it (https://www.bssnews.net/js-session/373589, April 2026). Statement replaced by one that is clearly false."
+6ff6701c-9a21-4fb3-8bd8-8da67976c07b,Current affairs (practice),current_affairs,stem_wrong,B,B,"True or false: At the time of Shah's departure for India, Nepal and India had already agreed on an additional air entry route through Indian airspace.","True or false: When Nepal's Prime Minister Balendra Shah left for his visit to India in November 2026, Nepal and India had already agreed on an additional air entry route through Indian airspace.",,,,,Did not say who Shah is or when; named and dated so it can be answered without the note.
+7707bece-eb55-475b-b7b2-0af61f2797f0,Current affairs (practice),current_affairs,stem_wrong,A,A,"Manjur Ahmed Chowdhury said the leaderships of India and Bangladesh should support a ______ renewal of the treaty, arguing that a bad treaty is better than none.","Bangladeshi expert Manjur Ahmed Chowdhury said the leaderships of India and Bangladesh should support a ______ renewal of the Ganga Water Treaty, which was due to expire in December 2026, arguing that a bad treaty is better than none.",,,,,"""The treaty"" was not named and the person was not introduced."
+77df6bd6-085c-4c15-8b93-1ee77f06ad7e,Current affairs (practice),current_affairs,stem_wrong,A,A,Which leader has arrived in Delhi for a two-day state visit that is described as his first state visit to India?,Which leader arrived in Delhi in November 2026 for a two-day state visit that was described as his first state visit to India?,,,,,No date: many leaders have made a first state visit. Date added.
+7a126c92-a8c0-4311-9e65-ee694f8d073d,Current affairs (practice),current_affairs,stem_wrong,B,B,"True or false: As of 17 December 2026, the minister's statement confirmed the detailed terms and the entry-into-force dates of the three trade agreements.","True or false: When India's Commerce Minister Piyush Goyal said in December 2026 that India had concluded trade agreements with the United States, Canada and the European Union, his reported statement also confirmed the detailed terms and entry-into-force dates of all three.",,,,,"""The minister"" and ""the three trade agreements"" were not identified; could not be answered without the note."
+8ac90de6-e2d2-4501-8615-0e283f678c48,Current affairs (practice),current_affairs,stem_wrong,A,A,"As of December 2026, what has Bangladesh proposed in relation to the Ganges water pact that is due to expire on 12 December?","In December 2026, shortly before the Ganges water pact with India was due to expire on 12 December, what did Bangladesh propose?",,,,,"Pact has passed its 12 December 2026 expiry date; ""is due to expire"" was out of date."
+8b91f82d-94a3-465a-b522-51654c14658f,Current affairs (practice),current_affairs,stem_wrong,A,A,What does the opposition's decision to agree on a joint motion while also preparing five separate proposals best illustrate about parliamentary practice?,Nepal's opposition parties agreed on a joint motion while also preparing five separate proposals. What does this best illustrate about parliamentary practice?,,,,,"""The opposition"" was not identified (no country)."
+a2d55e9b-91d1-405d-a6f4-1906878ed4ec,Current affairs (practice),current_affairs,stem_wrong,B,B,"True or false: As of December 2026, the available details of India's announced railway projects for Bhutan included confirmed route lengths, timelines and funding arrangements.",True or false: The two railway projects announced by India to link Bhutan with the Indian rail network will connect Paro and Trashigang.,,,"Details such as route lengths, timelines and funding arrangements were not available in the source; only the announcement of two projects and a headline investment figure were reported.","False. The two projects will link Gelephu and Samtse in southern Bhutan with the Indian rail network, through the Kokrajhar–Gelephu and Banarhat–Samtse lines.","Old item only tested what one cut-off article left out, and in the real world the details are public since 29 Sept 2025 (about 69 km Kokrajhar-Gelephu in 4 years, about 20 km Banarhat-Samtse in 3 years, Rs 4,033 crore, India side): https://www.business-standard.com/economy/news/india-bhutan-rail-links-rs-4033-cr-three-years-125092901175_1.html . Replaced by a clear false statement. The story also says ""Nu. 4,033 billion"": should be about Rs 4,033 crore (Nu 40.33 billion)."
+c7f39fab-f687-48a3-8427-e5ced5b192ca,Current affairs (practice),current_affairs,stem_wrong,A,A,Why do both Islamabad and New Delhi stress that a Pakistani minister's visit to India is strictly multilateral?,"In November 2026, a Pakistani minister visited India for the first time since the 2025 war. Why did both Islamabad and New Delhi stress that the visit was strictly multilateral?",,,,,No date or visit identified; date added.
+cc334257-6bd8-454d-bddf-a77b7b58db06,Current affairs (practice),current_affairs,stem_wrong,A,A,"APEC, the regional economic forum that Trump is due to attend in China after the Quad meeting, stands for the Asia-Pacific ______ Cooperation forum.","APEC, the regional economic forum that brought leaders to China in November 2026, stands for the Asia-Pacific ______ Cooperation forum.",,,,,"""Is due to attend"" is out of date (the November 2026 APEC meeting has passed); the reference to the Quad is not needed."
+d72a8d8c-6b60-4032-bb2e-019f2ebeb88e,Current affairs (practice),current_affairs,stem_wrong,A,A,"Which of the following did Nepal put forward to India during Shah's visit, as reported at the time?",Which of the following did Nepal put forward to India in connection with Prime Minister Balendra Shah's visit in November 2026?,,,,,"Old stem said only ""Shah's visit, as reported at the time"", unclear without the story. Added name and date. Source: https://kathmandupost.com/national/2026/11/22/shah-leaves-for-india-visit-with-2bn-financial-proposal-air-access-on-agenda"
+d941b4de-6740-4e53-b1a5-a1f2b43d029f,Current affairs (practice),current_affairs,stem_wrong,A,A,The dedication of the stupa was reported as recognition of India's support for which Bhutanese development?,"In November 2026, Bhutan was reported to have dedicated a sacred Buddhist stupa to Indian Prime Minister Narendra Modi. The dedication was reported as recognition of India's support for which Bhutanese development?",,,,,"Old stem said ""the stupa"" without saying which one, so a student could not answer without the story. Context added from the story (DD News, 25 November 2026)."
+dc5a702b-2c88-4f94-8c45-dab9bbc97643,Current affairs (practice),current_affairs,stem_wrong,A,A,Negotiations for the India-EU trade agreement began in 2022 and were concluded in ______ 2026.,Negotiations for the India-EU trade agreement were relaunched in 2022 and were concluded in ______ 2026.,,,,,"Talks first began in 2007, stopped in 2013 and were relaunched in 2022, so ""began in 2022"" was wrong. Conclusion in January 2026 confirmed. European Commission: https://commission.europa.eu/node/48669_en ; NPR: https://www.npr.org/2026/01/27/nx-s1-5689875/india-eu-trade-agreement"
+dd5d55db-140c-4562-990d-6c224c6d4ead,Current affairs (practice),current_affairs,stem_wrong,A,A,The National Assembly's motion on children also calls for more effective prevention of which specific harm?,"In November 2026, Bhutan's National Assembly adopted a motion calling for stronger child protection mechanisms. The motion also called for more effective prevention of which specific harm?",,,,,"Old stem said ""the motion on children"" with no date or context. Context added from the story (Business Bhutan, 21 November 2026)."
+e9c69bd4-723c-473d-b89e-fd4a15120151,Current affairs (practice),current_affairs,stem_wrong,A,A,"According to reports, what is the main aim of the planned India-Nepal 10-point vision document?","According to reports in November 2026, what was the main aim of the India-Nepal 10-point vision document?",,,,,"Old stem called the document ""planned""; it was issued during PM Shah's visit in November 2026, so the wording was out of date. Source: https://asianews.network/?p=316916"
+7f52fc11-c084-4d59-909c-bb2b96ac9890,Data Interpretation,historical_official,flag,A,A,,,,,,,"Key A follows the plain reading of the graph (November 66 is the highest point). But the points add to 100 (rounding) within each season: Nov-Jan 66+24+10=100, Feb-Apr 14+40+46=100, May-Jul 49+24+26=99, Aug-Oct 13+30+57=100, 399 in all, so they appear to be shares of each season, not of the year. Months from different seasons then cannot be compared, which supports D (None of the above). The official 2008 table in the same 2010 paper also has October (6,162) above November (4,126), and January lowest. Please check the official RCSC 2010 key: A or D? Not changed because this is an official question."
+761a694e-dbc6-43af-bab3-3c72245f9194,Data Interpretation,ai_generated,option_wrong,D,D,,,A: 9 : 18 | B: 3 : 2 | C: 1 : 2 | D: 2 : 1,A: 4 : 3 | B: 3 : 2 | C: 1 : 2 | D: 2 : 1,,,"A (9 : 18) equals C (1 : 2), a repeated value; both are wrong, key D (180 : 90 = 2 : 1) unchanged. A changed to 4 : 3 (January to March)."
+cccb0430-daa1-4a63-885b-23662dd0c2f4,Data Interpretation,ai_generated,option_wrong,D,D,"Study the table (real figures; source: National Statistics Bureau, Population and Housing Census of Bhutan) and answer the question.
+
+| | 2005 census | 2017 census |
+|---|---|---|
+| Bhutan, total | 634,982 | 735,553 |
+| Thimphu Dzongkhag | 92,928 | 138,736 |
+| Bhutan, males | 333,595 | — |
+| Bhutan, females | 301,387 | — |
+
+By about what percentage did Thimphu Dzongkhag’s population grow from 2005 to 2017?","Study the table (real figures; source: National Statistics Bureau, Population and Housing Census of Bhutan) and answer the question.
+
+| | 2005 census | 2017 census |
+|---|---|---|
+| Bhutan, total | 634,982 | 735,553 |
+| Thimphu Dzongkhag | 98,676 | 138,736 |
+| Bhutan, males | 333,595 | — |
+| Bhutan, females | 301,387 | — |
+
+By about what percentage did Thimphu Dzongkhag’s population grow from 2005 to 2017?",A: 16% | B: 46% | C: 33% | D: 49%,A: 16% | B: 49% | C: 33% | D: 41%,"(138,736 − 92,928) ÷ 92,928 × 100 ≈ 49.3%. Source: NSB, Population and Housing Census of Bhutan 2005 and 2017 (2017 total also reported by Kuensel and BBS).","(138,736 − 98,676) ÷ 98,676 × 100 ≈ 40.6%, about 41%. Source: NSB, Population and Housing Census of Bhutan 2005 and 2017 (2017 total also reported by Kuensel and BBS).","Thimphu Dzongkhag's 2005 census population corrected to 98,676 (National Statistics Bureau). Key right. The 2017 national total 735,553 includes 8,408 non-Bhutanese/tourists (NSB, Bhutan at a Glance 2019); it is the published census total and does not affect the answer."
+01574fbb-2817-40f3-937a-1c3b28b63529,Data Interpretation,ai_generated,stem_wrong,B,B,"Study the table (real figures; source: National Statistics Bureau, Population and Housing Census of Bhutan) and answer the question.
+
+| | 2005 census | 2017 census |
+|---|---|---|
+| Bhutan, total | 634,982 | 735,553 |
+| Thimphu Dzongkhag | 92,928 | 138,736 |
+| Bhutan, males | 333,595 | — |
+| Bhutan, females | 301,387 | — |
+
+By how many did Bhutan’s population grow from 2005 to 2017?","Study the table (real figures; source: National Statistics Bureau, Population and Housing Census of Bhutan) and answer the question.
+
+| | 2005 census | 2017 census |
+|---|---|---|
+| Bhutan, total | 634,982 | 735,553 |
+| Thimphu Dzongkhag | 98,676 | 138,736 |
+| Bhutan, males | 333,595 | — |
+| Bhutan, females | 301,387 | — |
+
+By how many did Bhutan’s population grow from 2005 to 2017?",,,,,"Thimphu Dzongkhag's 2005 census population corrected to 98,676 (National Statistics Bureau). Answer unaffected. Thimphu 2005 = 92,928 is an NSB figure (2005 Socio-economic and Demographic Indicators), but NSB Annual Dzongkhag Statistics 2011 gives 98,676 for the same census; seen only in search summaries, nsb.gov.bt could not be opened."
+65c661a1-21e9-468e-a26f-c425c0960442,Data Interpretation,ai_generated,stem_wrong,B,B,"Study the table (real figures; source: National Statistics Bureau, Population and Housing Census of Bhutan) and answer the question.
+
+| | 2005 census | 2017 census |
+|---|---|---|
+| Bhutan, total | 634,982 | 735,553 |
+| Thimphu Dzongkhag | 92,928 | 138,736 |
+| Bhutan, males | 333,595 | — |
+| Bhutan, females | 301,387 | — |
+
+About what percentage of Bhutan’s 2017 population lived in Thimphu Dzongkhag?","Study the table (real figures; source: National Statistics Bureau, Population and Housing Census of Bhutan) and answer the question.
+
+| | 2005 census | 2017 census |
+|---|---|---|
+| Bhutan, total | 634,982 | 735,553 |
+| Thimphu Dzongkhag | 98,676 | 138,736 |
+| Bhutan, males | 333,595 | — |
+| Bhutan, females | 301,387 | — |
+
+About what percentage of Bhutan’s 2017 population lived in Thimphu Dzongkhag?",,,,,"Thimphu Dzongkhag's 2005 census population corrected to 98,676 (National Statistics Bureau). Key is right and does not depend on it, but the table's 2005 Thimphu Dzongkhag figure 92,928 could not be confirmed: search results show the NSB Thimphu Dzongkhag report (https://nsb.gov.bt/download/5034) giving 98,676 for the 2005 census (Wikipedia, Districts of Bhutan, also 98,676; citypopulation.de gives 94,102). NSB site is blocked from here. Check the 2005 Thimphu figure in the PHCB 2005/2017 report and correct the shared table; the same table is used in p045 01574fbb, p050 65c661a1, p052 99282940, p054 cccb0430 (whose key 49% DEPENDS on it: with 98,676 growth is about 41%) and p056 e571aa36."
+99282940-d7dc-4034-9ad4-5338097377b9,Data Interpretation,ai_generated,stem_wrong,B,B,"Study the table (real figures; source: National Statistics Bureau, Population and Housing Census of Bhutan) and answer the question.
+
+| | 2005 census | 2017 census |
+|---|---|---|
+| Bhutan, total | 634,982 | 735,553 |
+| Thimphu Dzongkhag | 92,928 | 138,736 |
+| Bhutan, males | 333,595 | — |
+| Bhutan, females | 301,387 | — |
+
+In 2005, how many more males than females were there?","Study the table (real figures; source: National Statistics Bureau, Population and Housing Census of Bhutan) and answer the question.
+
+| | 2005 census | 2017 census |
+|---|---|---|
+| Bhutan, total | 634,982 | 735,553 |
+| Thimphu Dzongkhag | 98,676 | 138,736 |
+| Bhutan, males | 333,595 | — |
+| Bhutan, females | 301,387 | — |
+
+In 2005, how many more males than females were there?",,,,,"Thimphu Dzongkhag's 2005 census population corrected to 98,676 (National Statistics Bureau). Key is right and does not depend on it, but the table's 2005 Thimphu Dzongkhag figure 92,928 could not be confirmed: search results show the NSB Thimphu Dzongkhag report (https://nsb.gov.bt/download/5034) giving 98,676 for the 2005 census (Wikipedia, Districts of Bhutan, also 98,676; citypopulation.de gives 94,102). NSB site is blocked from here. Check the 2005 Thimphu figure in the PHCB 2005/2017 report and correct the shared table; the same table is used in p045 01574fbb, p050 65c661a1, p052 99282940, p054 cccb0430 (whose key 49% DEPENDS on it: with 98,676 growth is about 41%) and p056 e571aa36."
+db350b32-0272-4e2e-8749-9143d0502bd1,Data Interpretation,ai_generated,stem_wrong,D,D,"Study the table (illustrative figures) and answer the question.
+
+Guests staying at three guest houses
+
+| Guest house | January | February | March |
+|---|---|---|---|
+| A | 120 | 150 | 180 |
+| B | 200 | 180 | 160 |
+| C | 90 | 120 | 150 |
+
+Which guest house had fewer guests every month?","Study the table (illustrative figures) and answer the question.
+
+Guests staying at three guest houses
+
+| Guest house | January | February | March |
+|---|---|---|---|
+| A | 120 | 150 | 180 |
+| B | 200 | 180 | 160 |
+| C | 90 | 120 | 150 |
+
+Which guest house had fewer guests each month than in the month before?",,,"B went 200, 180, 160 - down each month.","B had 200, 180 and then 160 guests, so its number fell each month. The numbers at A and C rose each month.","Old wording could also mean 'the fewest guests in every month', which makes C (option A) right. New wording leaves only B (option D). Settles the 17 Dec audit note."
+e571aa36-1bb7-45bf-8adf-fcbc561314d3,Data Interpretation,ai_generated,stem_wrong,A,A,"Study the table (real figures; source: National Statistics Bureau, Population and Housing Census of Bhutan) and answer the question.
+
+| | 2005 census | 2017 census |
+|---|---|---|
+| Bhutan, total | 634,982 | 735,553 |
+| Thimphu Dzongkhag | 92,928 | 138,736 |
+| Bhutan, males | 333,595 | — |
+| Bhutan, females | 301,387 | — |
+
+By about what percentage did Bhutan’s population grow from 2005 to 2017?","Study the table (real figures; source: National Statistics Bureau, Population and Housing Census of Bhutan) and answer the question.
+
+| | 2005 census | 2017 census |
+|---|---|---|
+| Bhutan, total | 634,982 | 735,553 |
+| Thimphu Dzongkhag | 98,676 | 138,736 |
+| Bhutan, males | 333,595 | — |
+| Bhutan, females | 301,387 | — |
+
+By about what percentage did Bhutan’s population grow from 2005 to 2017?",,,,,"Thimphu Dzongkhag's 2005 census population corrected to 98,676 (National Statistics Bureau). Checked: BBS, 'Bhutan's population increases by 16% in the last 12 years', https://www.bbs.bt/news/?p=98571"
+082d7abf-e9fb-4c64-a751-d07e0625df26,Dzongkha,ai_variation,explanation_wrong,D,D,,,,,The subject line (ཞུ་དོན) says: ཆུ་ མ་འོང་བའི་སྐོར (about the water not coming). གསརཔ new p. 1045; ཚོད་བསྲེ vegetable p. 773. (Letter: word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes; ས་ཁོངས area p. 1002.),"The subject line (ཞུ་དོན) says: ཆུ་ མ་འོང་བའི་སྐོར (about the water not coming). གསརཔ new p. 1045; ཚོད་བསྲེ vegetable p. 773. (Pages: DDC Dzongkha-English Dictionary.) ས་ཁོངས means area (DDC Dzongkha-English Dictionary, p. 1002).","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+0c81d869-5fa3-4d2e-8b7c-36ba5766d39d,Dzongkha,ai_generated,explanation_wrong,A,A,,,,,"“འགྲན་ཟླ” and “ཁ་གཏད་” both mean opponent, rival (DDC p. 160 and p. 402: both mean opponent, rival).","“འགྲན་ཟླ” and “ཁ་གཏད” both mean opponent or rival. The other options mean household, teacher and friend.","Key fits. The old explanation cited DDC p. 402 for ཁ་གཏད, but that page has དོ་ཟླ / དོ་ཡ (opponent, rival); ཁ་གཏད is not a headword in the DDC dictionary, so the false citation is removed."
+11d47b1f-e427-4585-a072-d41e383eadfa,Dzongkha,historical_official,explanation_wrong,A,A,,,,,The opposite of བདག་མེད (selfless) is བདག་བཟུང (self-centred).,"བདག་མེད here means uncared for or without an owner; its opposite is བདག་བཟུང (to own, keep, take care of). The other three options all describe not caring or not looking after.","Old explanation called བདག་བཟུང 'self-centred'; DDC p. 436: བདག་བཟུང appropriation, own, possess; བདག་མེད་བཞག་པ neglect."
+147af913-a524-4ee2-ad2a-bb435359b552,Dzongkha,ai_generated,explanation_wrong,A,A,,,,,"“ད་ལན” (now, this time; DDC gloss: hereby (wrong options: school, sun, road, pp. 1037, 290, 950)) and “ད་ལམ” have the same meaning. Source: DDC Dzongkha-English Dictionary, p. 386 (marked SYN).","“ད་ལན” (now, this time) and “ད་ལམ” have the same meaning. Source: DDC Dzongkha-English Dictionary, p. 386 (marked SYN).",Removed a writer's note about the wrong options from the explanation.
+15986638-3222-4ce0-aa01-a044a055f689,Dzongkha,ai_generated,explanation_wrong,C,C,,,,,"“ཞིབ་ཆ” (detail, careful (wrong options: spring, date, moon/month, pp. 252, 767, 844)) and “ཞིབ་ཞིབ” have the same meaning. Source: DDC Dzongkha-English Dictionary, pp. 812 and 813 (marked SYN).","“ཞིབ་ཆ” (detail) and “ཞིབ་ཞིབ” have the same meaning. Source: DDC Dzongkha-English Dictionary, pp. 812 and 813 (marked SYN).",Removed a writer's note about the wrong options from the explanation.
+15b66ba4-91e9-41d6-91e7-b9eba5c207e9,Dzongkha,ai_variation,explanation_wrong,B,B,,,,,Step 1: water (ཆུ) is poured into the kettle. (Instructions passage; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.),Step 1: water (ཆུ) is poured into the kettle.,"Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+1b211747-038a-42cb-8417-382130867e89,Dzongkha,ai_variation,explanation_wrong,C,C,,,,,"The fields are yellow in autumn (སྟོན་ཀ, p. 342). Winter དགུན p. 142, summer དབྱར p. 634, spring སོ་ཁ p. 1022; ནམ 'when' p. 488. (Description of a place; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.)","The fields are yellow in autumn (སྟོན་ཀ, p. 342). Winter དགུན p. 142, summer དབྱར p. 634, spring སོ་ཁ p. 1022; ནམ 'when' p. 488. (Pages: DDC Dzongkha-English Dictionary.)","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+1b6a160b-a454-4d88-b68f-7fc10c43cbf1,Dzongkha,ai_variation,explanation_wrong,B,B,,,,,"Step 2: tea leaves (ཇ་པ་ཏི, DDC Dictionary p. 267) are put in. (Instructions passage; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.)","Step 2: tea leaves (ཇ་པ་ཏི, DDC Dictionary p. 267) are put in.","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+21db00d9-0967-433f-b2ff-80796fd1f333,Dzongkha,historical_official,explanation_wrong,D,D,,,,,"Opposites of མཁྱེན་པ (to know, honorific) are མ་ཤེསཔ (not know), མ་རིགཔ (ignorance) and རྨོངས་པ (dullness); མནོར་བ is not an opposite of knowing.","Opposites of མཁྱེན་པ (to know, honorific) are མ་ཤེསཔ (not knowing), མ་རིག་པ (ignorance) and རྨོངས་པ (dullness). མ་ནོར་བ means correct, without mistake, so it is not an opposite of knowing.","Old explanation misspelt the option as མནོར་བ; DDC p. 665: མ་ནོར་བ infallible, right."
+2351fa93-605e-4d4a-b869-36684d5d2255,Dzongkha,ai_variation,explanation_wrong,B,B,,,,,"ཁྱིམ་ ༣༠ ཡོད (there are 30 houses). ༦ is the number of days, ༥ the date and ༡༡ the month. (Letter: word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes; ས་ཁོངས area p. 1002.)","ཁྱིམ་ ༣༠ ཡོད (there are 30 houses). ༦ is the number of days, ༥ the date and ༡༡ the month. ས་ཁོངས means area (DDC Dzongkha-English Dictionary, p. 1002).","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+24148b4e-96ca-4f00-a297-077f17eab9ad,Dzongkha,ai_variation,explanation_wrong,D,D,,,,,"The Dzongdag (རྫོང་བདག, 'administrative head of a district', DDC Dictionary p. 800). སློབ་དཔོན teacher p. 1037, ཚོང་པ trader p. 770, ཨ་རྒས grandfather p. 1081. (Report passage; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.)","The Dzongdag (རྫོང་བདག, 'administrative head of a district', DDC Dictionary p. 800). སློབ་དཔོན teacher p. 1037, ཚོང་པ trader p. 770, ཨ་རྒས grandfather p. 1081.","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+24ba7ee1-acfc-4941-b929-2dead59e76a3,Dzongkha,ai_variation,explanation_wrong,D,D,,,,,In the third month (ཟླཝ་གསུམ་པ). (Message of congratulations; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.),In the third month (ཟླཝ་གསུམ་པ).,"Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+2c2e2f78-6742-4925-8a0d-eb720d0e5bfd,Dzongkha,ai_variation,explanation_wrong,B,B,,,,,Karma sent a book (ང་གིས་ ཁྱོད་ལུ་ དཔེ་དེབ་ཅིག་ བསྐུར་ཡི). (Message of congratulations; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.),Karma sent a book (ང་གིས་ ཁྱོད་ལུ་ དཔེ་དེབ་ཅིག་ བསྐུར་ཡི).,"Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+47d4037f-bc65-4b03-925d-16aea75be213,Dzongkha,ai_variation,explanation_wrong,B,B,,,,,ཉིནམ་ ༦ གི་རིང་ ཆུ་ མ་འོང (no water for six days). ༥ is the date on which the pipeline was damaged. (Letter: word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes; ས་ཁོངས area p. 1002.),"ཉིནམ་ ༦ གི་རིང་ ཆུ་ མ་འོང (no water for six days). ༥ is the date on which the pipeline was damaged. ས་ཁོངས means area (DDC Dzongkha-English Dictionary, p. 1002).","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+52fbedc0-886d-4277-a5c1-21483ba289e7,Dzongkha,ai_variation,explanation_wrong,D,D,,,,,"The river (གཙང་ཆུ) is to the south (ལྷོ་ཕྱོགས, p. 1079). East ཤར་ཕྱོགས p. 979, west ནུབ་ཕྱོགས p. 489; ག་ཏེ 'where' p. 103. (Description of a place; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.)","The river (གཙང་ཆུ) is to the south (ལྷོ་ཕྱོགས, p. 1079). East ཤར་ཕྱོགས p. 979, west ནུབ་ཕྱོགས p. 489; ག་ཏེ 'where' p. 103. (Pages: DDC Dzongkha-English Dictionary.)","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+5ab4b758-e1f5-48c7-938c-15c0973969f6,Dzongkha,ai_variation,explanation_wrong,C,C,,,,,"The passage says about twenty houses (ཁྱིམ་ ཉི་ཤུ་ཙམ). Ten བཅུ p. 233, thirty སུམ་ཅུ p. 1011, fifty ལྔ་བཅུ p. 221. (Description of a place; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.)","The passage says about twenty houses (ཁྱིམ་ ཉི་ཤུ་ཙམ). Ten བཅུ p. 233, thirty སུམ་ཅུ p. 1011, fifty ལྔ་བཅུ p. 221. (Pages: DDC Dzongkha-English Dictionary.)","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+6edfe578-0a64-4c8c-8d8d-f7af51453e42,Dzongkha,ai_variation,explanation_wrong,A,A,,,,,"A teacher's job (སློབ་དཔོན་གྱི་ ལཱ; སློབ་དཔོན 'teacher', DDC Dictionary p. 1037). (Message of congratulations; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.)","A teacher's job (སློབ་དཔོན་གྱི་ ལཱ; སློབ་དཔོན 'teacher', DDC Dictionary p. 1037).","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+7cccca65-ea77-4764-aa02-8ed33bb8903e,Dzongkha,ai_variation,explanation_wrong,A,A,,,,,Step 3: butter for tea and salt (ཇ་མར་དང་ ཚྭ). (Instructions passage; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.),Step 3: butter for tea and salt (ཇ་མར་དང་ ཚྭ).,"Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+7eb5488c-0e8e-4a6a-a35c-5359b12687a6,Dzongkha,historical_official,explanation_wrong,A,A,,,,,དབུལ་ཕོངས means poverty; its opposite is ཟས་ནོར་ལྡནམ (having food and wealth). ཟས་ནོར་མེདཔ means the same as poverty; སྤྱང་ཀ/སྤྱང་པོ mean clever.,"དབུལ་ཕོངས means poverty; its opposite is ཟས་ནོར་ལྡནམ (having food and wealth). ཟས་ནོར་མེདཔ (without food and wealth), སྤྱང་ཀ (poor, needy) and སྤྲང་པོ (beggar) are all close to poverty.","Old explanation said སྤྱང་ཀ / སྤྱང་པོ mean clever. DDC: སྤྱང་ཀ destitution, poor, needy, pauper; the picture's option ང is སྤྲང་པོ (beggar)."
+810d95ec-0863-45de-a987-47e298872389,Dzongkha,ai_variation,explanation_wrong,D,D,,,,,One hour (ཆུ་ཚོད་ གཅིག). (Report passage; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.),One hour (ཆུ་ཚོད་ གཅིག).,"Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+8b8df816-4050-4ff2-bef6-12dbd76b8b98,Dzongkha,ai_variation,explanation_wrong,D,D,,,,,"Four teams (སྡེ་ཚན་ བཞི): red, yellow, green and white. (Report passage; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.)","Four teams (སྡེ་ཚན་ བཞི): red, yellow, green and white.","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+95807434-462f-4fb1-b6e9-fa806de763b8,Dzongkha,ai_generated,explanation_wrong,A,A,,,,,"For a lama the honorific of མིང (name) is མཚན. Source: DDC Dzongkha-English Dictionary, pp. 688 and 777.","For a lama the honorific of མིང (name) is མཚན. Source: DDC Dzongkha-English Dictionary, pp. 687 and 777.","Page number corrected: མིང is on p. 687, not 688."
+98edb9d0-0042-4108-857b-1c0cd30a4020,Dzongkha,ai_variation,explanation_wrong,C,C,,,,,"Step 4: with the churning stick (ཇ་ཁྲུག, 'tea whisk, churning piston', DDC Dictionary p. 267). (Instructions passage; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.)","Step 4: with the churning stick (ཇ་ཁྲུག, 'tea whisk, churning piston', DDC Dictionary p. 267).","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+9c21017f-7976-410b-b610-66d139407727,Dzongkha,historical_official,explanation_wrong,D,D,,,,,"Only option ང lists real non-verbs: རྒྱབ (back) and མདུན (front) are nouns, so the statement 'these are not verbs' is true; ཀ (འགྱོ go, གོ་ནི understand, ལོང rise), ཁ (སླབ say, ལྷག read, འབྲི write) and ག (བཀོད, བྱིན give, འབབ descend) are all verbs.","Only option ང makes a true statement: རྒྱབ (back), མདུན (front) and འབྱིན་མི (the one who takes out) are not verbs. The words in the other options are all verbs: ཀ འགྱོ (go), གོནི (hear, understand), ལོང (get up); ཁ སླབ (say), ལྷག (read), འབྲི (write); ག བཀོད (set down), བྱིན (give), འབད (do).",SETTLED: enlarged picture clearly reads འབྱིན་མི། རྒྱབ། མདུན།. The old explanation misread the last word of option ག as འབབ; it is འབད (do).
+9facea69-e1a7-4062-b261-bbc34a6a0b0c,Dzongkha,ai_variation,explanation_wrong,D,D,,,,,"Most villagers are farmers (སོ་ནམ་པ, p. 1023). Merchant ཚོང་པ p. 770, teacher སློབ་དཔོན p. 1037, forest guard ནགས་སྲུངཔ p. 481. (Description of a place; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.)","Most villagers are farmers (སོ་ནམ་པ, p. 1023). Merchant ཚོང་པ p. 770, teacher སློབ་དཔོན p. 1037, forest guard ནགས་སྲུངཔ p. 481. (Pages: DDC Dzongkha-English Dictionary.)","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+b424bbe8-eedf-41f5-b2e0-5cccda87eae5,Dzongkha,ai_generated,explanation_wrong,B,B,,,,,"“ཕྱག་འཚལ་བ” (prostrate, bow (wrong options: vegetable, lama, water, pp. 773, 619, 249)) and “ཕྱག་ཕུལ་བ” have the same meaning. Source: DDC Dzongkha-English Dictionary, pp. 573 and 574 (marked SYN).","“ཕྱག་འཚལ་བ” (prostrate, bow) and “ཕྱག་ཕུལ་བ” have the same meaning. Source: DDC Dzongkha-English Dictionary, pp. 573 and 574 (marked SYN).",Removed a staff note about the wrong options from the explanation.
+b6200f19-7ad7-42d9-a514-a3801d931d7c,Dzongkha,ai_variation,explanation_wrong,A,A,,,,,"འཐུང་ཆུ་ ཆུ་མིག་ལས་ འབག (they carry drinking water from a spring; ཆུ་མིག spring, DDC Dictionary p. 252). (Letter: word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes; ས་ཁོངས area p. 1002.)","འཐུང་ཆུ་ ཆུ་མིག་ལས་ འབག (they carry drinking water from a spring; ཆུ་མིག spring, DDC Dictionary p. 252). ས་ཁོངས means area (DDC Dzongkha-English Dictionary, p. 1002).","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+b9df0031-4311-435e-9236-892a2eee82b8,Dzongkha,historical_official,explanation_wrong,C,C,,,,,The passage says the family lives in Tsaris (ཚ་རིས) village.,"The passage says the Minister reached ཚ་སྦིས village on the way, met the old mother and her daughter there, and later learnt that the mother was the student and the daughter the teacher. So they are from ཚ་སྦིས.",SETTLED: enlarged picture reads ཚ་སྦིས in the passage and option ག; only the village spelling in the old explanation was wrong.
+ba1f13e4-17a1-413c-85df-de5a9c10b785,Dzongkha,ai_variation,explanation_wrong,B,B,,,,,"At the end (མཇུག་ལུ) there was a tug of war (འཐེན་ཤུགས་རྩེད་འགྲན, DDC Dictionary p. 381); the races (རྒྱུག་འགྲན) were in the morning. མདའ་རྩེད archery p. 444 and རྟར་བཞོན་རྩེད་འགྲན joust p. 330 are not in the report. (Report passage; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.)","At the end (མཇུག་ལུ) there was a tug of war (འཐེན་ཤུགས་རྩེད་འགྲན, DDC Dictionary p. 381); the races (རྒྱུག་འགྲན) were in the morning. མདའ་རྩེད archery p. 444 and རྟར་བཞོན་རྩེད་འགྲན joust p. 330 are not in the report.","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+bc1f5852-f594-4e1f-9c73-0801b4d06147,Dzongkha,historical_official,explanation_wrong,D,D,,,,,"After the suffix ན, the genitive particle is གྱི: མགྲོན་གྱི་དོན་ལུ.","The word is མགྱོནམ (guest), which ends in མ. After the letters ན, མ, ར and ལ the genitive particle is གྱི, so: མགྱོནམ་གྱི་དོན་ལུ (for the guests).",Old explanation said the word ends in ན and spelt it མགྲོན; the picture has མགྱོནམ. Rule: Grammar of Dzongkha p. 103.
+c61e60f5-d37b-4dba-8e70-a7497b8020e0,Dzongkha,ai_variation,explanation_wrong,B,B,,,,,ལམ་ བཟོ་བའི་སྐབས་ དུང་ལམ་ལུ་ སྐྱོན་ཆགས (the pipeline was damaged while the road was being built). ཆརཔ rain p. 249; ཕྱི་རུ evening p. 578. (Letter: word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes; ས་ཁོངས area p. 1002.),"ལམ་ བཟོ་བའི་སྐབས་ དུང་ལམ་ལུ་ སྐྱོན་ཆགས (the pipeline was damaged while the road was being built). ཆརཔ rain p. 249; ཕྱི་རུ evening p. 578. (Pages: DDC Dzongkha-English Dictionary.) ས་ཁོངས means area (DDC Dzongkha-English Dictionary, p. 1002).","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+d6d47645-6703-4c92-a77f-3f518ed67f74,Dzongkha,ai_generated,explanation_wrong,D,D,,,,,"“ཕངས” (affection, attachment (wrong options: child, pipeline, date, pp. 1084, 390, 767)) and “སྡི་ཆེ” have the same meaning. Source: DDC Dzongkha-English Dictionary, pp. 559 and 465 (marked SYN).","“ཕངས” (affection, attachment, love) and “སྡི་ཆེ” have the same meaning. Source: DDC Dzongkha-English Dictionary, pp. 559 and 465 (marked SYN).",Removed a leftover staff note about the wrong options from inside the meaning.
+e2382863-4984-4ce7-b883-d30af339c942,Dzongkha,ai_variation,explanation_wrong,C,C,,,,,It is signed “your friend Karma” (ཁྱོད་ཀྱི་ གྲོགས་པོ་ ཀརྨ); Dechen is the friend who receives it. (Message of congratulations; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.),It is signed “your friend Karma” (ཁྱོད་ཀྱི་ གྲོགས་པོ་ ཀརྨ); Dechen is the friend who receives it.,"Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+e28839cf-a545-4c90-95ff-c1b9e2dbffe8,Dzongkha,ai_variation,explanation_wrong,B,B,,,,,"The yellow team (སྡེ་ཚན་ སེརཔོ) came first (ཨང་དང་པ, DDC Dictionary p. 1086). (Report passage; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.)","The yellow team (སྡེ་ཚན་ སེརཔོ) came first (ཨང་དང་པ, DDC Dictionary p. 1086).","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+e4b517e4-6a7e-45fc-a08d-82fe3e0fd978,Dzongkha,ai_variation,explanation_wrong,B,B,,,,,"The passage says a high mountain (རི་ མཐོ་བ) is to the north; the river and the bridge are to the south, and no shop is mentioned (ཚོང་ཁང shop, DDC Dictionary p. 769). (Description of a place; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.)","The passage says a high mountain (རི་ མཐོ་བ) is to the north; the river and the bridge are to the south, and no shop is mentioned (ཚོང་ཁང shop, DDC Dictionary p. 769).","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+eb912d1e-301b-49f5-b337-671d73b4f593,Dzongkha,ai_variation,explanation_wrong,B,B,,,,,"Main idea: to congratulate Dechen (ལེགས་སོ 'congratulation', DDC Dictionary p. 965) on her exam result and new job. (Message of congratulations; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.)","Main idea: to congratulate Dechen (ལེགས་སོ 'congratulation', DDC Dictionary p. 965) on the exam result and new job.","Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+fd8f9281-f2d1-4bdd-ba4d-5dd5a1b237d9,Dzongkha,ai_variation,explanation_wrong,A,A,,,,,Step 2: about five minutes (སྐར་མ་ ལྔ་ཙམ). Two minutes (གཉིས) is the churning time in step 4. (Instructions passage; word pages in the DDC Dzongkha-English Dictionary are listed in the batch notes.),Step 2: about five minutes (སྐར་མ་ ལྔ་ཙམ). Two minutes (གཉིས) is the churning time in step 4.,"Key is right. Removed the internal reference to ""batch notes"", which students cannot see."
+147a1d99-1092-48b4-b73b-693dc497b2f5,Dzongkha,ai_generated,flag,D,D,,,,,,,"Dzongkha reader to confirm ཁ་སང is accepted as a Dzongkha word for yesterday: it is not in the DDC dictionary (only ཁ་ཙ, p. 62) or the grammar (ཁ་རྩ, p. 121). No other option can be right, so D is the only possible key."
+270f0972-8030-42f5-a286-2431286c25ba,Dzongkha,ai_generated,flag,A,A,,,,,“བརྡ་དོན” (meaning) and “གོ་དོན” have the same meaning.,"“བརྡ་དོན” (information, what a sign or message conveys) is closest in meaning to “གོ་དོན” (meaning, sense). ཡི་གེ is a letter, ཤོག་བུ is paper and སྐད is language or voice.","Key A is clearly the best option, but DDC gives བརྡ་དོན = signal, information (p. 472) and གོ་དོན = meaning (p. 110) and does not list them as synonyms. A Dzongkha reader should confirm the pair is acceptable as a synonym. The explanation wrongly glossed བརྡ་དོན simply as ""meaning""; corrected."
+2ae44700-06cf-4bf4-92c0-795a01f57cf5,Dzongkha,ai_generated,flag,B,B,,,,,,,"Key B is the only honorific ""think"" offered; DDC p. 361 has ཐུགས་བསམ (honorific: thought, opinion), but not the full phrase ཐུགས་བསམ་བཞེས. Dzongkha reader to confirm the phrase, and whether distractor D མནོ་བཞས (not in the dictionary) should be a real plain form."
+30ba3333-0dd0-4f5b-875f-ea11d94ff16b,Dzongkha,historical_official,flag,C,C,,,,,,,"Still doubtful: DDC gives both ཁྲུས་རས and ཨ་ཅོ་ལྟོ་ར as towel with no honorific mark, སྐུ་རས (D) looks like an honorific form, and གསོལཝ (A, lunch) also fits after washing hands. A Dzongkha teacher should confirm C."
+37dee228-14dd-4563-ab64-a8a925bd0965,Dzongkha,historical_official,flag,D,D,,,,,,,"Agree with the earlier doubt: རྒྱུ་འབྲས་འདྲེན་པ (D, cause and effect) fits best, but རྒྱུ་མཚན་འདྲེན་པ (B, giving a reason) is possible. A Dzongkha teacher should confirm the term used in the Dzongkha writing syllabus."
+3bf6f0f6-63e2-4e07-8574-f7aab52125fc,Dzongkha,ai_generated,flag,B,B,,,,,,,"The Grammar of Dzongkha, Appendix Three (dungkhag list, and gewog list 5.14 Sarbang, p. 476), spells Gelephu དགེ་ལེགས་ཕུག, which is not among the options; Wikipedia (https://www.wikipedia.org/wiki/Gelephu) shows both དགེ་ལེགས་ཕུ and དགེ་ལེགས་ཕུག. Check the official spelling (Gelephu Thromde / Dzongkha Development Commission); if it is ཕུག, option B should become དགེ་ལེགས་ཕུག and the explanation should change too."
+4ac747df-7c2f-43ce-97a3-401c2a9dbd10,Dzongkha,ai_generated,flag,A,A,,,,,,,"Key A is the only answer that can mean 'before', so the question is safe for scoring. Doubt is about wording: The Grammar of Dzongkha p. 295 forms 'before doing' as མ་ + verb + བའི་ཧེ་མ་ (གདོང་མ་འཁྱུ་བའི་ཧེ་མ་སོ་འཁྱུ་དགོ།), and uses འཁྱུ for washing/brushing; 'ཉལ་ནི་ཧེ་མ' and 'བཀྲུ' are not in the grammar or DDC dictionary as used here. A Dzongkha reader should confirm, or change the stem to 'མ་ཉལ་ ______ སོ་ འཁྱུ་ཡི།' and option A to 'བའི་ཧེ་མ'."
+4de1d52f-2df5-4e43-b593-ea946f6fff96,Dzongkha,ai_variation,flag,D,D,,,,,,,"Answer D (12) is right. The doubt is the shared speech: ཆོས་ཚན means subject/course, while examination is ཡིག་རྒྱུགས. Dzongkha expert to decide whether རྒྱལ་ཡོངས་ ཆོས་ཚན་ནང should read རྒྱལ་ཡོངས་ ཡིག་རྒྱུགས་ནང in the whole speech group."
+51ad2098-1fe8-4581-866e-422aaf02e3ae,Dzongkha,historical_official,flag,A,A,,,,,,,"Agree with the earlier doubt: ལང་འཚོ (D) also means youth (DDC has ལང་ཚོ age, ལང་ཚོ་དར་བ youthful); ལོ་གཞོནམ (A) is the plain synonym. A Dzongkha teacher should confirm that only A is accepted."
+5432cea3-e477-4115-be02-14595a79e5e1,Dzongkha,historical_official,flag,D,D,,,,,,,"Not settled: ཁ་ནང་ལེན (D) is not in DDC. ཁས་ལེན = assent, accept, assure, commit; ཁག་བཟེད (A) = guarantee; ཚུར་ལེན (C) = receive. DDC also has ཁས་ལེན་མི and ཁག་བཟེད་མི both as guarantor, so A is a real rival. A Dzongkha teacher should choose between A and D."
+653d7a3b-5761-4d92-a353-354d702545e7,Dzongkha,ai_generated,flag,D,D,,,A: དེང་རབས | B: སྔོན་མ | C: རྙིང་པ | D: ཕྱི་རབས,A: གནའ་དུས | B: སྔོན་མ | C: རྙིང་པ | D: ཕྱི་རབས,“སྔོན་རབས” and “ཕྱི་རབས” are opposites (past generations / future generations).,"“སྔོན་རབས” and “ཕྱི་རབས” are opposites (earlier generations, ancient times / later generations). གནའ་དུས also means ancient times, so it is not the opposite.","དེང་རབས (modern, DDC p.399) was also a sound opposite of སྔོན་རབས (ancient history, DDC p.225). Replaced by གནའ་དུས (primeval, early; DDC p.499), a near-synonym and clearly wrong. Key ཕྱི་རབས kept as the standard classical pair (སྔོན་/ཕྱི་), but it has no DDC entry; this resolves the earlier flag, a Dzongkha reader may still glance at it."
+6754450b-a0a7-461a-ae5b-2ac372da358b,Dzongkha,ai_variation,flag,C,C,,,,,,,"Key and options are right. Still a near-duplicate of c4b912e4-fe3a-4669-8951-10e9fbebed15 (same Four Friends story, same lesson question): editor to archive or rewrite one of the two."
+787f84b5-7554-43b1-b523-3aad34813a06,Dzongkha,ai_generated,flag,C,C,,,,,,,"Agree with the earlier flag. DDC p. 915 gives རི་དྭགས = wildlife, p. 229 གཅན་གཟན = carnivore, so they are related but not exact synonyms. The key is still the only possible option (others: bird, cattle, fish). A Dzongkha expert should confirm whether to keep the pair or choose another synonym."
+7b20d1ab-3194-45b7-9014-390f112dec13,Dzongkha,ai_generated,flag,C,C,,,,,,,"Agree with the earlier flag. The published romanization guide for Dzongkha uses གཞལམ་སྒང (key), but Wikipedia and the npm list bhutan-regions print གཞམས་སྒང, close to option A གཞམ་སྒང. The DDC dictionary and the Grammar do not list the name. A Dzongkha expert or the Dzongkhag office should confirm the official spelling and that option A is wrong. Sources: https://geonames.nga.mil/geonames/GNSSearch/GNSDocs/romanization/ROMANIZATION_OF_DZONGKHA.pdf ; https://en.wikipedia.org/wiki/Zhemgang_District (seen as search results only)."
+83ee511d-c247-480e-8676-3366fd86d01f,Dzongkha,historical_official,flag,A,B,,,,,"ཏ་སུ་འབད (do slowly/at leisure) has the opposite མགྱོགས་སུ་འབད 'do quickly'; ཕྱིས་སུ (later), འགོར་ལས (late) and འགྲོས་ཀྱིས (step by step) are not opposites of 'slow'.","ཧ་སུ means early, so ཧ་སུ་འབད is to do something early. Its opposite is ཕྱིས་སུ་འབད, to do it later (ཕྱིས་སུ = afterwards). མགྱོགས་སུ་འབད (do quickly) is close in meaning to the given word, not opposite.","Answer changed from ཀ to ཁ; please confirm ཁ rather than ག. The old explanation misread the stem as ཏ་སུ; the enlarged picture has ཧ་སུ. DDC: ཧ་སུ 'a little early', དུས་ཚོད་ཧ་སུ 'fast' (of a clock), ཕྱིས་སུ 'afterwards' (p. 581). So the old key A is a near-synonym. འགོར་ལས་འབད (C, with delay) is the nearest rival; a Dzongkha teacher should confirm B over C."
+97c68f26-fa97-4e66-98b4-2e4b8688bcab,Dzongkha,ai_generated,flag,A,A,,,,,,,"Key A is the only honorific form offered, but སྔས as 'pillow' is not in the DDC dictionary. DDC gives ཧང (p. 1063) with honorific སྐུ་ཧང (p. 35) / དབུ་ཧང (p. 631). Dzongkha reader to confirm དབུ་སྔས or change A to དབུ་ཧང and B to ཧང."
+a34a5a34-5255-4c60-8cec-f2eb45a4f89c,Dzongkha,ai_generated,flag,D,D,,,,,,,"ཨེམ་ཆི is not in the DDC dictionary (doctor = དྲུང་འཚོ p. 422, སྨན་པ p. 715) and option A ཨམ་ཆི may be an accepted variant spelling (cf. 'amchi'). Dzongkha reader to confirm; if A is a variant, replace it with a clear misspelling."
+a6e9974b-e8fd-452c-a3d1-803fb77a6396,Dzongkha,ai_generated,flag,D,D,,,,,,,"Key ཁུ་སིམ་སི 'quiet' is right (DDC p. 69), but ཁ་ཤུགས for 'noise' in the stem and option B is in neither book. DDC has འུར་སྒྲ / སྐད་ཅོར 'noise' and འུར་སྒྲ་ཅན 'noisy' (pp. 860, 27). Dzongkha reader to confirm the stem wording."
+ac62abdd-2914-40e1-92cd-dafe647a6d7b,Dzongkha,historical_official,flag,A,A,,,,,,,"Key A (Kunga) is the natural doer, but the printed sentence is ཀུན་དགའ་གི་ལགཔ་གིས, literally 'Kunga's hand wrote': the agentive གིས is on ལགཔ, so the grammatical བྱེད་པ་པོ may be B. A Dzongkha grammar teacher should decide between A and B."
+b5701f5f-d42d-4c31-b0e8-cfc70daf07d0,Dzongkha,ai_generated,flag,B,B,,,,,,,"Dzongkha reader to check: the keyed word རྩོམ་བྲིས་པ is still not found as a headword in the DDC dictionary (it has རྩོམ་པ་པོ author, p. 743, and རྩོམ་བྲིས article, p. 743). The key is the only sensible option (others: reader, printer, trader). If the word is not standard, option B could become འབྲི་རྩོམ་པ (writer, essayist; DDC p. 646)."
+c590c784-bd07-4a5c-9796-3ec6e71d9f01,Dzongkha,ai_generated,flag,D,D,"ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+ཀརྨ་ ནངས་པ་ སྔ་ཏོག་ཏོ་ ལོང་ཡི། ཁོ་གི་ ཆ་རོགས་ ______ ལོང་ཡི།
+
+(Fill the blank with the opposite: “Karma got up EARLY in the morning. His friend got up ___.”)","ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+ཀརྨ་ དྲོ་པ་ སྔ་ཏོག་ཏོ་ ལོང་ཡི། ཁོ་གི་ ཆ་རོགས་ ______ ལོང་ཡི།
+
+(Fill the blank with the opposite: “Karma got up EARLY in the morning. His friend got up ___.”)",,,,,"'In the morning' is དྲོ་པ; ནངས་པ means tomorrow (DDC pp. 423, 485). Answer is clear (late) but a Dzongkha reader should confirm the word forms: སྔ་ཏོག་ཏོ (stem and option C) and ཕྱི་ཏོག་ཏོ (key) are in neither the DDC dictionary nor the Grammar. The dictionary has འཕྱི་སུ་ཅིག ""late"" (adv., p. 590), spelt with འཕྱི."
+d5944579-9757-4b7f-9611-2b0add0410c6,Dzongkha,ai_generated,flag,A,A,,,,,,,"Still open: the DDC dictionary has no entry for བཞད as the honorific verb ""laugh"" (only བཞད་གད་གནས laughing stock, p. 829; ཞལ་འཛུམ smile). It is the normal honorific in Classical Tibetan and the only honorific option, so the key is probably right. A Dzongkha reader should confirm that བཞད་ཡི is used in Dzongkha."
+090ca42e-20f1-4cce-ae69-fe4745c0955a,Dzongkha,historical_official,key_wrong,A,B,,,,,The passage gives 70 per cent as the Tenth Plan target.,The passage says 70 per cent of the target is to be achieved in the Tenth Plan. The question asks how much is left for the Eleventh Plan: 100 - 70 = 30 per cent.,"Picture: question asks about འཆར་གཞི་༡༡པའི་ནང ... བརྒྱ་ཆ་ག་དེམ་ཅིག་ ལྷག་ལུས་འདུག (how much remains in the 11th Plan). 70 is the Tenth Plan figure (འཆར་གཞི་བཅུ་པ), so the old key answered another question."
+206a49d8-97bf-491b-bd58-f6dc798bdb4a,Dzongkha,historical_official,key_wrong,C,A,,,,,"Words spelt with ra-subscript in Chöke but ya-subscript in Dzongkha: སྐྲ→སྐྱ (hair), གྲངས་ཁ→གྱངས་ཁ (number), འགྲོ→འགྱོ (go), མགྲོགས→མགྱོགས (fast). The other sets contain words that keep the ra-subscript (e.g. འབྲུ, ཁྲིམས, བཀྲག).","All four words in ཀ take the ra-subscript in Chöke but the ya-subscript in Dzongkha: གྲངས་ཁ→གྱངས་ཁ (number), གྲོང→གྱོང (village), འགྲོ→འགྱོ (go), འབྲུ→འབྱུ (grain). Each other set has a word already written with the ya-subscript in Chöke: བྱང་ཕྱོགས in ཁ, མགྱོགས in ག and ཁྱིམ in ང.","Enlarged picture: ཀ reads འབྱུ, not འབྲུ as the old explanation said. Grammar of Dzongkha: འབྱུ grain (pp. 64, 573), འགྱོ vs Choke འགྲོ (p. 88), གྱོང་སྟོད/གྱོང་སྨད upper/lower village (p. 652); DDC གྱངས་ཁ p. 117, འབྱུ p. 643. མགྱོགས is spelt with ya in Choke too (mgyogs); 'མགྲོགས' in the old explanation is not a Choke word. A Dzongkha reader may confirm."
+a27eb925-7ca6-40aa-bb3f-cbe8f426f1e3,Dzongkha,historical_official,key_wrong,C,D,,,,,"Organisations, assemblies and states (kings) joining together in one body is called a union, གཅིག་ཚོགས (DDC: union).","When the National Council (ཚོགས་སྡེ), the National Assembly (ཚོགས་འདུ) and the King meet together, it is called སྤྱི་ཚོགས (Parliament). The Constitution says that Parliament consists of the Druk Gyalpo, the National Council and the National Assembly.","The stem names ཚོགས་སྡེ (National Council), ཚོགས་འདུ (National Assembly) and the King, not 'organisations and states'. DDC pp. 544-545: སྤྱི་ཚོགས parliament; སྤྱི་ཚོགས་ལྷན་བཞུགས joint sitting of parliament. Constitution of Bhutan, Article 10 (Parliament): https://www.constituteproject.org/constitution/Bhutan_2008"
+098413a9-f351-42f3-973e-cac826e2d909,Dzongkha,ai_generated,option_wrong,D,D,,,A: བཙོང | B: བཀོ | C: བརླག | D: འཐོབ,A: བཙོང | B: བཀོ | C: བརླག | D: ཐོབ,The opposite of བརླག (lose) is འཐོབ (find).,"The opposite of བརླག (lose) is ཐོབ (get, find). ཐོབ is the past form of འཐོབ.","Key letter unchanged. The sentence is past (ཡི), and DDC dictionary p. 382 gives འཐོབ as future/present with past ཐོབ; the Grammar of Dzongkha past examples also write ཐོབ (ཐོབ་ཅི). Clears the 17 Dec flag."
+101e3392-e6c9-4bbe-afa4-d2156c2df9e3,Dzongkha,ai_generated,option_wrong,C,C,,,A: གཟིམ་དཀྲོག | B: ཞལ་དཀྲོག | C: མནལ་དཀྲོག | D: སྐུ་དཀྲོག,A: གསུང་དཀྲོག | B: ཞལ་དཀྲོག | C: མནལ་དཀྲོག | D: སྐུ་དཀྲོག,,,"SETTLED: DDC Dictionary p. 301 gives only མནལ་དཀྲོག as the honorific. Option A གཟིམ་དཀྲོག was arguable (གཟིམ is an honorific of sleep, p. 847), so it is replaced by a clearly wrong one built on གསུང (speech)."
+120852e3-bae3-4195-8c1e-8322e45fe6a6,Dzongkha,ai_generated,option_wrong,D,D,,,A: ཞབས | B: མགུལ | C: ཕྱག | D: ཨོལ་ཀོ,A: ཞབས | B: མགུལ | C: ཕྱག | D: སྐེ,"Honorific words are never used for oneself, so the plain word ཨོལ་ཀོ is correct.","Honorific words are never used for oneself, so the plain word སྐེ (neck) is correct; མགུལ is its honorific. Source: DDC Dzongkha-English Dictionary, p. 36.","ཨོལ་ཀོ is in neither the DDC dictionary nor the grammar (throat is ཨོལ་ལྐོག, p. 1095); the dictionary word for neck is སྐེ [HON མགུལ], p. 36. Key letter D unchanged."
+3c7c64eb-5307-4410-b09e-8d65916b3c1b,Dzongkha,ai_generated,option_wrong,D,D,"ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+སློབ་ཕྲུ་ཚུ་ སྔ་དྲོ་ སློབ་གྲྭ་ལུ་ འགྱོཝ་ཨིན། ཕྱི་རུ་ ཁྱིམ་ན ______ ཨིན།
+
+(Fill the blank with the opposite: “The children GO to school in the morning. In the evening they ___ home.”)","ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+སློབ་ཕྲུག་ཚུ་ སྔ་དྲོ་ སློབ་གྲྭ་ལུ་ འགྱོཝ་ཨིན། ཕྱི་རུ་ ཁྱིམ་ནང་ ______ ཨིན།
+
+(Fill the blank with the opposite: “The children GO to school in the morning. In the evening they ___ home.”)",A: འགྱོཝ | B: སྡོདཔ | C: ཉལཝ | D: ལོག་འོངམ,A: འགྱོཝ | B: འཐོནམ | C: ཉལཝ | D: ལོག་འོངམ,,,"Option B སྡོདཔ (stay) also fits ""in the evening they stay at home"" and can be read as an opposite of go; replaced by འཐོནམ (go out), which is wrong here. Two spelling slips in the stem corrected: སློབ་ཕྲུ → སློབ་ཕྲུག (DDC p. 1038), ཁྱིམ་ན → ཁྱིམ་ནང (Grammar p. 104)."
+4d9183c5-b232-4208-acec-c00c4356cd69,Dzongkha,ai_generated,option_wrong,B,B,,,A: སྤུ་ནཱ་ཁ | B: སྤུ་ན་ཁ | C: སྤུ་ན་ཁ | D: སྤུ་ན་ག,A: སྤུ་ནཱ་ཁ | B: སྤུ་ན་ཁ | C: སྦུ་ན་ཁ | D: སྤུ་ན་ག,,,"Options B and C were the same string (སྤུ་ན་ཁ). C replaced by a wrong spelling. Correct spelling སྤུ་ན་ཁ: The Grammar of Dzongkha, list of place names."
+52d0b0ee-7d11-4b3f-a50b-537794152d03,Dzongkha,ai_generated,option_wrong,D,D,,,A: ཕྱག་ཐང | B: སྐུ་ཐང | C: དབུ་ཐང | D: ཞལ་ཐང,A: ཕྱག་ཐང | B: གསུང་ཐང | C: དབུ་ཐང | D: ཞལ་ཐང,,,"DDC dictionary p. 352 gives ཞལ་ཐང as the honorific of ཐང་ཀ, but p. 33 also has སྐུ་ཐང 'religious painted scroll' (a respectful word with the same meaning), so old option B could also be right. B replaced."
+70f9e331-7928-4a99-a41d-d7943cde80ad,Dzongkha,ai_generated,option_wrong,C,C,,,A: གཞེངས | B: བཞེང | C: བཞེངས | D: བཞིངས,A: གཞེངས | B: གཞེང | C: བཞེངས | D: བཞིངས,,,"Old option B བཞེང is a real classical spelling of the same verb (present/future stem: https://rywiki.tsadra.org/index.php/Steinert_App_Dictionaries/Verbinator/bzheng, ""bzheng""), so it was arguably correct. Changed to the misspelling གཞེང, in neither book. Key བཞེངས confirmed, DDC p.830."
+8c6c3ac7-5d6f-4c39-8206-c7841ea240ef,Dzongkha,ai_generated,option_wrong,B,B,,,A: ཐིམ་ཕྱུ | B: ཐིམ་ཕུ | C: ཐིམ་ཕུག | D: ཐིམས་ཕུ,A: ཐིམ་ཕྱུ | B: ཐིམ་ཕུ | C: ཐིམ་པུ | D: ཐིམས་ཕུ,The capital is spelt ཐིམ་ཕུ.,The capital is spelt ཐིམ་ཕུ. It is also written ཐིམ་ཕུག in some books.,"Option C ཐིམ་ཕུག was also right: The Grammar of Dzongkha prints Thimphu as ཐིམ་ཕུག throughout, as does the npm list bhutan-regions, and another question in this bank uses it. Replaced by a wrong spelling. Key ཐིམ་ཕུ is the form used in most questions of the bank."
+993e2a48-0b15-464c-8e57-2b4c636a0f65,Dzongkha,ai_generated,option_wrong,B,B,,,A: བཀབ | B: གསོལ | C: བྱིན | D: གྱོན,A: བཀབ | B: བཞེས | C: བྱིན | D: གྱོན,"For a respected elder, the honorific of put on clothes (གྱོན) is གསོལ.","For a respected elder, the honorific of put on clothes (གྱོན) is བཞེས: ན་བཟའ་བཞེས. Source: DDC Dzongkha-English Dictionary, p. 830; The Grammar of Dzongkha, p. 399.","Key letter unchanged. DDC p. 830: བཞེས honorific 'eat, take, accept, wear'; Grammar p. 399: ན་བཟའ་བཞེས 'please get dressed'. DDC p. 1051 gives གསོལ only as confer / glorify, so neither book supports the old option B."
+a0512884-795b-42b9-8109-8e2c920ef765,Dzongkha,ai_generated,option_wrong,C,C,"ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+ང་བཅས་ ནངས་པ་ ཆུ་ཚོད་ ༦ ལུ་ ཐོན་ཡི། ཕྱི་རུ་ ཆུ་ཚོད་ ༥ ལུ་ ______ ཡི།
+
+(Fill the blank with the opposite: “We SET OFF at 6 in the morning. We ___ at 5 in the evening.”)","ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+ང་བཅས་ དྲོ་པ་ ཆུ་ཚོད་ ༦ ལུ་ ཐོན་ཡི། ཕྱི་རུ་ ཆུ་ཚོད་ ༥ ལུ་ ______ ཡི།
+
+(Fill the blank with the opposite: “We SET OFF at 6 in the morning. We ___ at 5 in the evening.”)",A: ལོག | B: འགྱོ | C: ལྷོད | D: ཐོན,A: ཉལ | B: འགྱོ | C: ལྷོད | D: ཐོན,,,"'In the morning' is དྲོ་པ; ནངས་པ means tomorrow (DDC pp. 423, 485). Key unchanged. Old A ལོག (return, DDC p. 968) also fits as an opposite of 'set off' ('we returned at 5'); replaced by ཉལ (sleep), which is not an opposite."
+bff553e1-07c7-4983-9c8b-14fa906b3546,Dzongkha,ai_generated,option_wrong,D,D,,,A: ཉིམ་གུང | B: འོད | C: གསལ་ཏོག་ཏོ | D: མུན་ནག,A: ཉིན་གུང | B: འོད | C: གསལ་ཏོག་ཏོ | D: མུན་ནག,,,'Noon' is spelt ཉིན་གུང (DDC p. 289).
+c9724c05-a498-4f43-b84e-8ae1ae8bee0b,Dzongkha,ai_generated,option_wrong,C,C,"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+བླམ་ ______ ནང་ ཕེབས་ཡི།
+
+(The lama went into his ___ (room).)","ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+བླམ་ ______ ནང་ ཕེབས་ཡི།
+
+(The lama went into his ___ (residence).)",A: ཐབ་ཚང | B: ཁྱིམ | C: གཟིམ་ཆུང | D: ཁང་མིག,A: ཐབ་ཚང | B: ཁྱིམ | C: གཟིམ་ཅུང | D: ཁང་མིག,A lama's room is called གཟིམ་ཆུང (honorific).,"A lama's house or residence is called གཟིམ་ཅུང (honorific of ཁྱིམ). Source: DDC Dzongkha-English Dictionary, pp. 79 and 847.","DDC dictionary pp. 79, 469, 847 and the Grammar of Dzongkha glossary spell it གཟིམ་ཅུང and gloss it house/residence, not གཟིམ་ཆུང ""room"". Spelling and English gloss corrected; same form as bank question 23a5fa9b."
+cd0aa8d5-4bf6-4b27-b830-89bd5074314d,Dzongkha,ai_variation,option_wrong,A,A,,,A: བསྐོལ་ཏེ | B: གྲང་ཏོག་ཏོ་སྦེ | C: ཀ་ར་ བཙུགས་ཏེ | D: ཚྭ་ བཙུགས་ཏེ,A: བསྐོལ་ཏེ | B: ཁོད་སི་སི་སྦེ | C: ཀ་ར་ བཙུགས་ཏེ | D: ཚྭ་ བཙུགས་ཏེ,,,'Cold' is ཁོད་སི་སི in the DDC dictionary (p. 75); the old word is in neither book.
+ce3e92ed-a106-4fb6-8933-7b938ad15305,Dzongkha,ai_generated,option_wrong,B,B,,,A: ཚ་ཏོག་ཏོ | B: གྲང་ཏོག་ཏོ | C: དྲོ་ཏོག་ཏོ | D: སྐམ་ཏོག་ཏོ,A: ཚ་ཏོག་ཏོ | B: ཁོད་སི་སི | C: དྲོ་ཏོག་ཏོ | D: སྐམ་ཏོག་ཏོ,The opposite of ཚ་ཏོག་ཏོ (hot) is གྲང་ཏོག་ཏོ (cold).,"The opposite of ཚ་ཏོག་ཏོ (hot) is ཁོད་སི་སི (cold). Source: DDC Dzongkha-English Dictionary, pp. 750 and 75 (marked OPP).","གྲང་ཏོག་ཏོ is in neither the DDC dictionary nor the Grammar; the dictionary marks ཁོད་སི་སི (icy, freezing, cold) as the opposite of ཚ་ཏོག་ཏོ (pp. 75, 750). Other bank questions using གྲང་ཏོག་ཏོ: 230c847e, b18e9590, cd0aa8d5."
+d3fe2e28-bf2c-4148-b25d-11556a4b86ca,Dzongkha,ai_generated,option_wrong,A,A,,,A: བཅིན | B: ཞིནམ་ལས | C: ནི་ཧེ་མ | D: རུང,A: ནི་དེ་གིས | B: ཞིནམ་ལས | C: ནི་ཧེ་མ | D: རུང,"Cause (“since, because”) is shown by བཅིན: ཆརཔ་ཕབ་བཅིན།","Cause (“because”) is shown by ནི་དེ་གིས after the verb: ཆརཔ་ཕབ་ནི་དེ་གིས་ (because it rained). Source: The Grammar of Dzongkha, pp. 292 and 317.","SETTLED: བཅིན for ""because"" is in neither book, and the similar ending པ་ཅིན / བ་ཅིན means ""if"" (Grammar p. 280), so no option was confirmed as right. The Grammar (pp. 292, 317-318) gives verb + ནི་དེ་གིས for cause."
+d5be8a05-a5d4-4c67-acb0-3a4b5922d068,Dzongkha,ai_generated,option_wrong,D,D,,,A: བཟོ་བ | B: ཚོང་པ | C: ཞིང་པ | D: ཨེམ་ཆི,A: བཟོ་བ | B: ཚོང་པ | C: ཞིང་པ | D: དྲུང་འཚོ,“སྨན་པ” (doctor) and “ཨེམ་ཆི” have the same meaning.,"“སྨན་པ” (doctor, physician) and “དྲུང་འཚོ” have the same meaning. Source: DDC Dzongkha-English Dictionary, pp. 715 and 422.","SETTLED: ཨེམ་ཆི is not in the DDC dictionary; དྲུང་འཚོ is (""physician, medico, doctor"", p. 422; སྨན་པ ""physician, doctor"", p. 715), so it replaces it. Bank question a34a5a34 (spelling of ཨེམ་ཆི) has the same unconfirmed word."
+de138d33-59e9-4593-84d3-528a15561cfe,Dzongkha,ai_generated,option_wrong,C,C,,,A: སྔ་དྲོ | B: ནངས་པ | C: ཕྱི་རུ | D: ཉིམ་གུང,A: སྔ་དྲོ | B: ནངས་པ | C: ཕྱི་རུ | D: ཉིན་གུང,,,'Noon' is spelt ཉིན་གུང (DDC p. 289).
+e7267d75-8633-4c2d-b3cc-40426d002b52,Dzongkha,ai_generated,option_wrong,D,D,,,A: ཟམ་པ | B: ལམ་ཁ | C: གནམ་གྲུ | D: རླངས་འཁོར,A: ཟམ་པ | B: ལམ་ཁ | C: གནམ་གྲུ | D: འགྲུལ་འཁོར,"“སྣུམ་འཁོར” (motor vehicle, car) and “རླངས་འཁོར” have the same meaning.","“སྣུམ་འཁོར” (motor vehicle, car) and “འགྲུལ་འཁོར” have the same meaning. Source: DDC Dzongkha-English Dictionary, p. 162 (marked SYN).","SETTLED: the flagged word རླངས་འཁོར is not in the DDC dictionary; replaced by འགྲུལ་འཁོར, which the dictionary p.162 marks SYN སྣུམ་འཁོར. Key stays D; flag can be cleared."
+0c26e2b5-5790-4330-9efa-16d5592de43d,Dzongkha,ai_generated,stem_wrong,B,B,"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+བླམ་གྱི་ ______ ན་ཡི།
+
+(The lama's ___ (eye) hurts.)","ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+བླམ་གྱི་ ______ བསྙུངས་ཡི།
+
+(The lama's ___ (eye) hurts.)",,,,,"Key unchanged. Honorific noun was paired with the plain verb ན. DDC dictionary p. 315: བསྙུང་, past བསྙུངས, honorific 'ill'; the Grammar of Dzongkha (honorifics, ch. 8) gives དབུ་བསྙུངས་ཏེ as the honorific of མགུ་ཏོ་ན་སྟེ (headache). Clears the 17 Dec flag."
+0ce8305a-d06f-4cfd-8332-8b12413667c9,Dzongkha,ai_variation,stem_wrong,B,B,"ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས།
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ བསམ་འཆར་འདི་ རྒྱལ་བཞི་པ་ མི་དབང་ འཇིགས་མེ་སེང་གེ་ དབང་ཕྱུག་མཆོག་གིས་ གནང་ཡི། འདི་ནང་ ཀ་ཆེན་ བཞི་ ཡོདཔ་ཨིན། དེ་ཚུ་ཡང་ དཔལ་འབྱོར་ ཡར་རྒྱས་ དང་ ལམ་སྲོལ་ ཉམས་སྲུང་ རང་བཞིན་ཁོར་ཡུག་ ཉམས་སྲུང་ དེ་ལས་ གཞུང་ ལེགས་ཤོམ་ ཚུ་ཨིན། དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ དམིགས་དོན་ཡང་ མི་ཚུ་ དགའ་སྐྱིད་ཐོག་ལུ་ སྡོད་ཚུགས་ནི་འདི་ཨིན།
+
+དགའ་སྐྱིད་དཔལ་འཛོམས་ནང་ ཀ་ཆེན་ ག་དེམ་ཅིག་ ཡོད་ག?
+
+(How many pillars does GNH have?)","ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས།
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ བསམ་འཆར་འདི་ རྒྱལ་བཞི་པ་ མི་དབང་ འཇིགས་མེད་སེང་གེ་ དབང་ཕྱུག་མཆོག་གིས་ གནང་ཡི། འདི་ནང་ ཀ་ཆེན་ བཞི་ ཡོདཔ་ཨིན། དེ་ཚུ་ཡང་ དཔལ་འབྱོར་ ཡར་རྒྱས་ དང་ ལམ་སྲོལ་ ཉམས་སྲུང་ རང་བཞིན་ཁོར་ཡུག་ ཉམས་སྲུང་ དེ་ལས་ གཞུང་ ལེགས་ཤོམ་ ཚུ་ཨིན། དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ དམིགས་དོན་ཡང་ མི་ཚུ་ དགའ་སྐྱིད་ཐོག་ལུ་ སྡོད་ཚུགས་ནི་འདི་ཨིན།
+
+དགའ་སྐྱིད་དཔལ་འཛོམས་ནང་ ཀ་ཆེན་ ག་དེམ་ཅིག་ ཡོད་ག?
+
+(How many pillars does GNH have?)",,,,,"The Fourth King's name corrected to འཇིགས་མེད (DDC p. 273; Grammar p. 5). Answer is right. The Fourth King's name in this shared passage is spelled འཇིགས་མེ་སེང་གེ་; it should be འཇིགས་མེད་སེང་གེ་ (with final ད), as in the passage of items 31-35 of this batch, DDC dictionary p. 273 (འཇིགས་མེད) and Grammar p. 5. Correct it together in all five questions of the passage (items 21-25)."
+11b93b17-0461-46ea-b186-df41c2318eda,Dzongkha,ai_variation,stem_wrong,D,D,"ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས།
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ བསམ་འཆར་འདི་ རྒྱལ་བཞི་པ་ མི་དབང་ འཇིགས་མེ་སེང་གེ་ དབང་ཕྱུག་མཆོག་གིས་ གནང་ཡི། འདི་ནང་ ཀ་ཆེན་ བཞི་ ཡོདཔ་ཨིན། དེ་ཚུ་ཡང་ དཔལ་འབྱོར་ ཡར་རྒྱས་ དང་ ལམ་སྲོལ་ ཉམས་སྲུང་ རང་བཞིན་ཁོར་ཡུག་ ཉམས་སྲུང་ དེ་ལས་ གཞུང་ ལེགས་ཤོམ་ ཚུ་ཨིན། དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ དམིགས་དོན་ཡང་ མི་ཚུ་ དགའ་སྐྱིད་ཐོག་ལུ་ སྡོད་ཚུགས་ནི་འདི་ཨིན།
+
+དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ དམིགས་དོན་ ག་ཅི་སྨོ?
+
+(What is the aim of GNH?)","ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས།
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ བསམ་འཆར་འདི་ རྒྱལ་བཞི་པ་ མི་དབང་ འཇིགས་མེད་སེང་གེ་ དབང་ཕྱུག་མཆོག་གིས་ གནང་ཡི། འདི་ནང་ ཀ་ཆེན་ བཞི་ ཡོདཔ་ཨིན། དེ་ཚུ་ཡང་ དཔལ་འབྱོར་ ཡར་རྒྱས་ དང་ ལམ་སྲོལ་ ཉམས་སྲུང་ རང་བཞིན་ཁོར་ཡུག་ ཉམས་སྲུང་ དེ་ལས་ གཞུང་ ལེགས་ཤོམ་ ཚུ་ཨིན། དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ དམིགས་དོན་ཡང་ མི་ཚུ་ དགའ་སྐྱིད་ཐོག་ལུ་ སྡོད་ཚུགས་ནི་འདི་ཨིན།
+
+དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ དམིགས་དོན་ ག་ཅི་སྨོ?
+
+(What is the aim of GNH?)",,,,,"The Fourth King's name corrected to འཇིགས་མེད (DDC p. 273; Grammar p. 5). Answer is right. The Fourth King's name in this shared passage is spelled འཇིགས་མེ་སེང་གེ་; it should be འཇིགས་མེད་སེང་གེ་ (with final ད), as in the passage of items 31-35 of this batch, DDC dictionary p. 273 (འཇིགས་མེད) and Grammar p. 5. Correct it together in all five questions of the passage (items 21-25)."
+1b608100-f508-41a2-809b-c0df0343023f,Dzongkha,ai_generated,stem_wrong,C,C,"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+རྒྱལ་པོ་གི་ ______ ཁྱིམ་ནང་ བཀལ་ཡོད།
+
+(His Majesty's ___ (photograph) is hung in the house.)","ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+མི་དབང་མངའ་བདག་རིན་པོ་ཆེ་གི་ ______ ཁྱིམ་ནང་ བཀལ་ཡོད།
+
+(His Majesty's ___ (photograph) is hung in the house.)",,,,,"SETTLED: The Grammar of Dzongkha p. 100 gives མི་དབང་མངའ་བདག་རིན་པོ་ཆེ as the proper form of reference to the King (His Majesty); གི after a vowel is allowed (p. 103). Key སྐུ་པར confirmed, dictionary p. 34."
+1f862d63-c6dd-402f-8bb5-8f365a860341,Dzongkha,ai_generated,stem_wrong,A,A,"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+ང་གི་ ______ བྱང་སོང་ཡི།
+
+(I have lost my ___ (shoes).)","ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+ང་གི་ ______ འབྱང་རྡ་ནུག།
+
+(I have lost my ___ (shoes).)",,,,,"SETTLED: to lose is འབྱང (dictionary p. 642); The Grammar of Dzongkha p. 247, ex. 13 uses འབྱང་རྡ་ནུག for having lost something without noticing. Key ལྷམ unchanged (honorific ཞབས་ལྷམ, p. 1077)."
+20377453-d42a-404f-acd6-efe4b0299b4b,Dzongkha,ai_variation,stem_wrong,C,C,"ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+ང་གི་ ལམ་འགྲུལ།
+ལོ་ན་ ང་དང་ ང་གི་ ཆ་རོགས་ གཉིས་ ཐིམ་ཕུ་ལས་ བུམ་ཐང་ལུ་ འགྱོ་ཡི། ང་བཅས་ ནངས་པ་ ཆུ་ཚོད་ ༦ ལུ་ ཐོན་ཏེ་ ཕྱི་རུ་ ཆུ་ཚོད་ ༥ ལུ་ ལྷོད་ཡི། ལམ་ཁར་ རྡོ་ཆུ་ལ་ལུ་ མཆོད་རྟེན་ ༡༠༨ མཐོང་ཡི། བུམ་ཐང་ལུ་ ང་བཅས་ ཉིནམ་ གསུམ་ སྡོད་ཡི། ང་བཅས་ བྱམས་པའི་ལྷ་ཁང་ལུ་ མཇལ་ཁ་ ཞུ་ཡི།
+
+རྡོ་ཆུ་ལ་ལུ་ ག་ཅི་ མཐོང་ཡི་ག?
+
+(What did they see at Dochula?)","ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+ང་གི་ ལམ་འགྲུལ།
+ལོ་ན་ ང་དང་ ང་གི་ ཆ་རོགས་ གཉིས་ ཐིམ་ཕུ་ལས་ བུམ་ཐང་ལུ་ སོང་ཡི། ང་བཅས་ དྲོ་པ་ ཆུ་ཚོད་ ༦ ལུ་ ཐོན་ཏེ་ ཕྱི་རུ་ ཆུ་ཚོད་ ༥ ལུ་ ལྷོད་ཡི། ལམ་ཁར་ རྡོ་ཆུ་ལ་ལུ་ མཆོད་རྟེན་ ༡༠༨ མཐོང་ཡི། བུམ་ཐང་ལུ་ ང་བཅས་ ཉིནམ་ གསུམ་ སྡོད་ཡི། ང་བཅས་ བྱམས་པའི་ལྷ་ཁང་ལུ་ མཇལ་ཁ་ ཞུ་ཡི།
+
+རྡོ་ཆུ་ལ་ལུ་ ག་ཅི་ མཐོང་ཡི་ག?
+
+(What did they see at Dochula?)",,,,,"'In the morning' is དྲོ་པ; ནངས་པ means tomorrow (DDC pp. 423, 485). 'Went' is སོང, not འགྱོ (DDC p. 1025; Grammar pp. 89, 325). Answer not affected; see item 37 of this batch about ནངས་པ་ in the shared passage."
+230c847e-2a4a-43c1-b786-a62855b795bb,Dzongkha,ai_generated,stem_wrong,B,B,"ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+དགུན་ཁ་ གྲང་ཏོག་ཏོ་ཨིན། ______ ཚ་ཏོག་ཏོ་ཨིན།
+
+(Fill the blank with the opposite: “WINTER is cold. ___ is hot.”)","ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+དགུན་ཁ་ ཁོད་སི་སི་ཨིན། ______ ཚ་ཏོག་ཏོ་ཨིན།
+
+(Fill the blank with the opposite: “WINTER is cold. ___ is hot.”)",,,,,'Cold' is ཁོད་སི་སི in the DDC dictionary (p. 75); the old word is in neither book.
+29e7e9d3-055b-4cd7-b99a-c1674fd07f30,Dzongkha,ai_variation,stem_wrong,C,C,"ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས།
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ བསམ་འཆར་འདི་ རྒྱལ་བཞི་པ་ མི་དབང་ འཇིགས་མེ་སེང་གེ་ དབང་ཕྱུག་མཆོག་གིས་ གནང་ཡི། འདི་ནང་ ཀ་ཆེན་ བཞི་ ཡོདཔ་ཨིན། དེ་ཚུ་ཡང་ དཔལ་འབྱོར་ ཡར་རྒྱས་ དང་ ལམ་སྲོལ་ ཉམས་སྲུང་ རང་བཞིན་ཁོར་ཡུག་ ཉམས་སྲུང་ དེ་ལས་ གཞུང་ ལེགས་ཤོམ་ ཚུ་ཨིན། དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ དམིགས་དོན་ཡང་ མི་ཚུ་ དགའ་སྐྱིད་ཐོག་ལུ་ སྡོད་ཚུགས་ནི་འདི་ཨིན།
+
+འོག་གི་ ག་འདི་ ཀ་ཆེན་ ཅིག་ ཨིན་ན?
+
+(Which of these is one of the pillars?)","ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས།
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ བསམ་འཆར་འདི་ རྒྱལ་བཞི་པ་ མི་དབང་ འཇིགས་མེད་སེང་གེ་ དབང་ཕྱུག་མཆོག་གིས་ གནང་ཡི། འདི་ནང་ ཀ་ཆེན་ བཞི་ ཡོདཔ་ཨིན། དེ་ཚུ་ཡང་ དཔལ་འབྱོར་ ཡར་རྒྱས་ དང་ ལམ་སྲོལ་ ཉམས་སྲུང་ རང་བཞིན་ཁོར་ཡུག་ ཉམས་སྲུང་ དེ་ལས་ གཞུང་ ལེགས་ཤོམ་ ཚུ་ཨིན། དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ དམིགས་དོན་ཡང་ མི་ཚུ་ དགའ་སྐྱིད་ཐོག་ལུ་ སྡོད་ཚུགས་ནི་འདི་ཨིན།
+
+འོག་གི་ ག་འདི་ ཀ་ཆེན་ ཅིག་ ཨིན་ན?
+
+(Which of these is one of the pillars?)",,,,,"The Fourth King's name corrected to འཇིགས་མེད (DDC p. 273; Grammar p. 5). Answer is right. The Fourth King's name in this shared passage is spelled འཇིགས་མེ་སེང་གེ་; it should be འཇིགས་མེད་སེང་གེ་ (with final ད), as in the passage of items 31-35 of this batch, DDC dictionary p. 273 (འཇིགས་མེད) and Grammar p. 5. Correct it together in all five questions of the passage (items 21-25)."
+2fcb22e4-826f-484a-852c-9c80dec0b197,Dzongkha,ai_variation,stem_wrong,A,A,"ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+ང་གི་ ལམ་འགྲུལ།
+ལོ་ན་ ང་དང་ ང་གི་ ཆ་རོགས་ གཉིས་ ཐིམ་ཕུ་ལས་ བུམ་ཐང་ལུ་ འགྱོ་ཡི། ང་བཅས་ ནངས་པ་ ཆུ་ཚོད་ ༦ ལུ་ ཐོན་ཏེ་ ཕྱི་རུ་ ཆུ་ཚོད་ ༥ ལུ་ ལྷོད་ཡི། ལམ་ཁར་ རྡོ་ཆུ་ལ་ལུ་ མཆོད་རྟེན་ ༡༠༨ མཐོང་ཡི། བུམ་ཐང་ལུ་ ང་བཅས་ ཉིནམ་ གསུམ་ སྡོད་ཡི། ང་བཅས་ བྱམས་པའི་ལྷ་ཁང་ལུ་ མཇལ་ཁ་ ཞུ་ཡི།
+
+ཁོང་ཚུ་ བུམ་ཐང་ལུ་ ཉིནམ་ ག་དེམ་ཅིག་ སྡོད་ཡི་ག?
+
+(How many days did they stay in Bumthang?)","ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+ང་གི་ ལམ་འགྲུལ།
+ལོ་ན་ ང་དང་ ང་གི་ ཆ་རོགས་ གཉིས་ ཐིམ་ཕུ་ལས་ བུམ་ཐང་ལུ་ སོང་ཡི། ང་བཅས་ དྲོ་པ་ ཆུ་ཚོད་ ༦ ལུ་ ཐོན་ཏེ་ ཕྱི་རུ་ ཆུ་ཚོད་ ༥ ལུ་ ལྷོད་ཡི། ལམ་ཁར་ རྡོ་ཆུ་ལ་ལུ་ མཆོད་རྟེན་ ༡༠༨ མཐོང་ཡི། བུམ་ཐང་ལུ་ ང་བཅས་ ཉིནམ་ གསུམ་ སྡོད་ཡི། ང་བཅས་ བྱམས་པའི་ལྷ་ཁང་ལུ་ མཇལ་ཁ་ ཞུ་ཡི།
+
+ཁོང་ཚུ་ བུམ་ཐང་ལུ་ ཉིནམ་ ག་དེམ་ཅིག་ སྡོད་ཡི་ག?
+
+(How many days did they stay in Bumthang?)",,,,,"'In the morning' is དྲོ་པ; ནངས་པ means tomorrow (DDC pp. 423, 485). 'Went' is སོང, not འགྱོ (DDC p. 1025; Grammar pp. 89, 325). Answer not affected; see item 37 of this batch about ནངས་པ་ in the shared passage."
+38a4a607-db10-4fd2-b7e6-8b2ca8e820dd,Dzongkha,ai_variation,stem_wrong,C,C,"ཉིན་ཐོ་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the diary entry and answer the question.)
+
+ཉིན་ཐོ།
+ཟླ་བ་བཅུ་གཉིས་པའི་ཚེས་ ༣ གཟའ་ཉི་མ།
+ད་རིས་ ང་ ཨ་ཞང་དང་ཅིག་ཁར་ ཕོབ་རྗེ་ཁ་ལུ་ འགྲུལ་བསྐྱོད་ འབད་ཡི། ང་བཅས་ཀྱིས་ བྱ་ཁྲུང་ཁྲུང་ ལྔ་བཅུ་ ལྷག་ མཐོང་ཡི། བྱ་ཁྲུང་ཁྲུང་ཚུ་ བྱང་ཕྱོགས་ལས་ དགུན་ཁ་ ནཱ་ལུ་ འོངམ་ཨིན། ཨ་ཞང་གིས་ བྱ་ཁྲུང་ཁྲུང་ཚུ་ལུ་ གནོད་པ་ མ་བྱེད་ ཟེར་ སླབ་ཅི། ང་ ནངས་པ་ བྱ་ཁྲུང་ཁྲུང་ཚུ་གི་ སྐོར་ལས་ རྩོམ་ ཅིག་ བྲི་ནི་ཨིན།
+
+ཉིན་ཐོ་ བྲི་མི་ ག་དང་ཅིག་ཁར་ འགྱོ་ཡི་ག?
+
+(With whom did the writer go?)","ཉིན་ཐོ་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the diary entry and answer the question.)
+
+ཉིན་ཐོ།
+ཟླ་བ་བཅུ་གཉིས་པའི་ཚེས་ ༣ གཟའ་ཉི་མ།
+ད་རིས་ ང་ ཨ་ཞང་དང་ཅིག་ཁར་ ཕོབ་རྗེ་ཁ་ལུ་ འགྲུལ་བསྐྱོད་ འབད་ཡི། ང་བཅས་ཀྱིས་ བྱ་ཁྲུང་ཁྲུང་ ལྔ་བཅུ་ ལྷག་ མཐོང་ཡི། བྱ་ཁྲུང་ཁྲུང་ཚུ་ བྱང་ཕྱོགས་ལས་ དགུན་ཁ་ ནཱ་ལུ་ འོངམ་ཨིན། ཨ་ཞང་གིས་ བྱ་ཁྲུང་ཁྲུང་ཚུ་ལུ་ གནོད་པ་ མ་བྱེད་ ཟེར་ སླབ་ཅི། ང་ ནངས་པ་ བྱ་ཁྲུང་ཁྲུང་ཚུ་གི་ སྐོར་ལས་ རྩོམ་ ཅིག་ བྲི་ནི་ཨིན།
+
+ཉིན་ཐོ་ བྲི་མི་ ག་དང་ཅིག་ཁར་ སོང་ཡི་ག?
+
+(With whom did the writer go?)",,,,,"'Went' is སོང, not འགྱོ (DDC p. 1025; Grammar pp. 89, 325)."
+4297e229-119c-44a9-810c-168167c3010e,Dzongkha,ai_variation,stem_wrong,D,D,"ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+ང་གི་ ལམ་འགྲུལ།
+ལོ་ན་ ང་དང་ ང་གི་ ཆ་རོགས་ གཉིས་ ཐིམ་ཕུ་ལས་ བུམ་ཐང་ལུ་ འགྱོ་ཡི། ང་བཅས་ ནངས་པ་ ཆུ་ཚོད་ ༦ ལུ་ ཐོན་ཏེ་ ཕྱི་རུ་ ཆུ་ཚོད་ ༥ ལུ་ ལྷོད་ཡི། ལམ་ཁར་ རྡོ་ཆུ་ལ་ལུ་ མཆོད་རྟེན་ ༡༠༨ མཐོང་ཡི། བུམ་ཐང་ལུ་ ང་བཅས་ ཉིནམ་ གསུམ་ སྡོད་ཡི། ང་བཅས་ བྱམས་པའི་ལྷ་ཁང་ལུ་ མཇལ་ཁ་ ཞུ་ཡི།
+
+ཁོང་ཚུ་ ལྷ་ཁང་ ག་ཅི་ལུ་ མཇལ་ཁ་ ཞུ་ཡི་ག?
+
+(Which lhakhang did they visit?)","ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+ང་གི་ ལམ་འགྲུལ།
+ལོ་ན་ ང་དང་ ང་གི་ ཆ་རོགས་ གཉིས་ ཐིམ་ཕུ་ལས་ བུམ་ཐང་ལུ་ སོང་ཡི། ང་བཅས་ དྲོ་པ་ ཆུ་ཚོད་ ༦ ལུ་ ཐོན་ཏེ་ ཕྱི་རུ་ ཆུ་ཚོད་ ༥ ལུ་ ལྷོད་ཡི། ལམ་ཁར་ རྡོ་ཆུ་ལ་ལུ་ མཆོད་རྟེན་ ༡༠༨ མཐོང་ཡི། བུམ་ཐང་ལུ་ ང་བཅས་ ཉིནམ་ གསུམ་ སྡོད་ཡི། ང་བཅས་ བྱམས་པའི་ལྷ་ཁང་ལུ་ མཇལ་ཁ་ ཞུ་ཡི།
+
+ཁོང་ཚུ་ ལྷ་ཁང་ ག་ཅི་ལུ་ མཇལ་ཁ་ ཞུ་ཡི་ག?
+
+(Which lhakhang did they visit?)",,,,,"'In the morning' is དྲོ་པ; ནངས་པ means tomorrow (DDC pp. 423, 485). 'Went' is སོང, not འགྱོ (DDC p. 1025; Grammar pp. 89, 325). Answer not affected; see item 37 of this batch about ནངས་པ་ in the shared passage."
+479fda9a-389d-461b-b648-dc8180c2a165,Dzongkha,ai_variation,stem_wrong,A,A,"ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+ང་གི་ ལམ་འགྲུལ།
+ལོ་ན་ ང་དང་ ང་གི་ ཆ་རོགས་ གཉིས་ ཐིམ་ཕུ་ལས་ བུམ་ཐང་ལུ་ འགྱོ་ཡི། ང་བཅས་ ནངས་པ་ ཆུ་ཚོད་ ༦ ལུ་ ཐོན་ཏེ་ ཕྱི་རུ་ ཆུ་ཚོད་ ༥ ལུ་ ལྷོད་ཡི། ལམ་ཁར་ རྡོ་ཆུ་ལ་ལུ་ མཆོད་རྟེན་ ༡༠༨ མཐོང་ཡི། བུམ་ཐང་ལུ་ ང་བཅས་ ཉིནམ་ གསུམ་ སྡོད་ཡི། ང་བཅས་ བྱམས་པའི་ལྷ་ཁང་ལུ་ མཇལ་ཁ་ ཞུ་ཡི།
+
+ཁོང་ཚུ་ ལམ་ཁར་ ཆུ་ཚོད་ ག་དེམ་ཅིག་ འགྱོ་ཡི་ག?
+
+(How many hours were they on the road?)","ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+ང་གི་ ལམ་འགྲུལ།
+ལོ་ན་ ང་དང་ ང་གི་ ཆ་རོགས་ གཉིས་ ཐིམ་ཕུ་ལས་ བུམ་ཐང་ལུ་ སོང་ཡི། ང་བཅས་ དྲོ་པ་ ཆུ་ཚོད་ ༦ ལུ་ ཐོན་ཏེ་ ཕྱི་རུ་ ཆུ་ཚོད་ ༥ ལུ་ ལྷོད་ཡི། ལམ་ཁར་ རྡོ་ཆུ་ལ་ལུ་ མཆོད་རྟེན་ ༡༠༨ མཐོང་ཡི། བུམ་ཐང་ལུ་ ང་བཅས་ ཉིནམ་ གསུམ་ སྡོད་ཡི། ང་བཅས་ བྱམས་པའི་ལྷ་ཁང་ལུ་ མཇལ་ཁ་ ཞུ་ཡི།
+
+ཁོང་ཚུ་ ལམ་ཁར་ ཆུ་ཚོད་ ག་དེམ་ཅིག་ སོང་ཡི་ག?
+
+(How many hours were they on the road?)",,,,,"'In the morning' is དྲོ་པ; ནངས་པ means tomorrow (DDC pp. 423, 485). 'Went' is སོང, not འགྱོ (DDC p. 1025; Grammar pp. 89, 325). Key is right only if 6 is a morning departure. The passage says ནངས་པ་ ཆུ་ཚོད་ ༦, but ནངས་པ means 'tomorrow' (DDC dictionary p. 485; Grammar p. 147); morning is དྲོ་པ (dictionary p. 578, opposite of ཕྱི་རུ). A Dzongkha reader should confirm and change ནངས་པ་ to དྲོ་པ་ in the shared passage (all five questions, items 36-40)."
+4a17666c-4b3b-47ce-8708-4403df1388b5,Dzongkha,ai_variation,stem_wrong,D,D,"ཉིན་ཐོ་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the diary entry and answer the question.)
+
+ཉིན་ཐོ།
+ད་རིས་ ང་ ཨ་པ་དང་ ནུམོ་དང་གཅིག་ཁར་ སྤ་རོ་ཚེས་བཅུ་ བལྟ་བར་ འགྱོ་ཡི། ང་ གོ་ གྱོན་ཏེ་ འགྱོ་ཡི། སྔ་དྲོ་ ང་བཅས་ཀྱིས་ ཞྭ་ནག་འཆམ་ བལྟ་ཡི། ཤུལ་ལས་ ཨ་ཙ་ར་ཚུ་གིས་ དགོད་བྲ་ འབད་ཡི། ཕྱི་རུ་ ང་བཅས་ཀྱིས་ ཆ་རོགས་ཚུ་དང་གཅིག་ཁར་ ལྟོ་ ཟ་ཡི། ད་རིས་ ང་ ལེགས་ཤོམ་སྦེ་ དགའ་ཡི།
+
+ཉིན་ཐོ་བཀོད་མི་ ཚེས་བཅུ་ལུ་ ག་ཚུ་དང་གཅིག་ཁར་ འགྱོ་ཡི་ག?
+
+(With whom did the diarist go to the tshechu?)","ཉིན་ཐོ་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the diary entry and answer the question.)
+
+ཉིན་ཐོ།
+ད་རིས་ ང་ ཨ་པ་དང་ ནུམོ་དང་གཅིག་ཁར་ སྤ་རོ་ཚེས་བཅུ་ བལྟ་བར་ སོང་ཡི། ང་ གོ་ གྱོན་ཏེ་ སོང་ཡི། སྔ་དྲོ་ ང་བཅས་ཀྱིས་ ཞྭ་ནག་འཆམ་ བལྟ་ཡི། ཤུལ་ལས་ ཨ་ཙ་ར་ཚུ་གིས་ དགོད་བྲ་ འབད་ཡི། ཕྱི་རུ་ ང་བཅས་ཀྱིས་ ཆ་རོགས་ཚུ་དང་གཅིག་ཁར་ ལྟོ་ ཟ་ཡི། ད་རིས་ ང་ ལེགས་ཤོམ་སྦེ་ དགའ་ཡི།
+
+ཉིན་ཐོ་བཀོད་མི་ ཚེས་བཅུ་ལུ་ ག་ཚུ་དང་གཅིག་ཁར་ སོང་ཡི་ག?
+
+(With whom did the diarist go to the tshechu?)",,,,,"'Went' is སོང, not འགྱོ (DDC p. 1025; Grammar pp. 89, 325)."
+4c4732a7-1f97-4134-a67c-7f551530863e,Dzongkha,ai_variation,stem_wrong,D,D,"ཉིན་ཐོ་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the diary entry and answer the question.)
+
+ཉིན་ཐོ།
+ད་རིས་ ང་ ཨ་པ་དང་ ནུམོ་དང་གཅིག་ཁར་ སྤ་གྲོ་ཚེས་བཅུ་ བལྟ་བར་ འགྱོ་ཡི། ང་ གོ་ གྱོན་ཏེ་ འགྱོ་ཡི། སྔ་དྲོ་ ང་བཅས་ཀྱིས་ ཞྭ་ནག་འཆམ་ བལྟ་ཡི། ཤུལ་ལས་ ཨ་ཙ་ར་ཚུ་གིས་ དགོད་བྲ་ འབད་ཡི། ཕྱི་རུ་ ང་བཅས་ཀྱིས་ ཆ་རོགས་ཚུ་དང་གཅིག་ཁར་ ལྟོ་ ཟ་ཡི། ད་རིས་ ང་ ལེགས་ཤོམ་སྦེ་ དགའ་ཡི།
+
+ཨ་ཙ་ར་ཚུ་གིས་ ག་ཅི་ འབད་ཡི་ག?
+
+(What did the atsaras (clowns) do?)","ཉིན་ཐོ་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the diary entry and answer the question.)
+
+ཉིན་ཐོ།
+ད་རིས་ ང་ ཨ་པ་དང་ ནུམོ་དང་གཅིག་ཁར་ སྤ་རོ་ཚེས་བཅུ་ བལྟ་བར་ སོང་ཡི། ང་ གོ་ གྱོན་ཏེ་ སོང་ཡི། སྔ་དྲོ་ ང་བཅས་ཀྱིས་ ཞྭ་ནག་འཆམ་ བལྟ་ཡི། ཤུལ་ལས་ ཨ་ཙ་ར་ཚུ་གིས་ དགོད་བྲ་ འབད་ཡི། ཕྱི་རུ་ ང་བཅས་ཀྱིས་ ཆ་རོགས་ཚུ་དང་གཅིག་ཁར་ ལྟོ་ ཟ་ཡི། ད་རིས་ ང་ ལེགས་ཤོམ་སྦེ་ དགའ་ཡི།
+
+ཨ་ཙ་ར་ཚུ་གིས་ ག་ཅི་ འབད་ཡི་ག?
+
+(What did the atsaras (clowns) do?)",,,,,"Paro spelt the same way in all questions of the passage. 'Went' is སོང, not འགྱོ (DDC p. 1025; Grammar pp. 89, 325)."
+500c9845-9feb-42ef-b547-89e40274bd8d,Dzongkha,ai_generated,stem_wrong,A,A,"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+
+ང་ ཉིམ་གུང་ ______ ལཱ་ འབད་ཡི།
+
+(Choose the correct word: “I worked UNTIL noon.”)","ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+
+ང་ ཉིན་གུང་ ______ ལཱ་ འབད་ཡི།
+
+(Choose the correct word: “I worked UNTIL noon.”)",,,“Until / up to” is shown by ཚུན: ཉིམ་གུང་ཚུན་ ལཱ་ འབད་ཡི།,“Until / up to” is shown by ཚུན: ཉིན་གུང་ཚུན་ ལཱ་ འབད་ཡི།,Key right. 'Noon' is spelt ཉིན་གུང (DDC dictionary p. 289); ཉིམ་གུང is in neither book. Spelling corrected in stem and explanation. The same spelling is also in batches p091 and p094.
+5198a739-7946-4858-b8b6-261a79d7fc0d,Dzongkha,ai_variation,stem_wrong,A,A,"ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས།
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ བསམ་འཆར་འདི་ རྒྱལ་བཞི་པ་ མི་དབང་ འཇིགས་མེ་སེང་གེ་ དབང་ཕྱུག་མཆོག་གིས་ གནང་ཡི། འདི་ནང་ ཀ་ཆེན་ བཞི་ ཡོདཔ་ཨིན། དེ་ཚུ་ཡང་ དཔལ་འབྱོར་ ཡར་རྒྱས་ དང་ ལམ་སྲོལ་ ཉམས་སྲུང་ རང་བཞིན་ཁོར་ཡུག་ ཉམས་སྲུང་ དེ་ལས་ གཞུང་ ལེགས་ཤོམ་ ཚུ་ཨིན། དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ དམིགས་དོན་ཡང་ མི་ཚུ་ དགའ་སྐྱིད་ཐོག་ལུ་ སྡོད་ཚུགས་ནི་འདི་ཨིན།
+
+འོག་གི་ ག་འདི་ ཀ་ཆེན་ མེན་ན?
+
+(Which of these is NOT one of the four pillars?)","ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས།
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ བསམ་འཆར་འདི་ རྒྱལ་བཞི་པ་ མི་དབང་ འཇིགས་མེད་སེང་གེ་ དབང་ཕྱུག་མཆོག་གིས་ གནང་ཡི། འདི་ནང་ ཀ་ཆེན་ བཞི་ ཡོདཔ་ཨིན། དེ་ཚུ་ཡང་ དཔལ་འབྱོར་ ཡར་རྒྱས་ དང་ ལམ་སྲོལ་ ཉམས་སྲུང་ རང་བཞིན་ཁོར་ཡུག་ ཉམས་སྲུང་ དེ་ལས་ གཞུང་ ལེགས་ཤོམ་ ཚུ་ཨིན། དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ དམིགས་དོན་ཡང་ མི་ཚུ་ དགའ་སྐྱིད་ཐོག་ལུ་ སྡོད་ཚུགས་ནི་འདི་ཨིན།
+
+འོག་གི་ ག་འདི་ ཀ་ཆེན་ མེན་ན?
+
+(Which of these is NOT one of the four pillars?)",,,,,"The Fourth King's name corrected to འཇིགས་མེད (DDC p. 273; Grammar p. 5). Answer is right. The Fourth King's name in this shared passage is spelled འཇིགས་མེ་སེང་གེ་; it should be འཇིགས་མེད་སེང་གེ་ (with final ད), as in the passage of items 31-35 of this batch, DDC dictionary p. 273 (འཇིགས་མེད) and Grammar p. 5. Correct it together in all five questions of the passage (items 21-25)."
+59261fcb-a85e-4bc5-9f31-14432dfef516,Dzongkha,ai_generated,stem_wrong,A,A,"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+
+ཆུ་ ལེན་ ______ ཆུ་ཁ་ལུ་ འགྱོ་ཡི།
+
+(Choose the correct word: “(She) went to the river IN ORDER TO fetch water.”)","ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+
+ཆུ་ ལེན་ ______ ཆུ་ཁ་ལུ་ སོང་ཡི།
+
+(Choose the correct word: “(She) went to the river IN ORDER TO fetch water.”)",,,,,"'Went' is སོང, not འགྱོ (DDC p. 1025; Grammar pp. 89, 325)."
+6f7d432a-e81b-4eba-ac1c-53bb4cbdc16a,Dzongkha,ai_generated,stem_wrong,C,C,"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+
+ཁོ་ ཁ་ལག་ མ་ཟ་ ______ སློབ་གྲྭ་ལུ་ འགྱོ་ཡི།
+
+(Choose the correct word: “He went to school WITHOUT eating.”)","ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+
+ཁོ་ ཁ་ལག་ མ་ཟ་ ______ སློབ་གྲྭ་ལུ་ སོང་ཡི།
+
+(Choose the correct word: “He went to school WITHOUT eating.”)",,,,,"'Went' is སོང, not འགྱོ (DDC p. 1025; Grammar pp. 89, 325)."
+71f498bc-96f4-4ab3-8394-b854d3a2a4ce,Dzongkha,ai_variation,stem_wrong,C,C,"ཉིན་ཐོ་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the diary entry and answer the question.)
+
+ཉིན་ཐོ།
+ད་རིས་ ང་ ཨ་པ་དང་ ནུམོ་དང་གཅིག་ཁར་ སྤ་རོ་ཚེས་བཅུ་ བལྟ་བར་ འགྱོ་ཡི། ང་ གོ་ གྱོན་ཏེ་ འགྱོ་ཡི། སྔ་དྲོ་ ང་བཅས་ཀྱིས་ ཞྭ་ནག་འཆམ་ བལྟ་ཡི། ཤུལ་ལས་ ཨ་ཙ་ར་ཚུ་གིས་ དགོད་བྲ་ འབད་ཡི། ཕྱི་རུ་ ང་བཅས་ཀྱིས་ ཆ་རོགས་ཚུ་དང་གཅིག་ཁར་ ལྟོ་ ཟ་ཡི། ད་རིས་ ང་ ལེགས་ཤོམ་སྦེ་ དགའ་ཡི།
+
+སྔ་དྲོ་ ཁོང་གིས་ འཆམ་ ག་ཅི་ བལྟ་ཡི་ག?
+
+(Which dance did they watch in the morning?)","ཉིན་ཐོ་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the diary entry and answer the question.)
+
+ཉིན་ཐོ།
+ད་རིས་ ང་ ཨ་པ་དང་ ནུམོ་དང་གཅིག་ཁར་ སྤ་རོ་ཚེས་བཅུ་ བལྟ་བར་ སོང་ཡི། ང་ གོ་ གྱོན་ཏེ་ སོང་ཡི། སྔ་དྲོ་ ང་བཅས་ཀྱིས་ ཞྭ་ནག་འཆམ་ བལྟ་ཡི། ཤུལ་ལས་ ཨ་ཙ་ར་ཚུ་གིས་ དགོད་བྲ་ འབད་ཡི། ཕྱི་རུ་ ང་བཅས་ཀྱིས་ ཆ་རོགས་ཚུ་དང་གཅིག་ཁར་ ལྟོ་ ཟ་ཡི། ད་རིས་ ང་ ལེགས་ཤོམ་སྦེ་ དགའ་ཡི།
+
+སྔ་དྲོ་ ཁོང་གིས་ འཆམ་ ག་ཅི་ བལྟ་ཡི་ག?
+
+(Which dance did they watch in the morning?)",,,,,"'Went' is སོང, not འགྱོ (DDC p. 1025; Grammar pp. 89, 325)."
+7c161355-8776-4d87-87a0-3b867cd6d5c7,Dzongkha,ai_variation,stem_wrong,D,D,"ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+ང་གི་ ལམ་འགྲུལ།
+ལོ་ན་ ང་དང་ ང་གི་ ཆ་རོགས་ གཉིས་ ཐིམ་ཕུ་ལས་ བུམ་ཐང་ལུ་ འགྱོ་ཡི། ང་བཅས་ ནངས་པ་ ཆུ་ཚོད་ ༦ ལུ་ ཐོན་ཏེ་ ཕྱི་རུ་ ཆུ་ཚོད་ ༥ ལུ་ ལྷོད་ཡི། ལམ་ཁར་ རྡོ་ཆུ་ལ་ལུ་ མཆོད་རྟེན་ ༡༠༨ མཐོང་ཡི། བུམ་ཐང་ལུ་ ང་བཅས་ ཉིནམ་ གསུམ་ སྡོད་ཡི། ང་བཅས་ བྱམས་པའི་ལྷ་ཁང་ལུ་ མཇལ་ཁ་ ཞུ་ཡི།
+
+ལམ་འགྲུལ་འདི་ ག་ཏེ་ལས་ ག་ཏེ་ལུ་ སྨོ?
+
+(From where to where was the journey?)","ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+ང་གི་ ལམ་འགྲུལ།
+ལོ་ན་ ང་དང་ ང་གི་ ཆ་རོགས་ གཉིས་ ཐིམ་ཕུ་ལས་ བུམ་ཐང་ལུ་ སོང་ཡི། ང་བཅས་ དྲོ་པ་ ཆུ་ཚོད་ ༦ ལུ་ ཐོན་ཏེ་ ཕྱི་རུ་ ཆུ་ཚོད་ ༥ ལུ་ ལྷོད་ཡི། ལམ་ཁར་ རྡོ་ཆུ་ལ་ལུ་ མཆོད་རྟེན་ ༡༠༨ མཐོང་ཡི། བུམ་ཐང་ལུ་ ང་བཅས་ ཉིནམ་ གསུམ་ སྡོད་ཡི། ང་བཅས་ བྱམས་པའི་ལྷ་ཁང་ལུ་ མཇལ་ཁ་ ཞུ་ཡི།
+
+ལམ་འགྲུལ་འདི་ ག་ཏེ་ལས་ ག་ཏེ་ལུ་ སྨོ?
+
+(From where to where was the journey?)",,,,,"'In the morning' is དྲོ་པ; ནངས་པ means tomorrow (DDC pp. 423, 485). 'Went' is སོང, not འགྱོ (DDC p. 1025; Grammar pp. 89, 325). Answer not affected; see item 37 of this batch about ནངས་པ་ in the shared passage."
+858d801d-1831-4204-86e6-2199d8a178a1,Dzongkha,ai_generated,stem_wrong,C,C,"ས་སྟོང་ནང་ ཚིག་ཕྲད་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+
+ང་ ཨ་ཞང་ ______ མཉམ་སྦེ་ སྤ་རོ་ལུ་ འགྱོ་ཡི།
+
+(Choose the correct particle: “I went to Paro together WITH uncle.”)","ས་སྟོང་ནང་ ཚིག་ཕྲད་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+
+ང་ ཨ་ཞང་ ______ མཉམ་སྦེ་ སྤ་རོ་ལུ་ སོང་ཡི།
+
+(Choose the correct particle: “I went to Paro together WITH uncle.”)",,,,,"'Went' is སོང, not འགྱོ (DDC p. 1025; Grammar pp. 89, 325)."
+920cbb79-f0f8-4ba7-ae48-f79a883d21e2,Dzongkha,ai_variation,stem_wrong,A,A,"ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས།
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ བསམ་འཆར་འདི་ རྒྱལ་བཞི་པ་ མི་དབང་ འཇིགས་མེ་སེང་གེ་ དབང་ཕྱུག་མཆོག་གིས་ གནང་ཡི། འདི་ནང་ ཀ་ཆེན་ བཞི་ ཡོདཔ་ཨིན། དེ་ཚུ་ཡང་ དཔལ་འབྱོར་ ཡར་རྒྱས་ དང་ ལམ་སྲོལ་ ཉམས་སྲུང་ རང་བཞིན་ཁོར་ཡུག་ ཉམས་སྲུང་ དེ་ལས་ གཞུང་ ལེགས་ཤོམ་ ཚུ་ཨིན། དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ དམིགས་དོན་ཡང་ མི་ཚུ་ དགའ་སྐྱིད་ཐོག་ལུ་ སྡོད་ཚུགས་ནི་འདི་ཨིན།
+
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ བསམ་འཆར་འདི་ ག་གིས་ གནང་ཡི་ག?
+
+(Who gave the idea of Gross National Happiness?)","ཚིག་ཚན་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the passage and answer the question.)
+
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས།
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ བསམ་འཆར་འདི་ རྒྱལ་བཞི་པ་ མི་དབང་ འཇིགས་མེད་སེང་གེ་ དབང་ཕྱུག་མཆོག་གིས་ གནང་ཡི། འདི་ནང་ ཀ་ཆེན་ བཞི་ ཡོདཔ་ཨིན། དེ་ཚུ་ཡང་ དཔལ་འབྱོར་ ཡར་རྒྱས་ དང་ ལམ་སྲོལ་ ཉམས་སྲུང་ རང་བཞིན་ཁོར་ཡུག་ ཉམས་སྲུང་ དེ་ལས་ གཞུང་ ལེགས་ཤོམ་ ཚུ་ཨིན། དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ དམིགས་དོན་ཡང་ མི་ཚུ་ དགའ་སྐྱིད་ཐོག་ལུ་ སྡོད་ཚུགས་ནི་འདི་ཨིན།
+
+རྒྱལ་ཡོངས་དགའ་སྐྱིད་དཔལ་འཛོམས་ཀྱི་ བསམ་འཆར་འདི་ ག་གིས་ གནང་ཡི་ག?
+
+(Who gave the idea of Gross National Happiness?)",A: རྒྱལ་བཞི་པ་ མི་དབང་ འཇིགས་མེ་སེང་གེ་ དབང་ཕྱུག་མཆོག | B: རྒྱལ་པོ་ དང་པ་ ཨོ་རྒྱན་དབང་ཕྱུག | C: ཞབས་དྲུང་ངག་དབང་རྣམ་རྒྱལ | D: འབྲུག་པ་ཀུན་ལེགས,A: རྒྱལ་བཞི་པ་ མི་དབང་ འཇིགས་མེད་སེང་གེ་ དབང་ཕྱུག་མཆོག | B: རྒྱལ་པོ་ དང་པ་ ཨོ་རྒྱན་དབང་ཕྱུག | C: ཞབས་དྲུང་ངག་དབང་རྣམ་རྒྱལ | D: འབྲུག་པ་ཀུན་ལེགས,,,"The Fourth King's name corrected to འཇིགས་མེད (DDC p. 273; Grammar p. 5). Answer is right. The Fourth King's name in this shared passage and in option A is spelled འཇིགས་མེ་སེང་གེ་; it should be འཇིགས་མེད་སེང་གེ་ (with final ད), as in the passage of items 31-35 of this batch, DDC dictionary p. 273 (འཇིགས་མེད) and Grammar p. 5. Correct it together in all five questions of the passage (items 21-25)."
+94478a26-85b4-4618-aabe-ee2dede015a6,Dzongkha,ai_generated,stem_wrong,B,B,"ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+
+ཨམ་______་ཇ་ བཙོས་ཡི།
+
+(Choose the correct ergative particle: “Mother made tea.”)","ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+
+ཨམ་______་ཇ་ བཙོས་ཡི།
+
+(Choose the correct ergative particle: “The lady made tea.”)",,,,,"English gloss only; key unchanged. DDC p. 1087: ཨམ = lady, madam, wife; mother is ཨའི / ཨ་མ (pp. 1089, 1083)."
+98fcfbc1-b5e1-44ac-a9b4-c3c941730893,Dzongkha,ai_generated,stem_wrong,D,D,"ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+ཁོ་ ཕར་ འགྱོ་ཡི། ཤུལ་ལས་ ______ ལོག་འོང་ཡི།
+
+(Fill the blank with the opposite: “He went over THERE. Later he came back ___.”)","ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+ཁོ་ ཕར་ སོང་ཡི། ཤུལ་ལས་ ______ ལོག་འོང་ཡི།
+
+(Fill the blank with the opposite: “He went over THERE. Later he came back ___.”)",,,,,"'Went' is སོང, not འགྱོ (DDC p. 1025; Grammar pp. 89, 325)."
+9cbc574f-0721-4418-94f9-54371350829c,Dzongkha,ai_generated,stem_wrong,C,C,"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+ཨ་ཞང་གི་ ______ ན་ཡི།
+
+(Uncle's ___ (teeth) hurt.)","ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+ཨ་ཞང་གི་ ______ བསྙུངས་ཡི།
+
+(Uncle's ___ (teeth) hurt.)",,,,,"Key unchanged. The honorific noun was paired with the plain verb ན, which left plain སོ (D) open; the honorific verb is བསྙུང, past བསྙུངས (DDC p. 315)."
+9d9acd0e-9828-4bbd-bc01-cc59cbd9840d,Dzongkha,ai_generated,stem_wrong,A,A,"ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+
+ཁོང་______་ཡི་གུ་བྲི་ཡི།
+
+(Choose the correct ergative particle: “They wrote a letter.”)","ས་སྟོང་ནང་ བྱེད་སྒྲ་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+
+ཁོང་______་ཡི་གུ་བྲིས་ཡི།
+
+(Choose the correct ergative particle: “They wrote a letter.”)",,,"The ergative particle follows the same spelling rule as the genitive: གིས after ག and ང. “ཁོང” ends in ང, so: ཁོང་གིས་ཡི་གུ་བྲི་ཡི། (The Grammar of Dzongkha, ch. 5).","The ergative particle follows the same spelling rule as the genitive: གིས after ག and ང. “ཁོང” ends in ང, so: ཁོང་གིས་ཡི་གུ་བྲིས་ཡི། (The Grammar of Dzongkha, ch. 5).",Spelling only; key unchanged. The past of བྲི (write) is བྲིས (DDC p. 617).
+9db17975-df5e-4e0c-a6c5-f369e277898a,Dzongkha,ai_generated,stem_wrong,D,D,"ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+ཁོ་གིས་ སྒོ་ ______ ཞིནམ་ལས་ ནང་ན་ ཛུལ་ཡི། ཤུལ་ལས་ སྒོ་ བསྡམས་ཡི།
+
+(Fill the blank with the opposite: “He ___ the door and went in. Then he CLOSED the door.”)","ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+ཁོ་གིས་ སྒོ་ ______ ཞིནམ་ལས་ ནང་ན་ འཛུལ་ཡི། ཤུལ་ལས་ སྒོ་ བསྡམས་ཡི།
+
+(Fill the blank with the opposite: “He ___ the door and went in. Then he CLOSED the door.”)",,,,,Spelling only; key unchanged. 'Enter' is འཛུལ (DDC p. 794).
+ada78e2d-dd7a-4a0c-9ff9-44e62750f143,Dzongkha,ai_generated,stem_wrong,D,D,"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+ང་གི་ ______ ན་ཏེ་ སྨན་ཁང་ལུ་ འགྱོ་ཡི།
+
+(My ___ (eye) hurt, so I went to hospital.)","ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+ང་གི་ ______ ན་ཏེ་ སྨན་ཁང་ལུ་ སོང་ཡི།
+
+(My ___ (eye) hurt, so I went to hospital.)",,,,,"The past of འགྱོ (go) is སོང, not འགྱོ (DDC Dictionary p. 1025: སོང verb pst., fut. འགྱོ; Grammar of Dzongkha p. 89, suppletive past སོང, and p. 325 example ང་སོང་ཡི), so འགྱོ་ཡི in the stem was changed to སོང་ཡི. Key and options unchanged. Same wording appears in other PE stems/passages."
+aff6917b-fa86-4a33-8b50-9ce69b48b889,Dzongkha,ai_generated,stem_wrong,B,B,"ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+ཁོ་ ཕྱི་ཁ་ལས་ ______ ལུ་ ཛུལ་ཡི།
+
+(Fill the blank with the opposite: “He came from OUTSIDE to the ___.”)","ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+ཁོ་ ཕྱི་ཁ་ལས་ ______ ལུ་ འཛུལ་ཡི།
+
+(Fill the blank with the opposite: “He came from OUTSIDE to the ___.”)",,,,,'Enter' is spelt འཛུལ (DDC p. 794).
+b18e9590-b059-4120-a392-d247363ff3ca,Dzongkha,ai_generated,stem_wrong,A,A,"ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+ལྷོ་ཕྱོགས་ལུ་ ཚ་བ་ཨིན་རུང་ ______ ཕྱོགས་ལུ་ གྲང་ཏོག་ཏོ་ཨིན།
+
+(Fill the blank with the opposite: “It is hot in the SOUTH but cold in the ___.”)","ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+ལྷོ་ཕྱོགས་ལུ་ ཚ་བ་ཨིན་རུང་ ______ ཕྱོགས་ལུ་ ཁོད་སི་སི་ཨིན།
+
+(Fill the blank with the opposite: “It is hot in the SOUTH but cold in the ___.”)",,,,,'Cold' is ཁོད་སི་སི in the DDC dictionary (p. 75); the old word is in neither book.
+b1a0eeb7-8f56-4111-86d7-f18195988ef9,Dzongkha,ai_generated,stem_wrong,B,B,"ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+གཡག་ཚུ་ ཁ་ཡར་ འགྱོ་ཡི། ཁྱི་ ______ འགྱོ་ཡི།
+
+(Fill the blank with the opposite: “The yaks went UPWARD. The dog went ___.”)","ས་སྟོང་ནང་ འགལ་ཟླ་གི་ཚིག་ བཙུགས།
+
+གཡག་ཚུ་ ཁ་ཡར་ སོང་ཡི། ཁྱི་ ______ སོང་ཡི།
+
+(Fill the blank with the opposite: “The yaks went UPWARD. The dog went ___.”)",,,,,"The past of འགྱོ (go) is སོང, not འགྱོ (DDC Dictionary p. 1025: སོང verb pst., fut. འགྱོ; Grammar of Dzongkha p. 89, suppletive past སོང, and p. 325 example ང་སོང་ཡི), so འགྱོ་ཡི in the stem was changed to སོང་ཡི. Key and options unchanged. Same wording appears in other PE stems/passages."
+d418ad37-faa5-4af5-a944-a4c79387f553,Dzongkha,ai_variation,stem_wrong,C,C,"ཉིན་ཐོ་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the diary entry and answer the question.)
+
+ཉིན་ཐོ།
+ད་རིས་ ང་ ཨ་པ་དང་ ནུམོ་དང་གཅིག་ཁར་ སྤ་གྲོ་ཚེས་བཅུ་ བལྟ་བར་ འགྱོ་ཡི། ང་ གོ་ གྱོན་ཏེ་ འགྱོ་ཡི། སྔ་དྲོ་ ང་བཅས་ཀྱིས་ ཞྭ་ནག་འཆམ་ བལྟ་ཡི། ཤུལ་ལས་ ཨ་ཙ་ར་ཚུ་གིས་ དགོད་བྲ་ འབད་ཡི། ཕྱི་རུ་ ང་བཅས་ཀྱིས་ ཆ་རོགས་ཚུ་དང་གཅིག་ཁར་ ལྟོ་ ཟ་ཡི། ད་རིས་ ང་ ལེགས་ཤོམ་སྦེ་ དགའ་ཡི།
+
+ཕྱི་རུ་ ཉིན་ཐོ་བཀོད་མི་གིས་ ག་ཅི་ འབད་ཡི་ག?
+
+(What did the diarist do in the evening?)","ཉིན་ཐོ་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the diary entry and answer the question.)
+
+ཉིན་ཐོ།
+ད་རིས་ ང་ ཨ་པ་དང་ ནུམོ་དང་གཅིག་ཁར་ སྤ་རོ་ཚེས་བཅུ་ བལྟ་བར་ སོང་ཡི། ང་ གོ་ གྱོན་ཏེ་ སོང་ཡི། སྔ་དྲོ་ ང་བཅས་ཀྱིས་ ཞྭ་ནག་འཆམ་ བལྟ་ཡི། ཤུལ་ལས་ ཨ་ཙ་ར་ཚུ་གིས་ དགོད་བྲ་ འབད་ཡི། ཕྱི་རུ་ ང་བཅས་ཀྱིས་ ཆ་རོགས་ཚུ་དང་གཅིག་ཁར་ ལྟོ་ ཟ་ཡི། ད་རིས་ ང་ ལེགས་ཤོམ་སྦེ་ དགའ་ཡི།
+
+ཕྱི་རུ་ ཉིན་ཐོ་བཀོད་མི་གིས་ ག་ཅི་ འབད་ཡི་ག?
+
+(What did the diarist do in the evening?)",A: ཁྱིམ་ལུ་ ལོག་སྟེ་ ཉལ་ཡི | B: ཚེས་བཅུ་ལུ་ ལོག་ འགྱོ་ཡི | C: ཆ་རོགས་ཚུ་དང་གཅིག་ཁར་ ལྟོ་ ཟ་ཡི | D: ཨ་ཙ་ར་ཚུ་དང་གཅིག་ཁར་ འཆམ་ འཆམ་ཡི,A: ཁྱིམ་ལུ་ ལོག་སྟེ་ ཉལ་ཡི | B: ཚེས་བཅུ་ལུ་ ལོག་ སོང་ཡི | C: ཆ་རོགས་ཚུ་དང་གཅིག་ཁར་ ལྟོ་ ཟ་ཡི | D: ཨ་ཙ་ར་ཚུ་དང་གཅིག་ཁར་ འཆམ་ འཆམ་ཡི,,,"Paro spelt the same way in all questions of the passage. 'Went' is སོང, not འགྱོ (DDC p. 1025; Grammar pp. 89, 325)."
+dd20615f-a4a9-4d54-8027-c615aeccfe09,Dzongkha,ai_generated,stem_wrong,D,D,"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+ང་ ནངས་པ་ ཆུ་ཚོད་ ༦ ལུ་ ______ ཡི།
+
+(I ___ (got up) at 6 in the morning.)","ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+ང་ དྲོ་པ་ ཆུ་ཚོད་ ༦ ལུ་ ______ ཡི།
+
+(I ___ (got up) at 6 in the morning.)",,,,,"ནངས་པ means ""tomorrow"" (DDC Dictionary p.485; Grammar uses it only so) and clashes with the past tense; ""morning"" is དྲོ་པ (p.423). Same error in ffbc76a9, c590c784, a0512884 and the passage ""ང་གི་ ལམ་འགྲུལ"" (e.g. 20377453). Key unchanged. Dictionary p.973 gives past form ལོངས for ལོང; left as is because the bank uses ལོང་ཡི throughout, a Dzongkha reader may confirm."
+e78cd65d-6564-4078-bb60-11c29c952886,Dzongkha,ai_generated,stem_wrong,C,C,"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+
+ཆརཔ་ ཕབ་ ______ ཁོ་ སློབ་གྲྭ་ལུ་ འགྱོ་ཡི།
+
+(Choose the correct word: “EVEN THOUGH it rained, he went to school.”)","ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ག་ཅི་བཙུགས་དགོཔ་སྨོ?
+
+ཆརཔ་ ཕབ་ ______ ཁོ་ སློབ་གྲྭ་ལུ་ སོང་ཡི།
+
+(Choose the correct word: “EVEN THOUGH it rained, he went to school.”)",,,,,"'Went' is སོང, not འགྱོ (DDC p. 1025; Grammar pp. 89, 325)."
+e99c8179-15ff-4c13-9a77-7e13f6720a14,Dzongkha,ai_variation,stem_wrong,B,B,"ཉིན་ཐོ་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the diary entry and answer the question.)
+
+ཉིན་ཐོ།
+ད་རིས་ ང་ ཨ་པ་དང་ ནུམོ་དང་གཅིག་ཁར་ སྤ་རོ་ཚེས་བཅུ་ བལྟ་བར་ འགྱོ་ཡི། ང་ གོ་ གྱོན་ཏེ་ འགྱོ་ཡི། སྔ་དྲོ་ ང་བཅས་ཀྱིས་ ཞྭ་ནག་འཆམ་ བལྟ་ཡི། ཤུལ་ལས་ ཨ་ཙ་ར་ཚུ་གིས་ དགོད་བྲ་ འབད་ཡི། ཕྱི་རུ་ ང་བཅས་ཀྱིས་ ཆ་རོགས་ཚུ་དང་གཅིག་ཁར་ ལྟོ་ ཟ་ཡི། ད་རིས་ ང་ ལེགས་ཤོམ་སྦེ་ དགའ་ཡི།
+
+ཉིན་ཐོ་བཀོད་མི་ ཚེས་བཅུ་ ག་ཏེ་ བལྟ་བར་ འགྱོ་ཡི་ག?
+
+(Where did the diarist go to watch the tshechu?)","ཉིན་ཐོ་འདི་ལྷག་སྟེ་ དྲི་བ་ལུ་ལན་བྲིས།
+
+(Read the diary entry and answer the question.)
+
+ཉིན་ཐོ།
+ད་རིས་ ང་ ཨ་པ་དང་ ནུམོ་དང་གཅིག་ཁར་ སྤ་རོ་ཚེས་བཅུ་ བལྟ་བར་ སོང་ཡི། ང་ གོ་ གྱོན་ཏེ་ སོང་ཡི། སྔ་དྲོ་ ང་བཅས་ཀྱིས་ ཞྭ་ནག་འཆམ་ བལྟ་ཡི། ཤུལ་ལས་ ཨ་ཙ་ར་ཚུ་གིས་ དགོད་བྲ་ འབད་ཡི། ཕྱི་རུ་ ང་བཅས་ཀྱིས་ ཆ་རོགས་ཚུ་དང་གཅིག་ཁར་ ལྟོ་ ཟ་ཡི། ད་རིས་ ང་ ལེགས་ཤོམ་སྦེ་ དགའ་ཡི།
+
+ཉིན་ཐོ་བཀོད་མི་ ཚེས་བཅུ་ ག་ཏེ་ བལྟ་བར་ སོང་ཡི་ག?
+
+(Where did the diarist go to watch the tshechu?)",,,"To Paro (སྤ་གྲོ་ཚེས་བཅུ). ཉིན་ཐོ་བཀོད་མི = diarist (DDC Dzongkha-English Dictionary, p. 289); ཚེས་བཅུ (p. 767); the same phrase ང་བཅས་སྤ་གྲོ་ཚེས་བཅུ་འགྱོཝ་ཨིན། is in The Grammar of Dzongkha, ch. 5, p. 199.","To Paro (སྤ་རོ་ཚེས་བཅུ). ཉིན་ཐོ་བཀོད་མི = diarist (DDC Dzongkha-English Dictionary, p. 289); ཚེས་བཅུ (p. 767); the same phrase ང་བཅས་སྤ་རོ་ཚེས་བཅུ་འགྱོཝ་ཨིན། is in The Grammar of Dzongkha, ch. 5, p. 199.","Paro spelt the same way in all questions of the passage. 'Went' is སོང, not འགྱོ (DDC p. 1025; Grammar pp. 89, 325)."
+f628a54a-af50-49eb-a3fb-3a8cb55bce60,Dzongkha,ai_generated,stem_wrong,A,A,"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+ཨ་ཞང་གི་ ______ ཆག་སོ་ཡི།
+
+(Uncle's ___ (glasses) broke.)","ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+ཨ་ཞང་གི་ ______ ཆག་སོ་ཡི།
+
+(Uncle's ___ (glasses) broke. Choose the honorific word, ཞེ་ས.)",,,,,"The plain word is not wrong for an uncle in ordinary speech, and the stem did not ask for the honorific, so two options fitted. Asking for the honorific leaves only the key right. DDC p. 686: མིག་ཤེལ HON སྤྱན་ཤེལ. Blind answer was C."
+fe32173c-dc3e-49f4-b78a-647ba6d14302,Dzongkha,ai_generated,stem_wrong,B,B,"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+ཨ་ཞང་གི་ ______ ན་ཡི།
+
+(Uncle's ___ (finger) hurts.)","ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+ཨ་ཞང་གི་ ______ ན་ཡི།
+
+(Uncle's ___ (finger) hurts. Choose the honorific word, ཞེ་ས.)",,,,,"The plain word is not wrong for an uncle in ordinary speech, and the stem did not ask for the honorific, so two options fitted. Asking for the honorific leaves only the key right. DDC p. 788: མཛུབ་མོ HON ཕྱག་མཛུབ. Blind answer was C."
+ffbc76a9-d520-4783-8d39-e1b2065e3706,Dzongkha,ai_generated,stem_wrong,B,B,"ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+བླམ་ ནངས་པ་ ཆུ་ཚོད་ ༤ ལུ་ ______ ཡི།
+
+(The lama ___ (got up) at 4 in the morning.)","ས་སྟོང་ནང་ ཚིག་ཏག་ཏག་ བཙུགས།
+
+བླམ་ དྲོ་པ་ ཆུ་ཚོད་ ༤ ལུ་ ______ ཡི།
+
+(The lama ___ (got up) at 4 in the morning.)",,,,,"'In the morning' is དྲོ་པ; ནངས་པ means tomorrow (DDC pp. 423, 485)."
+f87a249d-e97d-5f5b-9bb7-abf8b78db7bb,English,original,explanation_wrong,B,B,,,,,“Accommodate” has a double “c” and a double “m”. The other spellings each drop one of these letters.,"“Accommodate” has a double “c” and a double “m”. “Accomodate” has only one “m”, “Acommodate” has only one “c”, and “Acomodate” has only one of each.","Key right. The old explanation said each wrong spelling drops one letter, but option D (Acomodate) drops two."
+64c09b62-0a54-4b58-a136-180f222f0b7b,English,historical_official,flag,B,B,,,,,,,"Official 2011 question. Key B ""Striking"" is the dictionary synonym of dramatic (sudden and striking), but the question asks for the most suitable replacement in this sentence; ""extensive physical harm"" is the natural wording and ""striking physical harm"" is not. Blind answer was A ""Extensive"". Editor to check the key against an official RCSC answer key if one exists; otherwise decide between A and B."
+8638e051-ad05-4f2a-98ea-d9db94ec9d46,English,historical_official,flag,B,B,,,,,,,"Key B (states an assumption) is defensible: the sentence is a general claim given without evidence, and it is not the last sentence. But A (the conclusion) can also be argued, because it stands in the closing paragraph and draws practical advice from the discussion. C and D are clearly wrong. Check whether RCSC published an official answer for this question; keep B unless it says A."
+1d50c435-3130-48af-8a2a-00170787e5c6,English,ai_variation,option_wrong,B,B,,,A: grown | B: grew | C: growing | D: has grown,A: grown | B: grew | C: growing | D: have grown,A completed past development with a past time reference takes the simple past: “grew from”.,"The hospital’s growth from a small dispensary is told as a past development, so the simple past “grew” is correct. “Hospital” is singular, so “have grown” is wrong; “grown” and “growing” cannot be the main verb on their own.","When solved, B ""grew"" and D ""has grown"" both fit: 1960 dates the opening of the dispensary, not the growth, so the present perfect is also correct. D changed to ""have grown"" (wrong agreement with singular ""hospital""); key B is then the only right answer."
+21c0d96f-c619-4697-8660-cde0eadf4a98,English,ai_variation,option_wrong,A,A,,,A: to | B: over | C: from | D: than,A: to | B: by | C: from | D: than,,,"Option B ""over"" is also widely accepted (""prefer walking over driving""), especially in American English, so there could be two right answers. Changed B from ""over"" to ""by""; key A unchanged."
+2b0232df-5c6e-4a64-bb15-dcf17672bd9c,English,ai_variation,option_wrong,B,B,,,A: is | B: were | C: has been | D: be,A: are | B: were | C: has been | D: be,,,"'as if he is' can also be correct when the claim may be true, so A was a second possible answer; changed to a clearly wrong form."
+638da849-0073-4eca-b812-57b907388789,English,ai_generated,option_wrong,D,D,,,A: am living | B: live? | C: do live | D: lived,A: living | B: lives | C: do live | D: lived,,,"""asked me where I am living"" is acceptable standard English when the fact is still true (backshift is optional), so A was a second right answer; ""am living"" changed to ""living"". B ""live?"" was wrong only because of a stray question mark; changed to ""lives"". Key D unchanged."
+7f106343-b324-46f0-9136-f44b29501c3d,English,ai_generated,option_wrong,C,C,,,A: am | B: was | C: were | D: be,A: am | B: will be | C: were | D: be,,,"""If I was you"" is accepted in informal English, so option B ""was"" could be defended and the stem does not say formal. B changed to ""will be""; key C unchanged and the explanation still fits."
+04d8b834-c38e-42e3-8aff-6340738226e4,English,ai_variation,stem_wrong,A,A,"Read the passage and answer the question.
+
+Bhutan’s national animal, the takin (Budorcas taxicolor whitei), is known locally as drong gimtse. It is a heavy, shaggy-coated animal of the high mountains. In summer, herds graze on alpine meadows; as the weather turns cold, they move down to lower forests, where they feed on leaves and grasses.
+
+The takin was chosen as the national animal because it is closely linked with Bhutan’s religious history and mythology: a well-known story credits the fifteenth-century saint Drukpa Kunley with creating it. The animal is also uncommon. It is listed as vulnerable on the IUCN Red List, and in Bhutan it is fully protected under Schedule I of the Forest and Nature Conservation Act of 1995.
+
+Visitors to Thimphu can see takins at the Motithang Takin Preserve. The site was once a small zoo. When the animals were set free, they did not return to the wild but wandered the streets of the capital for weeks looking for food. The forested hillside was therefore fenced off as a preserve, where the takins now live alongside a few sambar and barking deer.
+
+Under which law is the takin fully protected in Bhutan?","Read the passage and answer the question.
+
+Bhutan’s national animal, the takin (Budorcas taxicolor whitei), is known locally as drong gimtse. It is a heavy, shaggy-coated animal of the high mountains. In summer, herds graze on alpine meadows; as the weather turns cold, they move down to lower forests, where they feed on leaves and grasses.
+
+The takin was chosen as the national animal because it is closely linked with Bhutan’s religious history and mythology: a well-known story credits the fifteenth-century saint Drukpa Kunley with creating it. The animal is also uncommon. It is listed as vulnerable on the IUCN Red List, and in Bhutan it is fully protected under Schedule I of the Forest and Nature Conservation Act of Bhutan 2023.
+
+Visitors to Thimphu can see takins at the Motithang Takin Preserve. The site was once a small zoo. When the animals were set free, they did not return to the wild but wandered the streets of the capital for weeks looking for food. The forested hillside was therefore fenced off as a preserve, where the takins now live alongside a few sambar and barking deer.
+
+Under which law is the takin fully protected in Bhutan?",A: The Forest and Nature Conservation Act of 1995 | B: The IUCN Red List | C: The Motithang Preserve Rules | D: The Constitution of 1995,A: The Forest and Nature Conservation Act of Bhutan 2023 | B: The IUCN Red List | C: The Motithang Preserve Rules | D: The Constitution of 2008,"“In Bhutan it is fully protected under Schedule I of the Forest and Nature Conservation Act of 1995.” The IUCN Red List is a list of threatened species, not a Bhutanese law.","“In Bhutan it is fully protected under Schedule I of the Forest and Nature Conservation Act of Bhutan 2023.” The IUCN Red List is a list of threatened species, not a Bhutanese law.","The 1995 Act was repealed by the Forest and Nature Conservation Act of Bhutan 2023 (section 4; takin is in Schedule I, red panda in Schedule II): https://faolex.fao.org/docs/pdf/BHU224230.pdf Key A fits the passage, but the law is out of date: the 1995 Act was repealed by the 2023 Act, whose Schedule I lists the takin. Suggested: in the shared passage (all 5 takin questions) change 'Forest and Nature Conservation Act of 1995' to '... of Bhutan 2023'; then here change option A and the quote in the explanation to 2023, and option D 'The Constitution of 1995' to 'The Constitution of 2008'. Source: Forest and Nature Conservation Act of Bhutan 2023, https://faolex.fao.org/docs/pdf/BHU224230.pdf (section 4 repeals the 1995 Act)"
+4eba87a6-7903-473a-8e3b-971b0d155f39,English,ai_variation,stem_wrong,C,C,"Read the passage and answer the question.
+
+The red panda is a small, reddish-brown mammal with a long, ringed tail. In Bhutan it is found mostly in cool mountain forests of fir between about 2,400 and 3,700 metres above sea level, where bamboo grows thickly beneath the trees. In spite of its name, it is not a close cousin of the giant panda, but like the giant panda it lives mainly on bamboo leaves and shoots.
+
+Bhutan’s first nationwide survey of the animal, published in 2024, did not depend on catching or even seeing it. Instead, researchers collected droppings in the forest and studied them in the laboratory. In this way they identified at least 302 different red pandas, although they had searched only about six percent of the country. Many of the animals were living outside protected areas.
+
+The red panda still faces serious threats. New roads and the cutting of timber and bamboo break up its forest home, while grazing cattle and village dogs disturb it, and a warmer climate may change the forests it needs. The animal is protected under Schedule I of Bhutan’s Forest and Nature Conservation Act of 1995.
+
+According to the passage, at about what height above sea level is the red panda mostly found in Bhutan?","Read the passage and answer the question.
+
+The red panda is a small, reddish-brown mammal with a long, ringed tail. In Bhutan it is found mostly in cool mountain forests of fir between about 2,400 and 3,700 metres above sea level, where bamboo grows thickly beneath the trees. In spite of its name, it is not a close cousin of the giant panda, but like the giant panda it lives mainly on bamboo leaves and shoots.
+
+Bhutan’s first nationwide survey of the animal, published in 2024, did not depend on catching or even seeing it. Instead, researchers collected droppings in the forest and studied them in the laboratory. In this way they identified at least 302 different red pandas, although they had searched only about six percent of the country. Many of the animals were living outside protected areas.
+
+The red panda still faces serious threats. New roads and the cutting of timber and bamboo break up its forest home, while grazing cattle and village dogs disturb it, and a warmer climate may change the forests it needs. The animal is protected under Schedule II of the Forest and Nature Conservation Act of Bhutan 2023.
+
+According to the passage, at about what height above sea level is the red panda mostly found in Bhutan?",,,,,"The 1995 Act was repealed by the Forest and Nature Conservation Act of Bhutan 2023 (section 4; takin is in Schedule I, red panda in Schedule II): https://faolex.fao.org/docs/pdf/BHU224230.pdf Key C is right for this question. The shared passage (all 5 red panda questions) is out of date in its last sentence: the 1995 Act was repealed by the 2023 Act, which lists the red panda in Schedule II, not Schedule I. Suggested last sentence: 'The animal is protected under Schedule II of the Forest and Nature Conservation Act of Bhutan 2023.' No question in the set asks about the law, so no key changes. Source: Forest and Nature Conservation Act of Bhutan 2023, https://faolex.fao.org/docs/pdf/BHU224230.pdf (section 4 repeals the 1995 Act)"
+6aec8276-909c-4f5f-bea2-53824996633b,English,ai_variation,stem_wrong,B,B,"Read the passage and answer the question.
+
+The red panda is a small, reddish-brown mammal with a long, ringed tail. In Bhutan it is found mostly in cool mountain forests of fir between about 2,400 and 3,700 metres above sea level, where bamboo grows thickly beneath the trees. In spite of its name, it is not a close cousin of the giant panda, but like the giant panda it lives mainly on bamboo leaves and shoots.
+
+Bhutan’s first nationwide survey of the animal, published in 2024, did not depend on catching or even seeing it. Instead, researchers collected droppings in the forest and studied them in the laboratory. In this way they identified at least 302 different red pandas, although they had searched only about six percent of the country. Many of the animals were living outside protected areas.
+
+The red panda still faces serious threats. New roads and the cutting of timber and bamboo break up its forest home, while grazing cattle and village dogs disturb it, and a warmer climate may change the forests it needs. The animal is protected under Schedule I of Bhutan’s Forest and Nature Conservation Act of 1995.
+
+Which of the following is NOT mentioned in the passage as a threat to the red panda?","Read the passage and answer the question.
+
+The red panda is a small, reddish-brown mammal with a long, ringed tail. In Bhutan it is found mostly in cool mountain forests of fir between about 2,400 and 3,700 metres above sea level, where bamboo grows thickly beneath the trees. In spite of its name, it is not a close cousin of the giant panda, but like the giant panda it lives mainly on bamboo leaves and shoots.
+
+Bhutan’s first nationwide survey of the animal, published in 2024, did not depend on catching or even seeing it. Instead, researchers collected droppings in the forest and studied them in the laboratory. In this way they identified at least 302 different red pandas, although they had searched only about six percent of the country. Many of the animals were living outside protected areas.
+
+The red panda still faces serious threats. New roads and the cutting of timber and bamboo break up its forest home, while grazing cattle and village dogs disturb it, and a warmer climate may change the forests it needs. The animal is protected under Schedule II of the Forest and Nature Conservation Act of Bhutan 2023.
+
+Which of the following is NOT mentioned in the passage as a threat to the red panda?",,,,,"The 1995 Act was repealed by the Forest and Nature Conservation Act of Bhutan 2023 (section 4; takin is in Schedule I, red panda in Schedule II): https://faolex.fao.org/docs/pdf/BHU224230.pdf"
+799b0f26-5075-4067-8302-75052863588e,English,ai_variation,stem_wrong,D,D,"Read the passage and answer the question.
+
+Bhutan’s national animal, the takin (Budorcas taxicolor whitei), is known locally as drong gimtse. It is a heavy, shaggy-coated animal of the high mountains. In summer, herds graze on alpine meadows; as the weather turns cold, they move down to lower forests, where they feed on leaves and grasses.
+
+The takin was chosen as the national animal because it is closely linked with Bhutan’s religious history and mythology: a well-known story credits the fifteenth-century saint Drukpa Kunley with creating it. The animal is also uncommon. It is listed as vulnerable on the IUCN Red List, and in Bhutan it is fully protected under Schedule I of the Forest and Nature Conservation Act of 1995.
+
+Visitors to Thimphu can see takins at the Motithang Takin Preserve. The site was once a small zoo. When the animals were set free, they did not return to the wild but wandered the streets of the capital for weeks looking for food. The forested hillside was therefore fenced off as a preserve, where the takins now live alongside a few sambar and barking deer.
+
+Why was the hillside at Motithang fenced off as a preserve?","Read the passage and answer the question.
+
+Bhutan’s national animal, the takin (Budorcas taxicolor whitei), is known locally as drong gimtse. It is a heavy, shaggy-coated animal of the high mountains. In summer, herds graze on alpine meadows; as the weather turns cold, they move down to lower forests, where they feed on leaves and grasses.
+
+The takin was chosen as the national animal because it is closely linked with Bhutan’s religious history and mythology: a well-known story credits the fifteenth-century saint Drukpa Kunley with creating it. The animal is also uncommon. It is listed as vulnerable on the IUCN Red List, and in Bhutan it is fully protected under Schedule I of the Forest and Nature Conservation Act of Bhutan 2023.
+
+Visitors to Thimphu can see takins at the Motithang Takin Preserve. The site was once a small zoo. When the animals were set free, they did not return to the wild but wandered the streets of the capital for weeks looking for food. The forested hillside was therefore fenced off as a preserve, where the takins now live alongside a few sambar and barking deer.
+
+Why was the hillside at Motithang fenced off as a preserve?",,,,,"The 1995 Act was repealed by the Forest and Nature Conservation Act of Bhutan 2023 (section 4; takin is in Schedule I, red panda in Schedule II): https://faolex.fao.org/docs/pdf/BHU224230.pdf"
+856f0704-06d3-425a-b338-e58a621cf99f,English,ai_variation,stem_wrong,D,D,"Read the passage and answer the question.
+
+The red panda is a small, reddish-brown mammal with a long, ringed tail. In Bhutan it is found mostly in cool mountain forests of fir between about 2,400 and 3,700 metres above sea level, where bamboo grows thickly beneath the trees. In spite of its name, it is not a close cousin of the giant panda, but like the giant panda it lives mainly on bamboo leaves and shoots.
+
+Bhutan’s first nationwide survey of the animal, published in 2024, did not depend on catching or even seeing it. Instead, researchers collected droppings in the forest and studied them in the laboratory. In this way they identified at least 302 different red pandas, although they had searched only about six percent of the country. Many of the animals were living outside protected areas.
+
+The red panda still faces serious threats. New roads and the cutting of timber and bamboo break up its forest home, while grazing cattle and village dogs disturb it, and a warmer climate may change the forests it needs. The animal is protected under Schedule I of Bhutan’s Forest and Nature Conservation Act of 1995.
+
+How did the researchers identify the red pandas in the survey?","Read the passage and answer the question.
+
+The red panda is a small, reddish-brown mammal with a long, ringed tail. In Bhutan it is found mostly in cool mountain forests of fir between about 2,400 and 3,700 metres above sea level, where bamboo grows thickly beneath the trees. In spite of its name, it is not a close cousin of the giant panda, but like the giant panda it lives mainly on bamboo leaves and shoots.
+
+Bhutan’s first nationwide survey of the animal, published in 2024, did not depend on catching or even seeing it. Instead, researchers collected droppings in the forest and studied them in the laboratory. In this way they identified at least 302 different red pandas, although they had searched only about six percent of the country. Many of the animals were living outside protected areas.
+
+The red panda still faces serious threats. New roads and the cutting of timber and bamboo break up its forest home, while grazing cattle and village dogs disturb it, and a warmer climate may change the forests it needs. The animal is protected under Schedule II of the Forest and Nature Conservation Act of Bhutan 2023.
+
+How did the researchers identify the red pandas in the survey?",,,,,"The 1995 Act was repealed by the Forest and Nature Conservation Act of Bhutan 2023 (section 4; takin is in Schedule I, red panda in Schedule II): https://faolex.fao.org/docs/pdf/BHU224230.pdf"
+898ffb86-a18b-4567-bd5a-b0eaecc480e4,English,ai_variation,stem_wrong,A,A,"Read the passage and answer the question.
+
+The red panda is a small, reddish-brown mammal with a long, ringed tail. In Bhutan it is found mostly in cool mountain forests of fir between about 2,400 and 3,700 metres above sea level, where bamboo grows thickly beneath the trees. In spite of its name, it is not a close cousin of the giant panda, but like the giant panda it lives mainly on bamboo leaves and shoots.
+
+Bhutan’s first nationwide survey of the animal, published in 2024, did not depend on catching or even seeing it. Instead, researchers collected droppings in the forest and studied them in the laboratory. In this way they identified at least 302 different red pandas, although they had searched only about six percent of the country. Many of the animals were living outside protected areas.
+
+The red panda still faces serious threats. New roads and the cutting of timber and bamboo break up its forest home, while grazing cattle and village dogs disturb it, and a warmer climate may change the forests it needs. The animal is protected under Schedule I of Bhutan’s Forest and Nature Conservation Act of 1995.
+
+The phrase “break up” in the third paragraph most nearly means","Read the passage and answer the question.
+
+The red panda is a small, reddish-brown mammal with a long, ringed tail. In Bhutan it is found mostly in cool mountain forests of fir between about 2,400 and 3,700 metres above sea level, where bamboo grows thickly beneath the trees. In spite of its name, it is not a close cousin of the giant panda, but like the giant panda it lives mainly on bamboo leaves and shoots.
+
+Bhutan’s first nationwide survey of the animal, published in 2024, did not depend on catching or even seeing it. Instead, researchers collected droppings in the forest and studied them in the laboratory. In this way they identified at least 302 different red pandas, although they had searched only about six percent of the country. Many of the animals were living outside protected areas.
+
+The red panda still faces serious threats. New roads and the cutting of timber and bamboo break up its forest home, while grazing cattle and village dogs disturb it, and a warmer climate may change the forests it needs. The animal is protected under Schedule II of the Forest and Nature Conservation Act of Bhutan 2023.
+
+The phrase “break up” in the third paragraph most nearly means",,,,,"The 1995 Act was repealed by the Forest and Nature Conservation Act of Bhutan 2023 (section 4; takin is in Schedule I, red panda in Schedule II): https://faolex.fao.org/docs/pdf/BHU224230.pdf"
+92b2a479-427e-42ef-9841-86e56aa4a2db,English,ai_variation,stem_wrong,A,A,"Read the passage and answer the question.
+
+Bhutan’s national animal, the takin (Budorcas taxicolor whitei), is known locally as drong gimtse. It is a heavy, shaggy-coated animal of the high mountains. In summer, herds graze on alpine meadows; as the weather turns cold, they move down to lower forests, where they feed on leaves and grasses.
+
+The takin was chosen as the national animal because it is closely linked with Bhutan’s religious history and mythology: a well-known story credits the fifteenth-century saint Drukpa Kunley with creating it. The animal is also uncommon. It is listed as vulnerable on the IUCN Red List, and in Bhutan it is fully protected under Schedule I of the Forest and Nature Conservation Act of 1995.
+
+Visitors to Thimphu can see takins at the Motithang Takin Preserve. The site was once a small zoo. When the animals were set free, they did not return to the wild but wandered the streets of the capital for weeks looking for food. The forested hillside was therefore fenced off as a preserve, where the takins now live alongside a few sambar and barking deer.
+
+In the second paragraph, “a well-known story credits the fifteenth-century saint Drukpa Kunley with creating it” means that the story","Read the passage and answer the question.
+
+Bhutan’s national animal, the takin (Budorcas taxicolor whitei), is known locally as drong gimtse. It is a heavy, shaggy-coated animal of the high mountains. In summer, herds graze on alpine meadows; as the weather turns cold, they move down to lower forests, where they feed on leaves and grasses.
+
+The takin was chosen as the national animal because it is closely linked with Bhutan’s religious history and mythology: a well-known story credits the fifteenth-century saint Drukpa Kunley with creating it. The animal is also uncommon. It is listed as vulnerable on the IUCN Red List, and in Bhutan it is fully protected under Schedule I of the Forest and Nature Conservation Act of Bhutan 2023.
+
+Visitors to Thimphu can see takins at the Motithang Takin Preserve. The site was once a small zoo. When the animals were set free, they did not return to the wild but wandered the streets of the capital for weeks looking for food. The forested hillside was therefore fenced off as a preserve, where the takins now live alongside a few sambar and barking deer.
+
+In the second paragraph, “a well-known story credits the fifteenth-century saint Drukpa Kunley with creating it” means that the story",,,,,"The 1995 Act was repealed by the Forest and Nature Conservation Act of Bhutan 2023 (section 4; takin is in Schedule I, red panda in Schedule II): https://faolex.fao.org/docs/pdf/BHU224230.pdf"
+92d98cbf-da9e-481c-8b24-cc77b7e405e7,English,ai_variation,stem_wrong,A,A,"Read the passage and answer the question.
+
+Bhutan’s national animal, the takin (Budorcas taxicolor whitei), is known locally as drong gimtse. It is a heavy, shaggy-coated animal of the high mountains. In summer, herds graze on alpine meadows; as the weather turns cold, they move down to lower forests, where they feed on leaves and grasses.
+
+The takin was chosen as the national animal because it is closely linked with Bhutan’s religious history and mythology: a well-known story credits the fifteenth-century saint Drukpa Kunley with creating it. The animal is also uncommon. It is listed as vulnerable on the IUCN Red List, and in Bhutan it is fully protected under Schedule I of the Forest and Nature Conservation Act of 1995.
+
+Visitors to Thimphu can see takins at the Motithang Takin Preserve. The site was once a small zoo. When the animals were set free, they did not return to the wild but wandered the streets of the capital for weeks looking for food. The forested hillside was therefore fenced off as a preserve, where the takins now live alongside a few sambar and barking deer.
+
+According to the passage, why was the takin chosen as Bhutan’s national animal?","Read the passage and answer the question.
+
+Bhutan’s national animal, the takin (Budorcas taxicolor whitei), is known locally as drong gimtse. It is a heavy, shaggy-coated animal of the high mountains. In summer, herds graze on alpine meadows; as the weather turns cold, they move down to lower forests, where they feed on leaves and grasses.
+
+The takin was chosen as the national animal because it is closely linked with Bhutan’s religious history and mythology: a well-known story credits the fifteenth-century saint Drukpa Kunley with creating it. The animal is also uncommon. It is listed as vulnerable on the IUCN Red List, and in Bhutan it is fully protected under Schedule I of the Forest and Nature Conservation Act of Bhutan 2023.
+
+Visitors to Thimphu can see takins at the Motithang Takin Preserve. The site was once a small zoo. When the animals were set free, they did not return to the wild but wandered the streets of the capital for weeks looking for food. The forested hillside was therefore fenced off as a preserve, where the takins now live alongside a few sambar and barking deer.
+
+According to the passage, why was the takin chosen as Bhutan’s national animal?",,,,,"The 1995 Act was repealed by the Forest and Nature Conservation Act of Bhutan 2023 (section 4; takin is in Schedule I, red panda in Schedule II): https://faolex.fao.org/docs/pdf/BHU224230.pdf"
+a2f15f80-1ee8-4c22-bc9f-c48cd7a77b41,English,ai_variation,stem_wrong,B,B,"Read the passage and answer the question.
+
+Bhutan’s national animal, the takin (Budorcas taxicolor whitei), is known locally as drong gimtse. It is a heavy, shaggy-coated animal of the high mountains. In summer, herds graze on alpine meadows; as the weather turns cold, they move down to lower forests, where they feed on leaves and grasses.
+
+The takin was chosen as the national animal because it is closely linked with Bhutan’s religious history and mythology: a well-known story credits the fifteenth-century saint Drukpa Kunley with creating it. The animal is also uncommon. It is listed as vulnerable on the IUCN Red List, and in Bhutan it is fully protected under Schedule I of the Forest and Nature Conservation Act of 1995.
+
+Visitors to Thimphu can see takins at the Motithang Takin Preserve. The site was once a small zoo. When the animals were set free, they did not return to the wild but wandered the streets of the capital for weeks looking for food. The forested hillside was therefore fenced off as a preserve, where the takins now live alongside a few sambar and barking deer.
+
+Where do takin herds go when the weather turns cold?","Read the passage and answer the question.
+
+Bhutan’s national animal, the takin (Budorcas taxicolor whitei), is known locally as drong gimtse. It is a heavy, shaggy-coated animal of the high mountains. In summer, herds graze on alpine meadows; as the weather turns cold, they move down to lower forests, where they feed on leaves and grasses.
+
+The takin was chosen as the national animal because it is closely linked with Bhutan’s religious history and mythology: a well-known story credits the fifteenth-century saint Drukpa Kunley with creating it. The animal is also uncommon. It is listed as vulnerable on the IUCN Red List, and in Bhutan it is fully protected under Schedule I of the Forest and Nature Conservation Act of Bhutan 2023.
+
+Visitors to Thimphu can see takins at the Motithang Takin Preserve. The site was once a small zoo. When the animals were set free, they did not return to the wild but wandered the streets of the capital for weeks looking for food. The forested hillside was therefore fenced off as a preserve, where the takins now live alongside a few sambar and barking deer.
+
+Where do takin herds go when the weather turns cold?",,,,,"The 1995 Act was repealed by the Forest and Nature Conservation Act of Bhutan 2023 (section 4; takin is in Schedule I, red panda in Schedule II): https://faolex.fao.org/docs/pdf/BHU224230.pdf"
+bdcda24e-c659-4825-9611-dafc7102ea62,English,ai_generated,stem_wrong,C,C,"Choose the word or phrase that correctly completes the sentence.
+
+Karma is one of the ______ students in the class.","Choose the word or phrase that correctly completes the sentence.
+
+Karma is the ______ of all the students in the class.",,,“One of the …” is followed by a superlative: the brightest.,"Comparing one person with a whole group (“of all the students”) needs the superlative: the brightest. “Brighter” compares only two, and “most bright” is not the usual form.","Second right answer: ""one of the brighter students in the class"" (and ""one of the bright students"") is standard English. The new stem allows only the superlative; key C unchanged."
+e81c310e-998e-495e-92f3-475bbbb84920,English,ai_variation,stem_wrong,D,D,"Read the passage and answer the question.
+
+The red panda is a small, reddish-brown mammal with a long, ringed tail. In Bhutan it is found mostly in cool mountain forests of fir between about 2,400 and 3,700 metres above sea level, where bamboo grows thickly beneath the trees. In spite of its name, it is not a close cousin of the giant panda, but like the giant panda it lives mainly on bamboo leaves and shoots.
+
+Bhutan’s first nationwide survey of the animal, published in 2024, did not depend on catching or even seeing it. Instead, researchers collected droppings in the forest and studied them in the laboratory. In this way they identified at least 302 different red pandas, although they had searched only about six percent of the country. Many of the animals were living outside protected areas.
+
+The red panda still faces serious threats. New roads and the cutting of timber and bamboo break up its forest home, while grazing cattle and village dogs disturb it, and a warmer climate may change the forests it needs. The animal is protected under Schedule I of Bhutan’s Forest and Nature Conservation Act of 1995.
+
+Why may the real number of red pandas in Bhutan be higher than 302?","Read the passage and answer the question.
+
+The red panda is a small, reddish-brown mammal with a long, ringed tail. In Bhutan it is found mostly in cool mountain forests of fir between about 2,400 and 3,700 metres above sea level, where bamboo grows thickly beneath the trees. In spite of its name, it is not a close cousin of the giant panda, but like the giant panda it lives mainly on bamboo leaves and shoots.
+
+Bhutan’s first nationwide survey of the animal, published in 2024, did not depend on catching or even seeing it. Instead, researchers collected droppings in the forest and studied them in the laboratory. In this way they identified at least 302 different red pandas, although they had searched only about six percent of the country. Many of the animals were living outside protected areas.
+
+The red panda still faces serious threats. New roads and the cutting of timber and bamboo break up its forest home, while grazing cattle and village dogs disturb it, and a warmer climate may change the forests it needs. The animal is protected under Schedule II of the Forest and Nature Conservation Act of Bhutan 2023.
+
+Why may the real number of red pandas in Bhutan be higher than 302?",,,,,"The 1995 Act was repealed by the Forest and Nature Conservation Act of Bhutan 2023 (section 4; takin is in Schedule I, red panda in Schedule II): https://faolex.fao.org/docs/pdf/BHU224230.pdf"
