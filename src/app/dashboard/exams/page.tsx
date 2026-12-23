@@ -12,6 +12,8 @@ import { createClient } from "@/lib/supabase/server";
 import { pageStage } from "@/lib/student/default-stage";
 
 export const metadata: Metadata = { title: "Examinations" };
+// Kept in the browser for 3 minutes, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 180;
 
 export default async function ExamsPage({ searchParams }: PageProps<"/dashboard/exams">) {
   const user = await requireUser("/dashboard/exams");

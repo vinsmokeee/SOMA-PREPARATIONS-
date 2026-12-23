@@ -4,6 +4,8 @@ import { OmrPractice } from "@/components/exam/omr-practice";
 import { requireUser } from "@/lib/auth/dal";
 
 export const metadata: Metadata = { title: "OMR sketch practice" };
+// Kept in the browser for 3 minutes, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 180;
 
 export default async function OmrPracticePage() {
   await requireUser("/dashboard/omr-practice");

@@ -8,6 +8,8 @@ import { ProfileForm } from "./profile-form";
 import { entryLabel, loadMyEntry } from "@/components/app/entry-summary";
 
 export const metadata: Metadata = { title: "Profile" };
+// Kept in the browser for 3 minutes, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 180;
 
 export default async function ProfilePage() {
   const user = await requireUser("/dashboard/profile");

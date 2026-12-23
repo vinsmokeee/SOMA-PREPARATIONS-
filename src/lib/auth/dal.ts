@@ -73,14 +73,14 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const claims = claimsData?.claims;
   if (error || !claims?.sub) return null;
 
-  const [profileRes, rolesRes, permsRes] = await Promise.all([
+  const [profileRes, rolesRes, permsRes, state] = await Promise.all([
     supabase.from("profiles").select("full_name, is_active").eq("id", claims.sub).maybeSingle(),
     supabase.from("user_roles").select("role").eq("user_id", claims.sub),
     supabase.rpc("my_permissions"),
+    getSessionState(claims as unknown as Record<string, unknown>),
   ]);
 
   if (profileRes.data && profileRes.data.is_active === false) return null;
-  const state = await getSessionState(claims as unknown as Record<string, unknown>);
   if (state === "revoked" || state === "restricted") return null;
 
   let roles = ((rolesRes.data ?? []) as { role: string }[]).map((r) => r.role).filter(isAppRole);

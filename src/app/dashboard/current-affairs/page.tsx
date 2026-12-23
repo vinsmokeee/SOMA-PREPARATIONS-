@@ -11,6 +11,8 @@ import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Current affairs" };
+// Kept in the browser for 3 minutes, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 180;
 
 type TodayItem = { id: string; title: string; summary: string | null; area: string; category: string | null; verification: string; event_date: string | null };
 type Today = { day: string; items: TodayItem[]; question: { id: string; stem: string; ca_item_id: string } | null };

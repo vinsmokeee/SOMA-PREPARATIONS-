@@ -6,6 +6,8 @@ import { loadExamState } from "@/lib/student/exam-state";
 import { ScoresHint } from "@/components/student/scores-hint";
 
 export const metadata: Metadata = { title: "PE" };
+// Kept in the browser for 3 minutes, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 180;
 
 /** PE: choose Free or Premium the first time, then the PE area. */
 export default async function PePage({ searchParams }: PageProps<"/dashboard/pe">) {

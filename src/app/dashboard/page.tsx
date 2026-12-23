@@ -8,6 +8,8 @@ import { requireUser } from "@/lib/auth/dal";
 import { loadExamState } from "@/lib/student/exam-state";
 
 export const metadata: Metadata = { title: "Home" };
+// Kept in the browser for 3 minutes, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 180;
 
 const NOTICES: Record<string, { tone: "success" | "warning"; text: string }> = {
   forbidden: { tone: "warning", text: "You do not have access to that area." },
@@ -22,7 +24,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
   const user = await requireUser();
   const params = await searchParams;
   const notice = typeof params.notice === "string" ? NOTICES[params.notice] : undefined;
-  const state = await loadExamState(user.id);
+  const [state, pe, me] = await Promise.all([loadExamState(user.id), loadPackage("PE"), loadPackage("ME")]);
   if (!notice && params.choose !== "1" && state.lastStage) {
     redirect(state.lastStage === "PE" ? "/dashboard/pe" : "/dashboard/me");
   }
@@ -31,7 +33,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
     <>
       {notice ? <Alert tone={notice.tone} className="mx-auto mb-4 max-w-lg">{notice.text}</Alert> : null}
       <ExamChooser firstName={user.fullName.split(" ")[0] ?? ""} status={{ PE: status("PE"), ME: status("ME") }} />
-      <ChooserInfo packages={{ PE: await loadPackage("PE"), ME: await loadPackage("ME") }} />
+      <ChooserInfo packages={{ PE: pe, ME: me }} />
     </>
   );
 }

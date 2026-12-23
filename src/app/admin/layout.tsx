@@ -1,3 +1,5 @@
+import { Suspense, type ReactNode } from "react";
+import { ShellLoading } from "@/components/app/loading-block";
 import { AppShell } from "@/components/app/app-shell";
 import type { NavItem, NavSection } from "@/components/app/app-nav";
 import { can, requirePermission } from "@/lib/auth/dal";
@@ -7,7 +9,12 @@ export const instant = false;
 
 // Hidden from the menu at the founder's request (18 Dec 2026): AI question drafts, Imports, Historical papers, Permissions,
 // Examinations. The pages still exist (open by address); put the lines back to show them again.
-export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
+export default function AdminLayout({ children }: LayoutProps<"/admin">) {
+  // The frame shows at once; the access check and the menu follow inside it. Every page also checks access itself.
+  return <Suspense fallback={<ShellLoading home="/admin" />}><Shell>{children}</Shell></Suspense>;
+}
+
+async function Shell({ children }: { children: ReactNode }) {
   const user = await requirePermission("admin.access", "/admin");
 
   const item = (href: string, label: string, permission: Permission, exact = false): NavItem[] =>

@@ -9,6 +9,8 @@ import { createClient } from "@/lib/supabase/server";
 import { saveTrainingConfigAction } from "./actions";
 
 export const metadata: Metadata = { title: "Daily training" };
+// Kept in the browser for 1 minute, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 60;
 
 const FIELDS: [string, string, string?][] = [
   ["cycle_days", "Cycle length (days)", "Foundation, development, improvement and revision phases scale with it."],

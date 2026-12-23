@@ -20,6 +20,8 @@ function deletionDate(meEnd: string): string {
 }
 
 export const metadata: Metadata = { title: "Examination structure" };
+// Kept in the browser for 1 minute, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 60;
 
 const CYCLE_STATUSES = ["planned", "announced", "registration_open", "pe_completed", "me_completed", "closed"] as const;
 

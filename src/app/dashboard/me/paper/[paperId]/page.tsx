@@ -7,6 +7,8 @@ import { loadExamState } from "@/lib/student/exam-state";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "ME paper" };
+// Kept in the browser for 3 minutes, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 180;
 
 /** One ME paper of the student's entry: practise, mock paper and progress. ME Premium only. */
 export default async function MePaperPage({ params }: { params: Promise<{ paperId: string }> }) {

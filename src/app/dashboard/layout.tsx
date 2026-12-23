@@ -1,3 +1,5 @@
+import { Suspense, type ReactNode } from "react";
+import { ShellLoading } from "@/components/app/loading-block";
 import { AppShell } from "@/components/app/app-shell";
 import { ExamCountdown } from "@/components/app/exam-countdown";
 import { studentNav } from "@/components/app/student-nav";
@@ -10,7 +12,12 @@ import { packagesOpeningOn } from "@/lib/student/packages-opening";
 // Session-dependent area: render per request.
 export const instant = false;
 
-export default async function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
+export default function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
+  // The frame shows at once; the access check and the menu follow inside it. Every page also checks access itself.
+  return <Suspense fallback={<ShellLoading home="/dashboard" />}><Shell>{children}</Shell></Suspense>;
+}
+
+async function Shell({ children }: { children: ReactNode }) {
   const user = await requireUser("/dashboard");
   const primaryRole = user.roles.find((r) => r !== "student") ?? "student";
   const db = await createClient();

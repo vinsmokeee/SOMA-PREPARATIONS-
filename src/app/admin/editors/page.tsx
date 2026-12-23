@@ -10,6 +10,8 @@ import { formatDate } from "@/lib/utils";
 import { grantDeskAction, revokeDeskAction } from "./actions";
 
 export const metadata: Metadata = { title: "Editors" };
+// Kept in the browser for 1 minute, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 60;
 
 /** What the founder sees in the list: the subject, and "(Paper II)" for a subject group shared by several subjects. */
 const label = (d: Desk) => (d.kind === "group" ? `${d.name} (Paper II)` : d.name);

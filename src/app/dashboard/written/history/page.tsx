@@ -7,6 +7,8 @@ import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "My written answers" };
+// Kept in the browser for 3 minutes, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 180;
 
 type Item = {
   id: string; saved_at: string; answer_mode: string; word_count: number | null; transcript_status: string | null; attempt_status: string; exam_title: string; is_practice: boolean;

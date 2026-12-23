@@ -14,6 +14,8 @@ import { ActionForm } from "@/components/app/action-form";
 import { countCheckedPastPapers, publishCheckedPastPapersAction, publishVerifiedFilteredAction } from "./actions";
 
 export const metadata: Metadata = { title: "Question bank" };
+// Kept in the browser for 1 minute, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 60;
 
 const STATUSES = ["awaiting_review", "draft", "revision_requested", "verified", "published", "rejected", "archived", "ai_generated"];
 const PAGE_SIZE = 50;
@@ -34,7 +36,6 @@ export default async function QuestionsPage({ searchParams }: PageProps<"/admin/
   const page = Math.max(1, Number(str(p.page)) || 1);
 
   const db = await createClient();
-  const checked = await countCheckedPastPapers();
   let query = db
     .from("questions")
     .select("id, stage, question_type, stem, status, difficulty, origin, updated_at, subjects(name)", { count: "exact" })
@@ -47,10 +48,11 @@ export default async function QuestionsPage({ searchParams }: PageProps<"/admin/
   if (origin) query = query.eq("origin", origin);
   if (subject) query = query.eq("subject_id", subject);
   if (q) query = query.ilike("stem", `%${q.replace(/[%_\\]/g, (m) => `\\${m}`)}%`);
-  const [{ data, error, count }, counts, subjects] = await Promise.all([
+  const [{ data, error, count }, counts, subjects, checked] = await Promise.all([
     query,
     db.rpc("question_status_counts"),
     db.from("subjects").select("id, stage, name").eq("is_active", true).order("sort_order"),
+    countCheckedPastPapers(),
   ]);
   const rows: ListRow[] = ((data ?? []) as unknown as (Omit<ListRow, "subject"> & { subjects: { name: string } | null })[]).map(({ subjects: s, ...r }) => ({ ...r, subject: s?.name ?? null }));
   const byStatus = new Map<string, number>();

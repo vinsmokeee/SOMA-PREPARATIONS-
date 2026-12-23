@@ -13,6 +13,8 @@ import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Written answers" };
+// Kept in the browser for 3 minutes, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 180;
 
 type Q = { id: string; stem: string; question_type: string; marks: number; word_limit: number | null; subject: string | null; topic: string | null; paper_id: string | null; paper: string | null; category: string | null; exam_year: number | null; is_free_sample: boolean; has_access: boolean; attempts: number; last_score: number | null; last_max: number | null };
 

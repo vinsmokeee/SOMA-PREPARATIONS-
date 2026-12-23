@@ -11,6 +11,8 @@ import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Editor desk" };
+// Kept in the browser for 1 minute, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 60;
 
 type Row = { id: string; stage: string; question_type: string; stem: string; status: string; flagged: boolean; flag_note: string | null;
   needs_answer: boolean; subject: string | null; paper: string | null; specialisation: string | null; source_year: number | null };

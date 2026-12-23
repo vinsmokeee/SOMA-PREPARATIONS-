@@ -7,6 +7,8 @@ import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "ME by subject" };
+// Kept in the browser for 1 minute, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 60;
 
 type Unit = { paper_id: string; specialisation_id: string | null; subject_group_id: string | null; paper_code: string; paper_title: string; unit_name: string; waiting: number; flagged: number; published: number; ready: number };
 

@@ -9,6 +9,8 @@ import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "PE section list" };
+// Kept in the browser for 1 minute, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 60;
 
 const WAITING = ["awaiting_review", "draft", "ai_generated"];
 const TABS = [{ key: "waiting", label: "Waiting" }, { key: "ready", label: "Ready to publish" }, { key: "flagged", label: "Flagged" }, { key: "published", label: "Published" }] as const;

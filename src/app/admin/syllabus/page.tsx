@@ -8,6 +8,8 @@ import { createClient } from "@/lib/supabase/server";
 import { createSubject, createTopic, setSubjectActive, setTopicActive } from "../actions";
 
 export const metadata: Metadata = { title: "Subjects & topics" };
+// Kept in the browser for 1 minute, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 60;
 
 type Topic = { id: string; subject_id: string; parent_id: string | null; name: string; slug: string; is_active: boolean };
 type Subject = { id: string; stage: "PE" | "ME"; name: string; slug: string; is_official: boolean; is_active: boolean; description: string | null };

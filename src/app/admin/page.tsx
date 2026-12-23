@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { CheckCircle2, Circle } from "lucide-react";
 import { PageTitle } from "@/components/app/app-shell";
@@ -11,21 +12,28 @@ import { formatUsd } from "@/lib/ai/prices";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Administration" };
+// Kept in the browser for 1 minute, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 60;
 
 type Counts = Record<"students" | "staff" | "questions_published" | "questions_in_review" | "source_documents" | "messages_new" | "orders_awaiting", number>;
+
+/** The heaviest figures on this page: they arrive on their own, so nothing else waits for them. */
+async function EditorProgressSection() {
+  const { data } = await (await createClient()).rpc("admin_editor_progress");
+  return <EditorProgressCard p={(data ?? null) as EditorProgress | null} />;
+}
 
 export default async function AdminOverview() {
   const user = await requirePermission("admin.access");
   const supabase = await createClient();
-  const [{ data, error }, unverified, { data: online }, { data: subs }, { data: fundsData }, { data: progressData }] = await Promise.all([
+  const [{ data, error }, unverified, { data: online }, { data: subs }, { data: fundsData }, { data: cycleRows }] = await Promise.all([
     supabase.rpc("admin_overview_counts"),
     supabase.from("exam_papers").select("id", { count: "exact", head: true }).eq("verification_status", "unverified"),
     supabase.rpc("admin_online_now"),
     supabase.rpc("admin_subscriber_counts"),
     can(user, "ai.run") ? supabase.rpc("admin_ai_funds") : Promise.resolve({ data: null }),
-    can(user, "users.manage") ? supabase.rpc("admin_editor_progress") : Promise.resolve({ data: null }),
+    supabase.from("exam_cycles").select("name, pe_date, me_start_date, me_end_date").order("year", { ascending: false }).limit(1),
   ]);
-  const { data: cycleRows } = await supabase.from("exam_cycles").select("name, pe_date, me_start_date, me_end_date").order("year", { ascending: false }).limit(1);
   const cyc = cycleRows?.[0] ?? null;
   const missingDates = cyc ? ([["PE date", cyc.pe_date], ["ME starts", cyc.me_start_date], ["ME ends", cyc.me_end_date]] as [string, string | null][]).filter(([, v]) => !v).map(([k]) => k) : [];
   const funds = fundsData ? computeFunds(fundsData as FundsData) : null;
@@ -118,7 +126,7 @@ export default async function AdminOverview() {
           return href ? <Link key={label} href={href}>{body}</Link> : <div key={label}>{body}</div>;
         })}
       </div>
-      <EditorProgressCard p={(progressData ?? null) as EditorProgress | null} />
+      {can(user, "users.manage") ? <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-xl bg-muted" role="status" aria-label="Loading editor progress" />}><EditorProgressSection /></Suspense> : null}
       <Card className="mt-8">
         <CardHeader>
           <CardTitle>Launch checklist ({doneCount} of {checklist.length} done)</CardTitle>

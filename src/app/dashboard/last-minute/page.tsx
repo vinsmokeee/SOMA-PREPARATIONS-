@@ -5,6 +5,8 @@ import { pageStage } from "@/lib/student/default-stage";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Last-minute summary" };
+// Kept in the browser for 3 minutes, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 180;
 
 export default async function LastMinutePage({ searchParams }: PageProps<"/dashboard/last-minute">) {
   const user = await requireUser("/dashboard/last-minute");

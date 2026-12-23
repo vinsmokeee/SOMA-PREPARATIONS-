@@ -7,6 +7,8 @@ import { formatDate } from "@/lib/utils";
 import { markNotificationsReadAction } from "../subscription/actions";
 
 export const metadata: Metadata = { title: "Notifications" };
+// Kept in the browser for 3 minutes, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
+export const unstable_dynamicStaleTime = 180;
 
 export default async function NotificationsPage() {
   await requireUser("/dashboard/notifications");
