@@ -50,3 +50,6 @@ CHECK|f9efa821: deity ལེགས་སྐྱེས་མགོན་པོ -> 
 བརྟན་པ་སྟེར་ཏེ།|བརྟན་པ་སྟེར་བའི་ལས་འབདཝ་ཨིན།|fbf1fffb
 མི་ཕམ་གི|མི་ཕམ་གྱི|3044bf67 and others (མི་ཕམ་ གི་)
 (Layout: the 2012 paper|remove staff note|stems 6de37b5f 8ffca889 b5a4f43c bbc765b4 cbdbf917 e9c2aaef
+འོད་ལ་ཁ|ཨོ་ལ་ཁ|Olakha (founder)
+ལྕང་སྤྱི་སྤྱི|ལྕང་ཇི་ཇི|Changjiji (founder)
+ཐོན་རླུང་ཀླད་ཀོར|ཀར་བཱོན་བར་གནས|carbon neutral (founder)
