@@ -46,3 +46,10 @@ Write Dzongkha you are sure of: short, plain sentences, words you checked. If yo
 Plain text only (line breaks are shown; no markdown). Never copy long passages out of the books. Never put a real person's ID number,
 phone or invented reference in an answer; use "......".
 When done reply with ONE line: batch, checked, ok/change/flag counts, how many low confidence.
+
+## Rules settled while checking (follow these, so that all batches agree)
+- "If": བ་ཅིན after soft-stem verbs (འབད་བ་ཅིན), པ་ཅིན after all other verbs, also after ང (བཏང་པ་ཅིན, མཐོང་པ་ཅིན, བྱིན་པ་ཅིན). Grammar p. 280-281.
+- Witnessed past: ཅི after p, n, m sounds; ཡི after vowels and ང (also བཏོགས་ཡི). Grammar p. 243.
+- Heading "introduction" is འགོ་བཙུགས། (dictionary p. 156), not མགོ་བཙུགས།.
+- identity ངོ་རྟགས (not ངོ་རྐྱང / ངོ་རྐྱེན); daily ཉིན་བསྟར; some ལ་ལུ་ཅིག; a few དག་པ་ཅིག (not ཁ་ཙམ / ཁ་ཙང); only ཁོ་ན; thirteen arts བཟོ་རིག་བཅུ་གསུམ; look down on མཐོང་ཆུང; self-reliant རང་མགོ་རང་འདྲོང; carbon neutral ཐོན་རླུང་ཀླད་ཀོར; Gelephu Mindfulness City དགེ་ལེགས་ཕུག་དྲན་ཤེས་ཁྲོམ་ཚོགས (flag for the teacher).
+- Remove English labels "(key points)", "(outline ...)", "(New question)", "(new)", "Claude", page references and notes about old marks or word counts.
