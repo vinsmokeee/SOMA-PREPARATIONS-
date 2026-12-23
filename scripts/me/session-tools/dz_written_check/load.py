@@ -10,9 +10,10 @@ A={r['id']:r for w in ('published','waiting') if os.path.exists(f'/tmp/dzw/all_{
 log=csv.writer(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),f'changes_{DAY}.csv'),'a')); done=0; left=[]
 for n in a:
     todo=[o for o in json.load(open(f'/tmp/dzw/out/{n}.json')) if o['verdict']!='ok' and o['id'][:8] not in skip]
-    for i in range(0,len(todo),12):
+    N=max(1,min(12,int(40000/max(1,max((len(json.dumps(o,ensure_ascii=False).encode())+2*len((A[o['id']]['stem']+(A[o['id']]['model_answer'] or '')).encode())) for o in todo) if todo else 1))))
+    for i in range(0,len(todo),N):
         st=[]
-        for o in todo[i:i+12]:
+        for o in todo[i:i+N]:
             r=A[o['id']]; s=[]
             if o.get('new_answer'): s.append('model_answer='+q(o['new_answer'].strip()))
             if o.get('new_stem'): s.append('stem='+q(o['new_stem']))
@@ -25,7 +26,7 @@ for n in a:
             st.append(f"update public.questions set {', '.join(s)} where id='{o['id']}' and stem={q(r['stem'])} and model_answer is not distinct from "+(q(r['model_answer']) if r['model_answer'] is not None else 'null')+' returning id')
         if not st: continue
         got={x['id'] for x in run('with '+', '.join(f'u{k} as ({x})' for k,x in enumerate(st))+' '+' union all '.join(f'select id from u{k}' for k in range(len(st))))}
-        for o in todo[i:i+12]:
+        for o in todo[i:i+N]:
             if o['id'] in got: done+=1; log.writerow([o['id'],n,o['verdict'],o['confidence'],o['why'],o.get('source') or '',o.get('flag_note') or ''])
             else: left.append(o['id'])
 print('saved',done,'not saved',left)

@@ -1,0 +1,13 @@
+# wrong -> right (confirmed in the books during the check; look at each hit before changing)
+ངོ་རྐྱེན|ངོ་རྟགས|identity
+ངོ་རྐྱང|ངོ་རྟགས|identity
+ཉིན་བསར|ཉིན་བསྟར|daily
+ཟོ་རིག་ཆུ|བཟོ་རིག་བཅུ|Zorig Chusum
+ཁྲམ་ཏོང་ཏོ|ཕྲང་ཏང་ཏ|honest
+མདའ་ཡོར|འབའ|archery target
+ཡུད་རིང|ཐག་རིང|far
+ཐབ་རྩོད|འཐབ་རྩོད|quarrel (only without the leading a)
+ཐབ་འཁྲུག|འཐབ་འཁྲུག|quarrel (same)
+འདི་སུང|བདེ་སྲུང|De-suung
+ཁ་ཙ་ཅིག|དག་པ་ཅིག / ཨ་ཙི་ཅིག|a few / a little
+གནམ་ཞོགས|དྲོ་པ|morning

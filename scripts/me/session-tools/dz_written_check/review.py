@@ -1,6 +1,6 @@
 """Show a finished batch for the main session's review. Usage: review.py p07 [p08 ...]. Checks ids, marks and leftovers, then prints every change old -> new."""
 import json,re,sys,difflib
-NOTE=re.compile(r"claude|to confirm|key points\)|\boutline -|DDC|\(new\)|Grammar of Dzongkha|བལྟ་དགོ\)",re.I)
+NOTE=re.compile(r"claude|to confirm|\boutline -|DDC|\(new\)|Grammar of Dzongkha|བལྟ་དགོ\)",re.I)
 A={r['id']:r for w in ('published','waiting') for r in (json.load(open(f'/tmp/dzw/all_{w}.json')) if __import__('os').path.exists(f'/tmp/dzw/all_{w}.json') else [])}
 def diff(a,b):
     a=re.findall(r'[^་།\s]+[་།\s]*|\s+',a or ''); b=re.findall(r'[^་།\s]+[་།\s]*|\s+',b or ''); o=[]
