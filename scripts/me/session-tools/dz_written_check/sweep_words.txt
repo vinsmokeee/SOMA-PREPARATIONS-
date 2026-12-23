@@ -1,0 +1,55 @@
+# wrong -> right (confirmed in the books during the check; look at each hit before changing)
+ངོ་རྐྱེན|ངོ་རྟགས|identity
+ངོ་རྐྱང|ངོ་རྟགས|identity
+ཉིན་བསར|ཉིན་བསྟར|daily
+ཟོ་རིག་ཆུ|བཟོ་རིག་བཅུ|Zorig Chusum
+ཁྲམ་ཏོང་ཏོ|ཕྲང་ཏང་ཏ|honest
+མདའ་ཡོར|འབའ|archery target
+ཡུད་རིང|ཐག་རིང|far
+ཐབ་རྩོད|འཐབ་རྩོད|quarrel (only without the leading a)
+ཐབ་འཁྲུག|འཐབ་འཁྲུག|quarrel (same)
+འདི་སུང|བདེ་སྲུང|De-suung
+ཁ་ཙ་ཅིག|དག་པ་ཅིག / ཨ་ཙི་ཅིག|a few / a little
+གནམ་ཞོགས|དྲོ་པ|morning
+ཟོལ་ཟོབ|རྫུན་མ / མགུ་སྐོར|fake, fraud
+ཞི་བདེ་སེམས་བརྩེའི་ གྲོང་ཁྱེར|དགེ་ལེགས་ཕུག་ དྲན་ཤེས་ཁྲོམ་ཚོགས|Gelephu Mindfulness City (teacher to confirm)
+མགོ་བཙུགས།|འགོ་བཙུགས།|heading introduction (dictionary p.156)
+ཁོ་ར་ མེན་པར|ཁོ་ན་ མེན་པར|only
+ཁ་ཙམ་ཅིག|ལ་ལུ་ཅིག|some
+ཁ་རྗེ|སྤྱོད་ལམ|conduct (look at each)
+ཉེས་འགེལ|ཁྲིམས་འགལ|crime (look at each)
+CHECK|marking guides whose item marks add up to less than the question's marks (left behind when marks were raised)|all
+CHECK|stem line "(Marks: N - set to the latest RCSC layout; the YYYY paper gave M.)" shown to students -> "(Marks: N)"|all
+CHECK|stem note "ད་ལྟོའི་དྲི་ཤོག་གི་ གཞི་ཚད་དང་འཁྲིལ་ཏེ། RCSC 20YY ནང་ སྐུགས་ N ཡོད" -> marks only|all
+ཉོ་ལོག|ངན་ལྷད|corruption
+ལས་བླངས|ཁས་བླངས|volunteer
+ཡུད་སྡོད|འཛེམ|abstain
+ད་སུང|བདེ་སྲུང|Desuung
+ལ་ལོ་|ལ་ལུ་|some
+ལོ་བསར|ལོ་བསྟར|yearly
+ད་རིས་ནངས|ད་རེས་ནངས|nowadays
+ལོག་ཡོང|ལོག་འོང|come back
+ཀི་དུ|སྐྱིད་སྡུག|Kidu
+ཆུ་ལོག|ཆུ་རུད|flood
+སྟོང་མ་སྦེ|སྟོངམ་སྦེ|wasted
+ཐམ་ཨང|ས་ཁྲམ་ཨང|thram number
+མཐོ་བཅས|(remove)|doubtful respectful form
+གོང་འོག་ཏུ|(check)|doubtful letter opening
+ཉེ་གྲངས|ཉེ་ཆར|recently
+ཡིན་ཙང|དེ་འབདཝ་ལས|Tibetan "therefore"
+གནོད་པ་ཐོག|གནོད་པ་ཕོག|harm
+འཇོན་ཐངས|འཇོན་ཐང|ability (check, both may be used)
+ཕྱི་འགྱངས|ཕར་འགྱང|postponed
+CHECK|512e2a9c passage title ངོ་རྐྱང; 34f94886 passage ལ་ལོ་ཅིག and ལས་བླངས (and copies in sibling questions)|stems
+CHECK|f9efa821: deity ལེགས་སྐྱེས་མགོན་པོ -> ལས་མགོན, wrong particle, page note in answer|one
+བོན་པོ|བློན་པོ|minister (not shaman): f10866c9 stem; look at each
+མགུ་ཏོག|མགུ་ཏོ|head (dict p.147); མགུ་ཏོག་གི -> མགུ་ཏོའི; ~24 places
+ནང་འཇུག།|འགོ་བཙུགས།|essay heading, 94 waiting; heading only
+མ་བརྗོདཔར|མ་བརྗོད་པར|2b4deba4
+ཆུས་སྐྱེས|ཆུ་སྐྱེས|3360cf9a
+བརྟན་པ་སྟེར་ཏེ།|བརྟན་པ་སྟེར་བའི་ལས་འབདཝ་ཨིན།|fbf1fffb
+མི་ཕམ་གི|མི་ཕམ་གྱི|3044bf67 and others (མི་ཕམ་ གི་)
+(Layout: the 2012 paper|remove staff note|stems 6de37b5f 8ffca889 b5a4f43c bbc765b4 cbdbf917 e9c2aaef
+འོད་ལ་ཁ|ཨོ་ལ་ཁ|Olakha (founder)
+ལྕང་སྤྱི་སྤྱི|ལྕང་ཇི་ཇི|Changjiji (founder)
+ཐོན་རླུང་ཀླད་ཀོར|ཀར་བཱོན་བར་གནས|carbon neutral (founder)
