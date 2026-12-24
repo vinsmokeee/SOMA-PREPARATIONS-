@@ -1,59 +1,62 @@
-# Each scene: id, eyebrow, title, points, lines (one line = one spoken sentence group = subtitles)
 SCENES=[
 ("intro","","",[],[
- "Every year, graduates across Bhutan prepare for the Bhutan Civil Service Examination, the BCSE.",
- "Many of them live far from coaching classes and study materials.",
- "Merit Guide is an online platform that helps them prepare, wherever they are."]),
+ "Every year, graduates all over Bhutan prepare for the Bhutan Civil Service Examination, the BCSE.",
+ "But many of them live far away from coaching classes and study materials.",
+ "Merit Guide was made for them. It's an online platform that helps graduates prepare, wherever they are."]),
 ("what","What it is","A website for BCSE preparation",["Works on a phone or a computer","Covers the PE and the ME"],[
- "Merit Guide is a website. It works on a phone or a computer, so a student only needs an internet connection.",
- "The BCSE has two stages: the Preliminary Examination, or PE, and the Main Examination, or ME.",
- "Merit Guide prepares students for both."]),
+ "Merit Guide is a website. It works on a phone or a computer, so all a student needs is an internet connection.",
+ "The BCSE has two stages: the Preliminary Examination, or PE, and the Main Examination, or ME. Merit Guide covers both.",
+ "Let's see how it works. First, the student clicks here, to create a free account."]),
 ("signup","Step 1","Create a free account",["Free to join","Choose PE or ME"],[
- "To begin, a student creates a free account.",
- "Then the student chooses which exam to prepare for: the PE or the ME."]),
-("pe","Preliminary Examination","The PE home page",["Four sections","One free test every day","Full 100-question mock tests"],[
- "Let us start with the PE. It is a multiple-choice exam with four sections: English, Dzongkha, Aptitude and Data Interpretation.",
- "Every day, a student can take one free test of twenty-five questions.",
- "Students with the paid package can also take full mock tests of one hundred questions, timed like the real exam."]),
+ "They fill in their details, agree to the terms, and the account is ready to be created.",
+ "Then they choose the exam they're preparing for. Let's start with the PE."]),
+("pe","Preliminary Examination","The PE home page",["Four sections","One free test every day"],[
+ "This is the PE home page. The PE is a multiple-choice exam, with four sections: English, Dzongkha, Aptitude and Data Interpretation.",
+ "Every day, a student can take one free test, with twenty-five questions. Let's open it."]),
 ("room","Exam room","Practice that feels like the real exam",["A clock that is always visible","Circles to shade, like an OMR sheet","Answers saved automatically"],[
- "Every test opens in an exam room, with a clock that is always visible.",
- "In the real PE, answers are shaded on an OMR sheet. So here too, the student shades the circle beside the answer.",
- "Each answer is saved automatically. If the internet drops, the student can come back and continue.",
- "Students can mark a question for review, and check everything before they submit."]),
+ "This is the exam room. The clock is always visible, just like in a real exam.",
+ "In the real PE, answers are shaded on an OMR sheet. So here too, the student shades the circle.",
+ "Every answer is saved automatically. If the internet drops, the student can come back and carry on.",
+ "A question can be marked for review. And when everything is done, the student checks the test and submits it."]),
 ("result","After the test","Results and a coach",["Marks for every section","Where marks were lost","Correct answers, with reasons"],[
- "When the test is submitted, the result appears straight away.",
- "A coach shows where marks were lost, and what to study next.",
- "Every question also has its correct answer and an explanation, so students learn from their mistakes."]),
-("me","Main Examination","Papers for each category",["Education, Dzongkha, Finance, Administration, Technical","About 50 technical subjects","Paper I, Paper II and Paper III"],[
- "The Main Examination is different, because most of the answers are written.",
- "The student first chooses a category, and then a subject. There are about fifty technical subjects, such as Civil Engineering, Agriculture and Nursing.",
- "After that, the student sees the papers for that subject.",
- "Each mock paper follows the pattern of the real paper, with the same kind of questions, marks and time."]),
+ "The result comes straight away, with marks for every section.",
+ "Then a coach explains where marks were lost, and what to study next.",
+ "And every question shows the correct answer, with the reason, so students learn from their mistakes."]),
+("full","PE package","About 50 full practice papers",["100 questions in each paper","New questions every time"],[
+ "With the PE package, students get full mock tests, with one hundred questions each.",
+ "There are enough questions for about fifty full papers, so every paper brings new questions.",
+ "A few that the student got wrong before also come back, for a second chance."]),
+("me","Main Examination","Papers for your own subject",["About 50 technical subjects","Only questions for your own subject","Up to 10 new mocks for each paper"],[
+ "Now, the Main Examination. This one is different, because most of the answers are written.",
+ "The student picks a category, and then their own subject. There are about fifty technical subjects, like Civil Engineering, Agriculture and Nursing.",
+ "From here on, every paper is related to the subject they chose.",
+ "There are up to ten new mock papers for each of Papers One, Two and Three. That's up to thirty fresh examinations."]),
 ("write","Written answers","Type it, or write it on paper",["English answers are typed","Dzongkha, drawings and calculations can be sent as photos"],[
  "English answers are typed directly on the screen.",
- "Dzongkha answers, drawings and calculations can be written on paper, and uploaded as a photo."]),
-("mark","AI marking","Marks and advice on written answers",["Marked by AI, using a marking guide","What was good, and what was missing","A model answer to compare with"],[
- "The written answer is then marked by artificial intelligence, using a marking guide.",
- "The student sees the marks, what was good, and what was missing.",
- "A model answer is also given, so the student can compare.",
- "These marks are only a guide for practice. They are not official RCSC marks, and the website says so clearly."]),
+ "Dzongkha answers, drawings and calculations can be written on paper, and uploaded as a photo. Then the student submits the paper."]),
+("mark","AI marking","Marks and advice on written answers",["Marked by AI, using a marking guide","What was good, and what to improve","A model answer to compare with"],[
+ "The answer is then marked by artificial intelligence, using a marking guide.",
+ "The student sees their marks, what was good, and what could be better,",
+ "along with a model answer to compare with.",
+ "These marks are only a guide for practice. They're not official RCSC marks, and the website says so clearly."]),
 ("daily","Every day","Tools that build a study habit",["Daily plan","Current affairs","Notebook","OMR practice","My scores"],[
- "Merit Guide also helps students study a little every day.",
- "There is a daily plan, with short tasks.",
- "There is current affairs practice, with questions on recent news.",
- "A notebook keeps the questions a student has answered correctly, for quick revision.",
- "Students can practise shading an OMR sheet,",
- "and they can see their progress in each subject."]),
-("quality","Our questions","Accuracy comes first",["More than 39,000 practice questions","Based on the pattern of past BCSE papers","Doubtful questions are taken out and checked again"],[
+ "Merit Guide also helps students study a little every day. The home page gives them a daily plan, with short tasks.",
+ "They can practise current affairs, with questions on recent news.",
+ "They can revise from their notebook, which keeps the questions they've answered correctly.",
+ "They can practise shading the OMR sheet, and see if a scanner would read it.",
+ "And they can follow their progress, subject by subject."]),
+("quality","Our questions","Accuracy comes first",["Based on the pattern of past BCSE papers","Checked against trusted sources","Edited before publishing"],[
  "Today, Merit Guide has more than thirty-nine thousand practice questions, based on the pattern of past BCSE papers.",
- "When there is a doubt about an answer, the question is taken out and sent back to be checked."]),
-("trust","How we work","Independent, private and simple",["Independent of the RCSC","Each student's answers and results stay private","No live classes or tutoring"],[
- "Merit Guide is an independent service. It is not part of the RCSC, and students are always asked to follow the official RCSC announcements.",
- "One student cannot see another student's answers or results.",
- "It is a fully automatic service. There are no live classes and no tutoring."]),
-("price","Packages","Free to start, one payment to upgrade",[],[
- "Students can start with free PE practice.",
- "There are two paid packages, each with a single payment: Nu. 1,199 for the PE, and Nu. 2,199 for the ME."]),
+ "The answers come from trusted sources, such as laws, official websites and textbooks, and they are edited before publishing.",
+ "And if there's any doubt about an answer, the question is taken out, and checked again."]),
+("trust","How we work","Independent, private and simple",[],[
+ "Merit Guide is an independent service. It's not part of the RCSC, and students are always asked to follow the official RCSC announcements.",
+ "One student can't see another student's answers or results.",
+ "And it's fully automatic. There are no live classes, and no tutoring."]),
+("price","Packages","",[],[
+ "Students can start for free, with the PE. After that, there are two packages, each with a single payment.",
+ "The PE package is Nu. 1,199, and the ME package is Nu. 2,199.",
+ "And there's a launch offer. The first one hundred students of each package pay less: Nu. 999 for the PE, and Nu. 1,999 for the ME."]),
 ("end","","",[],[
  "Our aim is simple: to help every graduate in Bhutan prepare well, wherever they live.",
  "Thank you for watching."]),

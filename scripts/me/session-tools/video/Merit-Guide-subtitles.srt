@@ -1,219 +1,283 @@
 1
-00:00:01,200 --> 00:00:07,872
-Every year, graduates across Bhutan prepare for the Bhutan Civil Service Examination, the BCSE.
+00:00:01,100 --> 00:00:07,395
+Every year, graduates all over Bhutan prepare for the Bhutan Civil Service Examination, the BCSE.
 
 2
-00:00:08,022 --> 00:00:12,288
-Many of them live far from coaching classes and study materials.
+00:00:07,564 --> 00:00:12,184
+But many of them live far away from coaching classes and study materials.
 
 3
-00:00:12,438 --> 00:00:17,184
-Merit Guide is an online platform that helps them prepare, wherever they are.
+00:00:12,276 --> 00:00:13,893
+Merit Guide was made for them.
 
 4
-00:00:18,284 --> 00:00:20,040
-Merit Guide is a website.
+00:00:13,893 --> 00:00:17,696
+It's an online platform that helps graduates prepare, wherever they are.
 
 5
-00:00:20,040 --> 00:00:25,323
-It works on a phone or a computer, so a student only needs an internet connection.
+00:00:18,622 --> 00:00:20,118
+Merit Guide is a website.
 
 6
-00:00:25,474 --> 00:00:27,504
-The BCSE has two stages:
+00:00:20,118 --> 00:00:24,762
+It works on a phone or a computer, so all a student needs is an internet connection.
 
 7
-00:00:27,504 --> 00:00:32,812
-the Preliminary Examination, or PE, and the Main Examination, or ME.
+00:00:24,777 --> 00:00:26,653
+The BCSE has two stages:
 
 8
-00:00:32,962 --> 00:00:35,741
-Merit Guide prepares students for both.
+00:00:26,653 --> 00:00:31,282
+the Preliminary Examination, or PE, and the Main Examination, or ME.
 
 9
-00:00:36,841 --> 00:00:39,860
-To begin, a student creates a free account.
+00:00:31,282 --> 00:00:33,458
+Merit Guide covers both.
 
 10
-00:00:40,010 --> 00:00:44,913
-Then the student chooses which exam to prepare for: the PE or the ME.
+00:00:33,567 --> 00:00:35,030
+Let's see how it works.
 
 11
-00:00:46,013 --> 00:00:47,837
-Let us start with the PE.
+00:00:35,030 --> 00:00:38,507
+First, the student clicks here, to create a free account.
 
 12
-00:00:47,837 --> 00:00:51,016
-It is a multiple-choice exam with four sections:
+00:00:39,325 --> 00:00:44,825
+They fill in their details, agree to the terms, and the account is ready to be created.
 
 13
-00:00:51,016 --> 00:00:54,729
-English, Dzongkha, Aptitude and Data Interpretation.
+00:00:44,970 --> 00:00:47,289
+Then they choose the exam they're preparing for.
 
 14
-00:00:54,879 --> 00:00:59,346
-Every day, a student can take one free test of twenty-five questions.
+00:00:47,289 --> 00:00:48,877
+Let's start with the PE.
 
 15
-00:00:59,496 --> 00:01:06,283
-Students with the paid package can also take full mock tests of one hundred questions, timed like the real exam.
+00:00:49,658 --> 00:00:51,753
+This is the PE home page.
 
 16
-00:01:07,383 --> 00:01:11,928
-Every test opens in an exam room, with a clock that is always visible.
+00:00:51,753 --> 00:00:55,739
+The PE is a multiple-choice exam, with four sections:
 
 17
-00:01:12,078 --> 00:01:15,536
-In the real PE, answers are shaded on an OMR sheet.
+00:00:55,739 --> 00:00:59,958
+English, Dzongkha, Aptitude and Data Interpretation.
 
 18
-00:01:15,536 --> 00:01:19,900
-So here too, the student shades the circle beside the answer.
+00:01:00,115 --> 00:01:04,399
+Every day, a student can take one free test, with twenty-five questions.
 
 19
-00:01:20,050 --> 00:01:22,293
-Each answer is saved automatically.
+00:01:04,399 --> 00:01:05,798
+Let's open it.
 
 20
-00:01:22,293 --> 00:01:26,313
-If the internet drops, the student can come back and continue.
+00:01:06,646 --> 00:01:07,970
+This is the exam room.
 
 21
-00:01:26,463 --> 00:01:31,328
-Students can mark a question for review, and check everything before they submit.
+00:01:07,970 --> 00:01:11,106
+The clock is always visible, just like in a real exam.
 
 22
-00:01:32,428 --> 00:01:36,116
-When the test is submitted, the result appears straight away.
+00:01:11,268 --> 00:01:14,537
+In the real PE, answers are shaded on an OMR sheet.
 
 23
-00:01:36,266 --> 00:01:40,146
-A coach shows where marks were lost, and what to study next.
+00:01:14,537 --> 00:01:17,648
+So here too, the student shades the circle.
 
 24
-00:01:40,296 --> 00:01:46,644
-Every question also has its correct answer and an explanation, so students learn from their mistakes.
+00:01:17,734 --> 00:01:19,900
+Every answer is saved automatically.
 
 25
-00:01:47,744 --> 00:01:52,164
-The Main Examination is different, because most of the answers are written.
+00:01:19,900 --> 00:01:23,706
+If the internet drops, the student can come back and carry on.
 
 26
-00:01:52,314 --> 00:01:55,767
-The student first chooses a category, and then a subject.
+00:01:23,783 --> 00:01:25,893
+A question can be marked for review.
 
 27
-00:01:55,767 --> 00:02:01,493
-There are about fifty technical subjects, such as Civil Engineering, Agriculture and Nursing.
+00:01:25,893 --> 00:01:30,111
+And when everything is done, the student checks the test and submits it.
 
 28
-00:02:01,643 --> 00:02:05,213
-After that, the student sees the papers for that subject.
+00:01:31,003 --> 00:01:34,743
+The result comes straight away, with marks for every section.
 
 29
-00:02:05,363 --> 00:02:11,590
-Each mock paper follows the pattern of the real paper, with the same kind of questions, marks and time.
+00:01:34,920 --> 00:01:39,380
+Then a coach explains where marks were lost, and what to study next.
 
 30
-00:02:12,690 --> 00:02:15,835
-English answers are typed directly on the screen.
+00:01:39,447 --> 00:01:45,347
+And every question shows the correct answer, with the reason, so students learn from their mistakes.
 
 31
-00:02:15,985 --> 00:02:22,158
-Dzongkha answers, drawings and calculations can be written on paper, and uploaded as a photo.
+00:01:46,271 --> 00:01:51,931
+With the PE package, students get full mock tests, with one hundred questions each.
 
 32
-00:02:23,258 --> 00:02:28,361
-The written answer is then marked by artificial intelligence, using a marking guide.
+00:01:52,098 --> 00:01:57,358
+There are enough questions for about fifty full papers, so every paper brings new questions.
 
 33
-00:02:28,511 --> 00:02:32,347
-The student sees the marks, what was good, and what was missing.
+00:01:57,390 --> 00:02:01,850
+A few that the student got wrong before also come back, for a second chance.
 
 34
-00:02:32,497 --> 00:02:36,470
-A model answer is also given, so the student can compare.
+00:02:02,710 --> 00:02:04,459
+Now, the Main Examination.
 
 35
-00:02:36,620 --> 00:02:39,257
-These marks are only a guide for practice.
+00:02:04,459 --> 00:02:08,530
+This one is different, because most of the answers are written.
 
 36
-00:02:39,257 --> 00:02:43,513
-They are not official RCSC marks, and the website says so clearly.
+00:02:08,656 --> 00:02:11,808
+The student picks a category, and then their own subject.
 
 37
-00:02:44,613 --> 00:02:48,444
-Merit Guide also helps students study a little every day.
+00:02:11,808 --> 00:02:16,910
+There are about fifty technical subjects, like Civil Engineering, Agriculture and Nursing.
 
 38
-00:02:48,594 --> 00:02:51,360
-There is a daily plan, with short tasks.
+00:02:17,080 --> 00:02:20,980
+From here on, every paper is related to the subject they chose.
 
 39
-00:02:51,510 --> 00:02:55,621
-There is current affairs practice, with questions on recent news.
+00:02:21,099 --> 00:02:25,400
+There are up to ten new mock papers for each of Papers One, Two and Three.
 
 40
-00:02:55,771 --> 00:03:00,697
-A notebook keeps the questions a student has answered correctly, for quick revision.
+00:02:25,400 --> 00:02:28,119
+That's up to thirty fresh examinations.
 
 41
-00:03:00,847 --> 00:03:04,178
-Students can practise shading an OMR sheet,
+00:02:28,893 --> 00:02:32,153
+English answers are typed directly on the screen.
 
 42
-00:03:04,328 --> 00:03:07,328
-and they can see their progress in each subject.
+00:02:32,243 --> 00:02:37,221
+Dzongkha answers, drawings and calculations can be written on paper, and uploaded as a photo.
 
 43
-00:03:08,428 --> 00:03:12,979
-Today, Merit Guide has more than thirty-nine thousand practice questions,
+00:02:37,221 --> 00:02:39,583
+Then the student submits the paper.
 
 44
-00:03:12,979 --> 00:03:15,987
-based on the pattern of past BCSE papers.
+00:02:40,422 --> 00:02:44,856
+The answer is then marked by artificial intelligence, using a marking guide.
 
 45
-00:03:16,137 --> 00:03:21,490
-When there is a doubt about an answer, the question is taken out and sent back to be checked.
+00:02:44,946 --> 00:02:49,426
+The student sees their marks, what was good, and what could be better,
 
 46
-00:03:22,590 --> 00:03:25,349
-Merit Guide is an independent service.
+00:02:49,426 --> 00:02:52,196
+along with a model answer to compare with.
 
 47
-00:03:25,349 --> 00:03:32,296
-It is not part of the RCSC, and students are always asked to follow the official RCSC announcements.
+00:02:52,368 --> 00:02:55,046
+These marks are only a guide for practice.
 
 48
-00:03:32,446 --> 00:03:36,350
-One student cannot see another student's answers or results.
+00:02:55,046 --> 00:02:59,308
+They're not official RCSC marks, and the website says so clearly.
 
 49
-00:03:36,500 --> 00:03:38,518
-It is a fully automatic service.
+00:03:00,121 --> 00:03:03,347
+Merit Guide also helps students study a little every day.
 
 50
-00:03:38,518 --> 00:03:41,366
-There are no live classes and no tutoring.
+00:03:03,347 --> 00:03:06,821
+The home page gives them a daily plan, with short tasks.
 
 51
-00:03:42,466 --> 00:03:45,460
-Students can start with free PE practice.
+00:03:06,861 --> 00:03:11,273
+They can practise current affairs, with questions on recent news.
 
 52
-00:03:45,610 --> 00:03:57,175
-There are two paid packages, each with a single payment: Nu. 1,199 for the PE, and Nu. 2,199 for the ME.
+00:03:11,367 --> 00:03:16,067
+They can revise from their notebook, which keeps the questions they've answered correctly.
 
 53
-00:03:58,275 --> 00:03:59,552
-Our aim is simple:
+00:03:16,182 --> 00:03:21,202
+They can practise shading the OMR sheet, and see if a scanner would read it.
 
 54
-00:03:59,552 --> 00:04:03,684
-to help every graduate in Bhutan prepare well, wherever they live.
+00:03:21,371 --> 00:03:24,791
+And they can follow their progress, subject by subject.
 
 55
-00:04:03,834 --> 00:04:05,576
+00:03:25,646 --> 00:03:29,807
+Today, Merit Guide has more than thirty-nine thousand practice questions,
+
+56
+00:03:29,807 --> 00:03:32,582
+based on the pattern of past BCSE papers.
+
+57
+00:03:32,630 --> 00:03:35,517
+The answers come from trusted sources, such as laws,
+
+58
+00:03:35,517 --> 00:03:39,650
+official websites and textbooks, and they are edited before publishing.
+
+59
+00:03:39,817 --> 00:03:44,677
+And if there's any doubt about an answer, the question is taken out, and checked again.
+
+60
+00:03:45,516 --> 00:03:47,831
+Merit Guide is an independent service.
+
+61
+00:03:47,831 --> 00:03:53,656
+It's not part of the RCSC, and students are always asked to follow the official RCSC announcements.
+
+62
+00:03:53,778 --> 00:03:57,358
+One student can't see another student's answers or results.
+
+63
+00:03:57,443 --> 00:04:02,143
+And it's fully automatic. There are no live classes, and no tutoring.
+
+64
+00:04:02,932 --> 00:04:05,395
+Students can start for free, with the PE.
+
+65
+00:04:05,395 --> 00:04:09,312
+After that, there are two packages, each with a single payment.
+
+66
+00:04:09,437 --> 00:04:15,817
+The PE package is Nu. 1,199, and the ME package is Nu. 2,199.
+
+67
+00:04:15,956 --> 00:04:17,959
+And there's a launch offer.
+
+68
+00:04:17,959 --> 00:04:24,816
+The first one hundred students of each package pay less: Nu. 999 for the PE, and Nu. 1,999 for the ME.
+
+69
+00:04:25,600 --> 00:04:26,840
+Our aim is simple:
+
+70
+00:04:26,840 --> 00:04:30,860
+to help every graduate in Bhutan prepare well, wherever they live.
+
+71
+00:04:30,943 --> 00:04:32,379
 Thank you for watching.
