@@ -1,0 +1,2 @@
+cd /home/user/SOMA-PREPARATIONS-; export NAV_DIR=/tmp/nav NEXT_PUBLIC_SUPABASE_URL=http://localhost:54399 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_local_test_only_key SOMA_PUBLIC_DATA=fixture
+STUDENT=1 node scripts/me/session-tools/perf/nav/fake-supabase.mjs >/dev/null 2>&1 & A=$!; node node_modules/next/dist/bin/next start -p 3300 >/dev/null 2>&1 & B=$!; sleep 4; node "$(dirname "$0")/shoot.cjs" "$@"; kill $A $B
