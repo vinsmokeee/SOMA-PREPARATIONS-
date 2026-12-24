@@ -106,7 +106,7 @@ Editors verify; **only you publish**. Published questions go to their own subjec
 
 ### 5b. AI account and money (founder, 6 Dec 2026)
 The Anthropic account is **"Jigme's Individual Org"** (the site's key `merit-guide-site`, created 6 Dec 2026; the old key was in another account that had run out of credit). Credit is prepaid and topped up by hand. **Auto-reload is OFF** on purpose.
-- [ ] **Real answer test** with the real AI: one student answer marked from start to finish (about 4 cents). Check it in Admin -> Written-answer evaluation.
+- [x] (DONE 23 Dec 2026: founder tested; marking completed in the live database) **Real answer test** with the real AI: one student answer marked from start to finish (about 4 cents). Check it in Admin -> Written-answer evaluation.
 - [ ] **Raise the monthly spend limit** in the Anthropic Console (Spending & usage -> Spend limits; now $25) in step with the credit you add. Rule of thumb: $5 per paying ME student + $10 for the site's own background AI. Raise the e-mail alert too (now $5).
 - [ ] **Anthropic tier** (the console showed a $500 a month tier limit on 6 Dec 2026): before hundreds of students join, check the tier and rate limits (Spend limits and Rate limits pages) and ask Anthropic support to raise them if needed.
 - [ ] **At launch turn auto-reload ON with small steps** (for example when the balance reaches $20, top up to $40) so the balance never hits zero while students are using it. The monthly limit still caps the total.
