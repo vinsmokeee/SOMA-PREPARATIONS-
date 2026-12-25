@@ -2,7 +2,7 @@ SCENES=[
 ("intro","","",[],[
  "Every year, graduates all over Bhutan prepare for the Bhutan Civil Service Examination, the BCSE.",
  "But many consultancies and coaching centres are in the cities, and graduates in remote areas can't easily reach them.",
- "Merit Guide was made for them. It's an online platform that helps graduates prepare, wherever they are."]),
+ "Merit Guide is here for them. It's an online platform that helps graduates prepare, wherever they are."]),
 ("what","What it is","A website for BCSE preparation",["Works on a phone or a computer","Covers the PE and the ME"],[
  "Merit Guide works on a phone or a computer, so all a student needs is an internet connection.",
  "The BCSE has two stages: the Preliminary Examination, or PE, and the Main Examination, or ME. Merit Guide covers both.",
