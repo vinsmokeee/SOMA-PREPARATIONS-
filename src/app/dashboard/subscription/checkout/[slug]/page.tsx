@@ -13,7 +13,7 @@ export default async function CheckoutPage({ params }: PageProps<"/dashboard/sub
   const { slug } = await params;
   await requireUser(`/dashboard/subscription/checkout/${slug}`);
   const db = await createClient();
-  const { data: p } = await db.from("packages").select("id, name, tagline, price, promo_price, promo_starts_at, promo_ends_at, features, access_days, access_ends_at, terms, status, sale_ends_at").eq("slug", slug).maybeSingle();
+  const { data: p } = await db.from("packages").select("id, name, tagline, price, promo_price, promo_starts_at, promo_ends_at, features, access_days, access_ends_at, until_exam, includes_me, terms, status, sale_ends_at").eq("slug", slug).maybeSingle();
   if (!p) notFound();
   // The database decides the price (launch seats, dates, renewals); the page only shows it.
   const { data: quote } = p.status === "available" ? await db.rpc("quote_order", { _package_id: p.id }) : { data: null };
@@ -33,7 +33,7 @@ export default async function CheckoutPage({ params }: PageProps<"/dashboard/sub
         <>
           <ul className="mt-6 space-y-2">{(p.features as string[]).map((f) => <li key={f} className="flex gap-2 text-[15px]"><Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden /> {f}</li>)}</ul>
           <p className="mt-4 text-sm text-muted-foreground">
-            Access: {p.access_days ? `${p.access_days} days from activation` : p.access_ends_at ? `until ${formatDate(p.access_ends_at)}` : "—"}. If you already have this package, the time is added to your current expiry date.
+            Access: {p.until_exam ? `from the day your payment is confirmed until the end of the ${p.includes_me ? "ME" : "PE"} exam` : p.access_days ? `${p.access_days} days from activation` : p.access_ends_at ? `until ${formatDate(p.access_ends_at)}` : "—"}.{p.until_exam ? "" : " If you already have this package, the time is added to your current expiry date."}
             {promo ? (q?.launch ? ` Launch price ${formatNu(price)} for the first buyers (normally ${formatNu(p.price)}).` : ` Special price ${formatNu(price)} (normally ${formatNu(p.price)}).`) : ""}
           </p>
           {p.terms ? <p className="mt-2 text-sm text-muted-foreground">{p.terms}</p> : null}

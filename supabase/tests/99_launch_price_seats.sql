@@ -6,10 +6,10 @@ select tests.create_user('seat-c@test.bt', 'C') as c \gset
 select tests.create_user('seat-boss@test.bt') as boss \gset
 insert into public.user_roles (user_id, role) values (:'boss', 'super_admin');
 update public.packages set status = 'available', price = 1199, promo_price = 999, promo_seats = 2, promo_starts_at = null, promo_ends_at = null,
-  access_days = 30, renewable = false, sale_starts_at = null, sale_ends_at = null where slug = 'pe-premium';
+  until_exam = false, access_days = 30, renewable = false, sale_starts_at = null, sale_ends_at = null where slug = 'pe-premium';
 -- ME has its own count (not touched by PE sales)
 update public.packages set status = 'available', price = 2399, promo_price = 1999, promo_seats = 2, promo_starts_at = null, promo_ends_at = null,
-  access_days = 30, sale_starts_at = null, sale_ends_at = null where slug = 'me-premium';
+  until_exam = false, access_days = 30, sale_starts_at = null, sale_ends_at = null where slug = 'me-premium';
 select id as pe from public.packages where slug = 'pe-premium' \gset
 select id as me from public.packages where slug = 'me-premium' \gset
 

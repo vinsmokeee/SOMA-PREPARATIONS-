@@ -155,6 +155,7 @@ export const packageUpdateSchema = z
     terms: optText(4000),
     includes_pe: z.preprocess((v) => v === "on", z.boolean()),
     includes_me: z.preprocess((v) => v === "on", z.boolean()),
+    until_exam: z.preprocess((v) => v === "on", z.boolean()),
     renewable: z.preprocess((v) => v === "on", z.boolean()),
     promo_allowed: z.preprocess((v) => v === "on", z.boolean()),
     programme: z.string().trim().regex(/^[a-z0-9_-]{2,40}$/, "Programme: lower-case letters, numbers or dashes.").default("bcse"),
@@ -163,9 +164,9 @@ export const packageUpdateSchema = z
   })
   .refine((p) => p.promo_price === null || p.promo_price < p.price, { path: ["promo_price"], message: "Promotional price must be lower than the regular price." })
   .refine((p) => p.promo_seats === null || p.promo_price !== null, { path: ["promo_seats"], message: "Set the launch price first, then the number of students." })
-  .refine((p) => p.status !== "available" || p.access_days !== null || p.access_ends_at !== null, {
+  .refine((p) => p.status !== "available" || p.access_days !== null || p.access_ends_at !== null || p.until_exam, {
     path: ["access_days"],
-    message: "Set an access period (days or end date) before making a package available.",
+    message: "Set an access period (until the exam ends, days or an end date) before making a package available.",
   });
 
 export const roleChangeSchema = z.object({

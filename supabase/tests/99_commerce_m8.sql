@@ -4,7 +4,7 @@ select tests.create_user('m8-oth@test.bt', 'Other') as o \gset
 select tests.create_user('m8-boss@test.bt') as b \gset
 insert into public.user_roles (user_id, role) values (:'b', 'super_admin');
 -- Packages are data: make PE Premium available for 30 days at Nu. 500.
-update public.packages set status = 'available', price = 500, promo_price = null, access_days = 30 where slug = 'pe-premium';
+update public.packages set status = 'available', price = 500, promo_price = null, until_exam = false, access_days = 30 where slug = 'pe-premium';
 select id as pkg from public.packages where slug = 'pe-premium' \gset
 insert into public.coupons (code, kind, value, max_redemptions) values ('LAUNCH20', 'percent', 20, 1), ('FREEPE', 'percent', 100, 5);
 insert into public.coupons (code, kind, value, ends_at) values ('OLD', 'fixed', 50, now() - interval '1 day');

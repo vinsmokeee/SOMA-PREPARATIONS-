@@ -10,7 +10,7 @@ import { formatDate, formatNu, requestTimeMs } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "My subscription" };
 
-type Ent = { id: string; starts_at: string; ends_at: string | null; status: string; source: string; status_reason: string | null; packages: { name: string; slug: string; renewable: boolean; includes_pe: boolean; includes_me: boolean } | null };
+type Ent = { id: string; starts_at: string; ends_at: string | null; status: string; source: string; status_reason: string | null; packages: { name: string; slug: string; renewable: boolean; until_exam: boolean; includes_pe: boolean; includes_me: boolean } | null };
 type Ord = { id: string; reference: string; amount: number; discount: number; status: string; kind: string; created_at: string; paid_at: string | null; packages: { name: string } | null; coupons: { code: string } | null };
 
 const ORDER_LABEL: Record<string, string> = { pending_payment: "Waiting for payment", awaiting_verification: "Being verified", paid: "Paid", cancelled: "Cancelled", refunded: "Refunded", failed: "Failed", expired: "Expired" };
@@ -20,7 +20,7 @@ export default async function SubscriptionPage() {
   await requireUser("/dashboard/subscription");
   const db = await createClient();
   const [{ data: ents }, { data: orders }, { data: pkgs }, { data: offerRows }] = await Promise.all([
-    db.from("entitlements").select("id, starts_at, ends_at, status, source, status_reason, packages(name, slug, renewable, includes_pe, includes_me)").order("ends_at", { ascending: false, nullsFirst: true }),
+    db.from("entitlements").select("id, starts_at, ends_at, status, source, status_reason, packages(name, slug, renewable, until_exam, includes_pe, includes_me)").order("ends_at", { ascending: false, nullsFirst: true }),
     db.from("orders").select("id, reference, amount, discount, status, kind, created_at, paid_at, packages(name), coupons(code)").order("created_at", { ascending: false }).limit(30),
     db.from("packages").select("id, slug, name, tagline, price, promo_price, promo_seats, promo_starts_at, promo_ends_at, status").eq("status", "available").order("sort_order"),
     db.rpc("packages_launch_offers"),
@@ -55,7 +55,7 @@ export default async function SubscriptionPage() {
                   <li key={e.id} className="rounded-xl border border-border p-5">
                     <div className="flex flex-wrap items-center gap-2"><span className="font-semibold text-ink">{e.packages?.name}</span><Badge tone="green">Active</Badge><Badge tone="outline">{SOURCE_LABEL[e.source] ?? e.source}</Badge></div>
                     <p className="mt-2 text-sm text-muted-foreground">{[e.packages?.includes_pe ? "PE" : null, e.packages?.includes_me ? "ME" : null].filter(Boolean).join(" + ")} · since {formatDate(e.starts_at)}</p>
-                    <p className={`mt-1 text-sm ${days !== null && days <= 7 ? "font-medium text-warning" : "text-ink"}`}>{e.ends_at ? `Ends ${formatDate(e.ends_at)} · ${days} day${days === 1 ? "" : "s"} left` : "No end date"}</p>
+                    <p className={`mt-1 text-sm ${days !== null && days <= 7 ? "font-medium text-warning" : "text-ink"}`}>{e.ends_at ? `Ends ${formatDate(e.ends_at)} · ${days} day${days === 1 ? "" : "s"} left` : e.packages?.until_exam && (e.source === "purchase" || e.source === "renewal") ? "Lasts until the end of the exam" : "No end date"}</p>
                     {e.packages?.renewable && e.packages.slug ? <Link href={`/dashboard/subscription/checkout/${e.packages.slug}`} className="mt-3 inline-block text-sm font-medium text-primary hover:underline">Renew (adds time to the end date)</Link> : null}
                   </li>
                 );

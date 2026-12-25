@@ -4,7 +4,7 @@ begin;
 select tests.create_user('ph2-stu@test.bt', 'Student') as s \gset
 select tests.create_user('ph2-boss@test.bt') as b \gset
 insert into public.user_roles (user_id, role) values (:'b', 'super_admin');
-update public.packages set status = 'available', price = 500, promo_price = null, access_days = 30, promo_allowed = true
+update public.packages set status = 'available', price = 500, promo_price = null, until_exam = false, access_days = 30, promo_allowed = true
 where slug in ('pe-premium', 'me-premium');
 select id as pe from public.packages where slug = 'pe-premium' \gset
 select id as me from public.packages where slug = 'me-premium' \gset

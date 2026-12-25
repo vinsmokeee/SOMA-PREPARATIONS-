@@ -104,7 +104,7 @@ export default async function ExamStructurePage() {
                   <TextField type="date" name="me_end_date" label="ME ends" defaultValue={c.me_end_date} />
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  ME Premium access ends on the &ldquo;ME ends&rdquo; day (end of that day, Bhutan time), and ME sales close then. Until you set it, ME Premium gives 60 days from purchase. Students who already bought are extended to that day, never shortened.
+                  Packages last until the end of the exam. PE Premium ends on the &ldquo;PE date&rdquo; and ME Premium on the &ldquo;ME ends&rdquo; day (end of that day, Bhutan time), and sales close then. Until you set the date, students who bought keep their access with no end date; when you set it, they get that end date. If you move it later, they are extended; an earlier date never shortens what they already have.
                 </p>
                 <p className="text-sm text-muted-foreground">
                   ME Premium opens 2 months before the &ldquo;PE date&rdquo;. While that day is still ahead, the site shows &ldquo;Opens on &lt;date&gt;&rdquo; on its card and opens it by itself on that day (checked every 5 minutes). If the day has already passed, it stays &ldquo;Coming soon&rdquo; until you open it in Packages.

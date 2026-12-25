@@ -32,7 +32,7 @@ select tests.assert(not exists (
 select tests.assert((select (duration_minutes is null and question_count is null and max_marks is null) or params_source <> 'official'
                      from public.exam_papers where code = 'pe'), 'PE numeric parameters not presented as official');
 -- Packages cannot be made available without an access period
-select tests.assert_fails($$update public.packages set status = 'available', access_days = null, access_ends_at = null where slug = 'pe-premium'$$, 'available requires access period');
+select tests.assert_fails($$update public.packages set status = 'available', until_exam = false, access_days = null, access_ends_at = null where slug = 'pe-premium'$$, 'available requires access period');
 -- Anonymous visitors can read citations (but not rights notes) of official sources
 set local role anon;
 select tests.login(null);
