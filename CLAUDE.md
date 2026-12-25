@@ -35,7 +35,7 @@
   - Pages ask only for what they show (one stage, one paper). The student summaries (`my_me_progress`, `practice_options`) are cached: anything new that changes what they show must bump the student version or the content version (see migrations 20261231002800/002900) and extend `99_student_summaries.sql`.
   - Load big batches of questions outside busy hours (a load makes every student's summary rebuild once).
   - After any big change to pages, database functions or content size: run `scripts/me/session-tools/perf/health.sql` and compare with the limits in it. A weekly scheduled check runs it too and notifies the founder.
-  - At the start of a session also check the database size (`pg_database_size`): tell the founder at 400 MB (Free plan limit 500 MB; plan upgrade to Pro).
+  - At the start of a session also check the database size (`pg_database_size`): tell the founder above 6000 MB (Supabase Pro plan, 8 GB disk).
 - Official RCSC information is data with a source (`source_documents`). Never hardcode or invent exam rules; leave unknown values NULL.
 - Every server action: `assertPermission` → zod validation → write as the user (RLS) → `updateTag`/`revalidatePath`.
 - Students must never be able to read `questions`/`question_options` directly.
