@@ -52,7 +52,7 @@ SCENES=[
  "They can revise from their notebook, which keeps the questions they've answered correctly.",
  "And they can practise shading the OMR sheet, and see if a scanner would read it."]),
 ("quality","Our questions","Accuracy comes first",["Based on the pattern of past BCSE papers","Checked against trusted sources","Edited before publishing"],[
- "Today, Merit Guide has more than thirty-nine thousand practice questions, based on the pattern of past BCSE papers.",
+ "Today, we have written more than forty-four thousand practice questions, based on the pattern of past BCSE papers.",
  "The answers come from trusted sources, such as laws, official websites and textbooks, and they are edited before publishing.",
  "And if there's any doubt about an answer, the question is taken out, and checked again."]),
 ("trust","How we work","Independent, private and simple",[],[
@@ -60,8 +60,8 @@ SCENES=[
  "One student can't see another student's answers or results.",
  "And it's fully automatic. There are no live classes, and no tutoring."]),
 ("price","Packages","",[],[
- "Students can start for free, with the PE. After that, there are two packages, each with a single payment.",
- "The PE package is Nu. 1,199, and the ME package is Nu. 2,199.",
+ "Students can start for free, with the PE. After that, there are two separate packages.",
+ "The PE package is Nu. 1,199, and gives access to the PE only. The ME package is Nu. 2,199, and gives access to the ME only.",
  "And there's a launch offer. The first one hundred students of each package pay less: Nu. 999 for the PE, and Nu. 1,999 for the ME."]),
 ("end","","",[],[
  "Our aim is simple: to help every graduate in Bhutan prepare well, wherever they live.",
