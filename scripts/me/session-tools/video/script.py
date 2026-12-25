@@ -1,8 +1,8 @@
 SCENES=[
 ("intro","","",[],[
  "Every year, graduates all over Bhutan prepare for the Bhutan Civil Service Examination, the BCSE.",
- "But many of them live far away from coaching classes and study materials.",
- "Merit Guide was made for them. It's an online platform that helps graduates prepare, wherever they are."]),
+ "But many consultancies and coaching centres are in the cities, and graduates in remote areas can't easily reach them.",
+ "Merit Guide is here for them. It's an online platform that helps graduates prepare, wherever they are."]),
 ("what","What it is","A website for BCSE preparation",["Works on a phone or a computer","Covers the PE and the ME"],[
  "Merit Guide works on a phone or a computer, so all a student needs is an internet connection.",
  "The BCSE has two stages: the Preliminary Examination, or PE, and the Main Examination, or ME. Merit Guide covers both.",
@@ -46,11 +46,13 @@ SCENES=[
  "The student sees their marks, what was good, and what could be better,",
  "along with a model answer to compare with.",
  "These marks are only a guide for practice. They're not official RCSC marks, and the website says so clearly."]),
-("daily","Every day","Tools that build a study habit",["Daily plan","Current affairs","Notebook","OMR practice"],[
+("daily","Every day","Tools that build a study habit",["Daily plan","Current affairs","Notebook","OMR practice","Paused exam","Last-minute summary"],[
  "Merit Guide also helps students study a little every day. The home page gives them a daily plan, with short tasks.",
  "They can practise current affairs, with questions on recent news.",
  "They can revise from their notebook, which keeps the questions they've answered correctly.",
- "And they can practise shading the OMR sheet, and see if a scanner would read it."]),
+ "They can also practise shading the OMR sheet, and see if a scanner would read it.",
+ "The Paused exam section keeps an unfinished test safe, with its time stopped, until they come back to it.",
+ "And just before the exam, there's the last-minute summary. It brings together their strong and weak sections, the questions they got wrong, with the right answers, and reminders for the exam day."]),
 ("quality","Our questions","Accuracy comes first",["Based on the pattern of past BCSE papers","Checked against trusted sources","Edited before publishing"],[
  "Today, we have written more than forty-four thousand practice questions, based on the pattern of past BCSE papers.",
  "The answers come from trusted sources, such as laws, official websites and textbooks, and they are edited before publishing.",
@@ -63,6 +65,12 @@ SCENES=[
  "Students can start for free, with the PE. After that, there are two separate packages.",
  "The PE package is Nu. 1,199, and gives access to the PE only. The ME package is Nu. 2,199, and gives access to the ME only.",
  "And there's a launch offer. The first one hundred students of each package pay less: Nu. 999 for the PE, and Nu. 1,999 for the ME."]),
+("menu","Finding your way","The side menu and the FAQ",["My account","My progress","About us","FAQ"],[
+ "Finally, a quick look at the side menu.",
+ "My account has the student's profile and subscription. They can also change between the PE and the ME here.",
+ "My progress has today's plan, scores, exam history, practice and current affairs.",
+ "About us has our team, contact and support, and the FAQ, the frequently asked questions.",
+ "The FAQ gives quick answers: what is free, how to pay, and whether we are part of the RCSC. If students still have a question, they can contact us."]),
 ("end","","",[],[
  "Our aim is simple: to help every graduate in Bhutan prepare well, wherever they live.",
  "Thank you for watching."]),
