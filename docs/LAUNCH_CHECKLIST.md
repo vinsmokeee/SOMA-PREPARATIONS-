@@ -69,6 +69,7 @@ Without a domain the e-mails would come from a free address and often land in sp
 - [ ] **Automatic payment gateway** (founder idea, 5 Dec 2026; talk to the bank first, then Claude builds; see HANDOVER). Until then the manual QR flow below stays.
 - [ ] One **real QR payment** from start to finish (pay, upload proof, approve in Admin → Orders, access opens).
 - [ ] **Package prices and access periods** confirmed (Admin → Packages).
+      **25 Dec 2026: the Ministry video (version 9, founder's words) says each package lasts until the end of the exam, but the live packages still give 60 days.** Founder to choose; make site and video match before sales open.
 - [ ] E-mail checked before payment (students must confirm their e-mail first).
 
 ### 4. Domain and opening the site

@@ -64,6 +64,7 @@ SCENES=[
 ("price","Packages","",[],[
  "Students can start for free, with the PE. After that, there are two separate packages.",
  "The PE package is Nu. 1,199, and gives access to the PE only. The ME package is Nu. 2,199, and gives access to the ME only.",
+ "Each package lasts from the day it's bought until the end of the exam.",
  "And there's a launch offer. The first one hundred students of each package pay less: Nu. 999 for the PE, and Nu. 1,999 for the ME."]),
 ("menu","Finding your way","The side menu and the FAQ",["My account","My progress","About us","FAQ"],[
  "Finally, a quick look at the side menu.",
