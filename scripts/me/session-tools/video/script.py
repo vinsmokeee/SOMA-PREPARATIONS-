@@ -4,9 +4,9 @@ SCENES=[
  "But many of them live far away from coaching classes and study materials.",
  "Merit Guide was made for them. It's an online platform that helps graduates prepare, wherever they are."]),
 ("what","What it is","A website for BCSE preparation",["Works on a phone or a computer","Covers the PE and the ME"],[
- "Merit Guide is a website. It works on a phone or a computer, so all a student needs is an internet connection.",
+ "Merit Guide works on a phone or a computer, so all a student needs is an internet connection.",
  "The BCSE has two stages: the Preliminary Examination, or PE, and the Main Examination, or ME. Merit Guide covers both.",
- "Let's see how it works. First, the student clicks here, to create a free account."]),
+ "This is how it looks on a computer, and it works the same way on a phone. First, the student clicks here, to create a free account."]),
 ("signup","Step 1","Create a free account",["Free to join","Choose PE or ME"],[
  "They fill in their details, agree to the terms, and the account is ready to be created.",
  "Then they choose the exam they're preparing for. Let's start with the PE."]),
