@@ -169,6 +169,13 @@ export const packageUpdateSchema = z
     message: "Set an access period (until the exam ends, days or an end date) before making a package available.",
   });
 
+export const topupUpdateSchema = z.object({
+  id: uuid,
+  price: z.coerce.number().min(1, "Enter a price.").max(1000000),
+  ai_evaluations: z.coerce.number().int().min(1, "Enter how many markings the pack gives.").max(10000),
+  status: z.enum(["draft", "coming_soon", "available", "retired"]),
+});
+
 export const roleChangeSchema = z.object({
   user_id: uuid,
   role: z.enum(["admin", "content_reviewer", "question_developer", "researcher", "subject_specialist", "content_writer", "evaluator"]),

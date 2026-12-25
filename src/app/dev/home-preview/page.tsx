@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { AppShell } from "@/components/app/app-shell";
+import { AppShell, PageTitle } from "@/components/app/app-shell";
+import { AiTopupBox, AiTopupReminder } from "@/components/commerce/ai-topup";
 import { ExamCountdown } from "@/components/app/exam-countdown";
 import { bhutanToday } from "@/lib/student/countdown";
 import { OmrPractice } from "@/components/exam/omr-practice";
@@ -182,6 +183,20 @@ export default async function FlowPreviewPage({ searchParams }: PageProps<"/dev/
     "pe-new": <ExamArea d={area({ premium: null, openAttempt: null, freeUsedUp: false })} />,
     "pe-premium-new": <ExamArea d={area({ openAttempt: null })} />,
     me: <ExamArea d={area({ stage: "ME", entryLabel: "Technical Service · Civil Engineering · Engineering", premium: "Premium until 30 Jan 2027", openAttempt: null, training: null, written: 1, aiMarks: { used: 1, limit: 100 }, premiumSlug: "me-premium", papers: mePapers, subjectLocked: true })} />,
+    "me-low": <ExamArea d={area({ stage: "ME", entryLabel: "Technical Service · Civil Engineering · Engineering", premium: "Premium until 30 Jan 2027", openAttempt: null, training: null, written: 92, aiMarks: { used: 92, limit: 100 }, premiumSlug: "me-premium", papers: mePapers, progress: [], lowMarkings: 8 })} />,
+    "me-none": <ExamArea d={area({ stage: "ME", entryLabel: "Technical Service · Civil Engineering · Engineering", premium: "Premium until 30 Jan 2027", openAttempt: null, training: null, written: 92, aiMarks: { used: 92, limit: 100 }, premiumSlug: "me-premium", papers: mePapers, progress: [], lowMarkings: 0 })} />,
+    "me-topup": <div className="mx-auto max-w-3xl"><PageTitle title="My subscription" description="Your packages, payments and renewal options." /><AiTopupBox t={{ limit: 100, used: 38, remaining: 62, plan: "me", waiting: 0, packs: [25, 50, 100].map((m, i) => ({ slug: `ai-marking-${m}`, name: `${m}`, price: [299, 499, 799][i], markings: m, open: true })) }} /></div>,
+    "me-topup-none": <div className="mx-auto max-w-3xl"><PageTitle title="My subscription" description="Your packages, payments and renewal options." /><AiTopupBox t={{ limit: 100, used: 100, remaining: 0, plan: "me", waiting: 3, packs: [25, 50, 100].map((m, i) => ({ slug: `ai-marking-${m}`, name: `${m}`, price: [299, 499, 799][i], markings: m, open: true })) }} /></div>,
+    "me-topup-soon": <div className="mx-auto max-w-3xl"><PageTitle title="My subscription" description="Your packages, payments and renewal options." /><AiTopupBox t={{ limit: 100, used: 38, remaining: 62, plan: "me", waiting: 0, packs: [25, 50, 100].map((m, i) => ({ slug: `ai-marking-${m}`, name: `${m}`, price: [299, 499, 799][i], markings: m, open: false })) }} /></div>,
+    "me-result-none": (
+      <div className="mx-auto max-w-2xl">
+        <ResultHero title="Mock test: General Paper II" score={43} max={100} correct={7} incorrect={2} unanswered={1} time="2h 40m of 180 min" stage="ME" cutoff={null}
+          marksLabel="marks so far" tiles={mixedTiles({ mcqScore: 7, mcqMax: 10, writtenScore: 36, writtenMax: 90, wrong: 2, skipped: 1 })} />
+        <ScoreStatusCard final={false} status={scoreStatus(parseScoreSummary({ max: 100, total: 43, final: false, mcq_max: 10, mcq_score: 7, written_max: 90, written_score: 36,
+          waiting: 3, to_check: 0, marking: 0, delayed: 0, failed: 0, feedback_only: 0, marked: 2, not_answered: 0, items: [] })!, 0)} />
+        <AiTopupReminder left={0} className="mt-3" />
+      </div>
+    ),
     "me-confirm": (
       <>
         <div aria-hidden className="pointer-events-none select-none blur-[2px]"><ExamArea d={area({ stage: "ME", entryLabel: "Technical Service · Civil Engineering · Engineering", premium: "Premium until 30 Jan 2027", openAttempt: null, training: null, written: 0, aiMarks: { used: 0, limit: 100 }, premiumSlug: "me-premium", papers: mePapers })} /></div>

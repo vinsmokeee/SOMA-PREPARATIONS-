@@ -13,6 +13,7 @@ import { createClient } from "@/lib/supabase/server";
 
 const MESSAGES: Record<string, string> = {
   PACKAGE_NOT_AVAILABLE: "This package is not available to buy right now.",
+  ME_REQUIRED: "AI marking top-ups are for students with ME Premium.",
   ALREADY_ACTIVE: "You already have this package and it cannot be renewed early.",
   AWAITING_VERIFICATION: "Your earlier payment for this package is still being verified.",
   ACCOUNT_RESTRICTED: "Your account is restricted. Please contact support.",

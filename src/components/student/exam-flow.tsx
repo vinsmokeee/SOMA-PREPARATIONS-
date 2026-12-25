@@ -1,3 +1,4 @@
+import { AiTopupReminder } from "@/components/commerce/ai-topup";
 import Link from "next/link";
 import { ME_OPENING_NOTE } from "@/lib/student/me-opening-note";
 import { ArrowRight, BarChart3, BookMarked, Pause, Check, ClipboardCheck, Crown, DoorOpen, Lock, Newspaper, PenLine, PencilLine } from "lucide-react";
@@ -318,6 +319,8 @@ export type AreaData = {
   written: number;
   freeUsedUp: boolean;             // free questions/tests or AI marks used up
   aiMarks: { used: number; limit: number } | null; // ME: AI-marked answers
+  /** ME Premium: AI markings left when 10 or fewer (then the top-up reminder shows). */
+  lowMarkings?: number | null;
   premiumSlug: string | null;
   papers?: MePaper[];               // ME: Paper I, II, III for the entry
   progress?: MeProgressPaper[];     // ME: progress per paper, combined on the ME home
@@ -354,6 +357,8 @@ export function ExamArea({ d }: { d: AreaData }) {
   return (
     <div data-exam={d.stage} className="mx-auto max-w-2xl space-y-6">
       <Header stage={d.stage} subtitle={d.entryLabel ?? STAGE_INFO[d.stage].full} badge={d.premium ?? "Free"} changeEntry={d.stage === "ME" && !!d.entryLabel && !d.subjectLocked} subjectLocked={d.stage === "ME" && d.subjectLocked} />
+
+      {!pe && d.lowMarkings !== null && d.lowMarkings !== undefined ? <AiTopupReminder left={d.lowMarkings} /> : null}
 
       {/* ME: Paper I, II and III come first: the last step before practice (founder, 20 Nov 2026). */}
       {!pe && d.papers?.length ? (

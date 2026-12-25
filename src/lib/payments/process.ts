@@ -16,13 +16,24 @@ export async function settleTransaction(transactionId: string): Promise<Outcome>
   const { data: tx } = await db.from("payment_transactions").select("id, provider, provider_ref, status").eq("id", transactionId).maybeSingle();
   if (!tx) return { status: "error", message: "Unknown transaction" };
   if (tx.status === "succeeded") return { status: "activated" };
-  if (["failed", "cancelled", "refunded", "rejected"].includes(tx.status)) return { status: "ignored" };
+  if (["failed", "refunded", "rejected"].includes(tx.status)) return { status: "ignored" };
+  // "cancelled" is still checked: a student who starts paying twice may finish the first payment.
   const provider = getProvider(tx.provider);
   if (!provider || !provider.isConfigured()) return { status: "error", message: "Provider not available" };
   const v = await provider.verifyPayment({ transactionId: tx.id, providerRef: tx.provider_ref });
   if (v.status === "succeeded") {
     const { error } = await db.rpc("confirm_payment", { _tx_id: tx.id, _provider_ref: v.providerRef ?? tx.provider_ref, _amount: v.amount ?? null });
-    if (error) return { status: "error", message: error.message.includes("AMOUNT_MISMATCH") ? "Amount paid is less than the order total" : "Could not confirm" };
+    if (error) {
+      const short = error.message.includes("AMOUNT_MISMATCH");
+      const closed = error.message.includes("ORDER_NOT_PAYABLE");
+      // The bank has the money but the order could not be opened: the founder is told once.
+      if (short || closed) await db.rpc("flag_payment_problem", { _tx_id: tx.id, _reason: short ? "The bank received less than the order total." : "The bank confirmed this payment, but the order was already cancelled. Refund it or open the order." });
+      return { status: "error", message: short ? "Amount paid is less than the order total" : "Could not confirm" };
+    }
+    if (tx.status === "cancelled") {
+      const { data: after } = await db.from("payment_transactions").select("status").eq("id", tx.id).maybeSingle();
+      if (after?.status !== "succeeded") await db.rpc("flag_payment_problem", { _tx_id: tx.id, _reason: "The bank confirmed two payments for the same order. One of them should be refunded." });
+    }
     return { status: "activated" };
   }
   if (v.status === "failed") {
@@ -60,11 +71,16 @@ export async function handleWebhook(providerId: string, headers: Headers, rawBod
 /** Re-checks gateway payments still pending after a few minutes (missed webhooks). */
 export async function reconcilePending(): Promise<{ checked: number; activated: number; failed: number }> {
   const db = createAdminClient();
-  const { data } = await db.from("payment_transactions").select("id").in("status", ["initiated", "pending"]).neq("provider", "manual")
-    .lt("created_at", new Date(Date.now() - 10 * 60 * 1000).toISOString()).gt("created_at", new Date(Date.now() - 3 * 86400000).toISOString()).limit(50);
+  const { data } = await db.from("payment_transactions").select("id, provider, status, created_at").in("status", ["initiated", "pending", "cancelled"]).neq("provider", "manual")
+    .lt("created_at", new Date(Date.now() - 10 * 60 * 1000).toISOString()).gt("created_at", new Date(Date.now() - 3 * 86400000).toISOString()).order("created_at", { ascending: false }).limit(50);
   let activated = 0, failed = 0;
   for (const t of data ?? []) {
-    const o = await settleTransaction(t.id);
+    // One payment the bank cannot answer for must not stop the others from being checked.
+    const o: Outcome = await settleTransaction(t.id).catch(() => ({ status: "error" as const, message: "The bank did not answer" }));
+    // Still not clear after a day: the founder is told once (the function never repeats itself).
+    if ((o.status === "pending" || o.status === "error") && t.status !== "cancelled" && t.provider !== "sandbox" && Date.now() - new Date(t.created_at).getTime() > 86400000) {
+      await db.rpc("flag_payment_problem", { _tx_id: t.id, _reason: "The bank has not confirmed or refused this payment after a day. Please check it with the bank." });
+    }
     if (o.status === "activated") activated++;
     if (o.status === "failed") failed++;
   }

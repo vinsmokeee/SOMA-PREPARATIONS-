@@ -57,5 +57,5 @@ select tests.assert((select count(*) from public.packages) = 2, 'coming-soon pac
 select tests.assert((select count(*) from public.source_documents) = 0, 'source documents are internal');
 update public.packages set price = 1;
 reset role;
-select tests.assert((select min(price) from public.packages) >= 499, 'anon cannot change prices');
+select tests.assert((select min(price) from public.packages) > 1 and not exists (select 1 from public.packages where price = 1), 'anon cannot change prices');
 rollback;

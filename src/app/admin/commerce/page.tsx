@@ -194,7 +194,7 @@ type SubRow = { id: string; user_id: string; status: string; source: string; sta
 async function Subscriptions({ db, q, ext }: { db: Db; q: string; ext: { days: string; since: string; note: string } }) {
   const [{ data: subs }, { data: pkgs }, { data: users }] = await Promise.all([
     db.from("entitlements").select("id, user_id, status, source, starts_at, ends_at, status_reason, packages(name)").order("created_at", { ascending: false }).limit(200),
-    db.from("packages").select("id, name").order("sort_order"),
+    db.from("packages").select("id, name").eq("kind", "access").order("sort_order"),
     db.rpc("admin_list_users", { _search: q || null, _limit: 500, _offset: 0 }),
   ]);
   const u = (users ?? []) as { id: string; email: string; full_name: string }[];
@@ -284,7 +284,7 @@ type Coupon = { id: string; code: string; description: string | null; kind: stri
 async function Coupons({ db, canEdit }: { db: Db; canEdit: boolean }) {
   const [{ data }, { data: pkgs }] = await Promise.all([
     db.from("coupons").select("*, coupon_redemptions(status)").order("created_at", { ascending: false }),
-    db.from("packages").select("id, name").order("sort_order"),
+    db.from("packages").select("id, name").eq("kind", "access").order("sort_order"),
   ]);
   const rows = (data ?? []) as Coupon[];
   return (

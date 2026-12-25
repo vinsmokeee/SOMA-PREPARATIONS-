@@ -35,7 +35,7 @@ export function scoreStatus(s: ScoreSummary, markingsLeft?: number): { title: st
   ].filter(Boolean).join(" · ");
   const todo = [
     s.waiting ? (markingsLeft === 0
-      ? `${plural(s.waiting, "answer was", "answers were")} not marked: you have used all the AI markings in your plan. Compare ${s.waiting === 1 ? "it" : "them"} with the model answer below.`
+      ? `${plural(s.waiting, "answer was", "answers were")} not marked: you have used all your AI markings. Compare ${s.waiting === 1 ? "it" : "them"} with the model answer below.`
       : `${plural(s.waiting, "answer is", "answers are")} not marked yet: open ${s.waiting === 1 ? "it" : "each"} below and press Evaluate.`) : null,
     s.to_check ? `${plural(s.to_check, "handwritten answer needs", "handwritten answers need")} your check: open ${s.to_check === 1 ? "it" : "each"} below, upload or check the text, and marking starts by itself.` : null,
     s.marking ? `${plural(s.marking, "answer is", "answers are")} being marked now.` : null,

@@ -1,3 +1,4 @@
+import { lowMarkings, type Allowance } from "@/lib/student/ai-topup";
 import "server-only";
 import type { AreaData, MePaper, PackageInfo } from "@/components/student/exam-flow";
 import type { MeProgressPaper } from "@/components/student/paper-home";
@@ -76,6 +77,7 @@ export async function loadArea(stage: Stage, state: ExamState): Promise<AreaData
     written: perf?.totals.written_answers ?? 0,
     freeUsedUp,
     aiMarks: stage === "ME" && allowance.data ? { used: (allowance.data as { used: number }).used, limit: (allowance.data as { limit: number }).limit } : null,
+    lowMarkings: lowMarkings(allowance.data as Allowance | null),
     premiumSlug: PACKAGE_SLUG[stage],
     papers: papers.map((p) => ({ id: p.id, number: p.number, title: p.title })),
     progress: papers,

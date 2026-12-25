@@ -1,8 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+// The list of payments waiting for the bank, for reconcilePending().
+let pending: object[] = [];
+const pendingList = () => { const q: Record<string, unknown> = {}; for (const k of ["in", "neq", "lt", "gt", "order"]) q[k] = () => q; q.limit = async () => ({ data: pending }); return q; };
+
 // Simulated database: records calls to the payment functions.
 const calls: { fn: string; args: Record<string, unknown> }[] = [];
 let seenEvents = new Set<string>();
+let confirmError: string | null = null;
 let tx: { id: string; provider: string; provider_ref: string | null; status: string; raw?: unknown; amount?: number } | null = null;
 
 vi.mock("@/lib/supabase/admin", () => ({
@@ -15,17 +20,18 @@ vi.mock("@/lib/supabase/admin", () => ({
         seenEvents.add(k);
         return { data: isNew, error: null };
       }
+      if (fn === "confirm_payment" && confirmError) return { data: null, error: { message: confirmError } };
       if (fn === "confirm_payment") { if (tx) tx.status = "succeeded"; return { data: "ent", error: null }; }
       return { data: null, error: null };
     },
     from: () => ({
-      select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: tx }) }) }),
+      select: (cols: string) => cols.includes("created_at") ? pendingList() : ({ eq: () => ({ maybeSingle: async () => ({ data: tx ? { ...tx } : null }) }) }),
     }),
   }),
 }));
 
 process.env.PAYMENT_SANDBOX_SECRET = "test-secret";
-const { handleWebhook, settleTransaction } = await import("@/lib/payments/process");
+const { handleWebhook, reconcilePending, settleTransaction } = await import("@/lib/payments/process");
 const { signSandbox, sandboxProvider } = await import("@/lib/payments/providers/sandbox");
 
 const TX = "7a000000-0000-4000-8000-000000000001";
@@ -33,7 +39,7 @@ const body = (o: object) => JSON.stringify({ event_id: "evt-1", type: "payment.s
 const headers = (raw: string, sig = signSandbox(raw)) => new Headers({ "x-sandbox-signature": sig });
 
 describe("payment webhooks", () => {
-  beforeEach(() => { calls.length = 0; seenEvents = new Set(); tx = { id: TX, provider: "sandbox", provider_ref: "SBX-1", status: "initiated", raw: { sandbox_outcome: "succeeded" }, amount: 500 }; });
+  beforeEach(() => { calls.length = 0; confirmError = null; seenEvents = new Set(); tx = { id: TX, provider: "sandbox", provider_ref: "SBX-1", status: "initiated", raw: { sandbox_outcome: "succeeded" }, amount: 500 }; });
 
   it("verifies with the provider before activating, then ignores duplicates", async () => {
     const raw = body({});
@@ -68,6 +74,27 @@ describe("payment webhooks", () => {
     const r = await handleWebhook("sandbox", headers(raw), raw);
     expect(r.outcome.status).toBe("pending");
     expect(calls.some((c) => c.fn === "confirm_payment")).toBe(false);
+  });
+
+  it("opens the order when an earlier, replaced payment turns out to be paid", async () => {
+    tx!.status = "cancelled";
+    expect((await settleTransaction(TX)).status).toBe("activated");
+    expect(calls.map((c) => c.fn)).toEqual(["confirm_payment"]);
+  });
+
+  it("tells the founder when the bank has the money but the order was cancelled", async () => {
+    confirmError = "ORDER_NOT_PAYABLE";
+    expect((await settleTransaction(TX)).status).toBe("error");
+    expect(calls.map((c) => c.fn)).toEqual(["confirm_payment", "flag_payment_problem"]);
+  });
+
+  it("re-checks every payment even when the bank fails on one, and reports it after a day", async () => {
+    const day2 = new Date(Date.now() - 2 * 86400000).toISOString();
+    pending = [{ id: TX, provider: "newbank", status: "pending", created_at: day2 }, { id: TX, provider: "sandbox", status: "initiated", created_at: day2 }];
+    const spy = vi.spyOn(sandboxProvider, "verifyPayment").mockRejectedValueOnce(new Error("bank down"));
+    expect(await reconcilePending()).toEqual({ checked: 2, activated: 1, failed: 0 });
+    expect(calls.map((c) => c.fn)).toEqual(["flag_payment_problem", "confirm_payment"]);
+    spy.mockRestore();
   });
 
   it("records failures", async () => {

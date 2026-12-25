@@ -50,7 +50,7 @@ describe("one score out of the paper's full marks", () => {
     const base = { ...raw, waiting: 0, marking: 0 };
     expect(scoreStatus(parseScoreSummary({ ...base, to_check: 1 })!).todo[0]).toMatch(/handwritten answer needs your check/);
     expect(scoreStatus(parseScoreSummary({ ...base, delayed: 2 })!).todo[0]).toMatch(/2 answers wait for the daily AI limit/);
-    expect(scoreStatus(parseScoreSummary({ ...base, waiting: 1 })!, 0).todo[0]).toMatch(/used all the AI markings/);
+    expect(scoreStatus(parseScoreSummary({ ...base, waiting: 1 })!, 0).todo[0]).toMatch(/used all your AI markings/);
     expect(writtenLabel("delayed", 0, 10)?.tone).toBe("warning");
   });
 });

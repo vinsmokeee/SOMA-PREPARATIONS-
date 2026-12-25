@@ -4,6 +4,8 @@ import { PageTitle } from "@/components/app/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { requireUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
+import { AiTopupBox } from "@/components/commerce/ai-topup";
+import type { AiTopup } from "@/lib/student/ai-topup";
 import { LaunchPrice } from "@/components/commerce/launch-price";
 import { priceView } from "@/lib/commerce/launch-offer";
 import { formatDate, formatNu, requestTimeMs } from "@/lib/utils";
@@ -19,11 +21,12 @@ const SOURCE_LABEL: Record<string, string> = { purchase: "Purchased", renewal: "
 export default async function SubscriptionPage() {
   await requireUser("/dashboard/subscription");
   const db = await createClient();
-  const [{ data: ents }, { data: orders }, { data: pkgs }, { data: offerRows }] = await Promise.all([
+  const [{ data: ents }, { data: orders }, { data: pkgs }, { data: offerRows }, { data: topup }] = await Promise.all([
     db.from("entitlements").select("id, starts_at, ends_at, status, source, status_reason, packages(name, slug, renewable, until_exam, includes_pe, includes_me)").order("ends_at", { ascending: false, nullsFirst: true }),
     db.from("orders").select("id, reference, amount, discount, status, kind, created_at, paid_at, packages(name), coupons(code)").order("created_at", { ascending: false }).limit(30),
-    db.from("packages").select("id, slug, name, tagline, price, promo_price, promo_seats, promo_starts_at, promo_ends_at, status").eq("status", "available").order("sort_order"),
+    db.from("packages").select("id, slug, name, tagline, price, promo_price, promo_seats, promo_starts_at, promo_ends_at, status").eq("status", "available").eq("kind", "access").order("sort_order"),
     db.rpc("packages_launch_offers"),
+    db.rpc("my_ai_topup"),
   ]);
   const now = requestTimeMs();
   const entitlements = (ents ?? []) as unknown as Ent[];
@@ -63,6 +66,9 @@ export default async function SubscriptionPage() {
             </ul>
           )}
         </section>
+
+        {/* ME Premium students only: the database returns nothing for everyone else. */}
+        {topup ? <AiTopupBox t={topup as unknown as AiTopup} /> : null}
 
         {(pkgs ?? []).length ? (
           <section aria-labelledby="buy-h">
