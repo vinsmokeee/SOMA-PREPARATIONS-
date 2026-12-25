@@ -11,4 +11,5 @@ for t,k,*d in json.load(open('events.json')):
         while q<t+d[0]: put(q,tick(rng.uniform(900,1300),.004,rng.uniform(.05,.08),.7)); q+=rng.uniform(.09,.16)
     elif k=='shade':
         m=int(R*d[0]); z=rng.normal(size=m); z=np.convolve(z,np.ones(9)/9,'same')-np.convolve(z,np.ones(60)/60,'same'); s=np.abs(np.sin(np.pi*np.arange(m)/R*26/d[0]))**.6; put(t,z*s*.05*np.minimum(1,np.minimum(np.arange(m),m-np.arange(m))/2400))
+s,_=sf.read('slogan_1.wav'); put(json.load(open('timeline.json'))['slogan']['start'],s*.95)
 sf.write('mix.wav',np.clip(v+fx[:n],-1,1),R)
