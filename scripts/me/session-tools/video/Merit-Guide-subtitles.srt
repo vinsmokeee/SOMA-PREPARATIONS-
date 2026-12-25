@@ -295,53 +295,57 @@ The PE package is Nu. 1,199, and gives access to the PE only.
 The ME package is Nu. 2,199, and gives access to the ME only.
 
 75
-00:05:02,637 --> 00:05:04,640
-And there's a launch offer.
+00:05:02,637 --> 00:05:06,217
+Each package lasts from the day it's bought until the end of the exam.
 
 76
-00:05:04,640 --> 00:05:11,497
-The first one hundred students of each package pay less: Nu. 999 for the PE, and Nu. 1,999 for the ME.
+00:05:06,286 --> 00:05:08,289
+And there's a launch offer.
 
 77
-00:05:12,316 --> 00:05:15,016
-Finally, a quick look at the side menu.
+00:05:08,289 --> 00:05:15,146
+The first one hundred students of each package pay less: Nu. 999 for the PE, and Nu. 1,999 for the ME.
 
 78
-00:05:15,149 --> 00:05:18,523
-My account has the student's profile and subscription.
+00:05:16,029 --> 00:05:18,729
+Finally, a quick look at the side menu.
 
 79
-00:05:18,523 --> 00:05:22,085
-They can also change between the PE and the ME here.
+00:05:18,736 --> 00:05:22,111
+My account has the student's profile and subscription.
 
 80
-00:05:22,093 --> 00:05:28,233
-My progress has today's plan, scores, exam history, practice and current affairs.
+00:05:22,111 --> 00:05:25,673
+They can also change between the PE and the ME here.
 
 81
-00:05:28,398 --> 00:05:34,378
-About us has our team, contact and support, and the FAQ, the frequently asked questions.
+00:05:25,838 --> 00:05:31,978
+My progress has today's plan, scores, exam history, practice and current affairs.
 
 82
-00:05:34,474 --> 00:05:36,418
-The FAQ gives quick answers:
+00:05:32,074 --> 00:05:38,054
+About us has our team, contact and support, and the FAQ, the frequently asked questions.
 
 83
-00:05:36,418 --> 00:05:40,306
-what is free, how to pay, and whether we are part of the RCSC.
+00:05:38,202 --> 00:05:40,146
+The FAQ gives quick answers:
 
 84
-00:05:40,306 --> 00:05:44,093
-If students still have a question, they can contact us.
+00:05:40,146 --> 00:05:44,033
+what is free, how to pay, and whether we are part of the RCSC.
 
 85
-00:05:44,990 --> 00:05:46,230
-Our aim is simple:
+00:05:44,033 --> 00:05:47,820
+If students still have a question, they can contact us.
 
 86
-00:05:46,230 --> 00:05:50,250
-to help every graduate in Bhutan prepare well, wherever they live.
+00:05:48,620 --> 00:05:49,860
+Our aim is simple:
 
 87
-00:05:50,300 --> 00:05:51,736
+00:05:49,860 --> 00:05:53,880
+to help every graduate in Bhutan prepare well, wherever they live.
+
+88
+00:05:53,948 --> 00:05:55,384
 Thank you for watching.
