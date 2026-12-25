@@ -1,0 +1,3 @@
+// Films the home page on a phone (390 x 760) for the computer + phone split screen -> shots/homeph.png
+const { chromium } = require("/home/user/SOMA-PREPARATIONS-/node_modules/playwright");
+(async()=>{const b=await chromium.launch({executablePath:"/opt/pw-browsers/chromium"});const p=await(await b.newContext({viewport:{width:390,height:760},deviceScaleFactor:2,isMobile:true,hasTouch:true,reducedMotion:"reduce"})).newPage();await p.goto("http://localhost:3300/");await p.waitForTimeout(1300);await p.screenshot({path:__dirname+"/shots/homeph.png",fullPage:true,clip:{x:0,y:0,width:390,height:1700}});console.log(await p.evaluate(()=>document.querySelector("header").getBoundingClientRect().height));await b.close();})();

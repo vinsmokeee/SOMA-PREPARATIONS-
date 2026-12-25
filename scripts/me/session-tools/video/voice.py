@@ -24,6 +24,6 @@ for sid,eb,ti,pts,lines in SCENES:
         a=np.asarray(synth(l),np.float32); a=a/max(1e-6,abs(a).max())*.9; th=np.where(abs(a)>.012)[0]; a=a[max(0,th[0]-900):th[-1]+3600].copy(); f=600; a[-f:]*=np.linspace(1,0,f)
         s['lines'].append(dict(text=l,start=round(t,3),end=round(t+len(a)/R,3))); g=int(R*(rng.uniform(.3,.48) if not l.endswith(',') else .16)); out+=[a,np.zeros(g,np.float32)]; t+=(len(a)+g)/R
     g=int(R*.75); out.append(np.zeros(g,np.float32)); t+=g/R; s['end']=t-.5; scenes.append(s)
-out.append(np.zeros(int(R*2),np.float32)); t+=2; scenes[-1]['end']=t; scenes[0]['start']=0
+out.append(np.zeros(int(R*4),np.float32)); t+=4; scenes[-1]['end']=t; scenes[0]['start']=0
 sf.write('voice.wav',np.concatenate(out),R); json.dump(dict(total=t,scenes=scenes),open('timeline.json','w'),ensure_ascii=False,indent=1)
 print('total',round(t,1),[(s['id'],round(s['end']-s['start'],1)) for s in scenes])
