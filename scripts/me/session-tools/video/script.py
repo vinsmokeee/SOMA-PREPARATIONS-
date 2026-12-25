@@ -1,7 +1,7 @@
 SCENES=[
 ("intro","","",[],[
  "Every year, graduates all over Bhutan prepare for the Bhutan Civil Service Examination, the BCSE.",
- "But many of them live far away from coaching classes and study materials.",
+ "But many consultancies and coaching centres are in the cities, and graduates in remote areas can't easily reach them.",
  "Merit Guide was made for them. It's an online platform that helps graduates prepare, wherever they are."]),
 ("what","What it is","A website for BCSE preparation",["Works on a phone or a computer","Covers the PE and the ME"],[
  "Merit Guide works on a phone or a computer, so all a student needs is an internet connection.",
