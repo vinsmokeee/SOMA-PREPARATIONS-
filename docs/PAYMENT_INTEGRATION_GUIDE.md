@@ -66,7 +66,12 @@ Key rules (enforced in the database, `supabase/migrations/20261122000100_commerc
    - `parseWebhook()` — verify the bank's signature exactly as documented and map
      the payload to a `WebhookEvent` (with the bank's unique event id);
    - `refund()` — if the bank offers a refund API.
-3. **Register** it in `registry.ts`.
+   `verifyPayment()` must return `failed` for payments the student abandoned or that
+   timed out; anything still `pending` after a day is reported to the founder
+   (`flag_payment_problem`).
+3. **Register** it in `registry.ts`. Packages and AI marking top-ups both work
+   from then on with no other code: `confirm_payment()` opens the access or adds
+   the markings.
 4. **Environment variables** (Vercel → Settings → Environment Variables, type
    *Secret*), for example `BANKX_MERCHANT_ID`, `BANKX_CLIENT_ID`,
    `BANKX_CLIENT_SECRET`, `BANKX_API_BASE`, `BANKX_WEBHOOK_SECRET`. Never prefix

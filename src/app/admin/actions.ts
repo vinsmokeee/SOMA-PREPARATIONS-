@@ -17,7 +17,7 @@ import {
   subjectGroupCreateSchema,
   subjectGroupUpdateSchema,
   messageStatusSchema,
-  packageUpdateSchema, packageCreateSchema,
+  packageUpdateSchema, packageCreateSchema, topupUpdateSchema,
   paperUpdateSchema,
   roleChangeSchema,
   studentEntrySchema,
@@ -153,6 +153,19 @@ export async function updatePackage(_prev: ActionState, formData: FormData) {
       updateTag(CACHE_TAGS.packages);
       revalidatePath("/admin/packages");
     },
+  );
+}
+
+/** AI marking top-up packs: only the price, the number of markings and the status can change. */
+export async function updateTopup(_prev: ActionState, formData: FormData) {
+  return run(
+    "packages.manage",
+    topupUpdateSchema,
+    formData,
+    ({ id, ai_evaluations, ...rest }, db) => db.from("packages").update({
+      ...rest, ai_evaluations, name: `AI marking top-up: ${ai_evaluations} markings`, tagline: `${ai_evaluations} more AI markings for your written ME answers`,
+    }).eq("id", id).eq("kind", "ai_topup").select("id"),
+    () => revalidatePath("/admin/packages"),
   );
 }
 

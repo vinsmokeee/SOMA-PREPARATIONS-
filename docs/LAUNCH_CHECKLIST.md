@@ -66,6 +66,7 @@ Without a domain the e-mails would come from a free address and often land in sp
 - [ ] Test: sign up with a new e-mail, confirm, reset the password, sign in on a second phone.
 
 ### 3. Payments
+- [ ] **AI marking top-ups: set the three packs to "Available"** (Admin -> Packages, bottom) once the bank gateway works. Built 25 Dec 2026; until then ME students see "Coming soon".
 - [ ] **Automatic payment gateway** (founder idea, 5 Dec 2026; talk to the bank first, then Claude builds; see HANDOVER). Until then the manual QR flow below stays.
 - [ ] One **real QR payment** from start to finish (pay, upload proof, approve in Admin → Orders, access opens).
 - [ ] **Package prices and access periods** confirmed (Admin → Packages).

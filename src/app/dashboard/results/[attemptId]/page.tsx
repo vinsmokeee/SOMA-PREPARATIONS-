@@ -19,6 +19,8 @@ import type { ResultQuestion } from "@/lib/exam/types";
 import { MeResultPanel } from "@/components/exam/me-result-panel";
 import { isEvaluating, parseScoreSummary, scoreStatus, writtenLabel, type ScoreSummary } from "@/lib/exam/score-summary";
 import { AutoMarking } from "@/components/exam/auto-marking";
+import { AiTopupReminder } from "@/components/commerce/ai-topup";
+import { lowMarkings, type Allowance } from "@/lib/student/ai-topup";
 import { ScoreStatusCard } from "@/components/exam/score-status-card";
 import { retrySummary, type Compare, type Mistake } from "@/lib/exam/retry";
 
@@ -50,10 +52,10 @@ export default async function ResultsPage({ params }: PageProps<"/dashboard/resu
   const mcqMax = mcqs.reduce((s, q) => s + Number(q.marks), 0);
   // Papers with written questions: one score out of the paper's full marks, "so far" until every written answer is marked.
   const sum = written.length > 0 ? parseScoreSummary(sumRaw) : null;
-  // AI markings left: only asked when answers are still waiting (to say "about to be marked" or "no markings left").
-  const markingsLeft = sum && sum.waiting > 0
-    ? Number(((await supabase.rpc("my_evaluation_allowance")).data as { remaining?: number } | null)?.remaining ?? 0)
-    : 0;
+  // AI markings left: to say "about to be marked" or "no markings left", and to remind ME students who are running low.
+  const allowance = sum ? ((await supabase.rpc("my_evaluation_allowance")).data as Allowance | null) : null;
+  const markingsLeft = sum && sum.waiting > 0 ? Number(allowance?.remaining ?? 0) : 0;
+  const low = lowMarkings(allowance);
   const evaluating = isEvaluating(sum, markingsLeft);
   const status = sum ? scoreStatus(sum, sum.waiting > 0 ? markingsLeft : undefined) : null;
   const attempted = a.correct_count + a.incorrect_count;
@@ -93,6 +95,7 @@ export default async function ResultsPage({ params }: PageProps<"/dashboard/resu
           />
           {sum ? <AutoMarking attemptId={a.id} start={sum.waiting > 0 && markingsLeft > 0} watch={evaluating} /> : null}
           {status && !evaluating ? <ScoreStatusCard final={sum!.final} status={status} /> : null}
+          {low !== null && !evaluating ? <AiTopupReminder left={low} className="mt-3" /> : null}
           <p className="mt-2 text-xs text-muted-foreground">
             {a.status === "auto_submitted" ? "Submitted automatically when time ran out" : "Submitted"} on {formatDate(a.submitted_at)}
             {accuracy !== null ? ` · ${accuracy}% of the questions you answered were correct` : ""}

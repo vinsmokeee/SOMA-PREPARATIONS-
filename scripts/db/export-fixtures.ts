@@ -33,7 +33,7 @@ async function main() {
   const cutoffs = await q(`select year, value, unit, verification_status, source_document_id from pe_cutoff_history order by year desc`);
   const specialisations = await q(`select id, code, name, category_id, subject_group_id, pe_required, sort_order from specialisations where is_active order by sort_order`);
   const subjectGroups = await q(`select id, name from subject_groups where is_active order by sort_order`);
-  const packages = await q(`select p.id, p.slug, p.name, p.tagline, p.description, p.price, p.promo_price, p.promo_starts_at, p.promo_ends_at, p.features, p.includes_pe, p.includes_me, p.status, p.access_days, p.access_ends_at, p.terms, p.sort_order, c.name as cycle_name from packages p left join exam_cycles c on c.id = p.cycle_id where p.status in ('available','coming_soon') order by p.sort_order`);
+  const packages = await q(`select p.id, p.slug, p.name, p.tagline, p.description, p.price, p.promo_price, p.promo_starts_at, p.promo_ends_at, p.features, p.includes_pe, p.includes_me, p.status, p.access_days, p.access_ends_at, p.terms, p.sort_order, c.name as cycle_name from packages p left join exam_cycles c on c.id = p.cycle_id where p.kind = 'access' and p.status in ('available','coming_soon') order by p.sort_order`);
   await client.end();
 
   const structure = {

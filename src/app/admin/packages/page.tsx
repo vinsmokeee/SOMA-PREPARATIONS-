@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { requirePermission } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 import { formatNu } from "@/lib/utils";
-import { createPackage, updatePackage } from "../actions";
+import { createPackage, updatePackage, updateTopup } from "../actions";
 
 export const metadata: Metadata = { title: "Packages & pricing" };
 // Kept in the browser for 1 minute, so Back and repeat taps are instant; any save clears it. See docs/PERFORMANCE_AUDIT.md.
@@ -25,10 +25,13 @@ const day = (v: string | null) => (v ? v.slice(0, 10) : "");
 export default async function AdminPackagesPage() {
   await requirePermission("packages.manage", "/admin/packages");
   const db = await createClient();
-  const [{ data: packages }, { data: cats }] = await Promise.all([
+  const [{ data: all }, { data: cats }] = await Promise.all([
     db.from("packages").select("*, exam_cycles(name)").order("sort_order"),
     db.from("exam_categories").select("id, name").order("sort_order"),
   ]);
+
+  const packages = (all ?? []).filter((p) => p.kind !== "ai_topup");
+  const topups = (all ?? []).filter((p) => p.kind === "ai_topup");
 
   return (
     <>
@@ -48,7 +51,7 @@ export default async function AdminPackagesPage() {
         </ActionForm>
       </details>
       <div className="space-y-4">
-        {(packages ?? []).map((p) => (
+        {packages.map((p) => (
           <details key={p.id} className="group rounded-lg border border-border">
             <summary className="flex cursor-pointer flex-wrap items-center gap-3 px-4 py-3">
               <span className="font-semibold text-ink">{p.name}</span>
@@ -94,6 +97,26 @@ export default async function AdminPackagesPage() {
           </details>
         ))}
       </div>
+
+      <section aria-labelledby="topups-h" className="mt-10">
+        <h2 id="topups-h" className="text-lg font-semibold text-ink">AI marking top-ups</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Only students with ME Premium see these, on their My subscription page. Set them to “Available” when the bank payment works; after that, paid markings are added automatically.</p>
+        <ul className="mt-4 grid gap-4 lg:grid-cols-3">
+          {topups.map((p) => (
+            <li key={p.id} className="rounded-lg border border-border p-4">
+              <p className="flex flex-wrap items-center gap-2"><span className="font-semibold text-ink">{p.ai_evaluations} markings</span><span className="tabular-nums">{formatNu(p.price)}</span><Badge tone={p.status === "available" ? "green" : "neutral"}>{String(p.status).replace("_", " ")}</Badge></p>
+              <ActionForm key={String(p.updated_at)} action={updateTopup} submitLabel="Save top-up" className="mt-3">
+                <input type="hidden" name="id" value={p.id} />
+                <div className="grid grid-cols-2 gap-3">
+                  <TextField type="number" name="ai_evaluations" label="AI markings" defaultValue={p.ai_evaluations} required />
+                  <TextField type="number" step="0.01" name="price" label="Price (Nu.)" defaultValue={p.price} required />
+                </div>
+                <SelectField name="status" label="Status" defaultValue={p.status} options={STATUS_OPTIONS} />
+              </ActionForm>
+            </li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }

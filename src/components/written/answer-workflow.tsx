@@ -7,6 +7,8 @@ import { confirmTranscriptAction, readHandwritingAction, requestEvaluationAction
 import { HandwrittenPages } from "@/components/written/handwritten-pages";
 import { createPagesApi } from "@/components/written/pages-api";
 import { EvaluationView, type EvaluationRow } from "@/components/written/evaluation-view";
+import { AiTopupReminder } from "@/components/commerce/ai-topup";
+import { lowMarkings, type Allowance } from "@/lib/student/ai-topup";
 import { cn } from "@/lib/utils";
 
 export type WorkflowProps = {
@@ -14,7 +16,7 @@ export type WorkflowProps = {
   mode: "typed" | "handwritten"; textAnswer: string | null; wordCount: number | null; wordLimit: number | null;
   transcript: { status: string | null; text: string | null; confidence: string | null; notes: { message?: string; queued?: string; retake?: boolean; page_issues?: { page: number; issue: string }[] } | null; editRatio: number | null };
   pageCount: number; canEditPages: boolean; maxPages: number; dzongkhaBeta: boolean;
-  evaluation: EvaluationRow | null; allowance: { limit: number; used: number; remaining: number; plan: string } | null; reported: boolean;
+  evaluation: EvaluationRow | null; allowance: Allowance | null; reported: boolean;
   /** Free handwriting re-reads left for this answer (after that, each uses one AI evaluation). */
   freeRereadsLeft?: number | null;
 };
@@ -23,6 +25,7 @@ const BUSY = new Set(["reading", "queued", "in_progress"]);
 
 export function AnswerWorkflow(p: WorkflowProps) {
   const router = useRouter();
+  const low = lowMarkings(p.allowance);
   const [pages, setPages] = useState(p.pageCount);
   const [text, setText] = useState(p.transcript.text ?? "");
   const [error, setError] = useState<string | null>(null);
@@ -146,7 +149,8 @@ export function AnswerWorkflow(p: WorkflowProps) {
           <div className="space-y-2">
             {evStatus === "withdrawn" ? <p className="rounded-lg bg-muted p-3 text-sm">Your previous evaluation was withdrawn by the Merit Guide team after review. You can request a new one; it was not counted towards your allowance.</p> : null}
             {evStatus === "failed" ? <p className="rounded-lg bg-warning-soft p-3 text-sm text-warning">{p.evaluation?.error_message ?? "The evaluation could not be completed."} This did not use up your allowance.</p> : null}
-            {p.allowance ? <p className="text-sm text-muted-foreground">{p.allowance.remaining} of {p.allowance.limit} AI evaluations left. Improved answers and extra handwriting re-reads also use one.</p> : null}
+            {p.allowance ? <p className="text-sm text-muted-foreground">{p.allowance.unlimited ? "No limit on AI markings." : `${p.allowance.remaining} of ${p.allowance.limit} AI markings left.`} Improved answers and extra handwriting re-reads also use one.</p> : null}
+            {low !== null ? <AiTopupReminder left={low} /> : null}
             <button type="button"
               disabled={pending !== null || (p.mode === "handwritten" && ts !== "confirmed") || !(p.textAnswer ?? "").trim() || (p.allowance?.remaining ?? 0) <= 0}
               onClick={() => run("evaluate", () => requestEvaluationAction(p.answerId))}

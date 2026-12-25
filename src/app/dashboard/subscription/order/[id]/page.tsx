@@ -27,14 +27,17 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/da
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const db = await createClient();
   const [{ data: o }, { data: opts }] = await Promise.all([
-    db.from("orders").select("id, reference, amount, subtotal, discount, status, expires_at, created_at, kind, packages(name), payment_transactions(id, provider, status, payer_reference, review_note, failure_reason, created_at)").eq("id", id).maybeSingle(),
+    db.from("orders").select("id, reference, amount, subtotal, discount, status, expires_at, created_at, kind, ai_evaluations, packages(name, kind), payment_transactions(id, provider, status, payer_reference, review_note, failure_reason, created_at)").eq("id", id).maybeSingle(),
     db.rpc("payment_options"),
   ]);
   if (!o) notFound();
   const options = (opts ?? { manual_enabled: true, manual_instructions: null, manual_methods: [], gateway_provider: null, sandbox: false }) as Options;
   const txs = ((o.payment_transactions ?? []) as { id: string; provider: string; status: string; payer_reference: string | null; review_note: string | null; failure_reason: string | null; created_at: string }[]).sort((a, b) => b.created_at.localeCompare(a.created_at));
   const lastRejected = txs.find((t) => t.status === "rejected");
-  const st = STATUS[o.status] ?? { label: o.status, tone: "neutral" as const };
+  const topup = (o.packages as unknown as { kind: string } | null)?.kind === "ai_topup";
+  // A gateway payment the bank has not confirmed yet: the student can ask us to check it again.
+  const unconfirmed = txs.find((t) => t.provider !== "manual" && ["initiated", "pending"].includes(t.status));
+  const st = topup && o.status === "paid" ? { label: "Paid: markings added", tone: "green" as const } : STATUS[o.status] ?? { label: o.status, tone: "neutral" as const };
   const pkg = (o.packages as unknown as { name: string } | null)?.name;
 
   return (
@@ -43,7 +46,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/da
       <h1 className="mt-3 font-serif text-3xl font-semibold">{pkg}{o.kind === "renewal" ? " — renewal" : ""}</h1>
       <div className="mt-2 flex flex-wrap items-center gap-2 text-sm"><Badge tone={st.tone}>{st.label}</Badge><span className="text-muted-foreground">Order {o.reference}</span></div>
       {sp.result === "failed" ? <p className="mt-4 rounded-lg bg-warning-soft p-3 text-sm text-warning">The payment did not go through. You can try again.</p> : null}
-      {sp.result === "pending" ? <p className="mt-4 rounded-lg bg-muted p-3 text-sm">We are waiting for the bank to confirm your payment. This page will show the result shortly.</p> : null}
+      {sp.result === "pending" ? <p className="mt-4 rounded-lg bg-muted p-3 text-sm">We are waiting for the bank to confirm your payment. {" "}{unconfirmed ? <Link href={`/pay/return?tx=${unconfirmed.id}`} prefetch={false} className="font-medium text-primary underline">Check again</Link> : null}</p> : null}
 
       <dl className="mt-6 space-y-1 rounded-xl bg-muted/60 p-4 text-sm">
         {Number(o.discount) > 0 ? <div className="flex justify-between"><dt>Price</dt><dd>{formatNu(o.subtotal)}</dd></div> : null}
@@ -83,10 +86,12 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/da
         </div>
       ) : o.status === "awaiting_verification" ? (
         <p className="mt-8 rounded-lg bg-muted p-4 text-sm">We received your payment details (reference {txs.find((t) => t.status === "submitted")?.payer_reference}). Merit Guide will verify them, usually within one working day, and you will be notified.</p>
+      ) : o.status === "paid" && topup ? (
+        <p className="mt-8 rounded-lg bg-primary-soft p-4 text-sm text-primary">Payment confirmed. {o.ai_evaluations} AI markings were added to your account. Written answers that were waiting are marked by themselves in the next few minutes. <Link href="/dashboard/subscription#ai-topup" className="font-medium underline">See your markings</Link></p>
       ) : o.status === "paid" ? (
         <p className="mt-8 rounded-lg bg-primary-soft p-4 text-sm text-primary">Payment confirmed. Your access is active. <Link href="/dashboard" className="font-medium underline">Start preparing</Link></p>
       ) : (
-        <p className="mt-8 text-sm"><Link href="/packages" className="font-medium text-primary underline">Choose a package again</Link></p>
+        <p className="mt-8 text-sm"><Link href={topup ? "/dashboard/subscription#ai-topup" : "/packages"} className="font-medium text-primary underline">{topup ? "Choose a top-up again" : "Choose a package again"}</Link></p>
       )}
     </div>
   );
