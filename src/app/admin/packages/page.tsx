@@ -34,7 +34,7 @@ export default async function AdminPackagesPage() {
     <>
       <PageTitle title="Packages & pricing" description="Prices, features and access terms shown on the packages page. Changes appear on the public site immediately." />
       <Alert tone="info" className="mb-6" title="Prices, durations and features are all editable here">
-        Set a package to “Available” to let students buy it. A package needs an access period (days or an end date) first.
+        Set a package to “Available” to let students buy it. A package needs an access period (until the exam ends, days, or an end date) first.
         Existing subscriptions keep the terms they were bought with.
       </Alert>
       <details className="mb-6 rounded-lg border border-border p-4">
@@ -70,7 +70,7 @@ export default async function AdminPackagesPage() {
                   <TextField type="number" name="promo_seats" label="Launch price for the first (students)" defaultValue={p.promo_seats} hint="Empty = by dates only. Set 100 and the normal price returns by itself after 100 buyers (an unpaid order holds its seat until it expires)." />
                   <TextField type="date" name="promo_starts_at" label="Promotion starts" defaultValue={day(p.promo_starts_at)} />
                   <TextField type="date" name="promo_ends_at" label="Promotion ends" defaultValue={day(p.promo_ends_at)} />
-                  <TextField type="number" name="access_days" label="Access (days)" defaultValue={p.access_days} hint="Or set an end date" />
+                  <TextField type="number" name="access_days" label="Access (days)" defaultValue={p.access_days} hint="Not used when the package lasts until the exam ends" />
                   <TextField type="date" name="access_ends_at" label="Access ends on" defaultValue={day(p.access_ends_at)} />
                   <SelectField name="status" label="Status" defaultValue={p.status} options={STATUS_OPTIONS} />
                 </div>
@@ -83,6 +83,7 @@ export default async function AdminPackagesPage() {
                   <legend className="mb-1 text-sm font-medium text-ink">Access and rules</legend>
                   <label className="flex items-center gap-2"><input type="checkbox" name="includes_pe" defaultChecked={p.includes_pe} /> Includes PE (Preliminary)</label>
                   <label className="flex items-center gap-2"><input type="checkbox" name="includes_me" defaultChecked={p.includes_me} /> Includes ME (Main)</label>
+                  <label className="flex items-center gap-2"><input type="checkbox" name="until_exam" defaultChecked={p.until_exam ?? false} /> Lasts until the exam ends (date from Exam structure)</label>
                   <label className="flex items-center gap-2"><input type="checkbox" name="renewable" defaultChecked={p.renewable ?? true} /> Can be renewed (adds time to the current expiry)</label>
                   <label className="flex items-center gap-2"><input type="checkbox" name="promo_allowed" defaultChecked={p.promo_allowed ?? true} /> Coupon codes allowed</label>
                 </fieldset>

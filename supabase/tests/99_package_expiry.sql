@@ -1,6 +1,6 @@
 begin;
--- Founder: every package gives 60 days from the purchase date (45 until he changed it), then locks.
-select tests.assert((select bool_and(access_days = 60) from public.packages where slug in ('pe-premium', 'me-premium', 'pe-me-premium')), 'all packages are 60 days');
+-- Founder, 25 Dec 2026: PE and ME Premium last until the end of the exam (was 60 days), then lock.
+select tests.assert((select bool_and(until_exam and access_days is null) from public.packages where slug in ('pe-premium', 'me-premium')), 'packages last until the end of the exam');
 select tests.create_user('exp-stu@test.bt', 'Student') as s \gset
 select id as pe from public.packages where slug = 'pe-premium' \gset
 insert into public.entitlements (user_id, package_id, source, starts_at, ends_at)

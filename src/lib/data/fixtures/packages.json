@@ -1,6 +1,6 @@
 [
   {
-    "id": "8408aed7-b17f-4e9a-819b-804b0ed1f378",
+    "id": "7ae7df8a-6e6f-4b1f-9295-aa520925f4a9",
     "slug": "pe-premium",
     "name": "PE Premium",
     "tagline": "Complete Preliminary Examination preparation",
@@ -27,12 +27,12 @@
     "status": "coming_soon",
     "access_days": null,
     "access_ends_at": null,
-    "terms": "Access period and included content will be confirmed before sales open.",
+    "terms": "Access runs from the day your package is activated until the end of the Preliminary Examination (PE).",
     "sort_order": 10,
     "cycle_name": "BCSE 2027"
   },
   {
-    "id": "52264db2-04e2-4bbe-b802-69ff6f8cac4c",
+    "id": "cc08d827-1efc-408a-a653-007c70b5dc51",
     "slug": "me-premium",
     "name": "ME Premium",
     "tagline": "Complete written-paper preparation for your ME category and subject",
@@ -56,9 +56,9 @@
     "includes_pe": false,
     "includes_me": true,
     "status": "coming_soon",
-    "access_days": 45,
+    "access_days": null,
     "access_ends_at": null,
-    "terms": "45 days of access from the day your package is activated. AI scores are Merit Guide's indicative estimates, not official RCSC marks. The written examination is one part of selection; academic marks and the interview also count toward the final result.",
+    "terms": "Access runs from the day your package is activated until the end of the Main Examination (ME) written papers. AI scores are Merit Guide's indicative estimates, not official RCSC marks. The written examination is one part of selection; academic marks and the interview also count toward the final result.",
     "sort_order": 15,
     "cycle_name": "BCSE 2027"
   }

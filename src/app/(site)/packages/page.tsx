@@ -44,7 +44,7 @@ export default async function PackagesPage() {
         <div className="mt-14 grid gap-8 border-t border-border pt-10 md:grid-cols-3 lg:grid-cols-3">
           {[
             ["How payment works", "When sales open, you will be able to pay through supported Bhutanese payment methods. Access is granted only after your payment is verified."],
-            ["How long access lasts", "Each package is tied to an examination cycle and lists its access period before you buy. We do not promise unlimited future updates unless the package says so."],
+            ["How long access lasts", "Each package lasts from the day your payment is confirmed until the end of the exam it is for: PE Premium until the end of the PE, ME Premium until the end of the ME. We do not promise unlimited future updates unless the package says so."],
             ["PE and ME are separate", `Buying a PE package does not include the ME, and the reverse. ${ME_RESULT_NOTE}`],
           ].map(([title, body]) => (
             <div key={title}>

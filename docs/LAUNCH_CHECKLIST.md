@@ -11,7 +11,7 @@ Status on 1 Dec 2026: the site is private (access code), database 316 MB of 500 
 
 ## Timeline (founder, 1 Dec 2026: PE and ME start in the middle of 2027, so the complete website must be live before that)
 
-Target: **launch by the end of April 2027**, about 8 weeks before the exams, because students buy 60-day packages
+Target: **launch by the end of April 2027**, about 8 weeks before the exams, so students have time to prepare (packages last until the end of the exam since 25 Dec 2026)
 and will start buying 2-3 months before their exam. If RCSC announces the exam dates, Claude adjusts this plan.
 
 | When | What |
@@ -20,7 +20,7 @@ and will start buying 2-3 months before their exam. If RCSC announces the exam d
 | **Jan - Feb 2027** | Editors review: Flagged first, then Needs answers, then To review; founder publishes. Specialists: Dzongkha teacher, Drungtsho, lopen, Microbiology and Biotechnology experts. Claude writes extra new MCQs (marked new, flagged) so each subject has more fresh mocks. **Content freeze: end of February** (no new paper loads after this, only fixes). |
 | **Mar 2027** | Set up the slow things first: own e-mail sender (SMTP), domain, logo, terms/privacy approved, RCSC facts confirmed, one real QR payment test, Supabase Pro. |
 | **Apr 2027** | Final checks (full tests, phones, load test on the real compute size), friends' trial, remove test accounts. Vercel Pro on launch day. **Launch by 30 April.** |
-| **May - Jul 2027** | Sales open all year (60-day packages). Watch the weekly health check and database size; raise the database power when it shows busy; support students. |
+| **May - Jul 2027** | Sales open (packages last until the end of the exam). Watch the weekly health check and database size; raise the database power when it shows busy; support students. |
 
 ---
 
@@ -33,7 +33,7 @@ and will start buying 2-3 months before their exam. If RCSC announces the exam d
 - [ ] **Supabase compute size (founder, 8 Dec 2026: advice changed, SKIP Large).** Micro (now, covered by the Pro plan's $10 credit) handles about **600** students active at the same time (load test 7 Dec 2026). Large (~$110/month) is estimated at 400-600, so it is no better than Micro. **Plan: launch on Micro; watch "Students online now" on the Admin home; when it regularly nears 400 go straight to XL (~$210/month, about $7 a day; est. 600-1,200 at once); raise to XL for the 3-4 busiest weeks before each PE/ME exam, then lower again (billed by the hour).** Change size at a quiet hour (a few minutes of possible downtime), never during an exam. After any change Claude re-runs the load test (`docs/LOAD_TEST_REPORT.md`). Note: Pro's "100,000 monthly active users" is a separate sign-in limit (then $0.00325 per extra user), not the same-moment capacity.
 
 ### 1b. Yearly cost plan (founder, 1 Dec 2026)
-Students buy a **60-day package (PE or ME) whenever they want**, so the site sells all year.
+Students buy a **package (PE or ME) that lasts until the end of the exam**, so the site sells all year.
 - **Vercel Pro all year** from launch (~$20/month, ~$240/year): selling makes the site commercial, which the free
   plan does not allow.
 - **Supabase Pro all year** (~$25/month, ~$300/year): all questions and student data, near the free 500 MB limit,
@@ -41,7 +41,7 @@ Students buy a **60-day package (PE or ME) whenever they want**, so the site sel
 - **Supabase compute: small by default, raised only when the weekly health check shows it is needed** (usually the
   weeks before the PE and ME exams, when most students study), then lowered again (hourly billing, ~$100-200/year).
 - Rough total: **~$650 a year.**
-- [x] **All packages: 60 days from the purchase date, then locked** (founder: 45 days on 1 Dec 2026, changed to 60 days later - live packages say 60, checked 19 Dec 2026; the PE + ME combo was dropped on 8 Dec 2026 - only PE Premium and ME Premium exist; it had been set to 45
+- [x] **PE and ME Premium last until the end of the exam (founder, 25 Dec 2026).** Before that: 60 days from the purchase date, then locked (founder: 45 days on 1 Dec 2026, changed to 60 days later - live packages say 60, checked 19 Dec 2026; the PE + ME combo was dropped on 8 Dec 2026 - only PE Premium and ME Premium exist; it had been set to 45
       days by migration 20261231003300). Access starts when the payment is approved; a renewal adds 60 days to the
       current end date.
 
@@ -69,7 +69,8 @@ Without a domain the e-mails would come from a free address and often land in sp
 - [ ] **Automatic payment gateway** (founder idea, 5 Dec 2026; talk to the bank first, then Claude builds; see HANDOVER). Until then the manual QR flow below stays.
 - [ ] One **real QR payment** from start to finish (pay, upload proof, approve in Admin → Orders, access opens).
 - [ ] **Package prices and access periods** confirmed (Admin → Packages).
-      **25 Dec 2026: the Ministry video (version 9, founder's words) says each package lasts until the end of the exam, but the live packages still give 60 days.** Founder to choose; make site and video match before sales open.
+      Access period decided 25 Dec 2026: until the end of the exam (done live).
+- [ ] **Enter the BCSE 2027 PE date and "ME ends" in Admin → Exam structure when the RCSC announces them:** package end dates follow from them.
 - [ ] E-mail checked before payment (students must confirm their e-mail first).
 
 ### 4. Domain and opening the site

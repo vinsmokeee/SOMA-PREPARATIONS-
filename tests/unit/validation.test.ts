@@ -64,6 +64,7 @@ describe("admin validation", () => {
   it("refuses to make a package available without an access period", () => {
     expect(packageUpdateSchema.safeParse({ ...pkg, status: "available" }).success).toBe(false);
     expect(packageUpdateSchema.safeParse({ ...pkg, status: "available", access_days: "180" }).success).toBe(true);
+    expect(packageUpdateSchema.safeParse({ ...pkg, status: "available", until_exam: "on" }).success).toBe(true);
   });
   it("refuses a promotional price that is not lower", () => {
     expect(packageUpdateSchema.safeParse({ ...pkg, promo_price: "600" }).success).toBe(false);
