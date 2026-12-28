@@ -14,7 +14,7 @@ const token = `${head}.${sign("sha256", Buffer.from(head), { key: privateKey, ds
 const session = { access_token: token, refresh_token: "r", token_type: "bearer", expires_in: 86400, expires_at: exp, user: { id: uid, email: "test@example.com", aud: "authenticated", app_metadata: {}, user_metadata: {} } };
 writeFileSync(`${DIR}/cookie.json`, JSON.stringify({ name: "sb-localhost-auth-token", value: `base64-${b(session)}` }));
 const DELAY = Number(process.env.DB_MS ?? 30);
-const SLOW = { admin_editor_progress: Number(process.env.SLOW_MS ?? 2600), admin_overview_counts: 450, me_subject_units: 600, my_me_progress: 350, my_training: 380 };
+const SLOW = { admin_editor_progress: Number(process.env.SLOW_MS ?? 2600), admin_overview_counts: 450, me_subject_units: 600, my_me_progress: Number(process.env.STUDENT_MS ?? 350), my_training: Number(process.env.STUDENT_MS ?? 380) };
 const rpc = {
   my_permissions: ["admin.access", "users.manage", "questions.create", "questions.review", "questions.publish", "reports.view", "ai.run", "payments.verify", "packages.manage", "ca.manage", "support.manage", "audit.read", "exam_config.manage", "syllabus.manage", "evaluations.assign"],
   save_answer: { saved_at: new Date().toISOString() }, my_desks: ["pe"], touch_session: { status: "ok" }, my_two_step_on: false,

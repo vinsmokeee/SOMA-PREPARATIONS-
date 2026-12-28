@@ -30,5 +30,12 @@ insert into h select 'slowest app query (avg, calls>=20)', coalesce(round(max(s.
   from pg_stat_statements s join pg_roles r on r.oid = s.userid
   where r.rolname in ('authenticated', 'anon') and s.calls >= 20 and s.query not ilike '%question_batches_waiting%' and s.query not ilike '%publish_question_batch%'
     and s.query not ilike '%questions%ai_review%' and s.query not ilike '%pg_timezone_names%';
+-- The worst single wait of a student page call (the average hides a slow first visit; found 28 Dec 2026: 8 s against 50 ms warm).
+insert into h select 'slowest single student call', coalesce(round(max(s.max_exec_time)::numeric), 0), 2000, 'ms'
+  from pg_stat_statements s join pg_roles r on r.oid = s.userid
+  where r.rolname = 'authenticated' and s.query ~ '"(my_[a-z_]+|practice_options|written_practice_questions)"';
+-- How much of the question table is tidy (index-only reads need it) and whether the keep-in-memory job runs.
+insert into h select 'question table not tidy', round(100 - 100.0 * relallvisible / greatest(relpages, 1)), 20, '%' from pg_class where oid = 'public.questions'::regclass;
+insert into h select 'keep-in-memory job missing', case when exists (select 1 from cron.job where jobname = 'soma-keep-warm' and active) then 0 else 1 end, 0, 'job';
 select metric, round(value) value, lim as "limit", unit, case when value > lim then 'OVER LIMIT' else 'ok' end status from h order by 1;
 rollback;

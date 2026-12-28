@@ -1,4 +1,5 @@
 import { AiTopupReminder } from "@/components/commerce/ai-topup";
+import { Suspense } from "react";
 import Link from "next/link";
 import { ME_OPENING_NOTE } from "@/lib/student/me-opening-note";
 import { ArrowRight, BarChart3, BookMarked, Pause, Check, ClipboardCheck, Crown, DoorOpen, Lock, Newspaper, PenLine, PencilLine } from "lucide-react";
@@ -313,7 +314,7 @@ export type AreaData = {
   openAttempt: { id: string; title: string } | null;
   /** Exams the student paused (shown on the grey "Paused exam" tile). */
   paused?: number;
-  training: TrainingData | null;   // shown when today's plan is for this exam
+  training: TrainingData | null | Promise<TrainingData | null>;   // shown when today's plan is for this exam
   answered: number;
   accuracy: number | null;
   written: number;
@@ -323,13 +324,12 @@ export type AreaData = {
   lowMarkings?: number | null;
   premiumSlug: string | null;
   papers?: MePaper[];               // ME: Paper I, II, III for the entry
-  progress?: MeProgressPaper[];     // ME: progress per paper, combined on the ME home
+  progress?: MeProgressPaper[] | Promise<MeProgressPaper[]>;     // ME: progress per paper, combined on the ME home
   /** ME: the student confirmed their subject; other subjects are locked. */
   subjectLocked?: boolean;
 };
 
 export function ExamArea({ d }: { d: AreaData }) {
-  const t = d.training;
   const pe = d.stage === "PE";
   const paused = d.paused ?? 0;
   const pausedTile = { href: `/dashboard/paused?stage=${d.stage}`, label: "Paused exam", sub: paused ? `${paused} paused · tap to continue` : "Pause an exam and finish later", icon: Pause, tint: "from-slate-600 to-slate-400" };
@@ -367,7 +367,7 @@ export function ExamArea({ d }: { d: AreaData }) {
           <PaperCards papers={d.papers} />
         </section>
       ) : null}
-      {!pe && d.progress?.length ? <MeOverall papers={d.progress} /> : null}
+      {!pe && d.progress ? <Suspense fallback={null}><OverallLater progress={d.progress} /></Suspense> : null}
 
       {/* PE: the mock test comes first (founder, 19 Nov 2026). The "Continue where you left off" box was removed
           (founder, 22 Nov 2026): unfinished and paused exams are in the "Paused exam" section. */}
@@ -398,15 +398,7 @@ export function ExamArea({ d }: { d: AreaData }) {
       ) : null}
 
       {/* Today's plan */}
-      {t && t.items.length ? (
-        <section aria-labelledby="plan-h">
-          <div className="mb-3 flex items-baseline justify-between">
-            <h2 id="plan-h" className="text-lg font-bold">Today&apos;s plan <PlanDay /></h2>
-            <Link href="/dashboard/training" className="text-sm font-semibold text-primary">Streak &amp; badges →</Link>
-          </div>
-          <TodayPlan data={t} />
-        </section>
-      ) : null}
+      <Suspense fallback={<PlanLoading />}><PlanLater training={d.training} /></Suspense>
 
       {/* Sections */}
       <section aria-labelledby="sec-h">
@@ -431,9 +423,9 @@ export function ExamArea({ d }: { d: AreaData }) {
           pe
             ? [d.accuracy !== null ? `${d.accuracy}%` : "—", "correct"]
             : [d.aiMarks ? String(Math.max(d.aiMarks.limit - d.aiMarks.used, 0)) : "—", "AI marks left"],
-          [t ? String(t.stats.best_streak) : "0", "best streak"],
-        ].map(([v, l]) => (
-          <div key={l} className="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-border">
+          [<Suspense key="s" fallback="–"><BestStreak training={d.training} /></Suspense>, "best streak"],
+        ].map(([v, l], i) => (
+          <div key={i} className="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-border">
             <p className="text-xl font-extrabold text-ink">{v}</p>
             <p className="text-xs text-muted-foreground">{l}</p>
           </div>
@@ -442,6 +434,39 @@ export function ExamArea({ d }: { d: AreaData }) {
       <p className="text-center text-[11px] text-subtle">Merit Guide&apos;s figures are estimates from your practice, not RCSC assessments.</p>
     </div>
   );
+}
+
+// These parts arrive on their own, so the page never waits for them (founder, 28 Dec 2026: pages must open fast).
+async function PlanLater({ training }: { training: AreaData["training"] }) {
+  const t = await training;
+  if (!t || !t.items.length) return null;
+  return (
+    <section aria-labelledby="plan-h">
+      <div className="mb-3 flex items-baseline justify-between">
+        <h2 id="plan-h" className="text-lg font-bold">Today&apos;s plan <PlanDay /></h2>
+        <Link href="/dashboard/training" className="text-sm font-semibold text-primary">Streak &amp; badges →</Link>
+      </div>
+      <TodayPlan data={t} />
+    </section>
+  );
+}
+
+function PlanLoading() {
+  return (
+    <section aria-hidden className="animate-pulse">
+      <p className="mb-3 text-lg font-bold">Today&apos;s plan</p>
+      <div className="h-40 rounded-2xl bg-muted" />
+    </section>
+  );
+}
+
+async function BestStreak({ training }: { training: AreaData["training"] }) {
+  return String((await training)?.stats.best_streak ?? 0);
+}
+
+async function OverallLater({ progress }: { progress: NonNullable<AreaData["progress"]> }) {
+  const papers = await progress;
+  return papers.length ? <MeOverall papers={papers} /> : null;
 }
 
 function Header({ stage, subtitle, badge, changeEntry, subjectLocked }: { stage: Stage; subtitle: string; badge?: string; changeEntry?: boolean; subjectLocked?: boolean }) {

@@ -48,19 +48,24 @@ export async function loadMeProgress(paperId?: string): Promise<MeProgressPaper[
 /** Everything the inside of an exam needs. */
 export async function loadArea(stage: Stage, state: ExamState): Promise<AreaData> {
   const db = await createClient();
-  const [learning, training, allowance, papers, paused] = await Promise.all([
-    loadLearningData([stage]),
-    db.rpc("my_training"),
+  const premium = state.premium[stage];
+  // Not waited for: the page opens at once and these two parts arrive by themselves.
+  const training = Promise.resolve(db.rpc("my_training")).then(({ data }) => {
+    const t = (data ?? null) as TrainingData | null;
+    return t && t.plan.stage === stage ? t : null;
+  }).catch(() => null);
+  const progress = stage === "ME" ? loadMeProgress().catch(() => [] as MeProgressPaper[]) : undefined;
+  const [learning, allowance, papers, paused] = await Promise.all([
+    // The practice menu is only needed to see whether a free PE student has used every free question.
+    loadLearningData(stage === "PE" && !premium ? ["PE"] : []),
     stage === "ME" ? db.rpc("my_evaluation_allowance") : Promise.resolve({ data: null }),
-    stage === "ME" ? loadMeProgress() : Promise.resolve([] as MeProgressPaper[]),
+    stage === "ME" ? loadMePapers(state.entry.categoryId) : Promise.resolve([] as MePaper[]),
     db.rpc("my_paused_exams"),
   ]);
   const perf = learning.performance;
   const subjects = perf?.by_subject.filter((s) => s.stage === stage) ?? [];
   const answered = subjects.reduce((n, s) => n + s.answered, 0);
   const correct = subjects.reduce((n, s) => n + s.correct, 0);
-  const t = (training.data ?? null) as TrainingData | null;
-  const premium = state.premium[stage];
   const pool = learning.options[stage]?.total ?? 0;
   const freeUsedUp = !premium && (stage === "PE"
     ? pool > 0 && answered >= pool
@@ -71,7 +76,7 @@ export async function loadArea(stage: Stage, state: ExamState): Promise<AreaData
     premium,
     openAttempt: state.openAttempt[stage],
     paused: ((paused.data ?? []) as { paused: boolean; stage: string }[]).filter((x) => x.paused).length,
-    training: t && t.plan.stage === stage ? t : null,
+    training,
     answered,
     accuracy: answered ? accuracy(correct, answered) : null,
     written: perf?.totals.written_answers ?? 0,
@@ -79,7 +84,7 @@ export async function loadArea(stage: Stage, state: ExamState): Promise<AreaData
     aiMarks: stage === "ME" && allowance.data ? { used: (allowance.data as { used: number }).used, limit: (allowance.data as { limit: number }).limit } : null,
     lowMarkings: lowMarkings(allowance.data as Allowance | null),
     premiumSlug: PACKAGE_SLUG[stage],
-    papers: papers.map((p) => ({ id: p.id, number: p.number, title: p.title })),
-    progress: papers,
+    papers,
+    progress,
   };
 }
