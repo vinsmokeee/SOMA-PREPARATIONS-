@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { backTarget } from "@/lib/student/back-target";
+import { canLoadAhead, backTarget } from "@/lib/student/back-target";
 
 describe("backTarget", () => {
   it("has no Back on Home", () => expect(backTarget("/dashboard", null, [])).toEqual({ kind: "none" }));
@@ -37,4 +37,13 @@ describe("backTarget", () => {
   });
   it("an exam's instructions go up to the list", () => expect(backTarget("/dashboard/exams/some-test", "PE", [])).toEqual({ kind: "go", href: "/dashboard/exams?stage=PE" }));
   it("an unlisted page uses one step back", () => expect(backTarget("/dashboard/something-new", "PE", [])).toEqual({ kind: "history" }));
+});
+
+describe("loading the page behind Back beforehand", () => {
+  it("never happens from live screens, whose result can still change", () => {
+    for (const p of ["/dashboard/results/abc", "/dashboard/written/abc", "/dashboard/written/history", "/dashboard/paused", "/dashboard/subscription", "/dashboard/subscription/order/1"]) expect(canLoadAhead(p)).toBe(false);
+  });
+  it("happens from ordinary pages", () => {
+    for (const p of ["/dashboard/profile", "/dashboard/notebook", "/dashboard/me", "/dashboard/me/paper/1", "/dashboard/current-affairs/x"]) expect(canLoadAhead(p)).toBe(true);
+  });
 });

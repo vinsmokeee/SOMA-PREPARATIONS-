@@ -209,3 +209,7 @@ removes this; it is one more reason to upgrade at launch.
 Pages that are safe to show again for a short time export `unstable_dynamicStaleTime` (180 s for students, 60 s for staff lists). The
 browser then shows them again without asking the server; any server action that calls `revalidatePath` clears that memory. Never add it
 to an exam, a result, a paused exam, an order or payment, or an answer being marked. Measure with `bash scripts/me/session-tools/perf/nav/run.sh`.
+
+## Back button loads its page beforehand (28 Dec 2026)
+
+`partialPrefetching` is off so `router.prefetch(href, { kind: "full" })` brings the whole page, not only an empty frame. Only the Back button uses it, one page at a time; do not add it to lists of links (each one is a full page render on the server). Never from a screen whose result can still change (`canLoadAhead`). Check: `scripts/me/session-tools/perf/nav/back.cjs`.
