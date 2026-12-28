@@ -24,7 +24,9 @@ const nextConfig: NextConfig = {
     if (process.env.SITE_ACCESS_CODE) rules.push({ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] });
     return rules;
   },
-  partialPrefetching: true,
+  // Off, so that the Back button can load the whole page behind it beforehand (with it on, only an empty frame is loaded). Ordinary
+  // links load the same small frame either way. See docs/PERFORMANCE_AUDIT.md.
+  partialPrefetching: false,
   turbopack: {
     rules: {
       "*.css": {

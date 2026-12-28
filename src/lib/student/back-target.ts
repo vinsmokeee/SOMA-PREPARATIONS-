@@ -48,3 +48,11 @@ export function backTarget(path: string, stage: BackStage, queryKeys: string[]):
   // Anything not listed: one step back (and never out of the site; see back-button.tsx).
   return { kind: "history" };
 }
+
+/**
+ * May the page behind Back be loaded in full before the tap? Not from live screens (a result or answer still being marked, a paused
+ * exam, a payment): the early copy could show an old score or an old subscription.
+ */
+export function canLoadAhead(path: string): boolean {
+  return !/^\/dashboard\/(results\/|written\/|paused|subscription(\/|$))/.test(path);
+}
