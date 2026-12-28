@@ -24,10 +24,11 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
   const user = await requireUser();
   const params = await searchParams;
   const notice = typeof params.notice === "string" ? NOTICES[params.notice] : undefined;
-  const [state, pe, me] = await Promise.all([loadExamState(user.id), loadPackage("PE"), loadPackage("ME")]);
+  const state = await loadExamState(user.id);
   if (!notice && params.choose !== "1" && state.lastStage) {
     redirect(state.lastStage === "PE" ? "/dashboard/pe" : "/dashboard/me");
   }
+  const [pe, me] = await Promise.all([loadPackage("PE"), loadPackage("ME")]);   // only for the PE / ME choice
   const status = (s: "PE" | "ME") => (state.premium[s] ? state.premium[s] : s === "ME" ? "Premium only" : state.started[s] ? "Free" : null);
   return (
     <>
