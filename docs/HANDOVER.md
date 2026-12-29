@@ -43,6 +43,11 @@ Done and seen on the founder's screenshots: meritguide.bt opens the private prev
 
 Founder: "remove this code system, not required now" (the code was not offered on the new address); confirmed with "Yes". Switched off for their account. The feature stays (Security page, optional). LAUNCH_CHECKLIST item "Two-step login on the super-admin account" is open: remind the founder before launch; when they turn it on again the code entry is made on meritguide.bt.
 
+## E-mail sender working (29 Dec 2026)
+
+Resend (free: 100 e-mails a day, 3,000 a month), domain meritguide.bt verified (Tokyo; DNS records added in Vercel by Resend's auto configure). Supabase custom SMTP saved: `no-reply@meritguide.bt`, name "Merit Guide" (the key exists only in Resend/Supabase). Founder received a password-reset e-mail and its link opened the new-password page on meritguide.bt.
+Still to do: (1) paste `supabase/templates/recovery.html` and `confirmation.html` into Supabase -> Authentication -> E-mails from a COMPUTER (the editor on the iPhone cannot paste); (2) test a sign-up confirmation e-mail (not tested yet); (3) before launch raise Supabase's 30 e-mails an hour limit and decide on Resend's paid plan; (4) app notification e-mails (`RESEND_API_KEY`, `EMAIL_FROM` in Vercel) are not set up.
+
 ## Start here next session (updated 29 Nov 2026, renamed to Merit Guide)
 
 - **BACK BUTTON: PLAIN, NO SPINNER, OPENS AT ONCE (28 Dec 2026, founder screenshot: Back kept spinning on the ME home; "make back button simple, no need for that spinning ... immediately").** Cause: the spinner stopped only when the page path changed, so Back from a step inside a page (`/dashboard/me?change=1` -> `/dashboard/me`) kept it for 8 s. The spinner is gone (do not bring it back). `back-button.tsx` now loads the page behind Back beforehand (`router.prefetch(..., { kind: "full" })`, 0.4 s after a page opens), so a tap shows it in under 0.1 s even when nothing was remembered (test copy, 200 ms phone delay; was about 0.4 s). NOT done from live screens (`canLoadAhead` in `back-target.ts`: results, written answers, paused, subscription), so an old score or plan never shows; from those the frame shows at once and the page follows. Needed `partialPrefetching: false` in `next.config.ts`. Check with `scripts/me/session-tools/perf/nav/back.cjs`.

@@ -51,8 +51,8 @@ The e-mail sender needs the domain first, so do these in order. Nothing here is 
 - [ ] 1. **Choose a name and check it is free** (Claude can help check). `.bt` names go through the Bhutan registry; `.com` through any seller. Founder asks the registry or seller for the current price and rules.
 - [ ] 2. **Buy the domain** (founder; yearly fee; use the business card).
 - [ ] 3. **Connect the domain to the website in Vercel** (Claude guides step by step; the old `soma-preparations.vercel.app` address keeps working).
-- [ ] 4. **Create an e-mail service account** (Brevo or Resend; check the current free limits) and **verify the domain** there (a few DNS records, Claude guides).
-- [ ] 5. **Connect the sender to Supabase** (Project -> Authentication -> SMTP), send from an address like `no-reply@yourdomain`, and set the Merit Guide wording of the e-mails.
+- [x] 4. **Create an e-mail service account** (Brevo or Resend; check the current free limits) and **verify the domain** there (a few DNS records, Claude guides).
+- [ ] 5. **Connect the sender to Supabase** (29 Dec 2026: connected and reset e-mail tested; STILL OPEN: paste the Merit Guide designs from a computer) (Project -> Authentication -> SMTP), send from an address like `no-reply@yourdomain`, and set the Merit Guide wording of the e-mails.
 - [ ] 6. **Test:** password reset and a new-device sign-in reach a real inbox (not spam), on a phone.
 - [ ] 7. Set `NEXT_PUBLIC_SITE_URL` in Vercel to the new address, then redeploy.
 - [x] 8b. **Sentry (DONE 13 Dec 2026, incl. IP setting):** account and project are made (EU); the address is built into the live site. Left: merge the follow-up change, tap Admin -> Status -> "Send test error", check it appears in Sentry -> Issues, and turn on "Prevent Storing of IP Addresses" in the Sentry project; details in docs/MONITORING.md.
@@ -60,7 +60,7 @@ The e-mail sender needs the domain first, so do these in order. Nothing here is 
 Without a domain the e-mails would come from a free address and often land in spam, so password resets could fail for students.
 
 ### 2. E-mail (sign-up and password reset)
-- [ ] **Own e-mail sender (custom SMTP)** in Supabase, e.g. Brevo or Resend. The built-in sender allows only a few
+- [x] **Own e-mail sender (custom SMTP)** in Supabase, e.g. Brevo or Resend. The built-in sender allows only a few
       e-mails per hour, so many students would not get their sign-up or password e-mail. Claude can set the Merit
       Guide wording once the account exists (keep the `{{ .ConfirmationURL }}` link).
 - [ ] Test: sign up with a new e-mail, confirm, reset the password, sign in on a second phone.
