@@ -18,7 +18,7 @@ and will start buying 2-3 months before their exam. If RCSC announces the exam d
 |---|---|
 | **Dec 2026** | Founder sends the remaining website changes (all together, one build). Claude finishes loading papers (2019 done 2 Dec 2026; then older years and the missing subjects the founder decides). Editors are added by e-mail and start reviewing. |
 | **Jan - Feb 2027** | Editors review: Flagged first, then Needs answers, then To review; founder publishes. Specialists: Dzongkha teacher, Drungtsho, lopen, Microbiology and Biotechnology experts. Claude writes extra new MCQs (marked new, flagged) so each subject has more fresh mocks. **Content freeze: end of February** (no new paper loads after this, only fixes). |
-| **Mar 2027** | Set up the slow things first: own e-mail sender (SMTP), domain, logo, terms/privacy approved, RCSC facts confirmed, one real QR payment test, Supabase Pro. |
+| **Mar 2027** | Set up the slow things first: own e-mail sender (SMTP), domain, logo, terms/privacy approved, RCSC facts confirmed, one real gateway payment test, Supabase Pro. |
 | **Apr 2027** | Final checks (full tests, phones, load test on the real compute size), friends' trial, remove test accounts. Vercel Pro on launch day. **Launch by 30 April.** |
 | **May - Jul 2027** | Sales open (packages last until the end of the exam). Watch the weekly health check and database size; raise the database power when it shows busy; support students. |
 
@@ -67,8 +67,8 @@ Without a domain the e-mails would come from a free address and often land in sp
 
 ### 3. Payments
 - [ ] **AI marking top-ups: set the three packs to "Available"** (Admin -> Packages, bottom) once the bank gateway works. Built 25 Dec 2026; until then ME students see "Coming soon". Then also remove "(coming soon)" from the FAQ answer "What happens if I use all my AI markings?".
-- [ ] **Automatic payment gateway** (founder idea, 5 Dec 2026; talk to the bank first, then Claude builds; see HANDOVER). Until then the manual QR flow below stays.
-- [ ] One **real QR payment** from start to finish (pay, upload proof, approve in Admin → Orders, access opens).
+- [ ] **Automatic payment gateway through the RMA** (founder, 29 Dec 2026: "payment will be fully automatic, I'm talking with RMA. No manual payment and QR. That QR you've is just for show"). Ask the RMA for the merchant registration, technical documents, test keys and a server confirmation of each payment; then Claude builds it.
+- [ ] One **real gateway payment** from start to finish (pay, access opens by itself). Before launch also switch OFF manual payments and remove the show-only QR, and update every page that mentions manual payment or QR (packages, checkout, FAQ, terms, admin approvals).
 - [ ] **Package prices and access periods** confirmed (Admin → Packages).
       Access period decided 25 Dec 2026: until the end of the exam (done live).
 - [ ] **Enter the BCSE 2027 PE date and "ME ends" in Admin → Exam structure when the RCSC announces them:** package end dates follow from them.
@@ -143,7 +143,7 @@ reports each line as passed / failed / not checked, with proof; nothing is skipp
 - [ ] **Before launch, every paper must be mock-ready with exact marks:** after publishing, run `scripts/me/session-tools/mark_pool_published.sql` (rows listed = papers not ready) and `mark_pool_gap.sql` (rows listed = fewer than 10 fresh mocks). Both must come back empty.
 - [ ] **All questions:** every question reachable for editing, on a subject desk, right paper and subject, correct answer and explanation present, 4 options for multiple choice, images show, nothing half-published (passages whole), no flagged questions left published without the expert's check.
 - [ ] **Editors:** a test editor on one subject sees only that subject, can edit and save, the question reaches "Ready to publish", the founder publishes it and it reaches the right subject; editor cannot publish or see other subjects.
-- [ ] **Packages and money:** prices, packages, discount rules, a real QR payment end to end, receipt e-mail, refund / support path, access starts and ends on the right days, nothing free that should be paid.
+- [ ] **Packages and money:** prices, packages, discount rules, a real gateway payment end to end, receipt e-mail, refund / support path, access starts and ends on the right days, nothing free that should be paid.
 - [ ] **Security:** students cannot read questions or answers directly, cannot see other students' data, staff pages need staff login and two-step, no keys exposed, security headers, rate limits, privacy notice and terms match what the site really does.
 - [ ] **Admin:** every admin page opens with real data, Students list, Users and roles, Editors, ME by subject, Question bank, Status page, audit log, backups and a restore drill.
 - [ ] **Monitoring:** Sentry test (browser and server), UptimeRobot on the NEW domain, weekly health check, database size, AI spend limit and alerts.
