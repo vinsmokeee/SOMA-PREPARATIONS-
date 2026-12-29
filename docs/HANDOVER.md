@@ -50,7 +50,7 @@ Still to do: (1) paste `supabase/templates/recovery.html` and `confirmation.html
 
 ## Payments: get our side ready before launch (29 Dec 2026)
 
-Founder: Ministry of Education approval received (new licence from the Department of Industry still to do). "Tomorrow by evening let's complete payment gateway... set it up so it's ready before launch." Meaning: everything on our side now; the real bank gateway still needs the bank's API documents and test keys. Plan for 30 Dec: test a full payment on the test gateway, check prices/packages and Admin payment settings, write the letter to the bank/RMA.
+Founder: Ministry of Education approval received and the founder has the licence too (both told on 29 Dec 2026). "Tomorrow by evening let's complete payment gateway... set it up so it's ready before launch." Meaning: everything on our side now; the real bank gateway still needs the bank's API documents and test keys. Plan for 30 Dec: test a full payment on the test gateway, check prices/packages and Admin payment settings, write the letter to the bank/RMA.
 
 ## Start here next session (updated 29 Nov 2026, renamed to Merit Guide)
 
