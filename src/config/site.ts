@@ -13,7 +13,7 @@
 export const siteConfig = {
   name: "Merit Guide",
   shortName: "Merit Guide",
-  tagline: "Your guide to the BCSE.",
+  tagline: "Earn your place.",
   description:
     "Structured preparation for the Bhutan Civil Service Examination (BCSE): Preliminary Examination (PE) practice, Main Examination (ME) written-paper preparation, realistic timed simulations and clear explanations.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
