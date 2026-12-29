@@ -5,6 +5,9 @@
 #   SUPABASE_URL         https://<project>.supabase.co
 #   SUPABASE_SECRET_KEY  Supabase > Project Settings > API Keys > secret key
 #   BACKUP_PASSPHRASE    a long password kept ONLY in the founder's password manager (needed to open a backup)
+# and, once the app repository is PRIVATE, a fifth one:
+#   APP_REPO_TOKEN       a GitHub fine-grained token that can only READ the app repository (Contents: read-only)
+# Without it the job uses its own token, which can fetch the app repository only while that one is public.
 # Each run: backup -> restore drill into an empty database (every table and file compared) -> stored as a GitHub
 # release (last 14 kept) -> result recorded in the live database (Admin > Status; alert if none for 36 hours).
 # A failed run makes GitHub e-mail the repository owner.
@@ -33,6 +36,7 @@ jobs:
           repository: vinsmokeee/SOMA-PREPARATIONS-
           ref: main
           path: app
+          token: ${{ secrets.APP_REPO_TOKEN || github.token }}
           persist-credentials: false
       - name: PostgreSQL 17 client
         run: |
