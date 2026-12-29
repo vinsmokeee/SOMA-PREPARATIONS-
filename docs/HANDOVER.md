@@ -27,6 +27,18 @@ Founder submitted Bhutan Telecom's domain registration and forwarding forms; BT 
 
 Site slogan is now "Earn your place." (was "Your guide to the BCSE."), in `src/config/site.ts`. The founder wrote "On your place", read as option 2 of the list offered. The videos already made keep their own wording.
 
+## meritguide.bt FORWARDED (29 Dec 2026)
+
+Bhutan Telecom e-mailed that `meritguide.bt` is registered and forwarded to `ns1.vercel-dns.com` / `ns2.vercel-dns.com`. **Renewal is yearly from 29 Dec 2026** (next before 29 Dec 2027; to stop, a surrender letter to BT before the billing date; BT contact systems@bt.bt). First check the same afternoon: the address did not resolve yet (SERVFAIL), with the domain not yet confirmed as added in Vercel. Next: founder adds it in Vercel > Settings > Domains, then re-check, then site URL and Supabase Auth settings, then e-mail.
+
+## meritguide.bt CONNECTED IN VERCEL (29 Dec 2026)
+
+Founder added `meritguide.bt` (308 redirect to `www.meritguide.bt`, which is Production) and set up Vercel DNS. Checked with dns.google: name servers and address records answer. HTTPS answers from Vercel; to this cloud session it showed Vercel's "Security Checkpoint" browser challenge (403), which is not to be worked around, so the founder confirms on a phone. `soma-preparations.vercel.app` still answers normally. Next: site URL (`NEXT_PUBLIC_SITE_URL`) and Supabase Auth Site URL / redirect URLs to the new address, check that cron jobs / webhooks / UptimeRobot are not challenged on the new address before moving them, then e-mail.
+
+## meritguide.bt LIVE AS THE SITE ADDRESS (29 Dec 2026, 4:47 PM)
+
+Done and seen on the founder's screenshots: meritguide.bt opens the private preview page; Supabase Auth Site URL = `https://www.meritguide.bt` with redirect URLs for it (the old vercel.app one kept); Vercel `NEXT_PUBLIC_SITE_URL` = `https://www.meritguide.bt` (now type Config, Production), redeployed, status Ready. The access code stays until launch. Still to do: founder signs in once on the new address; e-mail sender on the domain (SMTP + DNS records in Vercel DNS) with the Supabase e-mail templates; UptimeRobot on the new address (first confirm Vercel does not show it the browser checkpoint); cron jobs still call the old address, which keeps working.
+
 ## Start here next session (updated 29 Nov 2026, renamed to Merit Guide)
 
 - **BACK BUTTON: PLAIN, NO SPINNER, OPENS AT ONCE (28 Dec 2026, founder screenshot: Back kept spinning on the ME home; "make back button simple, no need for that spinning ... immediately").** Cause: the spinner stopped only when the page path changed, so Back from a step inside a page (`/dashboard/me?change=1` -> `/dashboard/me`) kept it for 8 s. The spinner is gone (do not bring it back). `back-button.tsx` now loads the page behind Back beforehand (`router.prefetch(..., { kind: "full" })`, 0.4 s after a page opens), so a tap shows it in under 0.1 s even when nothing was remembered (test copy, 200 ms phone delay; was about 0.4 s). NOT done from live screens (`canLoadAhead` in `back-target.ts`: results, written answers, paused, subscription), so an old score or plan never shows; from those the frame shows at once and the page follows. Needed `partialPrefetching: false` in `next.config.ts`. Check with `scripts/me/session-tools/perf/nav/back.cjs`.
