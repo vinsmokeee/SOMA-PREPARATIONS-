@@ -1,6 +1,6 @@
 # SOMA Academy
 
-**Prepare. Practice. Progress.**
+**Earn your place.**
 
 An examination-preparation platform for the Bhutan Civil Service Examination
 (BCSE), conducted by the Royal Civil Service Commission (RCSC): Preliminary
