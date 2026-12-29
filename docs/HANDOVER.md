@@ -23,6 +23,10 @@ Found in the full check: this repository is public and holds the question files 
 
 Founder submitted Bhutan Telecom's domain registration and forwarding forms; BT said the domain will be given later that day. Forwarding form: name servers `ns1.vercel-dns.com` (198.51.44.13) and `ns2.vercel-dns.com` (198.51.45.13); Web Server and Mail left blank. Contact e-mail: the business Gmail. Next, in order: (1) founder adds `meritguide.bt` in Vercel > project > Settings > Domains; (2) Claude checks the name servers answer (`dns.google` is allowed in the environment) and the site opens on the new address; (3) set the site address in Vercel (`NEXT_PUBLIC_SITE_URL`) and in Supabase Auth (Site URL and redirect URLs); (4) e-mail sender and its DNS records; (5) UptimeRobot on the new address. Keep the private access code until launch.
 
+## SLOGAN (29 Dec 2026)
+
+Site slogan is now "Earn your place." (was "Your guide to the BCSE."), in `src/config/site.ts`. The founder wrote "On your place", read as option 2 of the list offered. The videos already made keep their own wording.
+
 ## Start here next session (updated 29 Nov 2026, renamed to Merit Guide)
 
 - **BACK BUTTON: PLAIN, NO SPINNER, OPENS AT ONCE (28 Dec 2026, founder screenshot: Back kept spinning on the ME home; "make back button simple, no need for that spinning ... immediately").** Cause: the spinner stopped only when the page path changed, so Back from a step inside a page (`/dashboard/me?change=1` -> `/dashboard/me`) kept it for 8 s. The spinner is gone (do not bring it back). `back-button.tsx` now loads the page behind Back beforehand (`router.prefetch(..., { kind: "full" })`, 0.4 s after a page opens), so a tap shows it in under 0.1 s even when nothing was remembered (test copy, 200 ms phone delay; was about 0.4 s). NOT done from live screens (`canLoadAhead` in `back-target.ts`: results, written answers, paused, subscription), so an old score or plan never shows; from those the frame shows at once and the page follows. Needed `partialPrefetching: false` in `next.config.ts`. Check with `scripts/me/session-tools/perf/nav/back.cjs`.
