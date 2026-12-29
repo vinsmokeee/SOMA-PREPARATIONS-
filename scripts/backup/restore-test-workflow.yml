@@ -21,6 +21,7 @@ jobs:
           # TEMPORARY (7 Dec 2026): the file-type fix in scripts/backup/storage_files.py is not merged yet; back to main after merge
           ref: claude/wizardly-albattani-a9o7v1
           path: app
+          token: ${{ secrets.APP_REPO_TOKEN || github.token }} # APP_REPO_TOKEN: read-only key, needed once the app repository is private
           persist-credentials: false
       - name: PostgreSQL 17 client
         id: pg

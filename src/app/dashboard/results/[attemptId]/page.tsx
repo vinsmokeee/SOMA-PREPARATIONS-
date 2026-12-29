@@ -8,6 +8,7 @@ import { coach } from "@/lib/exam/coach";
 import { mixedTiles, ResultHero, SectionBars } from "@/components/exam/result-hero";
 import { ResultReview } from "@/components/exam/result-review";
 import { requireUser } from "@/lib/auth/dal";
+import { Alert } from "@/components/ui/alert";
 import { breakdownBy, formatDuration, revisionSuggestions } from "@/lib/exam/logic";
 import type { AttemptResult } from "@/lib/exam/types";
 import { createClient } from "@/lib/supabase/server";
@@ -28,8 +29,9 @@ export const metadata: Metadata = { title: "Examination results" };
 // Automatic marking runs in the background after the page answers (up to 2 minutes per answer, in parallel).
 export const maxDuration = 300;
 
-export default async function ResultsPage({ params }: PageProps<"/dashboard/results/[attemptId]">) {
+export default async function ResultsPage({ params, searchParams }: PageProps<"/dashboard/results/[attemptId]">) {
   const { attemptId } = await params;
+  const uploadClosed = (await searchParams).notice === "upload-closed";
   await requireUser(`/dashboard/results/${attemptId}`);
   if (!/^[0-9a-f-]{36}$/i.test(attemptId)) notFound();
   const supabase = await createClient();
@@ -74,6 +76,7 @@ export default async function ResultsPage({ params }: PageProps<"/dashboard/resu
       <Link href={`/dashboard/history?stage=${r.exam.stage}`} className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-ink">
         <ChevronLeft className="size-4" aria-hidden /> {r.exam.stage} test history
       </Link>
+      {uploadClosed ? <Alert tone="warning" className="mt-3">The time to add answer-sheet photos for this answer has ended, so nothing was changed.</Alert> : null}
       {mcqs.length > 0 || sum ? (
         <div className="mt-3">
           <ResultHero

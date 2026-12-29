@@ -25,7 +25,7 @@ describe("backTarget", () => {
   });
   it("section pages go up to their section", () => {
     expect(backTarget("/dashboard/current-affairs/archive", "PE", [])).toEqual({ kind: "go", href: "/dashboard/current-affairs?stage=PE" });
-    expect(backTarget("/dashboard/written/abc", null, [])).toEqual({ kind: "go", href: "/dashboard/written" });
+    expect(backTarget("/dashboard/written/abc", null, [])).toEqual({ kind: "go", href: "/dashboard/me" });
     expect(backTarget("/dashboard/subscription/order/1", null, [])).toEqual({ kind: "go", href: "/dashboard/subscription" });
   });
   it("section pages go up to the exam home", () => {

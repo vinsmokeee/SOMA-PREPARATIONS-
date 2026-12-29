@@ -10,9 +10,9 @@ import { ACCESS_COOKIE, accessToken, isOpenPath, sameToken } from "@/lib/site-ac
  * This is NOT the security boundary. Every protected page and server action
  * re-verifies the user (lib/auth/dal.ts) and the database enforces RLS.
  */
-const PROTECTED_PREFIXES = ["/dashboard", "/admin", "/exam"];
+const PROTECTED_PREFIXES = ["/dashboard", "/admin", "/exam", "/editor"];
 // Paths that need the Supabase session refreshed here (others skip the auth call).
-const SESSION_PREFIXES = ["/dashboard", "/admin", "/exam", "/login", "/register", "/auth", "/reset-password", "/verify-device", "/two-step", "/pay"];
+const SESSION_PREFIXES = ["/dashboard", "/admin", "/exam", "/editor", "/login", "/register", "/auth", "/reset-password", "/verify-device", "/two-step", "/pay"];
 
 export async function proxy(request: NextRequest) {
   // Private preview mode (SITE_ACCESS_CODE set): everything except /access and machine endpoints needs the code.

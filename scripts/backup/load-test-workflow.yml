@@ -18,6 +18,7 @@ jobs:
           repository: vinsmokeee/SOMA-PREPARATIONS-
           ref: main
           path: app
+          token: ${{ secrets.APP_REPO_TOKEN || github.token }} # APP_REPO_TOKEN: read-only key, needed once the app repository is private
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:

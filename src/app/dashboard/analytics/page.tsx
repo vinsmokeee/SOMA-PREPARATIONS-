@@ -91,7 +91,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/dashbo
         <section className="mt-8 rounded-xl border border-border p-5">
           <h2 className="font-semibold text-ink">What to practise next</h2>
           <p className="text-sm text-muted-foreground">Your weakest areas, worst first.</p>
-          {!peAccess ? (
+          {!peAccess && stage === "PE" ? (
             <Link href="/dashboard/pe?plans=1" className="mt-3 flex items-center gap-2 rounded-xl bg-yellow-100 p-3 text-sm text-yellow-950 ring-1 ring-yellow-300">
               <span><span className="font-bold">Premium:</span> practise each weak area in one tap with 10 fresh questions.</span>
               <span aria-hidden className="ml-auto">→</span>

@@ -39,7 +39,7 @@ export function backTarget(path: string, stage: BackStage, queryKeys: string[]):
   if (p === "/dashboard/current-affairs/archive" || /^\/dashboard\/current-affairs\/[^/]+$/.test(p)) {
     return { kind: "go", href: stage ? `/dashboard/current-affairs?stage=${stage}` : "/dashboard/current-affairs" };
   }
-  if (p === "/dashboard/written/history" || /^\/dashboard\/written\/[^/]+$/.test(p)) return { kind: "go", href: "/dashboard/written" };
+  if (p === "/dashboard/written/history" || /^\/dashboard\/written\/[^/]+$/.test(p)) return { kind: "go", href: "/dashboard/me" };
   if (p.startsWith("/dashboard/subscription/")) return { kind: "go", href: "/dashboard/subscription" };
   // An exam's instructions page: up to its list.
   if (/^\/dashboard\/exams\/[^/]+$/.test(p)) return { kind: "go", href: stage ? `/dashboard/exams?stage=${stage}` : "/dashboard/exams" };

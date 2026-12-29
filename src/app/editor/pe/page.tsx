@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { PageTitle } from "@/components/app/app-shell";
 import { can, getCurrentUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
+import { getMyDesks } from "@/lib/editor/desks";
+import DeskPage from "../[desk]/page";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "PE questions" };
@@ -15,9 +17,13 @@ const PE_SECTIONS = ["english-communication", "logic-analytical-problem-solving"
 const WAITING = ["awaiting_review", "draft", "ai_generated"];
 const nf = (n: number) => n.toLocaleString("en");
 
-export default async function PeQuestionsPage() {
+export default async function PeQuestionsPage({ searchParams }: PageProps<"/editor/pe">) {
   const me = await getCurrentUser();
-  if (!me || !can(me, "questions.publish")) notFound();
+  if (!me || !can(me, "questions.publish")) {
+    // This address is also the PE desk's own address: an editor assigned to the PE desk gets their desk here, not "Page not found".
+    if (me && (await getMyDesks()).includes("pe")) return <DeskPage params={Promise.resolve({ desk: "pe" })} searchParams={searchParams} />;
+    notFound();
+  }
   const db = await createClient();
   const { data: subs } = await db.from("subjects").select("id, name, slug, sort_order").eq("stage", "PE").in("slug", [...PE_SECTIONS]).order("sort_order");
   const sections = (subs ?? []).sort((a, b) => PE_SECTIONS.indexOf(a.slug as (typeof PE_SECTIONS)[number]) - PE_SECTIONS.indexOf(b.slug as (typeof PE_SECTIONS)[number]));
