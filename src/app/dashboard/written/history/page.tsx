@@ -33,7 +33,7 @@ export default async function WrittenHistoryPage() {
     <>
       <PageTitle title="My written answers" description="Every written answer you have submitted, with its method, photos, text and AI feedback." />
       {items.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No written answers yet. Start from <Link href="/dashboard/written" className="font-medium text-primary hover:underline">Written answers</Link>.</p>
+        <p className="text-sm text-muted-foreground">No written answers yet. Start from <Link href="/dashboard/me" className="font-medium text-primary hover:underline">your ME papers</Link>.</p>
       ) : (
         <ul className="divide-y divide-border rounded-xl border border-border">
           {items.map((i) => {

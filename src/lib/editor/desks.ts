@@ -35,7 +35,7 @@ export const isTab = (v: unknown): v is TabKey => typeof v === "string" && TABS.
 export async function getMyDesks(): Promise<DeskCode[]> {
   const db = await createClient();
   const { data } = await db.rpc("my_desks");
-  return ((data ?? []) as string[]).filter(isDesk);
+  return ((data ?? []) as string[]).filter(isDeskCode);
 }
 
 export type DeskCounts = Record<TabKey, number>;
