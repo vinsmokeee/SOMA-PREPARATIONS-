@@ -56,6 +56,10 @@ Founder, later on 29 Dec: "I'll complete everything in few days. Just be ready."
 
 DECISION (29 Dec): payment is FULLY AUTOMATIC through the RMA gateway (founder is talking with the RMA). NO manual payment and NO QR at launch; the QR on the site is for show only. This replaces the earlier 'keep manual QR as fallback' plan and the note above about putting account details into Payment settings for manual transfers.
 
+## RMA gateway application (30 Dec 2026)
+
+Founder: "I've filled all requirements of RMA". Claude gave them the list of questions to ask (documents, test system and keys, server notification + status check, which banks, fixed-IP / whitelisting need (Vercel has no fixed address by default), go-live tests, fees, settlement, refunds). Next: founder sends the RMA's technical documents (never keys or passwords in chat).
+
 ## Start here next session (updated 29 Nov 2026, renamed to Merit Guide)
 
 - **BACK BUTTON: PLAIN, NO SPINNER, OPENS AT ONCE (28 Dec 2026, founder screenshot: Back kept spinning on the ME home; "make back button simple, no need for that spinning ... immediately").** Cause: the spinner stopped only when the page path changed, so Back from a step inside a page (`/dashboard/me?change=1` -> `/dashboard/me`) kept it for 8 s. The spinner is gone (do not bring it back). `back-button.tsx` now loads the page behind Back beforehand (`router.prefetch(..., { kind: "full" })`, 0.4 s after a page opens), so a tap shows it in under 0.1 s even when nothing was remembered (test copy, 200 ms phone delay; was about 0.4 s). NOT done from live screens (`canLoadAhead` in `back-target.ts`: results, written answers, paused, subscription), so an old score or plan never shows; from those the frame shows at once and the page follows. Needed `partialPrefetching: false` in `next.config.ts`. Check with `scripts/me/session-tools/perf/nav/back.cjs`.
