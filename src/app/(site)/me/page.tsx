@@ -30,9 +30,6 @@ export default async function MePage() {
           <Button asChild size="lg">
             <Link href="/packages">ME Premium</Link>
           </Button>
-          <Button asChild size="lg" variant="secondary">
-            <Link href="/samples">Sample examinations</Link>
-          </Button>
         </div>
       </PageHeader>
 
