@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { homeStage } from "@/lib/student/home-stage";
 import { formatDate } from "@/lib/utils";
 
 export type Stage = "PE" | "ME";
@@ -39,21 +40,18 @@ export async function loadExamState(userId: string): Promise<ExamState> {
     PE: pathway === "PE" || pathway === "both" || Boolean(premium.PE),
     ME: pathway === "ME" || pathway === "both" || Boolean(premium.ME),
   };
-  // PE comes first and the ME months later: once a student has started ME, open ME.
-  const lastStage: Stage | null = started.ME ? "ME" : started.PE ? "PE" : null;
   const cat = profile?.exam_categories as unknown as { code: string; name: string; public_group: string | null } | null;
   const spec = profile?.specialisations as unknown as { name: string } | null;
   const sg = profile?.subject_groups as unknown as { name: string } | null;
   const group = cat?.public_group ?? null;
   const label = cat ? [cat.name, spec?.name, sg ? sg.name : null].filter(Boolean).join(" · ") : null;
-  return {
-    pathway, started, premium, lastStage, openAttempt,
-    entry: {
-      categoryId: profile?.entry_category_id ?? null, code: cat?.code ?? null,
-      specialisationId: profile?.specialisation_id ?? null, subjectGroupId: profile?.subject_group_id ?? null, group, label,
-      confirmed: Boolean(profile?.entry_confirmed_at),
-    },
+  const entry = {
+    categoryId: profile?.entry_category_id ?? null, code: cat?.code ?? null,
+    specialisationId: profile?.specialisation_id ?? null, subjectGroupId: profile?.subject_group_id ?? null, group, label,
+    confirmed: Boolean(profile?.entry_confirmed_at),
   };
+  const lastStage = homeStage({ mePremium: Boolean(premium.ME), meSubjectChosen: entryComplete(entry), peStarted: started.PE });
+  return { pathway, started, premium, lastStage, openAttempt, entry };
 }
 
 /** The ME entry is complete when a category is chosen; B.Ed. also needs the graduate type, Technical the
