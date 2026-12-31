@@ -64,6 +64,10 @@ Founder: "I've filled all requirements of RMA". Claude gave them the list of que
 
 Founder: a PE student who opened the ME page must not land on ME when they come back; only students with ME and a chosen subject. Rule in `src/lib/student/home-stage.ts`: ME Premium + subject chosen -> ME; else PE if they started PE; ME Premium with no subject and no PE -> ME (to choose it); else the PE / ME choice. `chooseExamAction` no longer saves "ME" for a student without ME Premium (it also drove the colours, exam-date chip and daily plan). Staff with ME access and a subject (the founder) still open ME.
 
+## Home headline font; package warnings (31 Dec 2026)
+
+Founder: "use a good font" for the home headline -> Playfair Display (`font-display`, imported only in `src/app/(site)/page.tsx`). `npm audit` now reports new advisories (glob / minimatch family, reached through `@sentry/nextjs`; `audit fix --force` would be a breaking change): it was 0 on 29 Dec. Look at it in a separate PR, not with a design change.
+
 ## Start here next session (updated 29 Nov 2026, renamed to Merit Guide)
 
 - **BACK BUTTON: PLAIN, NO SPINNER, OPENS AT ONCE (28 Dec 2026, founder screenshot: Back kept spinning on the ME home; "make back button simple, no need for that spinning ... immediately").** Cause: the spinner stopped only when the page path changed, so Back from a step inside a page (`/dashboard/me?change=1` -> `/dashboard/me`) kept it for 8 s. The spinner is gone (do not bring it back). `back-button.tsx` now loads the page behind Back beforehand (`router.prefetch(..., { kind: "full" })`, 0.4 s after a page opens), so a tap shows it in under 0.1 s even when nothing was remembered (test copy, 200 ms phone delay; was about 0.4 s). NOT done from live screens (`canLoadAhead` in `back-target.ts`: results, written answers, paused, subscription), so an old score or plan never shows; from those the frame shows at once and the page follows. Needed `partialPrefetching: false` in `next.config.ts`. Check with `scripts/me/session-tools/perf/nav/back.cjs`.

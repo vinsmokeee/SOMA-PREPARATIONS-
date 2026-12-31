@@ -1,3 +1,4 @@
+import "@fontsource-variable/playfair-display";
 import { ME_OPENING_NOTE, ME_OPENING_NOTE_DATED } from "@/lib/student/me-opening-note";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -45,7 +46,7 @@ function Hero() {
       <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
         <div>
           <Eyebrow>Bhutan Civil Service Examination preparation</Eyebrow>
-          <h1 className="mt-4 font-serif text-[2.35rem] font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+          <h1 className="mt-4 font-display text-[2.35rem] font-bold leading-[1.14] tracking-tight sm:text-5xl lg:text-[3.4rem]">
             Prepare for the BCSE with structure, realism and clarity.
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
