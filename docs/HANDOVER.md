@@ -1490,3 +1490,6 @@ The "Still unsettled" block in `mcq_check/editor_followups.txt` is gone - every 
 - Founder, 23 Dec 2026, settled the four doubts: 64c09b62 changed to A (Extensive); 8638e051 B, 41be75c7 D and 7f52fc11 A kept. Flags cleared. 22 PE questions stay flagged (Dzongkha reader); 5 marked answers corrected in all.
 - Left as it is: 53 true/false current-affairs questions have 2 options; the real PE paper uses 4 (founder has not decided).
 - Tools and before/after record: `scripts/me/session-tools/pe_mcq_check/` (export -> helpers follow BRIEF.md -> reveal -> overlay -> load review/apply -> verify; work folder /tmp/pemcq).
+
+## Current affairs stops with the AI credit (31 Dec 2026)
+Founder: keep it running, "pause it right after my AI credit finishes". `src/lib/ca/pipeline.ts` switches `ca.config.enabled` off and notifies the admin on the first no-credit answer. Founder said TPN is done, a BNB account in the name Merit Guide is open (no numbers recorded), and AI money for ME will come from PE sales.
