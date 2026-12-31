@@ -47,14 +47,14 @@ Students buy a **package (PE or ME) that lasts until the end of the exam**, so t
 
 ### 0. Domain and e-mail, in this order (founder, 6 Dec 2026: "I'll buy the domain after a few weeks")
 The e-mail sender needs the domain first, so do these in order. Nothing here is urgent before March 2027 unless the founder wants it sooner.
-- [ ] 0. **Founder's plan (13 Dec 2026): the telecom says `meritguide.bt` is available; founder will buy it in about two weeks (around 27 Dec 2026). Before paying, ask the telecom: price and years, registered in the founder's or business name, can the founder edit DNS records (or send them to the telecom), can name servers be changed. Remind the founder when this date comes. The name could be taken before then.**
-- [ ] 1. **Choose a name and check it is free** (Claude can help check). `.bt` names go through the Bhutan registry; `.com` through any seller. Founder asks the registry or seller for the current price and rules.
-- [ ] 2. **Buy the domain** (founder; yearly fee; use the business card).
-- [ ] 3. **Connect the domain to the website in Vercel** (Claude guides step by step; the old `soma-preparations.vercel.app` address keeps working).
+- [x] 0. **Founder's plan (13 Dec 2026): the telecom says `meritguide.bt` is available; founder will buy it in about two weeks (around 27 Dec 2026). Before paying, ask the telecom: price and years, registered in the founder's or business name, can the founder edit DNS records (or send them to the telecom), can name servers be changed. Remind the founder when this date comes. The name could be taken before then.**
+- [x] 1. **Choose a name and check it is free** (Claude can help check). `.bt` names go through the Bhutan registry; `.com` through any seller. Founder asks the registry or seller for the current price and rules.
+- [x] 2. **Buy the domain** (founder; yearly fee; use the business card).
+- [x] 3. **Connect the domain to the website in Vercel** (Claude guides step by step; the old `soma-preparations.vercel.app` address keeps working).
 - [x] 4. **Create an e-mail service account** (Brevo or Resend; check the current free limits) and **verify the domain** there (a few DNS records, Claude guides).
 - [ ] 5. **Connect the sender to Supabase** (29 Dec 2026: connected and reset e-mail tested; STILL OPEN: paste the Merit Guide designs from a computer) (Project -> Authentication -> SMTP), send from an address like `no-reply@yourdomain`, and set the Merit Guide wording of the e-mails.
 - [ ] 6. **Test:** password reset and a new-device sign-in reach a real inbox (not spam), on a phone.
-- [ ] 7. Set `NEXT_PUBLIC_SITE_URL` in Vercel to the new address, then redeploy.
+- [x] 7. Set `NEXT_PUBLIC_SITE_URL` in Vercel to the new address, then redeploy.
 - [x] 8b. **Sentry (DONE 13 Dec 2026, incl. IP setting):** account and project are made (EU); the address is built into the live site. Left: merge the follow-up change, tap Admin -> Status -> "Send test error", check it appears in Sentry -> Issues, and turn on "Prevent Storing of IP Addresses" in the Sentry project; details in docs/MONITORING.md.
 - [ ] 8. **Change the UptimeRobot monitor to the new address** (`https://<new domain>/api/health`); the old vercel.app address keeps working, but watch the new one (founder asked for a reminder, 10 Dec 2026).
 Without a domain the e-mails would come from a free address and often land in spam, so password resets could fail for students.
@@ -75,7 +75,7 @@ Without a domain the e-mails would come from a free address and often land in sp
 - [ ] E-mail checked before payment (students must confirm their e-mail first).
 
 ### 4. Domain and opening the site
-- [ ] Buy the **domain** and connect it in Vercel (Claude can guide step by step).
+- [x] Buy the **domain** and connect it in Vercel (Claude can guide step by step).
 - [ ] Remove the **private access code** (Vercel env `SITE_ACCESS_CODE`) only on launch day; this also lets search
       engines index the site.
 - [x] **Official logo** (founder confirmed 10 Dec 2026 that the logo already on the site is the final one; replace only if a designer sends a new version).
