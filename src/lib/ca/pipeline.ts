@@ -67,9 +67,28 @@ export async function runPipeline(opts: { trigger: "schedule" | "manual"; reques
   await step("daily", () => dailyFeatures(db, add));
   await step("assessments", () => assessments(db, add));
 
+  if (budget.outOfCredit) {
+    await switchOffNoCredit(db, cfg);
+    errors.push({ step: "ai", message: "The AI credit has finished, so current affairs switched itself off. Switch it on again in Admin → Current affairs." });
+  }
+
   const status = errors.some((e) => e.step !== "ai") ? (Object.keys(stats).length ? "partial" : "failed") : "succeeded";
   await db.from("ca_runs").update({ status, finished_at: now(), stats: { ...stats, spent_usd: Number(budget.spent.toFixed(4)) }, errors }).eq("id", run!.id);
   return { status, stats, errors };
+}
+
+/** Founder, 31 Dec 2026: "pause it right after my AI credit finishes". */
+async function switchOffNoCredit(db: Db, cfg: CaConfig) {
+  await db.from("app_settings").update({ value: { ...cfg, enabled: false } }).eq("key", "ca.config");
+  const { data: admins } = await db.from("user_roles").select("user_id").eq("role", "super_admin");
+  for (const a of admins ?? []) {
+    // a second notice the same day is refused by the unique dedupe key, which is fine
+    await db.from("notifications").insert({
+      user_id: a.user_id, kind: "system", title: "Current affairs is paused",
+      body: "The AI credit has finished. After adding credit, switch the pipeline on again in Admin > Current affairs.",
+      link: "/admin/current-affairs", dedupe_key: `ca-no-credit-${bhutanDate()}`, email_status: "queued",
+    });
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -83,11 +102,14 @@ class Budget {
     const { data } = await this.db.from("ai_jobs").select("model, input_tokens, output_tokens").eq("input->>ca", "true").gte("created_at", dayStart);
     this.spent = (data ?? []).reduce((s, j) => s + estimateCost(j.model, j.input_tokens ?? 0, j.output_tokens ?? 0), 0);
   }
-  ok() { return this.spent < this.limit; }
+  /** The AI account has no credit left: no further calls in this run, and the pipeline switches itself off. */
+  outOfCredit = false;
+  ok() { return !this.outOfCredit && this.spent < this.limit; }
   record(model: string, i: number, o: number) { this.spent += estimateCost(model, i, o); }
 }
 
-async function logJob(db: Db, kind: string, model: string, input: Record<string, unknown>, r: { ok: boolean; inputTokens?: number; outputTokens?: number; message?: string; model?: string }, budget: Budget) {
+async function logJob(db: Db, kind: string, model: string, input: Record<string, unknown>, r: { ok: boolean; reason?: string; inputTokens?: number; outputTokens?: number; message?: string; model?: string }, budget: Budget) {
+  if (!r.ok && r.reason === "no_credit") budget.outOfCredit = true;
   budget.record(r.model ?? model, r.inputTokens ?? 0, r.outputTokens ?? 0);
   const { data } = await db.from("ai_jobs").insert({
     kind, provider: "anthropic", model: r.model ?? model, status: r.ok ? "succeeded" : "failed", started_at: now(), completed_at: now(),
@@ -252,7 +274,7 @@ async function writeStories(db: Db, cfg: CaConfig, ai: Provider, budget: Budget,
   const meSubject = subjects?.find((s) => s.slug === "english-general-knowledge");
 
   for (const c of ordered) {
-    if (timeLeft() < 70_000 || !budget.ok()) { if (!budget.ok()) errors.push({ step: "write", message: "Daily AI budget reached; remaining stories wait for tomorrow." }); break; }
+    if (timeLeft() < 70_000 || !budget.ok()) { if (!budget.ok() && !budget.outOfCredit) errors.push({ step: "write", message: "Daily AI budget reached; remaining stories wait for tomorrow." }); break; }
     const area = (c.area ?? "world") as keyof typeof quota;
     if ((used[area] ?? 0) >= quota[area]) continue;
     const arts = await evidence(db, c.id);
@@ -265,6 +287,7 @@ async function writeStories(db: Db, cfg: CaConfig, ai: Provider, budget: Budget,
     const sources: NoteSource[] = arts.map((a, i) => ({ n: i + 1, outlet: outletOf(a.ca_sources.name, a.title), tier: a.ca_sources.tier, title: a.title, date: a.published_at, url: a.url, text: [a.snippet, a.body].filter(Boolean).join("\n\n") || a.title }));
     const r = await ai.generateStructured({ system: NOTE_SYSTEM, prompt: buildNotePrompt(sources), schema: noteSchema, maxTokens: 6000, effort: "medium" });
     const jobId = await logJob(db, "current_affairs_notes", ai.model, { step: "note", story: c.id }, r.ok ? { ok: true, inputTokens: r.inputTokens, outputTokens: r.outputTokens, model: r.model } : r, budget);
+    if (!r.ok && budget.outOfCredit) break; // the story stays "collected" for when credit is added
     if (!r.ok) { await db.from("ca_items").update({ pipeline_status: "failed", verification_notes: r.message }).eq("id", c.id); add("notes_failed"); continue; }
     const note = r.data;
     // Keep only fact citations that point at real sources.

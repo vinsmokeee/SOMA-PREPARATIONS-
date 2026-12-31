@@ -76,6 +76,7 @@ Without a domain the e-mails would come from a free address and often land in sp
 
 ### 4. Domain and opening the site
 - [x] Buy the **domain** and connect it in Vercel (Claude can guide step by step).
+- [ ] **Switch current affairs back on** (Admin -> Current affairs -> Pipeline switched on). Founder, 31 Dec 2026: pause it right after the AI credit finishes; the site now switches it off by itself. Keep Anthropic auto-reload OFF until then, or the credit never finishes.
 - [ ] Remove the **private access code** (Vercel env `SITE_ACCESS_CODE`) only on launch day; this also lets search
       engines index the site.
 - [x] **Official logo** (founder confirmed 10 Dec 2026 that the logo already on the site is the final one; replace only if a designer sends a new version).
