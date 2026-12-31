@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getActionUser } from "@/lib/auth/dal";
+import { loadExamState } from "@/lib/student/exam-state";
 import { createClient } from "@/lib/supabase/server";
 
 const stage = z.enum(["PE", "ME"]);
@@ -32,7 +33,9 @@ export async function chooseExamAction(formData: FormData): Promise<void> {
   const db = await createClient();
   const { data: p } = await db.from("profiles").select("pathway").eq("id", user.id).maybeSingle();
   // Only switch a student who already chose an exam; a new student still picks Free or Premium first.
-  if (p?.pathway && p.pathway !== s.data) {
+  // Looking at ME does not switch a student to it: that needs ME Premium (founder, 31 Dec 2026).
+  const mayChoose = s.data === "PE" || Boolean((await loadExamState(user.id)).premium.ME);
+  if (p?.pathway && p.pathway !== s.data && mayChoose) {
     await db.from("profiles").update({ pathway: s.data }).eq("id", user.id);
     revalidatePath("/dashboard", "layout");
   }
