@@ -153,6 +153,8 @@ reports each line as passed / failed / not checked, with proof; nothing is skipp
 - [ ] **Facts and wording:** RCSC facts (dates, fees, marks) confirmed and sourced, no invented rules, Dzongkha and Traditional Medicine checked by their experts, spelling and plain wording on every student page.
 - [ ] **Clean-up before opening:** remove test accounts, test orders and test editors; remove the access code last; keep a backup copy of everything.
 
+- [ ] **From Supabase's security e-mail (1 Jan 2027; founder: "Later"):** two-step login on the founder's Supabase account; Supabase -> Authentication -> turn on leaked-password protection. Do NOT turn on Supabase's own CAPTCHA or passkeys (the site is not built for them).
+
 ### 7. Final checks (Claude runs these, you watch)
 
 - [ ] **Trim the old activity log once, just before launch (founder asked 21 Dec 2026 for a recommendation; decision: do NOT delete now).** `audit_logs` is 657 MB (265k lines, 15 Nov to 20 Dec). Only the admin Audit page reads it (latest 200 lines); nothing else depends on it. When the founder says "delete the old activity log": keep the last 30 days, tell the founder the space freed, never touch students' answers, marks or history. Not needed for speed (Supabase disk is 8 GB; compute upgrade waits until about 500 students).
